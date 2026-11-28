@@ -4,10 +4,10 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3105,
-  "readyPairs": 15,
-  "verifiedPublishedPairs": 14,
-  "readyUnitQuests": 7,
-  "liveUnitQuests": 6,
+  "readyPairs": 16,
+  "verifiedPublishedPairs": 15,
+  "readyUnitQuests": 8,
+  "liveUnitQuests": 7,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -300,7 +300,7 @@
       "unit": "1",
       "title": "Be",
       "source": "outcomes-beginner-active-teach/assets/course.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/outcomes-beginner-unit1-finale/",
       "pdf": "/quests/outcomes-beginner-unit1-finale/outcomes-beginner-unit1-finale.pdf",
       "quest": "outcomes-beginner-unit1-finale"
@@ -310,9 +310,10 @@
       "unit": "2",
       "title": "Live, work, eat",
       "source": "outcomes-beginner-active-teach/assets/course.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/outcomes-beginner-unit2-finale/",
+      "pdf": "/quests/outcomes-beginner-unit2-finale/outcomes-beginner-unit2-finale.pdf",
+      "quest": "outcomes-beginner-unit2-finale"
     },
     {
       "course": "outcomes-beginner",

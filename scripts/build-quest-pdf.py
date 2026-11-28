@@ -93,7 +93,7 @@ if (folder/'listening.json').exists():
  audio_data=json.loads((folder/'listening.json').read_text())
  for audio in (audio_data if isinstance(audio_data,list) else [audio_data]):
   if audio.get('pdfAppendix') is False:continue
-  story.extend([PageBreak(),p('Listening transcript','h'),p('Companion to Challenge '+str(int(audio.get('challenge','05'))),'label'),p(audio['track'],'small'),p(audio['transcriptSource'],'small')]);story.extend(KeepTogether([p(line,'transcript' if audio.get('compactPrint') else 'body'),Spacer(1,2 if audio.get('compactPrint') else 8)]) for line in audio['transcript'])
+  story.extend([Spacer(1,20) if audio.get('continueAppendix') else PageBreak(),p('Listening transcript','h'),p('Companion to Challenge '+str(int(audio.get('challenge','05'))),'label'),p(audio['track'],'small'),p(audio['transcriptSource'],'small')]);story.extend(KeepTogether([p(line,'transcript' if audio.get('compactPrint') else 'body'),Spacer(1,2 if audio.get('compactPrint') else 8)]) for line in audio['transcript'])
 def footer(c,doc):
  c.saveState();c.setStrokeColor(LINE);c.line(48,42,547,42);c.setFont('QuestBody',8);c.setFillColor(WINE);c.drawString(48,28,'ENGLISH WITH ASYA · '+data['title'].upper());c.drawRightString(547,28,str(doc.page));c.restoreState()
 out=folder/data['pdf'];doc=SimpleDocTemplate(str(out),pagesize=(595.276,841.89),rightMargin=48,leftMargin=48,topMargin=44,bottomMargin=58,title=data['title'],author='English with Asya')

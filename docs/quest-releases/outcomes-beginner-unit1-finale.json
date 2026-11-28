@@ -29,8 +29,8 @@
   "errors": [],
   "date": "2026-11-28",
   "quest": "outcomes-beginner-unit1-finale",
-  "stage": "local-verified-ready-to-publish",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 10,
   "pdfForm": "printable worksheet",
@@ -63,5 +63,10 @@
     390,
     820,
     1440
-  ]
+  ],
+  "verifiedDate": "2026-11-28",
+  "commit": "ce33f43e4be80effbcc6d3da62149c06b773fec5",
+  "pagesRun": "46181350709",
+  "web": "https://english-with-asya.com/quests/outcomes-beginner-unit1-finale/",
+  "pdf": "https://english-with-asya.com/quests/outcomes-beginner-unit1-finale/outcomes-beginner-unit1-finale.pdf"
 }

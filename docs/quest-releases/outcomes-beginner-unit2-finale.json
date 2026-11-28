@@ -1,0 +1,45 @@
+{
+  "layouts": 48,
+  "closedAnswers": 46,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "speakingAndWritingReload": true,
+  "beginnerShortResponses": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 7,
+  "audio": [
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-033.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 35.774694
+    },
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-048.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 35.905306
+    }
+  ],
+  "pdfBytes": 5668640,
+  "pdfSHA256": "f66b03087a061b018e702184e911ee08f390c7c6ca305925c953d4cbf71be183",
+  "placement": "after SB page 21 and at the top of Outcomes Beginner Unit 2",
+  "errors": [],
+  "date": "2026-11-28",
+  "quest": "outcomes-beginner-unit2-finale",
+  "stage": "local-verified-ready-to-publish",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 9,
+  "pdfForm": "printable worksheet",
+  "sourceSections": [
+    "Where do you live? · pp. 16–17",
+    "What do you do? · pp. 18–19",
+    "Table for two · pp. 20–21"
+  ],
+  "sourceEdition": "Student’s Book with Spark, ISBN 979-8-214-17926-1, copyright 2019",
+  "pdfVisualReview": "Pages 1–8 reviewed; both complete short transcripts share final page 9. No orphaned continuation. Seven I can statements and separate space for the spoken and written work.",
+  "publicTeacherKey": false
+}

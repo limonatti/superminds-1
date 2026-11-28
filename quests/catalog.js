@@ -326,6 +326,25 @@ root.QuestCatalog = [
     "web": "/quests/outcomes-beginner-unit1-finale/",
     "pdf": "/quests/outcomes-beginner-unit1-finale/outcomes-beginner-unit1-finale.pdf",
     "image": "/quests/outcomes-beginner-unit1-finale/assets/cafe-pictures.png"
+  },
+  {
+    "id": "outcomes-beginner-unit2-finale",
+    "scope": "unit",
+    "course": "outcomes-beginner",
+    "courseTitle": "Outcomes Beginner",
+    "edition": "Student’s Book with Spark",
+    "unit": 2,
+    "section": "Unit 2 · Live, work, eat",
+    "book": "sb",
+    "afterPage": 21,
+    "title": "The New Neighbour",
+    "description": "Meet a neighbour, find out about homes and jobs, choose food and order lunch.",
+    "level": "A0–A1",
+    "challenges": 12,
+    "images": 1,
+    "web": "/quests/outcomes-beginner-unit2-finale/",
+    "pdf": "/quests/outcomes-beginner-unit2-finale/outcomes-beginner-unit2-finale.pdf",
+    "image": "/quests/outcomes-beginner-unit2-finale/assets/neighbourhood-scenes.png"
   }
 ];
 if(typeof module!=='undefined')module.exports=root.QuestCatalog;
