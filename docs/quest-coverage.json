@@ -4,10 +4,10 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3105,
-  "readyPairs": 11,
-  "verifiedPublishedPairs": 10,
-  "readyUnitQuests": 3,
-  "liveUnitQuests": 2,
+  "readyPairs": 12,
+  "verifiedPublishedPairs": 11,
+  "readyUnitQuests": 4,
+  "liveUnitQuests": 3,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -417,9 +417,10 @@
       "unit": "2",
       "title": "People",
       "source": "speakout-a1-active-teach/assets/course-web.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/speakout-a1-unit2-finale/",
+      "pdf": "/quests/speakout-a1-unit2-finale/speakout-a1-unit2-finale.pdf",
+      "quest": "speakout-a1-unit2-finale"
     },
     {
       "course": "speakout-a1",
@@ -716,7 +717,7 @@
       "unit": "3",
       "title": "Living spaces",
       "source": "focus-4-active-teach/assets/course.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/focus4-unit3-finale/",
       "pdf": "/quests/focus4-unit3-finale/focus4-unit3-finale.pdf",
       "quest": "focus4-unit3-finale"

@@ -228,6 +228,25 @@ root.QuestCatalog = [
     "web": "/quests/focus4-unit3-finale/",
     "pdf": "/quests/focus4-unit3-finale/focus4-unit3-finale.pdf",
     "image": "/quests/focus4-unit3-finale/assets/riverside-scenes.png"
+  },
+  {
+    "id": "speakout-a1-unit2-finale",
+    "scope": "unit",
+    "course": "speakout-a1",
+    "courseTitle": "Speakout A1",
+    "edition": "Third Edition",
+    "unit": 2,
+    "section": "Unit 2 · People · complete-unit quest",
+    "book": "sb",
+    "afterPage": 26,
+    "title": "The People Picnic",
+    "description": "Meet people, check ages, listen to a family story, have a short chat and write a message about a friend.",
+    "level": "A1",
+    "challenges": 12,
+    "images": 1,
+    "web": "/quests/speakout-a1-unit2-finale/",
+    "pdf": "/quests/speakout-a1-unit2-finale/speakout-a1-unit2-finale.pdf",
+    "image": "/quests/speakout-a1-unit2-finale/assets/picnic-scenes.png"
   }
 ];
 if(typeof module!=='undefined')module.exports=root.QuestCatalog;

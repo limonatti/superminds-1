@@ -1,0 +1,50 @@
+{
+  "layouts": 48,
+  "closedAnswers": 47,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "speakingAndTwoDraftsReload": true,
+  "shortA1Writing": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 7,
+  "audio": {
+    "source": "../../speakout-a1-active-teach/web/070.mp3",
+    "muted": true,
+    "volume": 0,
+    "duration": 115.344
+  },
+  "pdfBytes": 5604467,
+  "pdfSHA256": "1dc1b55dcb9d254a8d2e871b977da3de7d5d4fbbc886f9fe4f155f16f51b269b",
+  "placement": "after SB page 26 and at the top of Speakout A1 Unit 2",
+  "errors": [],
+  "date": "2026-11-28",
+  "quest": "speakout-a1-unit2-finale",
+  "stage": "local-verified-ready-to-publish",
+  "challenges": 12,
+  "pdfPages": 10,
+  "sourceSections": [
+    "2A",
+    "2B",
+    "2C",
+    "2D"
+  ],
+  "pdfForm": "printable worksheet",
+  "publicTeacherKey": false,
+  "pdfVisualReview": "All 10 pages reviewed. Compact station layout has no orphan pages, two short A1 writing drafts share a page, seven I can statements and original human-recording transcript are included.",
+  "courseJourney": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "2. People",
+      "book": "Student\u2019s Book",
+      "start": "Start quest \u2192"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  }
+}

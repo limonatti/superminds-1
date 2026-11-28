@@ -29,6 +29,12 @@ styles={
  'small':ParagraphStyle('small',fontName='QuestBody',fontSize=8.5,leading=12,textColor=INK,spaceAfter=8),
  'label':ParagraphStyle('label',fontName='QuestBold',fontSize=10,leading=14,textColor=WINE,spaceAfter=9),
 }
+compact=bool(data.get('compactBooklet'))
+if compact:
+ styles['h'].fontSize=17;styles['h'].leading=21;styles['h'].spaceAfter=8
+ styles['body'].fontSize=9.5;styles['body'].leading=13;styles['body'].spaceAfter=6
+ styles['label'].fontSize=9;styles['label'].leading=12;styles['label'].spaceAfter=6
+ styles['small'].spaceAfter=5
 def p(text,style='body'):
  return Paragraph(html.escape(str(text)).replace('\n','<br/>'),styles[style])
 def lines(count=1,height=22):
@@ -36,12 +42,15 @@ def lines(count=1,height=22):
 def image(file,width=460):
  from PIL import Image as PILImage
  im=PILImage.open(file);return Image(str(file),width=width,height=width*im.height/im.width)
-story=[p(data['title'],'title'),p(data['edition']+' · '+data['section']+' · '+data['level'],'label'),image(folder/data.get('coverImage','assets/open-day-scenes.png')),Spacer(1,18),p(data['story']),p('Work at your own pace. Use the hints, revisit your answers and discuss open tasks with your teacher. Complete '+str(len(data['stations']))+' stations to collect a '+str(len(data['stations']))+'-letter code.'),p('Name: __________________________________    Date: ____________________'),p('Play online: english-with-asya.com/quests/'+slug+'/','small')]
+story=[p(data['title'],'title'),p(data['edition']+' · '+data['section']+' · '+data['level'],'label'),image(folder/data.get('coverImage','assets/open-day-scenes.png')),Spacer(1,18),p(data['story']),p(('Circle one answer in choice activities. Write words in the other activities. ' if compact else '')+'Work at your own pace. Use the hints, revisit your answers and discuss open tasks with your teacher. Complete '+str(len(data['stations']))+' stations to collect a '+str(len(data['stations']))+'-letter code.'),p('Name: __________________________________    Date: ____________________'),p('Play online: english-with-asya.com/quests/'+slug+'/','small')]
 for index,t in enumerate(data['tasks']):
- story.append(PageBreak());station=data['stations'][index//2]
- story.extend([p('STATION '+str(index//2+1)+' / '+station['name'],'label'),p(t['id']+' / '+t['title'],'h'),p(t['source'],'small'),p(t['instruction'],'label')])
+ if not compact or index%2==0 or t.get('printNewPage'):story.append(PageBreak())
+ else:story.append(Spacer(1,12))
+ station=data['stations'][index//2]
+ if not compact or index%2==0:story.append(p('STATION '+str(index//2+1)+' / '+station['name'],'label'))
+ story.extend([p(t['id']+' / '+t['title'],'h'),p(t['source'],'small'),p(t['instruction'],'label')])
  if t.get('image'):
-  story.append(image(folder/t['image'],220 if t.get('compactPrint') else 280));story.append(p('Pictures: A = top left; B = top right; C = bottom left; D = bottom right.','small'))
+  story.append(image(folder/t['image'],130 if compact else 220 if t.get('compactPrint') else 280));story.append(p('Pictures: A = top left; B = top right; C = bottom left; D = bottom right.','small'))
  if t.get('passage'):story.append(p(t['passage'],'small' if t.get('compactPrint') else 'body'))
  if t.get('bank'):
   story.append(p('CARDS: '+' · '.join(o['label'] for o in t['bank']),'small' if t.get('compactPrint') else 'label'))
@@ -51,7 +60,9 @@ for index,t in enumerate(data['tasks']):
    for prompt in t['planningPrompts']:story.extend([p(prompt,'small'),lines(2,20),Spacer(1,7)])
    story.extend([PageBreak(),p(t['id']+' / '+t['title']+' (draft)','h')])
   for i,row in enumerate(t['rows']):
-   if i:story.append(PageBreak());story.extend([p(t['id']+' / '+t['title']+' (continued)','h'),p(t.get('continuationNote','Continue your next draft here.'),'small')])
+   if i:
+    if t.get('printDraftsTogether'):story.append(Spacer(1,14))
+    else:story.append(PageBreak());story.extend([p(t['id']+' / '+t['title']+' (continued)','h'),p(t.get('continuationNote','Continue your next draft here.'),'small')])
    story.append(p(row['prompt'],'label'))
    row_lines=t.get('printLinesByRow',[])
    story.append(lines(row_lines[i] if i<len(row_lines) else t.get('printLines',15 if i==0 else 22)))
@@ -62,11 +73,15 @@ for index,t in enumerate(data['tasks']):
    if row.get('wrong'):label=label.replace(html.escape(row['wrong']),'<b>'+html.escape(row['wrong'])+'</b>',1)
    group=[Paragraph(label,styles['small' if t.get('compactPrint') else 'body'])]
    if row.get('options'):group.append(p('   /   '.join(o['label'] for o in row['options']),'small'))
-   group.append(lines(1,18 if t['type']=='dialogue' or t.get('compactPrint') else 25));group.append(Spacer(1,9));story.append(KeepTogether(group))
+   if not(compact and row.get('options')):group.append(lines(1,14 if compact else 18 if t['type']=='dialogue' or t.get('compactPrint') else 25))
+   group.append(Spacer(1,2 if compact else 9));story.append(KeepTogether(group))
   if t.get('criteria'):story.append(p('YOUR REVIEW: '+'  /  '.join(t['criteria']),'small'))
- story.append(Spacer(1,10))
+ story.append(Spacer(1,6 if compact else 10))
  if data.get('kind')!='progress-check':story.append(p('HINT: '+t['hint'],'small'))
- if index%2:story.extend([p('CODE FRAGMENT '+str(index//2+1)+': '+station['clue'],'label'),p('My letter: ______','label')])
+ if index%2:
+  clue='CODE FRAGMENT '+str(index//2+1)+': '+station['clue']
+  if compact:story.append(p(clue+'   My letter: ______','label'))
+  else:story.extend([p(clue,'label'),p('My letter: ______','label')])
 story.append(PageBreak());story.extend([p(data.get('finalHeading','The final invitation'),'title'),p('Write your letters in station order.','label'),p('    '.join(['____']*len(data['stations'])),'h'),p('Check your code with your teacher or in the web quest. Then reflect on the skills you have practised.'),p('Mission debrief','h')]);story.extend(p('[  ] '+o) for o in data['outcomes']);story.extend([Spacer(1,20),p('My next learning goal:'),lines(3),Spacer(1,22),p('Original practice by English with Asya. Based on '+data['edition']+', '+data['section']+'. The stories and exercises are newly authored; this is not an official Pearson publication.','small'),p('Human audio with a transcript and replay is available in the web quest.' if (folder/'listening.json').exists() else 'Use the web quest to save your choices and drafts, or complete this booklet on paper.','small')])
 if data.get('kind')=='progress-check':
  story.extend([PageBreak(),p('Review and try again','title'),p('Keep your first answers before using this section. Read the hint for a skill you want to practise, then answer its new example. Your teacher can help you compare first attempts and later practice.')])
