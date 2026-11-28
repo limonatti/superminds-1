@@ -307,6 +307,25 @@ root.QuestCatalog = [
     "web": "/quests/speakout-a1-unit3-finale/",
     "pdf": "/quests/speakout-a1-unit3-finale/speakout-a1-unit3-finale.pdf",
     "image": "/quests/speakout-a1-unit3-finale/assets/favourite-things.png"
+  },
+  {
+    "id": "outcomes-beginner-unit1-finale",
+    "scope": "unit",
+    "course": "outcomes-beginner",
+    "courseTitle": "Outcomes Beginner",
+    "edition": "Student’s Book with Spark",
+    "unit": 1,
+    "section": "Unit 1 · Be",
+    "book": "sb",
+    "afterPage": 13,
+    "title": "The Welcome Café",
+    "description": "Meet your friends, read the invitation, order in a café and check the change.",
+    "level": "A0–A1",
+    "challenges": 12,
+    "images": 1,
+    "web": "/quests/outcomes-beginner-unit1-finale/",
+    "pdf": "/quests/outcomes-beginner-unit1-finale/outcomes-beginner-unit1-finale.pdf",
+    "image": "/quests/outcomes-beginner-unit1-finale/assets/cafe-pictures.png"
   }
 ];
 if(typeof module!=='undefined')module.exports=root.QuestCatalog;

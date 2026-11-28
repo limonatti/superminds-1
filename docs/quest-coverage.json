@@ -4,10 +4,10 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3105,
-  "readyPairs": 14,
-  "verifiedPublishedPairs": 13,
-  "readyUnitQuests": 6,
-  "liveUnitQuests": 5,
+  "readyPairs": 15,
+  "verifiedPublishedPairs": 14,
+  "readyUnitQuests": 7,
+  "liveUnitQuests": 6,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -300,9 +300,10 @@
       "unit": "1",
       "title": "Be",
       "source": "outcomes-beginner-active-teach/assets/course.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/outcomes-beginner-unit1-finale/",
+      "pdf": "/quests/outcomes-beginner-unit1-finale/outcomes-beginner-unit1-finale.pdf",
+      "quest": "outcomes-beginner-unit1-finale"
     },
     {
       "course": "outcomes-beginner",
@@ -427,7 +428,7 @@
       "unit": "3",
       "title": "Things",
       "source": "speakout-a1-active-teach/assets/course-web.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/speakout-a1-unit3-finale/",
       "pdf": "/quests/speakout-a1-unit3-finale/speakout-a1-unit3-finale.pdf",
       "quest": "speakout-a1-unit3-finale"

@@ -21,8 +21,8 @@
   "errors": [],
   "date": "2026-11-28",
   "quest": "speakout-a1-unit3-finale",
-  "stage": "local-verified-ready-to-publish",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 10,
   "sourceSections": [
@@ -33,5 +33,24 @@
   ],
   "pdfForm": "printable worksheet",
   "pdfVisualReview": "All 10 final pages reviewed. Compact station pages, both short writing drafts, seven I can statements and complete two-conversation human transcript. No almost-empty transcript continuation.",
-  "publicTeacherKey": false
+  "publicTeacherKey": false,
+  "verifiedDate": "2026-11-28",
+  "commit": "6036f41c2e9b29eab89efc3c19d3da1465c481b0",
+  "pagesRun": "46180258641",
+  "web": "https://english-with-asya.com/quests/speakout-a1-unit3-finale/",
+  "pdf": "https://english-with-asya.com/quests/speakout-a1-unit3-finale/speakout-a1-unit3-finale.pdf",
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "3. Things",
+      "book": "Student\u2019s Book",
+      "start": "Start quest \u2192"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  }
 }

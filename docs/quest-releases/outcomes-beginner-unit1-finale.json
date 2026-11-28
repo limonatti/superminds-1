@@ -1,0 +1,67 @@
+{
+  "layouts": 48,
+  "closedAnswers": 47,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "speakingReload": true,
+  "beginnerShortResponses": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 6,
+  "audio": [
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-023.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 92.042449
+    },
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-024.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 58.684082
+    }
+  ],
+  "pdfBytes": 4493044,
+  "pdfSHA256": "c1c715f9591cf280c9d73083cd73feb8175ed2d441f5a033172968ad82e74aca",
+  "placement": "after SB page 13 and at the top of Outcomes Beginner Unit 1",
+  "errors": [],
+  "date": "2026-11-28",
+  "quest": "outcomes-beginner-unit1-finale",
+  "stage": "local-verified-ready-to-publish",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 10,
+  "pdfForm": "printable worksheet",
+  "sourceSections": [
+    "Nice to meet you · pp. 8–9",
+    "Where’s the party? · pp. 10–11",
+    "Time for coffee · pp. 12–13"
+  ],
+  "sourceEdition": "Student’s Book with Spark, ISBN 979-8-214-17926-1, copyright 2019",
+  "pdfVisualReview": "All 10 final pages reviewed, including pictures, prices, the invitation, open dialogue, six I can statements and both human-recording transcripts.",
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "01Be",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "returnUsesSourcePageId": true,
+    "unrelatedModesClear": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ]
+}
