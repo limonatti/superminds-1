@@ -51,7 +51,7 @@ for index,t in enumerate(data['tasks']):
  if not compact or index%2==0:story.append(p('STATION '+str(index//2+1)+' / '+station['name'],'label'))
  story.extend([p(t['id']+' / '+t['title'],'h'),p(t['source'],'small'),p(t['instruction'],'label')])
  if t.get('image'):
-  story.append(image(folder/t['image'],130 if compact else 220 if t.get('compactPrint') else 280));story.append(p('Pictures: A = top left; B = top right; C = bottom left; D = bottom right.','small'))
+  story.append(image(folder/t['image'],130 if compact else 220 if t.get('compactPrint') else 280));story.append(p(t.get('imageCaption') or ('Use the whole photograph.' if t.get('imagePanels') is False else 'Pictures: A = top left; B = top right; C = bottom left; D = bottom right.'),'small'))
  if t.get('passage'):story.append(p(t['passage'],'small' if t.get('compactPrint') else 'body'))
  if t.get('bank'):
   story.append(p('CARDS: '+' · '.join(o['label'] for o in t['bank']),'small' if t.get('compactPrint') else 'label'))

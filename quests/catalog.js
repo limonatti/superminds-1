@@ -388,6 +388,25 @@ root.QuestCatalog=[
     "web": "/quests/speakout-b1-unit1-finale/",
     "pdf": "/quests/speakout-b1-unit1-finale/speakout-b1-unit1-finale.pdf",
     "image": "/quests/speakout-b1-unit1-finale/assets/people-at-work.png"
+  },
+  {
+    "id": "focus3-unit1-finale",
+    "scope": "unit",
+    "course": "focus-3",
+    "courseTitle": "Focus 3",
+    "edition": "Second Edition",
+    "unit": 1,
+    "section": "Unit 1 · A new look",
+    "book": "sb",
+    "afterPage": 17,
+    "title": "The Style Exchange",
+    "description": "Prepare a clothes exchange, follow a garment’s story, listen to an interview, describe a photograph and introduce a volunteer.",
+    "level": "B1/B1+",
+    "challenges": 12,
+    "images": 2,
+    "web": "/quests/focus3-unit1-finale/",
+    "pdf": "/quests/focus3-unit1-finale/focus3-unit1-finale.pdf",
+    "image": "/quests/focus3-unit1-finale/assets/style-exchange-scene.png"
   }
 ];
 if(typeof module!=='undefined')module.exports=root.QuestCatalog;

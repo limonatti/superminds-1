@@ -190,7 +190,7 @@ window.LiveCourse?.connect({
 
 function focusTasks(){return D.pages.filter(p=>p.book===book&&String(p.unit)===String(unit)).flatMap(p=>p.exercises.map(e=>{const r=responses[e.id];return {id:e.id,label:e.label,title:CourseFocus.title(e),page:p.page,done:!!(r?.completed||r?.score&&r.score.correct===r.score.total),hasAnswer:!!r?.values?.some(v=>String(v).trim())}}));}
 function focusOpen(id){const p=D.pages.find(p=>p.exercises.some(e=>e.id===id));if(!p)return;book=p.book;unit=String(p.unit);page=p;render();openExercise(id);}
-function focusHome(){if(!window.CourseFocus)return;CourseFocus.home({host:$('main'),course:'Focus 3',location:(book==='sb'?'Student’s Book':book==='ws'?'Word Store':'Workbook')+' · '+(unit==='extra'?'Reference':'Unit '+unit),title:$('#heading').textContent,page:page.page,items:focusTasks(),open:focusOpen,surfaces:[$('.toolbar'),$('.workspace'),$('.intro')]});focusVocabularyLinks();}
+function focusHome(){if(!window.CourseFocus)return;CourseFocus.home({host:$('main'),course:'Focus 3',location:(book==='sb'?'Student’s Book':book==='ws'?'Word Store':'Workbook')+' · '+(unit==='extra'?'Reference':'Unit '+unit),title:$('#heading').textContent,page:page.page,items:focusTasks(),open:focusOpen,surfaces:[$('.toolbar'),$('.workspace'),$('.intro')]});focusVocabularyLinks();window.CourseQuests?.mount({course:'focus-3',book,page:page.page,host:$('main')});}
 function focusVocabularyLinks(){
  const lessons={6:['1.2','Grammar'],7:['1.3','Listening'],8:['1.4','Reading'],9:['1.4','Reading'],10:['1.5','Grammar'],11:['1.6','Use of English']};
  const lessonFor=p=>book==='sb'?lessons[p]:null;

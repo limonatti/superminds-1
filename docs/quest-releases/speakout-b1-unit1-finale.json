@@ -21,8 +21,8 @@
   "errors": [],
   "date": "2026-11-28",
   "quest": "speakout-b1-unit1-finale",
-  "stage": "local-verified-ready-to-publish",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 16,
   "pdfForm": "printable worksheet",
@@ -54,5 +54,10 @@
     390,
     820,
     1440
-  ]
+  ],
+  "verifiedDate": "2026-11-28",
+  "commit": "433825537adfb1c6bfdbcf96d730fc01aa224e6d",
+  "pagesRun": "46184897715",
+  "web": "https://english-with-asya.com/quests/speakout-b1-unit1-finale/",
+  "pdf": "https://english-with-asya.com/quests/speakout-b1-unit1-finale/speakout-b1-unit1-finale.pdf"
 }

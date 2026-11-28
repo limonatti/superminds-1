@@ -1,0 +1,64 @@
+{
+  "layouts": 48,
+  "closedAnswers": 54,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "speakingAndEmailReload": true,
+  "writingRangeChecked": true,
+  "readingTypedVariantReload": true,
+  "picturePanelModes": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 8,
+  "audio": {
+    "source": "../../focus-3-active-teach/media/sb-1.08.mp3",
+    "muted": true,
+    "volume": 0,
+    "duration": 204.929438
+  },
+  "pdfBytes": 9332982,
+  "pdfSHA256": "ae5f58b1a63fe1cd3267493e46c0df2786e25c6c735ea9a2169fe0149c367f89",
+  "placement": "after SB page 17 and at the top of Focus 3 Unit 1",
+  "errors": [],
+  "date": "2026-11-28",
+  "quest": "focus3-unit1-finale",
+  "stage": "local-verified-ready-to-publish",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 15,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Focus 3 Second Edition",
+  "sourceSections": [
+    "1.1 Vocabulary",
+    "1.2 Grammar",
+    "1.3 Listening",
+    "1.4 Reading",
+    "1.5 Grammar",
+    "1.6 Use of English",
+    "1.7 Writing",
+    "1.8 Speaking"
+  ],
+  "pdfVisualReview": "All 15 final pages reviewed; complete transcript grouped into one appendix page without removing words.",
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "1 · A new look",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ]
+}

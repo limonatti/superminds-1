@@ -3,11 +3,11 @@
   "catalogueSource": "index.html COURSES",
   "courseCount": 15,
   "unitFinalCount": 136,
-  "sourceEntryCount": 3105,
-  "readyPairs": 17,
-  "verifiedPublishedPairs": 16,
-  "readyUnitQuests": 9,
-  "liveUnitQuests": 8,
+  "sourceEntryCount": 3113,
+  "readyPairs": 18,
+  "verifiedPublishedPairs": 17,
+  "readyUnitQuests": 10,
+  "liveUnitQuests": 9,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -128,8 +128,10 @@
       ],
       "coverage": {
         "readyUnitFinales": 1,
-        "liveUnitFinales": 0,
-        "liveUnitNumbers": [],
+        "liveUnitFinales": 1,
+        "liveUnitNumbers": [
+          1
+        ],
         "readySubsectionReviews": 0,
         "liveSubsectionReviews": 0
       }
@@ -167,12 +169,12 @@
       "source": "focus-3-active-teach/assets/course.js",
       "inventoryMode": "source-pages-with-boundary-review",
       "unitCount": 8,
-      "sourceEntryCount": 313,
+      "sourceEntryCount": 321,
       "gaps": [
-        "The page inventory is complete. Exact subsection boundaries still need source verification; page counts below are not subsection counts."
+        "Unit 1 Student’s Book lessons 1.1–1.8 are mapped to verified source pages. Remaining unit/subsection boundaries need source review; the Unit 1 finale does not count as eight mini reviews."
       ],
       "coverage": {
-        "readyUnitFinales": 0,
+        "readyUnitFinales": 1,
         "liveUnitFinales": 0,
         "liveUnitNumbers": [],
         "readySubsectionReviews": 0,
@@ -744,7 +746,7 @@
       "unit": "1",
       "title": "People",
       "source": "speakout-b1-active-teach/assets/course.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/speakout-b1-unit1-finale/",
       "pdf": "/quests/speakout-b1-unit1-finale/speakout-b1-unit1-finale.pdf",
       "quest": "speakout-b1-unit1-finale"
@@ -893,9 +895,10 @@
       "unit": "1",
       "title": "A new look",
       "source": "focus-3-active-teach/assets/course.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/focus3-unit1-finale/",
+      "pdf": "/quests/focus3-unit1-finale/focus3-unit1-finale.pdf",
+      "quest": "focus3-unit1-finale"
     },
     {
       "course": "focus-3",
@@ -33116,8 +33119,9 @@
         "sb-4-2"
       ],
       "sourceExerciseCount": 2,
-      "boundaryStatus": "needs-subsection-mapping",
-      "sourceAvailable": true
+      "boundaryStatus": "cross-checked-against-source",
+      "sourceAvailable": true,
+      "subsection": "1.1"
     },
     {
       "course": "focus-3",
@@ -33145,8 +33149,9 @@
         "sb-5-11"
       ],
       "sourceExerciseCount": 9,
-      "boundaryStatus": "needs-subsection-mapping",
-      "sourceAvailable": true
+      "boundaryStatus": "cross-checked-against-source",
+      "sourceAvailable": true,
+      "subsection": "1.1"
     },
     {
       "course": "focus-3",
@@ -33173,8 +33178,9 @@
         "sb-6-8"
       ],
       "sourceExerciseCount": 8,
-      "boundaryStatus": "needs-subsection-mapping",
-      "sourceAvailable": true
+      "boundaryStatus": "cross-checked-against-source",
+      "sourceAvailable": true,
+      "subsection": "1.2"
     },
     {
       "course": "focus-3",
@@ -33203,8 +33209,9 @@
         "sb-7-10"
       ],
       "sourceExerciseCount": 10,
-      "boundaryStatus": "needs-subsection-mapping",
-      "sourceAvailable": true
+      "boundaryStatus": "cross-checked-against-source",
+      "sourceAvailable": true,
+      "subsection": "1.3"
     },
     {
       "course": "focus-3",
@@ -33235,8 +33242,9 @@
         "sb-8-12"
       ],
       "sourceExerciseCount": 12,
-      "boundaryStatus": "needs-subsection-mapping",
-      "sourceAvailable": true
+      "boundaryStatus": "cross-checked-against-source",
+      "sourceAvailable": true,
+      "subsection": "1.4"
     },
     {
       "course": "focus-3",
@@ -33254,8 +33262,9 @@
       "sourceImage": "assets/pages/sb-9.jpg",
       "sourceExerciseIds": [],
       "sourceExerciseCount": 0,
-      "boundaryStatus": "needs-subsection-mapping",
-      "sourceAvailable": true
+      "boundaryStatus": "cross-checked-against-source",
+      "sourceAvailable": true,
+      "subsection": "1.4"
     },
     {
       "course": "focus-3",
@@ -33282,8 +33291,9 @@
         "sb-10-8"
       ],
       "sourceExerciseCount": 8,
-      "boundaryStatus": "needs-subsection-mapping",
-      "sourceAvailable": true
+      "boundaryStatus": "cross-checked-against-source",
+      "sourceAvailable": true,
+      "subsection": "1.5"
     },
     {
       "course": "focus-3",
@@ -33311,8 +33321,9 @@
         "sb-11-9"
       ],
       "sourceExerciseCount": 9,
-      "boundaryStatus": "needs-subsection-mapping",
-      "sourceAvailable": true
+      "boundaryStatus": "cross-checked-against-source",
+      "sourceAvailable": true,
+      "subsection": "1.6"
     },
     {
       "course": "focus-3",
@@ -33337,8 +33348,9 @@
         "sb-12-6"
       ],
       "sourceExerciseCount": 6,
-      "boundaryStatus": "needs-subsection-mapping",
-      "sourceAvailable": true
+      "boundaryStatus": "cross-checked-against-source",
+      "sourceAvailable": true,
+      "subsection": "1.7"
     },
     {
       "course": "focus-3",
@@ -33361,8 +33373,9 @@
         "sb-13-10"
       ],
       "sourceExerciseCount": 4,
-      "boundaryStatus": "needs-subsection-mapping",
-      "sourceAvailable": true
+      "boundaryStatus": "cross-checked-against-source",
+      "sourceAvailable": true,
+      "subsection": "1.7"
     },
     {
       "course": "focus-3",
@@ -33388,8 +33401,9 @@
         "sb-14-7"
       ],
       "sourceExerciseCount": 7,
-      "boundaryStatus": "needs-subsection-mapping",
-      "sourceAvailable": true
+      "boundaryStatus": "cross-checked-against-source",
+      "sourceAvailable": true,
+      "subsection": "1.8"
     },
     {
       "course": "focus-3",
@@ -40871,6 +40885,180 @@
       "sourceExerciseCount": 5,
       "boundaryStatus": "needs-subsection-mapping",
       "sourceAvailable": true
+    },
+    {
+      "course": "focus-3",
+      "id": "sb-section-1.1",
+      "title": "1.1 Vocabulary: clothes, style and personality",
+      "book": "sb",
+      "pages": [
+        4,
+        5
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "1",
+      "source": "focus-3-active-teach/assets/course.js",
+      "boundaryStatus": "cross-checked-against-source",
+      "kind": "subsection",
+      "sourceAvailable": true,
+      "teacherPdfPages": [
+        25,
+        26
+      ],
+      "sourceVerification": "Teacher PDF lesson headings and language objectives cross-checked; offset +21."
+    },
+    {
+      "course": "focus-3",
+      "id": "sb-section-1.2",
+      "title": "1.2 Grammar: dynamic and state verbs",
+      "book": "sb",
+      "pages": [
+        6
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "1",
+      "source": "focus-3-active-teach/assets/course.js",
+      "boundaryStatus": "cross-checked-against-source",
+      "kind": "subsection",
+      "sourceAvailable": true,
+      "teacherPdfPages": [
+        27
+      ],
+      "sourceVerification": "Teacher PDF lesson headings and language objectives cross-checked; offset +21."
+    },
+    {
+      "course": "focus-3",
+      "id": "sb-section-1.3",
+      "title": "1.3 Listening: friendship and numbers",
+      "book": "sb",
+      "pages": [
+        7
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "1",
+      "source": "focus-3-active-teach/assets/course.js",
+      "boundaryStatus": "cross-checked-against-source",
+      "kind": "subsection",
+      "sourceAvailable": true,
+      "teacherPdfPages": [
+        28
+      ],
+      "sourceVerification": "Teacher PDF lesson headings and language objectives cross-checked; offset +21."
+    },
+    {
+      "course": "focus-3",
+      "id": "sb-section-1.4",
+      "title": "1.4 Reading: clothing history and compound adjectives",
+      "book": "sb",
+      "pages": [
+        8,
+        9
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "1",
+      "source": "focus-3-active-teach/assets/course.js",
+      "boundaryStatus": "cross-checked-against-source",
+      "kind": "subsection",
+      "sourceAvailable": true,
+      "teacherPdfPages": [
+        29,
+        30
+      ],
+      "sourceVerification": "Teacher PDF lesson headings and language objectives cross-checked; offset +21."
+    },
+    {
+      "course": "focus-3",
+      "id": "sb-section-1.5",
+      "title": "1.5 Grammar: present perfect continuous and simple",
+      "book": "sb",
+      "pages": [
+        10
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "1",
+      "source": "focus-3-active-teach/assets/course.js",
+      "boundaryStatus": "cross-checked-against-source",
+      "kind": "subsection",
+      "sourceAvailable": true,
+      "teacherPdfPages": [
+        31
+      ],
+      "sourceVerification": "Teacher PDF lesson headings and language objectives cross-checked; offset +21."
+    },
+    {
+      "course": "focus-3",
+      "id": "sb-section-1.6",
+      "title": "1.6 Use of English: word formation",
+      "book": "sb",
+      "pages": [
+        11
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "1",
+      "source": "focus-3-active-teach/assets/course.js",
+      "boundaryStatus": "cross-checked-against-source",
+      "kind": "subsection",
+      "sourceAvailable": true,
+      "teacherPdfPages": [
+        32
+      ],
+      "sourceVerification": "Teacher PDF lesson headings and language objectives cross-checked; offset +21."
+    },
+    {
+      "course": "focus-3",
+      "id": "sb-section-1.7",
+      "title": "1.7 Writing: a personal email describing a person",
+      "book": "sb",
+      "pages": [
+        12,
+        13
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "1",
+      "source": "focus-3-active-teach/assets/course.js",
+      "boundaryStatus": "cross-checked-against-source",
+      "kind": "subsection",
+      "sourceAvailable": true,
+      "teacherPdfPages": [
+        33,
+        34
+      ],
+      "sourceVerification": "Teacher PDF lesson headings and language objectives cross-checked; offset +21."
+    },
+    {
+      "course": "focus-3",
+      "id": "sb-section-1.8",
+      "title": "1.8 Speaking: describing a photo",
+      "book": "sb",
+      "pages": [
+        14
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "1",
+      "source": "focus-3-active-teach/assets/course.js",
+      "boundaryStatus": "cross-checked-against-source",
+      "kind": "subsection",
+      "sourceAvailable": true,
+      "teacherPdfPages": [
+        35
+      ],
+      "sourceVerification": "Teacher PDF lesson headings and language objectives cross-checked; offset +21."
     },
     {
       "course": "focus-2",

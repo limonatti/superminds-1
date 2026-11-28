@@ -29,6 +29,12 @@ for(const c of catalogue){
    gaps[gaps.length-1]='All 64 Student’s Book lesson subsections are mapped to their source pages. Workbook, Word Store, reviews and reference boundaries still require separate mapping; unfilled lesson quests still require authoring.';
 
   }
+  if(id==='focus-3'){
+   const mapped=JSON.parse(read('docs/focus3-quest-section-map.json')).sections;
+   for(const section of mapped){const {code,pages,title}=section;for(const e of entries.filter(e=>e.course===id&&e.book==='sb'&&pages.includes(e.pages[0]))){e.subsection=code;e.boundaryStatus=section.boundaryStatus;}add(id,'sb-section-'+code,code+' '+title,'sb',pages,{unit:String(section.unit),source:sourcePath,boundaryStatus:section.boundaryStatus,kind:'subsection',sourceAvailable:true,teacherPdfPages:section.teacherPdfPages,sourceVerification:section.verification});}
+   gaps[gaps.length-1]='Unit 1 Student’s Book lessons 1.1–1.8 are mapped to verified source pages. Remaining unit/subsection boundaries need source review; the Unit 1 finale does not count as eight mini reviews.';
+  }
+
  }else if(['speakout-a1','speakout-b1','speakout-b1plus'].includes(id)){
   sourcePath=id+'-active-teach/assets/'+(id==='speakout-a1'?'course-web.js':'course.js');const d=source(sourcePath);d.units.forEach((t,i)=>unit(id,i+1,t,sourcePath));
   for(const [book,b]of Object.entries(d.books))for(const lesson of new Set(b.pages.map(p=>p.lesson))){const ps=b.pages.filter(p=>p.lesson===lesson),m=String(lesson).match(/^(\d+)([ABCD])/),title=m?(d.titles?.[+m[1]-1]?.[m[2].charCodeAt(0)-65]||lesson):lesson;add(id,book+':'+lesson,lesson+' · '+title,book,ps.map(p=>p.page),{unit:m?.[1]||String(lesson).match(/^\d+/)?.[0]||'reference',source:sourcePath,kind:'subsection',boundaryStatus:'source-defined',sourceExerciseCount:ps.reduce((n,p)=>n+(p.exercises?.length||0),0),sourceAvailable:ps.every(p=>p.text||p.exercises?.length||p.image)});}
