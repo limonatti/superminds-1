@@ -3,7 +3,7 @@
   "source": "docs/quest-coverage.json; actual platform course order",
   "courseCount": 15,
   "pairedCheckCount": 62,
-  "ready": 1,
+  "ready": 2,
   "liveVerified": 1,
   "limitations": [
     "Pairs are verified course-unit targets, not authored assessments. Exact objectives, edition and source recordings still require verification for each target.",
@@ -539,9 +539,9 @@
       ],
       "source": "focus-4-active-teach/assets/course.js",
       "format": "real-life-mission",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/focus4-progress-3-4/",
+      "pdf": "/quests/focus4-progress-3-4/focus4-progress-3-4.pdf"
     },
     {
       "id": "focus-4-units-5-6",

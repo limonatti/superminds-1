@@ -1,9 +1,9 @@
 # Реестр покрытия квестами
 
 Дата: 2026-11-28. Фактический каталог: **15 курсов**. Реестр содержит **136 юнитов/учебных групп** для итоговых квестов и **3105 исходных записей** (именованные разделы, страницы, справочные блоки).
-Готовых проверенных пар веб + PDF в новом каталоге: **13**. Из них публикация и работа на живом сайте подтверждены для **12**.
+Готовых проверенных пар веб + PDF в новом каталоге: **13**. Из них публикация и работа на живом сайте подтверждены для **13**.
 
-Итоговые квесты юнитов: **5** готово, **4** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
+Итоговые квесты юнитов: **5** готово, **5** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
 
 Количество исходных записей **не равно** количеству подразделов учебника. Там, где данные платформы описывают только страницы, точные границы подразделов отмечены как требующие сверки. Все такие страницы перечислены в JSON, а не скрыты из охвата.
 
@@ -39,7 +39,7 @@
 - Focus 4, Unit 2 · Human nature: [The Human Stories Festival](https://english-with-asya.com/quests/focus4-unit2-finale/) · [PDF](https://english-with-asya.com/quests/focus4-unit2-finale/focus4-unit2-finale.pdf) — публикация проверена.
 - Focus 4, Unit 3 · Living spaces · complete-unit quest: [The Riverside Design Studio](https://english-with-asya.com/quests/focus4-unit3-finale/) · [PDF](https://english-with-asya.com/quests/focus4-unit3-finale/focus4-unit3-finale.pdf) — публикация проверена.
 - Speakout A1, Unit 2 · People · complete-unit quest: [The People Picnic](https://english-with-asya.com/quests/speakout-a1-unit2-finale/) · [PDF](https://english-with-asya.com/quests/speakout-a1-unit2-finale/speakout-a1-unit2-finale.pdf) — публикация проверена.
-- Focus 4, Unit 4 · Shopping around · complete-unit quest: [The Second Chance Market](https://english-with-asya.com/quests/focus4-unit4-finale/) · [PDF](https://english-with-asya.com/quests/focus4-unit4-finale/focus4-unit4-finale.pdf) — готово, проверка публикации ещё не подтверждена.
+- Focus 4, Unit 4 · Shopping around · complete-unit quest: [The Second Chance Market](https://english-with-asya.com/quests/focus4-unit4-finale/) · [PDF](https://english-with-asya.com/quests/focus4-unit4-finale/focus4-unit4-finale.pdf) — публикация проверена.
 
 ## Точные пробелы и оставшаяся работа
 

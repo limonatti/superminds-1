@@ -266,6 +266,29 @@ root.QuestCatalog = [
     "web": "/quests/focus4-unit4-finale/",
     "pdf": "/quests/focus4-unit4-finale/focus4-unit4-finale.pdf",
     "image": "/quests/focus4-unit4-finale/assets/market-scenes.png"
+  },
+  {
+    "id": "focus4-progress-3-4",
+    "scope": "progress-check",
+    "units": [
+      3,
+      4
+    ],
+    "course": "focus-4",
+    "courseTitle": "Focus 4",
+    "edition": "Second Edition",
+    "unit": 4,
+    "section": "Units 3–4 · Progress check",
+    "book": "sb",
+    "afterPage": 67,
+    "title": "The Neighbourhood Launch",
+    "description": "Choose a venue, test the plan, negotiate a decision and write with purpose. Keep your first attempt and apply feedback in new examples.",
+    "level": "B2",
+    "challenges": 12,
+    "images": 1,
+    "web": "/quests/focus4-progress-3-4/",
+    "pdf": "/quests/focus4-progress-3-4/focus4-progress-3-4.pdf",
+    "image": "/quests/focus4-progress-3-4/assets/neighbourhood-scenes.png"
   }
 ];
 if(typeof module!=='undefined')module.exports=root.QuestCatalog;

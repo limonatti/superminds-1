@@ -1,0 +1,65 @@
+{
+  "layouts": 48,
+  "closedAnswers": 50,
+  "transferExamples": 10,
+  "firstAttemptImmutable": true,
+  "supportTracked": true,
+  "transferFirstTryPreserved": true,
+  "clearUndoPreservesAssessment": true,
+  "reload": true,
+  "english": true,
+  "print": true,
+  "openResponsesNotGraded": true,
+  "bothWritingRangesChecked": true,
+  "placement": "after Unit 4 page 67, following the unit finale; absent from Unit 3",
+  "skills": 7,
+  "audio": [
+    {
+      "source": "../../focus-4-active-teach/media/sb-2.01.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 149.520563
+    },
+    {
+      "source": "../../focus-4-active-teach/media/sb-2.31.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 119.36625
+    }
+  ],
+  "pdfBytes": 5835987,
+  "pdfSHA256": "fe647b302e7e72e142a02862d8edc1b45f1866da5e736fbbdd1259a36ce1e83b",
+  "errors": [],
+  "date": "2026-11-28",
+  "quest": "focus4-progress-3-4",
+  "stage": "local-verified-ready-to-publish",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 20,
+  "pdfForm": "printable worksheet",
+  "pdfVisualReview": "All 20 final pages reviewed: complete tasks, separate recommendation and complaint drafts, seven English I can outcomes, ten new review examples and two complete human-recording transcripts.",
+  "sourceSections": [
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4",
+    "3.5",
+    "3.6",
+    "3.7",
+    "3.8",
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.4",
+    "4.5",
+    "4.6",
+    "4.7",
+    "4.8"
+  ],
+  "teacherKey": {
+    "route": "/quests/teacher.html",
+    "access": "existing teacher/admin-only resource; no public teacher PDF"
+  },
+  "web": "https://english-with-asya.com/quests/focus4-progress-3-4/",
+  "pdf": "https://english-with-asya.com/quests/focus4-progress-3-4/focus4-progress-3-4.pdf"
+}
