@@ -426,6 +426,25 @@ root.QuestCatalog=[
     "web": "/quests/focus2-unit1-finale/",
     "pdf": "/quests/focus2-unit1-finale/focus2-unit1-finale.pdf",
     "image": "/quests/focus2-unit1-finale/assets/volunteer-scenes.png"
+  },
+  {
+    "id": "focus1-unit1-finale",
+    "scope": "unit",
+    "course": "focus-1",
+    "courseTitle": "Focus 1",
+    "edition": "Second Edition",
+    "unit": 1,
+    "section": "Unit 1 · Family and friends",
+    "book": "sb",
+    "afterPage": 23,
+    "title": "The Weekend Welcome",
+    "description": "Welcome an exchange partner, explore routines, listen to weekend stories, build questions and share your interests.",
+    "level": "A2/A2+",
+    "challenges": 12,
+    "images": 1,
+    "web": "/quests/focus1-unit1-finale/",
+    "pdf": "/quests/focus1-unit1-finale/focus1-unit1-finale.pdf",
+    "image": "/quests/focus1-unit1-finale/assets/weekend-scenes.png"
   }
 ];
 if(typeof module!=='undefined')module.exports=root.QuestCatalog;

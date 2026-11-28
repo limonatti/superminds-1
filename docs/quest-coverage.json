@@ -3,11 +3,11 @@
   "catalogueSource": "index.html COURSES",
   "courseCount": 15,
   "unitFinalCount": 136,
-  "sourceEntryCount": 3121,
-  "readyPairs": 19,
-  "verifiedPublishedPairs": 18,
-  "readyUnitQuests": 11,
-  "liveUnitQuests": 10,
+  "sourceEntryCount": 3128,
+  "readyPairs": 20,
+  "verifiedPublishedPairs": 19,
+  "readyUnitQuests": 12,
+  "liveUnitQuests": 11,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -171,7 +171,7 @@
       "unitCount": 8,
       "sourceEntryCount": 321,
       "gaps": [
-        "Unit 1 Student’s Book lessons 1.1–1.8 are mapped to verified source pages. Remaining unit/subsection boundaries need source review; the Unit 1 finale does not count as eight mini reviews."
+        "Unit 1 Student’s Book lessons 1.1–1.8 are mapped to verified source pages. Remaining unit/subsection boundaries need source review; the Unit 1 finale does not count as 8 mini reviews."
       ],
       "coverage": {
         "readyUnitFinales": 1,
@@ -193,12 +193,14 @@
       "unitCount": 8,
       "sourceEntryCount": 313,
       "gaps": [
-        "Unit 1 Student’s Book lessons 1.1–1.8 are mapped to verified source pages. Remaining unit/subsection boundaries need source review; the Unit 1 finale does not count as eight mini reviews."
+        "Unit 1 Student’s Book lessons 1.1–1.8 are mapped to verified source pages. Remaining unit/subsection boundaries need source review; the Unit 1 finale does not count as 8 mini reviews."
       ],
       "coverage": {
         "readyUnitFinales": 1,
-        "liveUnitFinales": 0,
-        "liveUnitNumbers": [],
+        "liveUnitFinales": 1,
+        "liveUnitNumbers": [
+          1
+        ],
         "readySubsectionReviews": 0,
         "liveSubsectionReviews": 0
       }
@@ -211,12 +213,12 @@
       "source": "focus-1-active-teach/assets/course.js",
       "inventoryMode": "source-pages-with-boundary-review",
       "unitCount": 9,
-      "sourceEntryCount": 276,
+      "sourceEntryCount": 283,
       "gaps": [
-        "The page inventory is complete. Exact subsection boundaries still need source verification; page counts below are not subsection counts."
+        "Unit 1 Student’s Book lessons 1.1–1.7 are mapped to verified source pages. Remaining unit/subsection boundaries need source review; the Unit 1 finale does not count as 7 mini reviews."
       ],
       "coverage": {
-        "readyUnitFinales": 0,
+        "readyUnitFinales": 1,
         "liveUnitFinales": 0,
         "liveUnitNumbers": [],
         "readySubsectionReviews": 0,
@@ -970,7 +972,7 @@
       "unit": "1",
       "title": "Lives people live",
       "source": "focus-2-active-teach/assets/course.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/focus2-unit1-finale/",
       "pdf": "/quests/focus2-unit1-finale/focus2-unit1-finale.pdf",
       "quest": "focus2-unit1-finale"
@@ -1052,9 +1054,10 @@
       "unit": "1",
       "title": "Family and friends",
       "source": "focus-1-active-teach/assets/course.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/focus1-unit1-finale/",
+      "pdf": "/quests/focus1-unit1-finale/focus1-unit1-finale.pdf",
+      "quest": "focus1-unit1-finale"
     },
     {
       "course": "focus-1",
@@ -49107,8 +49110,9 @@
         "sb-12-2"
       ],
       "sourceExerciseCount": 2,
-      "boundaryStatus": "needs-subsection-mapping",
-      "sourceAvailable": true
+      "boundaryStatus": "cross-checked-against-source",
+      "sourceAvailable": true,
+      "subsection": "1.1"
     },
     {
       "course": "focus-1",
@@ -49133,8 +49137,9 @@
         "sb-13-8"
       ],
       "sourceExerciseCount": 6,
-      "boundaryStatus": "needs-subsection-mapping",
-      "sourceAvailable": true
+      "boundaryStatus": "cross-checked-against-source",
+      "sourceAvailable": true,
+      "subsection": "1.1"
     },
     {
       "course": "focus-1",
@@ -49161,8 +49166,9 @@
         "sb-14-8"
       ],
       "sourceExerciseCount": 8,
-      "boundaryStatus": "needs-subsection-mapping",
-      "sourceAvailable": true
+      "boundaryStatus": "cross-checked-against-source",
+      "sourceAvailable": true,
+      "subsection": "1.2"
     },
     {
       "course": "focus-1",
@@ -49191,8 +49197,9 @@
         "sb-15-10"
       ],
       "sourceExerciseCount": 10,
-      "boundaryStatus": "needs-subsection-mapping",
-      "sourceAvailable": true
+      "boundaryStatus": "cross-checked-against-source",
+      "sourceAvailable": true,
+      "subsection": "1.3"
     },
     {
       "course": "focus-1",
@@ -49221,8 +49228,9 @@
         "sb-16-10"
       ],
       "sourceExerciseCount": 10,
-      "boundaryStatus": "needs-subsection-mapping",
-      "sourceAvailable": true
+      "boundaryStatus": "cross-checked-against-source",
+      "sourceAvailable": true,
+      "subsection": "1.4"
     },
     {
       "course": "focus-1",
@@ -49240,8 +49248,9 @@
       "sourceImage": "assets/pages/sb-17.jpg",
       "sourceExerciseIds": [],
       "sourceExerciseCount": 0,
-      "boundaryStatus": "needs-subsection-mapping",
-      "sourceAvailable": true
+      "boundaryStatus": "cross-checked-against-source",
+      "sourceAvailable": true,
+      "subsection": "1.4"
     },
     {
       "course": "focus-1",
@@ -49268,8 +49277,9 @@
         "sb-18-8"
       ],
       "sourceExerciseCount": 8,
-      "boundaryStatus": "needs-subsection-mapping",
-      "sourceAvailable": true
+      "boundaryStatus": "cross-checked-against-source",
+      "sourceAvailable": true,
+      "subsection": "1.5"
     },
     {
       "course": "focus-1",
@@ -49293,8 +49303,9 @@
         "sb-19-5"
       ],
       "sourceExerciseCount": 5,
-      "boundaryStatus": "needs-subsection-mapping",
-      "sourceAvailable": true
+      "boundaryStatus": "cross-checked-against-source",
+      "sourceAvailable": true,
+      "subsection": "1.6"
     },
     {
       "course": "focus-1",
@@ -49318,8 +49329,9 @@
         "sb-20-5"
       ],
       "sourceExerciseCount": 5,
-      "boundaryStatus": "needs-subsection-mapping",
-      "sourceAvailable": true
+      "boundaryStatus": "cross-checked-against-source",
+      "sourceAvailable": true,
+      "subsection": "1.7"
     },
     {
       "course": "focus-1",
@@ -55664,6 +55676,157 @@
       "sourceExerciseCount": 5,
       "boundaryStatus": "needs-subsection-mapping",
       "sourceAvailable": true
+    },
+    {
+      "course": "focus-1",
+      "id": "sb-section-1.1",
+      "title": "1.1 Vocabulary: free-time activities, have/go/play, prepositions",
+      "book": "sb",
+      "pages": [
+        12,
+        13
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "1",
+      "source": "focus-1-active-teach/assets/course.js",
+      "boundaryStatus": "cross-checked-against-source",
+      "kind": "subsection",
+      "sourceAvailable": true,
+      "teacherPdfPages": [
+        32,
+        33
+      ],
+      "sourceVerification": "Teacher PDF lesson headings and objectives checked; offset +20."
+    },
+    {
+      "course": "focus-1",
+      "id": "sb-section-1.2",
+      "title": "1.2 Grammar: present simple statements/negatives and adverbs of frequency",
+      "book": "sb",
+      "pages": [
+        14
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "1",
+      "source": "focus-1-active-teach/assets/course.js",
+      "boundaryStatus": "cross-checked-against-source",
+      "kind": "subsection",
+      "sourceAvailable": true,
+      "teacherPdfPages": [
+        34
+      ],
+      "sourceVerification": "Teacher PDF lesson headings and objectives checked; offset +20."
+    },
+    {
+      "course": "focus-1",
+      "id": "sb-section-1.3",
+      "title": "1.3 Listening: typical weekends, specific information, time expressions",
+      "book": "sb",
+      "pages": [
+        15
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "1",
+      "source": "focus-1-active-teach/assets/course.js",
+      "boundaryStatus": "cross-checked-against-source",
+      "kind": "subsection",
+      "sourceAvailable": true,
+      "teacherPdfPages": [
+        35
+      ],
+      "sourceVerification": "Teacher PDF lesson headings and objectives checked; offset +20."
+    },
+    {
+      "course": "focus-1",
+      "id": "sb-section-1.4",
+      "title": "1.4 Reading: family routines, everyday collocations and phrasal verbs",
+      "book": "sb",
+      "pages": [
+        16,
+        17
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "1",
+      "source": "focus-1-active-teach/assets/course.js",
+      "boundaryStatus": "cross-checked-against-source",
+      "kind": "subsection",
+      "sourceAvailable": true,
+      "teacherPdfPages": [
+        36,
+        37
+      ],
+      "sourceVerification": "Teacher PDF lesson headings and objectives checked; offset +20."
+    },
+    {
+      "course": "focus-1",
+      "id": "sb-section-1.5",
+      "title": "1.5 Grammar: present simple yes/no and wh-questions",
+      "book": "sb",
+      "pages": [
+        18
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "1",
+      "source": "focus-1-active-teach/assets/course.js",
+      "boundaryStatus": "cross-checked-against-source",
+      "kind": "subsection",
+      "sourceAvailable": true,
+      "teacherPdfPages": [
+        38
+      ],
+      "sourceVerification": "Teacher PDF lesson headings and objectives checked; offset +20."
+    },
+    {
+      "course": "focus-1",
+      "id": "sb-section-1.6",
+      "title": "1.6 Speaking: interests and preferences",
+      "book": "sb",
+      "pages": [
+        19
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "1",
+      "source": "focus-1-active-teach/assets/course.js",
+      "boundaryStatus": "cross-checked-against-source",
+      "kind": "subsection",
+      "sourceAvailable": true,
+      "teacherPdfPages": [
+        39
+      ],
+      "sourceVerification": "Teacher PDF lesson headings and objectives checked; offset +20."
+    },
+    {
+      "course": "focus-1",
+      "id": "sb-section-1.7",
+      "title": "1.7 Writing: informal email to an exchange partner",
+      "book": "sb",
+      "pages": [
+        20
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "1",
+      "source": "focus-1-active-teach/assets/course.js",
+      "boundaryStatus": "cross-checked-against-source",
+      "kind": "subsection",
+      "sourceAvailable": true,
+      "teacherPdfPages": [
+        40
+      ],
+      "sourceVerification": "Teacher PDF lesson headings and objectives checked; offset +20."
     },
     {
       "course": "solutions-el",

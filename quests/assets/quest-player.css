@@ -11,3 +11,4 @@
 .bank-sentences{position:static}.bank-sentences .bank-buttons{display:grid;grid-template-columns:1fr}.bank-sentences button{justify-content:flex-start;text-align:left}
 .reading-reference{margin:20px 0 28px}.reading-reference>summary{cursor:pointer;padding:14px 0;color:var(--wine);font-weight:600}
 @media(max-width:600px){.hero h1{font-size:clamp(2.5rem,11vw,3.8rem)}}
+.sequence-builder{margin:12px 0}.sequence-answer,.sequence-bank{display:flex;flex-wrap:wrap;gap:8px;padding:14px;min-height:58px}.sequence-answer{background:var(--rose);border:1px dashed var(--wine);border-radius:8px;align-items:center;margin-bottom:10px}.sequence-answer>span{color:var(--muted)}.sequence-answer button{background:var(--surface);font-weight:500;gap:10px}.sequence-bank{padding:0}.sequence-bank button{font-weight:500}.sequence-bank button:disabled{opacity:.45}

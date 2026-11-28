@@ -74,6 +74,7 @@ for index,t in enumerate(data['tasks']):
    if row.get('wrong'):label=label.replace(html.escape(row['wrong']),'<b>'+html.escape(row['wrong'])+'</b>',1)
    group=[Paragraph(label,styles['small' if t.get('compactPrint') else 'body'])]
    if row.get('options'):group.append(p('   /   '.join(o['label'] for o in row['options']),'small'))
+   if row.get('tokens'):group.append(p('CARDS: '+' / '.join(row['tokens']),'small'))
    if not(compact and row.get('options')):group.append(lines(1,14 if compact else 18 if t['type']=='dialogue' or t.get('compactPrint') else 25))
    group.append(Spacer(1,2 if compact else 9));story.append(KeepTogether(group))
   if t.get('criteria'):story.append(p('YOUR REVIEW: '+'  /  '.join(t['criteria']),'small'))

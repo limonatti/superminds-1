@@ -29,10 +29,10 @@ for(const c of catalogue){
    gaps[gaps.length-1]='All 64 Student’s Book lesson subsections are mapped to their source pages. Workbook, Word Store, reviews and reference boundaries still require separate mapping; unfilled lesson quests still require authoring.';
 
   }
-  if(['focus-3','focus-2'].includes(id)){
+  if(['focus-3','focus-2','focus-1'].includes(id)){
    const mapped=JSON.parse(read('docs/'+id.replace('-','')+'-quest-section-map.json')).sections;
    for(const section of mapped){const {code,pages,title}=section;for(const e of entries.filter(e=>e.course===id&&e.book==='sb'&&pages.includes(e.pages[0]))){e.subsection=code;e.boundaryStatus=section.boundaryStatus;}add(id,'sb-section-'+code,code+' '+title,'sb',pages,{unit:String(section.unit),source:sourcePath,boundaryStatus:section.boundaryStatus,kind:'subsection',sourceAvailable:true,teacherPdfPages:section.teacherPdfPages,sourceVerification:section.verification});}
-   gaps[gaps.length-1]='Unit 1 Student’s Book lessons 1.1–1.8 are mapped to verified source pages. Remaining unit/subsection boundaries need source review; the Unit 1 finale does not count as eight mini reviews.';
+   gaps[gaps.length-1]=`Unit 1 Student’s Book lessons 1.1–1.${mapped.length} are mapped to verified source pages. Remaining unit/subsection boundaries need source review; the Unit 1 finale does not count as ${mapped.length} mini reviews.`;
   }
 
  }else if(['speakout-a1','speakout-b1','speakout-b1plus'].includes(id)){

@@ -1,0 +1,65 @@
+{
+  "layouts": 48,
+  "closedAnswers": 51,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "speakingAndEmailReload": true,
+  "writingRangeChecked": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "pictureLabels": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 8,
+  "audio": {
+    "source": "../../focus-1-active-teach/media/sb-1.29.mp3",
+    "muted": true,
+    "volume": 0,
+    "duration": 125.767596
+  },
+  "pdfBytes": 5537900,
+  "pdfSHA256": "357055531133ac2243fa1f4ccdb5ec505a22956deb7ba21041c74b127e7ec866",
+  "placement": "after SB page 23 and at the top of Focus 1 Unit 1",
+  "errors": [],
+  "date": "2026-11-28",
+  "quest": "focus1-unit1-finale",
+  "stage": "local-verified-ready-to-publish",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 15,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Focus 1 Second Edition",
+  "sourceSections": [
+    "1.1 Vocabulary",
+    "1.2 Grammar",
+    "1.3 Listening",
+    "1.4 Reading",
+    "1.5 Grammar",
+    "1.6 Speaking",
+    "1.7 Writing"
+  ],
+  "pdfVisualReview": "All 15 pages rendered and visually inspected, including question cards, writing space, outcomes and full transcript.",
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "1 · Family and friends",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "mobileBuilderScrolledReview": true,
+  "regression": "Focus 2 Unit 1: all 55 closed responses, reload, open tasks, print and audio passed with the updated shared player."
+}

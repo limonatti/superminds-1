@@ -30,6 +30,13 @@ function go(index,focus=true){
  if(focus){$('#workbench').scrollIntoView({block:'start'});$('#taskTitle').focus({preventScroll:true});}
 }
 function rowPrompt(r){if(!r.wrong)return esc(r.prompt);const at=r.prompt.indexOf(r.wrong);return esc(r.prompt.slice(0,at))+'<strong>'+esc(r.wrong)+'</strong>'+esc(r.prompt.slice(at+r.wrong.length));}
+function sequenceOrder(t,i){const items=record(t.id).orders?.[i];return Array.isArray(items)?items.filter((n,j,a)=>Number.isInteger(n)&&n>=0&&n<t.rows[i].tokens.length&&a.indexOf(n)===j):[];}
+function changeSequence(i,n,remove){
+ const t=task(),order=sequenceOrder(t,i);if(remove)order.splice(n,1);else if(!order.includes(n))order.push(n);
+ const v=values(t);v[i]=order.map(j=>t.rows[i].tokens[j]).join(' ').replace(/\s+([?.!,])/g,'$1');undo=null;
+ write(t.id,{orders:{...record(t.id).orders,[i]:order},values:v,checked:false,reviewed:false});renderTask();
+ const buttons=$$(`[data-sequence-add^="${i}:"]`),next=buttons.find(b=>!b.disabled)||$$(`[data-sequence-remove^="${i}:"]`).at(-1);next?.focus({preventScroll:true});
+}
 function renderTask(){
  const t=task(),r=record(t.id),v=values(t),station=Q.stations[Math.floor(active/2)];
  $('#stationTitle').textContent=`Station ${Math.floor(active/2)+1} / ${Q.stations.length} · ${station.name}`;
@@ -47,6 +54,7 @@ function renderTask(){
   const label=`${row.id}. ${row.prompt}`,rid='answer-'+t.id+'-'+i;
   let control;
   if(t.type==='choice')control=`<fieldset><legend>${esc(label)}</legend><div class="choices">${row.options.map((o,j)=>`<button type="button" class="choice" data-choice="${i}:${j}" aria-pressed="${v[i]===o.value}">${esc(o.label)}</button>`).join('')}</div></fieldset>`;
+  else if(t.type==='sequence'){const order=sequenceOrder(t,i);control=`<span id="sequence-prompt-${i}" class="row-label">${esc(label)}</span><div class="sequence-builder" role="group" aria-labelledby="sequence-prompt-${i}" aria-describedby="result-${i}"><p class="review-note">Choose cards in order. Select a card in your sentence to remove it.</p><div class="sequence-answer" aria-label="My sentence">${order.length?order.map((j,k)=>`<button type="button" data-sequence-remove="${i}:${k}" aria-label="Remove ${esc(row.tokens[j])} from my sentence">${esc(row.tokens[j])} <span aria-hidden="true">×</span></button>`).join(''):'<span>Build your sentence here…</span>'}</div><div class="sequence-bank" aria-label="Word cards">${row.tokens.map((word,j)=>`<button type="button" data-sequence-add="${i}:${j}" ${order.includes(j)?'disabled':''}>${esc(word)}</button>`).join('')}</div></div>`;}
   else if(isOpen(t))control=`<label for="${rid}">${esc(row.prompt)}${t.type==='dialogue'&&r.spoken?' · optional notes':''}</label><textarea id="${rid}" data-written="${i}" rows="${t.type==='writing'?8:3}" maxlength="${t.type==='writing'?6000:2000}" class="${t.type==='writing'?'writing-area':''}">${esc(v[i])}</textarea>`;
   else control=`<span class="row-label" id="prompt-${i}"><span class="row-number">${esc(row.id)}.</span>${rowPrompt(row)}</span><button id="${rid}" type="button" class="slot" data-slot="${i}" aria-pressed="${i===selectedSlot}" data-filled="${!!v[i]}" aria-label="${esc(label)} Answer: ${esc(v[i]||'empty')}">${esc(v[i]||'Choose a card…')}</button>${t.type==='reading'?`<label class="sr-only" for="typed-${i}">Type answer ${esc(row.id)}</label><input class="typed-answer" id="typed-${i}" data-written="${i}" value="${esc(v[i])}" maxlength="180" autocomplete="off" placeholder="Or type a short answer">`:''}`;
   return `<div class="answer-row" data-row="${i}">${control}<p id="result-${i}" class="row-result" aria-live="polite"></p></div>`;
@@ -59,6 +67,8 @@ function renderTask(){
  $$('[data-slot]').forEach(b=>b.onclick=()=>{selectedSlot=+b.dataset.slot;if(selectedWord!==null){put(selectedSlot,t.bank[selectedWord].value);selectedWord=null;}paint();});
  $$('[data-token]').forEach(b=>b.onclick=()=>{const i=+b.dataset.token;if(selectedSlot===null){selectedWord=i;paint();}else{put(selectedSlot,t.bank[i].value);selectedWord=null;selectedSlot=null;paint();}});
  $$('[data-choice]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.choice.split(':').map(Number);put(i,t.rows[i].options[j].value);});
+ $$('[data-sequence-add]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.sequenceAdd.split(':').map(Number);changeSequence(i,j,false);});
+ $$('[data-sequence-remove]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.sequenceRemove.split(':').map(Number);changeSequence(i,j,true);});
  $$('[data-written]').forEach(el=>el.addEventListener('input',()=>{put(+el.dataset.written,el.value,false);wordCount();}));
  $$('[data-criterion]').forEach(el=>el.onchange=()=>{const criteria=t.criteria.map((_,i)=>$(`[data-criterion="${i}"]`).checked);write(t.id,{criteria,reviewed:false});$('#feedback').textContent='Review notes saved. Use “Save my review” when you are ready.';});
  $$('[name=dialogueMode]').forEach(el=>el.onchange=()=>{write(t.id,{spoken:el.value==='spoken',reviewed:false});renderTask();});
@@ -116,7 +126,7 @@ function download(){const answers=Object.fromEntries(Object.entries(records).fil
 $('#story').textContent=Q.story;
 $('#taskPicker').innerHTML=Q.stations.map((s,i)=>`<optgroup label="${i+1}. ${esc(s.name)}">${Q.tasks.slice(i*2,i*2+2).map((t,j)=>`<option value="${i*2+j}">${t.id} · ${esc(t.title)}</option>`).join('')}</optgroup>`).join('');
 $('#startQuest').onclick=()=>go(Math.max(0,Q.tasks.findIndex(t=>!reviewed(t))));$('#showMap').onclick=map;$('#finalMap').onclick=map;$('#previous').onclick=()=>go(active-1);$('#next').onclick=()=>go(active+1);$('#taskPicker').onchange=e=>go(+e.target.value);$('#checkAnswers').onclick=check;
-$('#clearAnswer').onclick=()=>{if(undo){write(task().id,undo);undo=null;renderTask();$('#feedback').textContent='Your previous answers are restored.';return;}undo=JSON.parse(JSON.stringify(record(task().id)));write(task().id,{values:[],criteria:[],checked:false,reviewed:false});const previous=undo;renderTask();undo=previous;$('#clearAnswer').textContent='Undo clear';$('#feedback').textContent='This challenge was cleared. Use “Undo clear” to restore it.';};
+$('#clearAnswer').onclick=()=>{if(undo){write(task().id,undo);undo=null;renderTask();$('#feedback').textContent='Your previous answers are restored.';return;}undo=JSON.parse(JSON.stringify(record(task().id)));write(task().id,{values:[],orders:{},criteria:[],checked:false,reviewed:false});const previous=undo;renderTask();undo=previous;$('#clearAnswer').textContent='Undo clear';$('#feedback').textContent='This challenge was cleared. Use “Undo clear” to restore it.';};
 $('#password').oninput=e=>{write('final',{password:e.target.value.toUpperCase(),unlocked:false});$('#lockFeedback').textContent='';};
 $('#unlockForm').onsubmit=e=>{e.preventDefault();const unlocked=normal($('#password').value)===normal(Q.stations.map(s=>s.letter).join(''));write('final',{password:$('#password').value.toUpperCase(),unlocked});$('#lockFeedback').textContent=unlocked?(Q.successMessage||'The gate is open. Your next chapter starts here.'):`Check the letters from stations 1–${Q.stations.length} in order. You can return to any clue.`;};
 $('#sync').onclick=()=>store?.reconnect();$('#exportAnswers').onclick=download;$('#printAnswers').onclick=()=>{printSheet();root.print();};root.addEventListener('beforeprint',printSheet);
