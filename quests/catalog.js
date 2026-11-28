@@ -684,5 +684,24 @@
     "web": "/quests/gateway-a1p-progress-1-2/",
     "pdf": "/quests/gateway-a1p-progress-1-2/gateway-a1p-progress-1-2.pdf",
     "image": "/quests/gateway-a1p-progress-1-2/assets/visitor-kits.png"
+  },
+  {
+    "id": "focus4-unit5-finale",
+    "scope": "unit",
+    "course": "focus-4",
+    "courseTitle": "Focus 4",
+    "edition": "Second Edition",
+    "unit": 5,
+    "section": "Unit 5 · Off to work · complete-unit quest",
+    "book": "sb",
+    "afterPage": 83,
+    "title": "The Career Futures Fair",
+    "description": "Explore working lives, report interviews, negotiate an event solution and write an opinion essay about career experience.",
+    "level": "B2",
+    "challenges": 12,
+    "images": 1,
+    "web": "/quests/focus4-unit5-finale/",
+    "pdf": "/quests/focus4-unit5-finale/focus4-unit5-finale.pdf",
+    "image": "/quests/focus4-unit5-finale/assets/career-scenes.png"
   }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);

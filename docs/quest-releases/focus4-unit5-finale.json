@@ -1,0 +1,106 @@
+{
+  "layouts": 48,
+  "closedAnswers": 58,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "speakingAndWritingReload": true,
+  "writingRangeChecked": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "pictureLabels": true,
+  "checkedAnswerExplanations": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 8,
+  "audio": [
+    {
+      "source": "../../focus-4-active-teach/media/sb-2.39.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 194.243813
+    }
+  ],
+  "pdfBytes": 5303332,
+  "pdfSHA256": "83700cfec235cb079aed490a9c23c98e0ca54bb793bcdee63eb92cb39618aca8",
+  "placement": "after SB page83 and visible at the top of Focus4 Unit5",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "focus4-unit5-finale",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 17,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Focus 4 Second Edition",
+  "sourceSections": [
+    "5.1",
+    "5.2",
+    "5.3",
+    "5.4",
+    "5.5",
+    "5.6",
+    "5.7",
+    "5.8"
+  ],
+  "sourceStudentPages": [
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79
+  ],
+  "sourceTeacherPdfPages": [
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101
+  ],
+  "pdfVisualReview": "All17 pages rendered and visually reviewed; final paper-friendly sentence-card instruction reviewed on page11.",
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "5 · Off to work",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "mobileBuilderScrolledReview": true,
+  "interactionCoverage": {
+    "closedResponses": 58,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 1
+  },
+  "teacherKeyTest": "Simulated teacher:58 answers, two rubrics/models, CAREER and print; guest hidden and cleared on role change.",
+  "legacyChecks": "Existing source exercise fixture preserved; all nine Unit1 quest entries still visible from default page4 with PDFs; no real student writes.",
+  "requiredCheck": "check.py:97 passed"
+}
