@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'..');process.chdir(root);
 const read=p=>fs.readFileSync(p,'utf8'),literal=(s,name)=>vm.runInNewContext('('+s.match(new RegExp('(?:const|let|var) '+name+'\\s*=\\s*(\\[[\\s\\S]*?\\n\\]);'))[1]+')');
 const source=p=>{const c={window:{}};vm.runInNewContext(read(p),c);return Object.values(c.window)[0]};
 const catalogue=literal(read('index.html'),'COURSES');
-const releases=require('../quests/catalog.js');
+const releases=require('../quests/catalog.js').filter(q=>q.scope!=='progress-check');
 const verified=new Set(releases.filter(q=>{const p='docs/quest-releases/'+q.id+'.json';return fs.existsSync(p)&&JSON.parse(read(p)).stage==='published-and-live-verified';}).map(q=>q.id));
 const entries=[],units=[];
 function add(c,id,title,book,pages,meta={}){entries.push({course:c,id,title,book,pages,status:'needs-authoring',web:null,pdf:null,...meta})}

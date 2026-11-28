@@ -1,0 +1,5 @@
+#progressReview{margin-block:1.5rem;padding:1.2rem;border:1px solid var(--line,#d7c8bd);border-radius:16px;background:#faf5ee}
+#progressReview details{margin-block:1rem}#progressReview summary{cursor:pointer;font-weight:700;color:#6b2339}#progressReview li{margin-block:1rem}
+.attempt-status{font-size:.95rem}.transfer-task{border-top:1px solid #d7c8bd;padding-top:1rem;margin-top:1.2rem}.transfer-task .choices{margin-block:1rem}.transfer-task [aria-pressed=true]{background:#6b2339;color:#fff}
+#skillReport{margin-block:2rem}.skill-report{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.skill-report section{padding:1rem;border:1px solid #d7c8bd;border-radius:12px}.skill-report h4{margin:0 0 .7rem;color:#6b2339}.skill-report p{font-size:.95rem}
+@media(max-width:600px){.skill-report{grid-template-columns:1fr}}@media print{.skill-report{display:block}.skill-report section{break-inside:avoid;margin-bottom:10pt}}

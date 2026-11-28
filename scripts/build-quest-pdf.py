@@ -53,7 +53,8 @@ for index,t in enumerate(data['tasks']):
   for i,row in enumerate(t['rows']):
    if i:story.append(PageBreak());story.extend([p(t['id']+' / '+t['title']+' (continued)','h'),p(t.get('continuationNote','Continue your next draft here.'),'small')])
    story.append(p(row['prompt'],'label'))
-   story.append(lines(t.get('printLines',15 if i==0 else 22)))
+   row_lines=t.get('printLinesByRow',[])
+   story.append(lines(row_lines[i] if i<len(row_lines) else t.get('printLines',15 if i==0 else 22)))
   story.append(p('REVIEW: '+'  /  '.join(t['criteria']),'small'))
  else:
   for row in t['rows']:
@@ -63,9 +64,15 @@ for index,t in enumerate(data['tasks']):
    if row.get('options'):group.append(p('   /   '.join(o['label'] for o in row['options']),'small'))
    group.append(lines(1,18 if t['type']=='dialogue' or t.get('compactPrint') else 25));group.append(Spacer(1,9));story.append(KeepTogether(group))
   if t.get('criteria'):story.append(p('YOUR REVIEW: '+'  /  '.join(t['criteria']),'small'))
- story.append(Spacer(1,10));story.append(p('HINT: '+t['hint'],'small'))
+ story.append(Spacer(1,10))
+ if data.get('kind')!='progress-check':story.append(p('HINT: '+t['hint'],'small'))
  if index%2:story.extend([p('CODE FRAGMENT '+str(index//2+1)+': '+station['clue'],'label'),p('My letter: ______','label')])
 story.append(PageBreak());story.extend([p('The final invitation','title'),p('Write your letters in station order.','label'),p('    '.join(['____']*len(data['stations'])),'h'),p('Check your code with your teacher or in the web quest. Then reflect on the skills you have practised.'),p('Mission debrief','h')]);story.extend(p('[  ] '+o) for o in data['outcomes']);story.extend([Spacer(1,20),p('My next learning goal:'),lines(3),Spacer(1,22),p('Original practice by English with Asya. Based on '+data['edition']+', '+data['section']+'. The stories and exercises are newly authored; this is not an official Pearson publication.','small'),p('Human audio with a transcript and replay is available in the web quest.' if (folder/'listening.json').exists() else 'Use the web quest to save your choices and drafts, or complete this booklet on paper.','small')])
+if data.get('kind')=='progress-check':
+ story.extend([PageBreak(),p('Review and try again','title'),p('Keep your first answers before using this section. Read the hint for a skill you want to practise, then answer its new example. Your teacher can help you compare first attempts and later practice.')])
+ for review_index,t in enumerate([t for t in data['tasks'] if t.get('transfer')]):
+  if review_index in [4,7]:story.extend([PageBreak(),p('Review and try again (continued)','h')])
+  tr=t['transfer'];story.append(KeepTogether([p('Challenge '+t['id']+' / '+t['title'],'label'),p('HINT: '+t['hint'],'small'),p('NEW EXAMPLE '+t['id']+'R: '+tr['prompt']),p(' / '.join(tr['options']),'small'),lines(1),Spacer(1,16)]))
 if (folder/'listening.json').exists():
  audio_data=json.loads((folder/'listening.json').read_text())
  for audio in (audio_data if isinstance(audio_data,list) else [audio_data]):

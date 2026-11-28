@@ -5,7 +5,7 @@
   "unitFinalCount": 136,
   "sourceEntryCount": 3105,
   "readyPairs": 10,
-  "verifiedPublishedPairs": 9,
+  "verifiedPublishedPairs": 10,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
   "courses": [
     {
@@ -702,7 +702,7 @@
       "unit": "2",
       "title": "Human nature",
       "source": "focus-4-active-teach/assets/course.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/focus4-unit2-finale/",
       "pdf": "/quests/focus4-unit2-finale/focus4-unit2-finale.pdf",
       "quest": "focus4-unit2-finale"

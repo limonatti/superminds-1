@@ -1,7 +1,7 @@
 # Реестр покрытия квестами
 
 Дата: 2026-11-28. Фактический каталог: **15 курсов**. Реестр содержит **136 юнитов/учебных групп** для итоговых квестов и **3105 исходных записей** (именованные разделы, страницы, справочные блоки).
-Готовых проверенных пар веб + PDF в новом каталоге: **10**. Из них публикация и работа на живом сайте подтверждены для **9**.
+Готовых проверенных пар веб + PDF в новом каталоге: **10**. Из них публикация и работа на живом сайте подтверждены для **10**.
 
 Количество исходных записей **не равно** количеству подразделов учебника. Там, где данные платформы описывают только страницы, точные границы подразделов отмечены как требующие сверки. Все такие страницы перечислены в JSON, а не скрыты из охвата.
 
@@ -34,7 +34,7 @@
 - Focus 4, 1.7 Use of English · Register: [The Exchange Desk](https://english-with-asya.com/quests/focus4-exchange-desk/) · [PDF](https://english-with-asya.com/quests/focus4-exchange-desk/focus4-exchange-desk.pdf) — публикация проверена.
 - Focus 4, 1.8 Writing · A CV and a covering email: [The Opportunity Studio](https://english-with-asya.com/quests/focus4-opportunity-studio/) · [PDF](https://english-with-asya.com/quests/focus4-opportunity-studio/focus4-opportunity-studio.pdf) — публикация проверена.
 - Focus 4, Unit 1 · Live and learn: [The Academy Open Day](https://english-with-asya.com/quests/focus4-unit1-finale/) · [PDF](https://english-with-asya.com/quests/focus4-unit1-finale/focus4-unit1-finale.pdf) — публикация проверена.
-- Focus 4, Unit 2 · Human nature: [The Human Stories Festival](https://english-with-asya.com/quests/focus4-unit2-finale/) · [PDF](https://english-with-asya.com/quests/focus4-unit2-finale/focus4-unit2-finale.pdf) — готово, проверка публикации ещё не подтверждена.
+- Focus 4, Unit 2 · Human nature: [The Human Stories Festival](https://english-with-asya.com/quests/focus4-unit2-finale/) · [PDF](https://english-with-asya.com/quests/focus4-unit2-finale/focus4-unit2-finale.pdf) — публикация проверена.
 
 ## Точные пробелы и оставшаяся работа
 

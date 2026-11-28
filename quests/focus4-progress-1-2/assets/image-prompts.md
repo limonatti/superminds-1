@@ -1,0 +1,8 @@
+# Northbridge visual evidence
+
+Built-in image generation, new fictional photographic illustration. Saved asset: `northbridge-scenes.png`.
+The image supports evidence-based captions and spoken description, not claims about real people.
+
+## Exact prompt
+
+Use case: scientific-educational. Asset type: four-panel visual evidence sheet for a B2 English cumulative progress check, The Northbridge Case File, about a residential learning weekend. Photorealistic editorial teaching illustration of fictional young adults, not a real event. Exact 2-by-2 grid, landscape 1536x1024, thin burgundy borders. Warm natural light and a coherent beige, burgundy and forest-green learning-centre interior. Top left: a young adult at a desk frowning at several pages of study notes, hand resting on forehead; puzzled or frustrated, no crying. Top right: three young adults cooperate to carry and position a large exhibition board, coordinated teamwork, no awards or celebrations. Bottom left: a young adult gives a confident short presentation to a small group, open posture, pointing to simple coloured shapes on a board, no readable text. Bottom right: a young adult sits peacefully alone beside a window with a book and tea, relaxed enjoyment, other people softly visible in the distant communal room to avoid suggesting abandonment. Distinct people in each scene, diverse natural appearances. Clear body language and meaningful objects for distinguishing evidence from unsupported claims. Natural hands and plausible physical interactions. No text, labels, letters, numbers, logos, watermarks or speech bubbles. Opaque background.

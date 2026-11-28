@@ -1,4 +1,4 @@
-/* Only reviewed web + PDF pairs belong here; planned coverage stays in docs. */
+/* Reviewed web + PDF pairs only. Planned coverage stays in docs. */
 (function(root){
 'use strict';
 root.QuestCatalog=[
@@ -187,6 +187,29 @@ root.QuestCatalog=[
     "web": "/quests/focus4-unit2-finale/",
     "pdf": "/quests/focus4-unit2-finale/focus4-unit2-finale.pdf",
     "image": "/quests/focus4-unit2-finale/assets/festival-scenes.png"
+  },
+  {
+    "id": "focus4-progress-1-2",
+    "scope": "progress-check",
+    "units": [
+      1,
+      2
+    ],
+    "course": "focus-4",
+    "courseTitle": "Focus 4",
+    "edition": "Second Edition",
+    "unit": 2,
+    "section": "Units 1–2 · Progress check",
+    "book": "sb",
+    "afterPage": 35,
+    "title": "The Northbridge Case File",
+    "description": "Connect evidence from both units, keep your first attempt, review explanations and try new examples.",
+    "level": "B2",
+    "challenges": 12,
+    "images": 1,
+    "web": "/quests/focus4-progress-1-2/",
+    "pdf": "/quests/focus4-progress-1-2/focus4-progress-1-2.pdf",
+    "image": "/quests/focus4-progress-1-2/assets/northbridge-scenes.png"
   }
 ];
 if(typeof module!=='undefined')module.exports=root.QuestCatalog;
