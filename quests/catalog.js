@@ -1,5 +1,4 @@
 (function(root){
-'use strict';
 root.QuestCatalog = [
   {
     "id": "focus4-live-and-learn",
@@ -289,6 +288,25 @@ root.QuestCatalog = [
     "web": "/quests/focus4-progress-3-4/",
     "pdf": "/quests/focus4-progress-3-4/focus4-progress-3-4.pdf",
     "image": "/quests/focus4-progress-3-4/assets/neighbourhood-scenes.png"
+  },
+  {
+    "id": "speakout-a1-unit3-finale",
+    "scope": "unit",
+    "course": "speakout-a1",
+    "courseTitle": "Speakout A1",
+    "edition": "Third Edition",
+    "unit": 3,
+    "section": "Unit 3 · Things",
+    "book": "sb",
+    "afterPage": 36,
+    "title": "The Favourite Things Fair",
+    "description": "Explore favourite things, check owners and desk objects, listen in the shops and make your fair page.",
+    "level": "A1",
+    "challenges": 12,
+    "images": 1,
+    "web": "/quests/speakout-a1-unit3-finale/",
+    "pdf": "/quests/speakout-a1-unit3-finale/speakout-a1-unit3-finale.pdf",
+    "image": "/quests/speakout-a1-unit3-finale/assets/favourite-things.png"
   }
 ];
 if(typeof module!=='undefined')module.exports=root.QuestCatalog;

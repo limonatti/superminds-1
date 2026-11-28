@@ -4,9 +4,9 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3105,
-  "readyPairs": 13,
+  "readyPairs": 14,
   "verifiedPublishedPairs": 13,
-  "readyUnitQuests": 5,
+  "readyUnitQuests": 6,
   "liveUnitQuests": 5,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
@@ -427,9 +427,10 @@
       "unit": "3",
       "title": "Things",
       "source": "speakout-a1-active-teach/assets/course-web.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/speakout-a1-unit3-finale/",
+      "pdf": "/quests/speakout-a1-unit3-finale/speakout-a1-unit3-finale.pdf",
+      "quest": "speakout-a1-unit3-finale"
     },
     {
       "course": "speakout-a1",

@@ -32,8 +32,8 @@
   "errors": [],
   "date": "2026-11-28",
   "quest": "focus4-progress-3-4",
-  "stage": "local-verified-ready-to-publish",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 20,
   "pdfForm": "printable worksheet",
@@ -61,5 +61,8 @@
     "access": "existing teacher/admin-only resource; no public teacher PDF"
   },
   "web": "https://english-with-asya.com/quests/focus4-progress-3-4/",
-  "pdf": "https://english-with-asya.com/quests/focus4-progress-3-4/focus4-progress-3-4.pdf"
+  "pdf": "https://english-with-asya.com/quests/focus4-progress-3-4/focus4-progress-3-4.pdf",
+  "verifiedDate": "2026-11-28",
+  "commit": "de3b1fa9d88ec007ad4c87318e18d67f193b8ef8",
+  "pagesRun": "46179052663"
 }
