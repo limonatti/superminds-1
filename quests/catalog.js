@@ -703,5 +703,24 @@
     "web": "/quests/focus4-unit5-finale/",
     "pdf": "/quests/focus4-unit5-finale/focus4-unit5-finale.pdf",
     "image": "/quests/focus4-unit5-finale/assets/career-scenes.png"
+  },
+  {
+    "id": "focus4-unit6-finale",
+    "scope": "unit",
+    "course": "focus-4",
+    "courseTitle": "Focus 4",
+    "edition": "Second Edition",
+    "unit": 6,
+    "section": "Unit 6 · A matter of fact · complete-unit quest",
+    "book": "sb",
+    "afterPage": 99,
+    "title": "The Media Makers Festival",
+    "description": "Investigate an image and a headline, interpret street art, discuss editorial choices and write a TV review.",
+    "level": "B2",
+    "challenges": 12,
+    "images": 1,
+    "web": "/quests/focus4-unit6-finale/",
+    "pdf": "/quests/focus4-unit6-finale/focus4-unit6-finale.pdf",
+    "image": "/quests/focus4-unit6-finale/assets/media-scenes.png"
   }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);

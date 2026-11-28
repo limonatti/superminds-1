@@ -4,10 +4,10 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3145,
-  "readyPairs": 30,
-  "verifiedPublishedPairs": 29,
-  "readyUnitQuests": 22,
-  "liveUnitQuests": 21,
+  "readyPairs": 31,
+  "verifiedPublishedPairs": 30,
+  "readyUnitQuests": 23,
+  "liveUnitQuests": 22,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -158,13 +158,14 @@
         "All 64 Student’s Book lesson subsections are mapped to their source pages. Workbook, Word Store, reviews and reference boundaries still require separate mapping; unfilled lesson quests still require authoring."
       ],
       "coverage": {
-        "readyUnitFinales": 5,
-        "liveUnitFinales": 4,
+        "readyUnitFinales": 6,
+        "liveUnitFinales": 5,
         "liveUnitNumbers": [
           1,
           2,
           3,
-          4
+          4,
+          5
         ],
         "readySubsectionReviews": 8,
         "liveSubsectionReviews": 8
@@ -887,7 +888,7 @@
       "unit": "5",
       "title": "Off to work",
       "source": "focus-4-active-teach/assets/course.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/focus4-unit5-finale/",
       "pdf": "/quests/focus4-unit5-finale/focus4-unit5-finale.pdf",
       "quest": "focus4-unit5-finale"
@@ -897,9 +898,10 @@
       "unit": "6",
       "title": "A matter of fact",
       "source": "focus-4-active-teach/assets/course.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/focus4-unit6-finale/",
+      "pdf": "/quests/focus4-unit6-finale/focus4-unit6-finale.pdf",
+      "quest": "focus4-unit6-finale"
     },
     {
       "course": "focus-4",

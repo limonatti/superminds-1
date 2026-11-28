@@ -1,9 +1,9 @@
 # Реестр покрытия квестами
 
 Дата: 2026-11-29. Фактический каталог: **15 курсов**. Реестр содержит **136 юнитов/учебных групп** для итоговых квестов и **3145 исходных записей** (именованные разделы, страницы, справочные блоки).
-Готовых проверенных пар веб + PDF в новом каталоге: **30**. Из них публикация и работа на живом сайте подтверждены для **29**.
+Готовых проверенных пар веб + PDF в новом каталоге: **31**. Из них публикация и работа на живом сайте подтверждены для **30**.
 
-Итоговые квесты юнитов: **22** готово, **21** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
+Итоговые квесты юнитов: **23** готово, **22** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
 
 Количество исходных записей **не равно** количеству подразделов учебника. Там, где данные платформы описывают только страницы, точные границы подразделов отмечены как требующие сверки. Все такие страницы перечислены в JSON, а не скрыты из охвата.
 
@@ -15,7 +15,7 @@
 | Speakout B2+ | 8 | 1 / 1 | 1 | 0 |
 | Speakout B1+ | 8 | 1 / 1 | 1 | 0 |
 | Speakout B1 | 8 | 1 / 1 | 1 | 0 |
-| Focus 4 | 8 | 5 / 4 | 1, 2, 3, 4 | 8 |
+| Focus 4 | 8 | 6 / 5 | 1, 2, 3, 4, 5 | 8 |
 | Focus 3 | 8 | 1 / 1 | 1 | 0 |
 | Focus 2 | 8 | 1 / 1 | 1 | 0 |
 | Focus 1 | 9 | 1 / 1 | 1 | 0 |
@@ -56,7 +56,8 @@
 - Solutions Pre-Intermediate, Unit 1 · Feelings · complete-unit quest: [The Story Replay Studio](https://english-with-asya.com/quests/solutions-pi-unit1-finale/) · [PDF](https://english-with-asya.com/quests/solutions-pi-unit1-finale/solutions-pi-unit1-finale.pdf) — публикация проверена.
 - Gateway A1+, Unit 1 · My ID · complete-unit quest: [The Welcome Wall](https://english-with-asya.com/quests/gateway-a1p-unit1-finale/) · [PDF](https://english-with-asya.com/quests/gateway-a1p-unit1-finale/gateway-a1p-unit1-finale.pdf) — публикация проверена.
 - Gateway A1+, Unit 2 · School days · complete-unit quest: [The School Discovery Trail](https://english-with-asya.com/quests/gateway-a1p-unit2-finale/) · [PDF](https://english-with-asya.com/quests/gateway-a1p-unit2-finale/gateway-a1p-unit2-finale.pdf) — публикация проверена.
-- Focus 4, Unit 5 · Off to work · complete-unit quest: [The Career Futures Fair](https://english-with-asya.com/quests/focus4-unit5-finale/) · [PDF](https://english-with-asya.com/quests/focus4-unit5-finale/focus4-unit5-finale.pdf) — готово, проверка публикации ещё не подтверждена.
+- Focus 4, Unit 5 · Off to work · complete-unit quest: [The Career Futures Fair](https://english-with-asya.com/quests/focus4-unit5-finale/) · [PDF](https://english-with-asya.com/quests/focus4-unit5-finale/focus4-unit5-finale.pdf) — публикация проверена.
+- Focus 4, Unit 6 · A matter of fact · complete-unit quest: [The Media Makers Festival](https://english-with-asya.com/quests/focus4-unit6-finale/) · [PDF](https://english-with-asya.com/quests/focus4-unit6-finale/focus4-unit6-finale.pdf) — готово, проверка публикации ещё не подтверждена.
 
 ## Точные пробелы и оставшаяся работа
 

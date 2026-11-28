@@ -26,8 +26,8 @@
   "errors": [],
   "date": "2026-11-29",
   "quest": "focus4-unit5-finale",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 17,
   "pdfForm": "printable worksheet",
@@ -102,5 +102,10 @@
   },
   "teacherKeyTest": "Simulated teacher:58 answers, two rubrics/models, CAREER and print; guest hidden and cleared on role change.",
   "legacyChecks": "Existing source exercise fixture preserved; all nine Unit1 quest entries still visible from default page4 with PDFs; no real student writes.",
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "verifiedDate": "2026-11-29",
+  "commit": "49daede4aea0ae6594cd0885db9a46c0fb534bb8",
+  "pagesRun": "46203113879",
+  "web": "https://english-with-asya.com/quests/focus4-unit5-finale/",
+  "pdf": "https://english-with-asya.com/quests/focus4-unit5-finale/focus4-unit5-finale.pdf"
 }
