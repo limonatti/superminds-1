@@ -1,4 +1,4 @@
-(function(root){const quests=[
+(function(root){'use strict';const quests=[
   {
     "id": "focus4-live-and-learn",
     "course": "focus-4",
@@ -592,5 +592,36 @@
     "web": "/quests/sm1-unit1-finale/",
     "pdf": "/quests/sm1-unit1-finale/sm1-unit1-finale.pdf",
     "image": "/quests/sm1-unit1-finale/assets/classroom-actions.png"
+  },
+  {
+    "id": "solutions-pi-unit1-finale",
+    "scope": "unit",
+    "course": "solutions-pi",
+    "courseTitle": "Solutions Pre-Intermediate",
+    "edition": "Third Edition",
+    "unit": 1,
+    "section": "Unit 1 · Feelings · complete-unit quest",
+    "book": "sb",
+    "afterPage": 17,
+    "sourcePages": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "title": "The Story Replay Studio",
+    "description": "Create a story collection with feelings, past events, original human audio, advice and a personal event post.",
+    "level": "A2+/B1",
+    "challenges": 12,
+    "images": 1,
+    "web": "/quests/solutions-pi-unit1-finale/",
+    "pdf": "/quests/solutions-pi-unit1-finale/solutions-pi-unit1-finale.pdf",
+    "image": "/quests/solutions-pi-unit1-finale/assets/replay-scenes.png"
   }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);

@@ -52,7 +52,11 @@ for(const c of catalogue){
  }else if(['solutions-pi','gateway-a1p'].includes(id)){
   sourcePath=id+'-course.html';const data=literal(read(sourcePath),'UNITS');
   for(const u of data){unit(id,u.n,u.t,sourcePath);for(const suffix of ['','-grammar','-workbook']){const file=id+'-u'+u.n+suffix+'.html';if(!fs.existsSync(file)){gaps.push('Missing platform source: '+file);continue;}const text=read(file);let n=0;for(const m of text.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)){const title=m[1].replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').trim();if(!title||title.includes('${'))continue;add(id,file+':h2-'+(++n),title,suffix||'lesson',[],{unit:String(u.n),source:file,kind:'platform-section',boundaryStatus:'platform-heading',sourceAvailable:true});}}}
-  gaps.push('These are the current platform sections, not a claim that every original textbook subsection has been imported. Verify the edition and original subsection pages before authoring.');
+  if(id==='solutions-pi'){
+   const mapped=JSON.parse(read('docs/solutions-pi-quest-section-map.json'));
+   for(const section of mapped.sections)add(id,'sb-section-'+section.code,section.code+' '+section.title,'sb',section.pages,{unit:section.unit,source:'quests/solutions-pi-unit1-finale/SOURCE.md',kind:'subsection',boundaryStatus:section.boundaryStatus,sourceAvailable:true,sourceVerification:mapped.verification});
+   gaps.push('Third Edition Unit1 subsections1A–1H verified on SB8–17; remaining units need original subsection mapping. Legacy platform headings are additional practice, not proof of complete original textbook coverage.');
+  }else gaps.push('These are current platform sections, not a claim of complete original textbook import. Verify edition and original subsection pages before authoring.');
  }else if(id==='superminds-1'){
   sourcePath='words.js';const chunk=read(sourcePath).match(/window\.SM_COURSE_DATA\["sm1"\]\s*=\s*(\[[\s\S]*?\n\]);/)[1],data=vm.runInNewContext('('+chunk+')');const groups=new Set();for(const u of data){if(!groups.has(u.unit)){groups.add(u.unit);unit(id,u.unit,u.title,sourcePath);}add(id,u.id,u.unit+' · '+u.title,'vocabulary',[],{unit:u.unit,source:sourcePath,kind:'platform-section',boundaryStatus:'source-defined',sourceAvailable:true,wordCount:u.words.length});}
   for(const file of ['unit2.html','unit3.html','studentbook.html','workbook.html'])if(fs.existsSync(file))add(id,'resource:'+file,file,'reference',[],{source:file,boundaryStatus:'needs-subsection-mapping'});

@@ -3,11 +3,11 @@
   "catalogueSource": "index.html COURSES",
   "courseCount": 15,
   "unitFinalCount": 136,
-  "sourceEntryCount": 3137,
-  "readyPairs": 26,
-  "verifiedPublishedPairs": 25,
-  "readyUnitQuests": 18,
-  "liveUnitQuests": 17,
+  "sourceEntryCount": 3145,
+  "readyPairs": 27,
+  "verifiedPublishedPairs": 26,
+  "readyUnitQuests": 19,
+  "liveUnitQuests": 18,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -266,12 +266,12 @@
       "source": "solutions-pi-course.html",
       "inventoryMode": "named-source-sections",
       "unitCount": 10,
-      "sourceEntryCount": 192,
+      "sourceEntryCount": 200,
       "gaps": [
-        "These are the current platform sections, not a claim that every original textbook subsection has been imported. Verify the edition and original subsection pages before authoring."
+        "Third Edition Unit1 subsections1A–1H verified on SB8–17; remaining units need original subsection mapping. Legacy platform headings are additional practice, not proof of complete original textbook coverage."
       ],
       "coverage": {
-        "readyUnitFinales": 0,
+        "readyUnitFinales": 1,
         "liveUnitFinales": 0,
         "liveUnitNumbers": [],
         "readySubsectionReviews": 0,
@@ -288,7 +288,7 @@
       "unitCount": 11,
       "sourceEntryCount": 219,
       "gaps": [
-        "These are the current platform sections, not a claim that every original textbook subsection has been imported. Verify the edition and original subsection pages before authoring."
+        "These are current platform sections, not a claim of complete original textbook import. Verify edition and original subsection pages before authoring."
       ],
       "coverage": {
         "readyUnitFinales": 0,
@@ -312,8 +312,10 @@
       ],
       "coverage": {
         "readyUnitFinales": 1,
-        "liveUnitFinales": 0,
-        "liveUnitNumbers": [],
+        "liveUnitFinales": 1,
+        "liveUnitNumbers": [
+          "Unit 1"
+        ],
         "readySubsectionReviews": 0,
         "liveSubsectionReviews": 0
       }
@@ -1244,9 +1246,10 @@
       "unit": "1",
       "title": "Feelings",
       "source": "solutions-pi-course.html",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/solutions-pi-unit1-finale/",
+      "pdf": "/quests/solutions-pi-unit1-finale/solutions-pi-unit1-finale.pdf",
+      "quest": "solutions-pi-unit1-finale"
     },
     {
       "course": "solutions-pi",
@@ -1433,7 +1436,7 @@
       "unit": "Unit 1",
       "title": "At school",
       "source": "words.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/sm1-unit1-finale/",
       "pdf": "/quests/sm1-unit1-finale/sm1-unit1-finale.pdf",
       "quest": "sm1-unit1-finale"
@@ -65224,6 +65227,152 @@
       "kind": "platform-section",
       "boundaryStatus": "platform-heading",
       "sourceAvailable": true
+    },
+    {
+      "course": "solutions-pi",
+      "id": "sb-section-1A",
+      "title": "1A How do you feel?",
+      "book": "sb",
+      "pages": [
+        8,
+        9
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "1",
+      "source": "quests/solutions-pi-unit1-finale/SOURCE.md",
+      "kind": "subsection",
+      "boundaryStatus": "source-verified",
+      "sourceAvailable": true,
+      "sourceVerification": "Original supplied Student’s Book cover, contents and SB8–17 visually reviewed; source PDF SHA25665e9fcac06de568c42ff0130b586e18ba16caafce87a3cad68ec4c1400137adc. Unit2 starts18."
+    },
+    {
+      "course": "solutions-pi",
+      "id": "sb-section-1B",
+      "title": "1B Past simple affirmative",
+      "book": "sb",
+      "pages": [
+        10
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "1",
+      "source": "quests/solutions-pi-unit1-finale/SOURCE.md",
+      "kind": "subsection",
+      "boundaryStatus": "source-verified",
+      "sourceAvailable": true,
+      "sourceVerification": "Original supplied Student’s Book cover, contents and SB8–17 visually reviewed; source PDF SHA25665e9fcac06de568c42ff0130b586e18ba16caafce87a3cad68ec4c1400137adc. Unit2 starts18."
+    },
+    {
+      "course": "solutions-pi",
+      "id": "sb-section-1C",
+      "title": "1C Problems, problems!",
+      "book": "sb",
+      "pages": [
+        11
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "1",
+      "source": "quests/solutions-pi-unit1-finale/SOURCE.md",
+      "kind": "subsection",
+      "boundaryStatus": "source-verified",
+      "sourceAvailable": true,
+      "sourceVerification": "Original supplied Student’s Book cover, contents and SB8–17 visually reviewed; source PDF SHA25665e9fcac06de568c42ff0130b586e18ba16caafce87a3cad68ec4c1400137adc. Unit2 starts18."
+    },
+    {
+      "course": "solutions-pi",
+      "id": "sb-section-1D",
+      "title": "1D Past simple negatives and questions",
+      "book": "sb",
+      "pages": [
+        12
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "1",
+      "source": "quests/solutions-pi-unit1-finale/SOURCE.md",
+      "kind": "subsection",
+      "boundaryStatus": "source-verified",
+      "sourceAvailable": true,
+      "sourceVerification": "Original supplied Student’s Book cover, contents and SB8–17 visually reviewed; source PDF SHA25665e9fcac06de568c42ff0130b586e18ba16caafce87a3cad68ec4c1400137adc. Unit2 starts18."
+    },
+    {
+      "course": "solutions-pi",
+      "id": "sb-section-1E",
+      "title": "1E Adjective endings",
+      "book": "sb",
+      "pages": [
+        13
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "1",
+      "source": "quests/solutions-pi-unit1-finale/SOURCE.md",
+      "kind": "subsection",
+      "boundaryStatus": "source-verified",
+      "sourceAvailable": true,
+      "sourceVerification": "Original supplied Student’s Book cover, contents and SB8–17 visually reviewed; source PDF SHA25665e9fcac06de568c42ff0130b586e18ba16caafce87a3cad68ec4c1400137adc. Unit2 starts18."
+    },
+    {
+      "course": "solutions-pi",
+      "id": "sb-section-1F",
+      "title": "1F Painless",
+      "book": "sb",
+      "pages": [
+        14,
+        15
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "1",
+      "source": "quests/solutions-pi-unit1-finale/SOURCE.md",
+      "kind": "subsection",
+      "boundaryStatus": "source-verified",
+      "sourceAvailable": true,
+      "sourceVerification": "Original supplied Student’s Book cover, contents and SB8–17 visually reviewed; source PDF SHA25665e9fcac06de568c42ff0130b586e18ba16caafce87a3cad68ec4c1400137adc. Unit2 starts18."
+    },
+    {
+      "course": "solutions-pi",
+      "id": "sb-section-1G",
+      "title": "1G Narrating events",
+      "book": "sb",
+      "pages": [
+        16
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "1",
+      "source": "quests/solutions-pi-unit1-finale/SOURCE.md",
+      "kind": "subsection",
+      "boundaryStatus": "source-verified",
+      "sourceAvailable": true,
+      "sourceVerification": "Original supplied Student’s Book cover, contents and SB8–17 visually reviewed; source PDF SHA25665e9fcac06de568c42ff0130b586e18ba16caafce87a3cad68ec4c1400137adc. Unit2 starts18."
+    },
+    {
+      "course": "solutions-pi",
+      "id": "sb-section-1H",
+      "title": "1H A description of an event",
+      "book": "sb",
+      "pages": [
+        17
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "1",
+      "source": "quests/solutions-pi-unit1-finale/SOURCE.md",
+      "kind": "subsection",
+      "boundaryStatus": "source-verified",
+      "sourceAvailable": true,
+      "sourceVerification": "Original supplied Student’s Book cover, contents and SB8–17 visually reviewed; source PDF SHA25665e9fcac06de568c42ff0130b586e18ba16caafce87a3cad68ec4c1400137adc. Unit2 starts18."
     },
     {
       "course": "gateway-a1p",

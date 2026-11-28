@@ -35,8 +35,8 @@
   "errors": [],
   "date": "2026-11-29",
   "quest": "sm1-unit1-finale",
-  "stage": "local-verified-ready-to-publish",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 10,
   "pdfPages": 15,
   "pdfForm": "printable worksheet with two drawing/card pages",
@@ -89,5 +89,10 @@
   },
   "teacherKeyTest": "Simulated teacher: 32 answers, two rubrics, dialogue and two card models, CLASS code, printable key. Guest content hidden and cleared on account change; no actual teacher impersonation.",
   "legacyChecks": "Super Minds Welcome: 124 assertions, five existing source tasks, original keys, preserved legacy responses and reset/undo. No playback.",
-  "requiredCheck": "check.py: 97 passed"
+  "requiredCheck": "check.py: 97 passed",
+  "verifiedDate": "2026-11-29",
+  "commit": "b6916e529c64e2f554155ccf3a6b2ddf58f34112",
+  "pagesRun": "46197394524",
+  "web": "https://english-with-asya.com/quests/sm1-unit1-finale/",
+  "pdf": "https://english-with-asya.com/quests/sm1-unit1-finale/sm1-unit1-finale.pdf"
 }

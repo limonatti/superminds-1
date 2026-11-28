@@ -1,0 +1,81 @@
+{
+  "layouts": 48,
+  "closedAnswers": 49,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "speakingAndWritingReload": true,
+  "writingRangeChecked": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "pictureLabels": true,
+  "checkedAnswerExplanations": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 8,
+  "audio": [
+    {
+      "source": "audio/1.10.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 37.24
+    }
+  ],
+  "pdfBytes": 5477048,
+  "pdfSHA256": "78787fdc0bc75429b583469cdc0597f03685ec8a0fb994d832e1ede1690ea923",
+  "placement": "after the complete SB8–17 unit; visible at the top of Solutions Pre-Intermediate Unit1",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "solutions-pi-unit1-finale",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 15,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Solutions Third Edition Pre-Intermediate",
+  "sourceSections": [
+    "1A How do you feel?",
+    "1B Past simple affirmative",
+    "1C Problems, problems!",
+    "1D Past simple negatives and questions",
+    "1E Adjective endings",
+    "1F Painless",
+    "1G Narrating events",
+    "1H A description of an event"
+  ],
+  "pdfVisualReview": "All15 pages rendered and visually reviewed; no missing text, orphan fragments or Cyrillic student instructions.",
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "path": [
+      "Solutions Pre-Int",
+      "UNIT 1 · Feelings",
+      "Урок →",
+      "The Story Replay Studio",
+      "Start quest →"
+    ],
+    "mobile": true,
+    "pdfVisible": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "mobileBuilderScrolledReview": true,
+  "interactionCoverage": {
+    "closedResponses": 49,
+    "requiredTypedClosedResponses": 0,
+    "sentenceBuilderRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 1
+  },
+  "teacherKeyTest": "Simulated teacher:49 answers, two rubrics and models, REPLAY and printable key. Guest tools hidden and content cleared on account switch; no actual account impersonation.",
+  "legacyChecks": "SolutionsPI1A34checks: original16-word bank, authentic key, open multi-answer behaviour, saved answers, notes, reset/undo and legacy record preservation; no playback.",
+  "requiredCheck": "check.py:97 passed"
+}
