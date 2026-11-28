@@ -2,6 +2,20 @@
 
 Asya requested a distinct, colourful quest after **every actual subsection** of every course, plus a broader connected quest after every complete unit (26 November 2026). This is an authoring and publishing programme, not completion by adding a generic template.
 
+## Updated teaching sequence — 28 November 2026
+
+Asya explicitly prioritised **complete-unit quests across every course first**, followed by short subsection reviews. Add a separate cumulative **progress check after each pair of units** (1–2, 3–4, etc.). Preserve the existing subsection quests. A unit quest does not count as the two-unit progress check.
+
+- Mini review: approximately 8–12 minutes, one subsection, retrieval plus a small application; hints and retries.
+- Unit quest: approximately 25–40 minutes, one coherent practical problem, varied tasks covering that unit’s actual vocabulary, grammar and skills. Some longer speaking/writing work may be completed separately.
+- Progress check: approximately 40–60 minutes or two shorter sessions, new situations mixing the two units. Alternate **Case File** (reconstruct events from evidence) and **Real-life Mission** (make a plan, compare conditions, negotiate and communicate a result). Adapt the story, reading load and controls to the actual level.
+- Record the first independent closed response separately from later practice and hint use. Show skill-level evidence rather than allowing a final corrected score to hide initial difficulties. Do not infer spoken or written competence from a self-check box.
+- Closed tasks need automatic checking, accepted variants, explanations and a review route. Open speaking/writing needs saved responses, an exemplar, a teacher rubric and honest review status, not a fabricated exact grade.
+- Web and PDF share objectives, item IDs and content. Provide a separate teacher answer/criteria resource through the existing teacher workflow. Never expose that resource unconditionally on a learner route.
+- No compulsory timer or penalty. Human audio only; original course recordings plus transcripts. Each generated picture must support an actual task.
+
+Current implementation sequence: finish confirming the existing Unit 1 release, author the Unit 2 finale, then the Units 1–2 progress check. Expand complete-unit coverage across the verified course inventory; short subsection reviews come afterwards. The separate video audit remains an outstanding task; prior video fixes by other work must be inspected before changing them.
+
 ## Release requirements
 
 - Identify the exact course, edition, level, unit, subsection, source pages and studied objectives before authoring. Preserve existing textbook exercises and student answers.

@@ -1,0 +1,8 @@
+# Festival learning illustration
+
+Mode: generation, built-in image tool. Saved output: `festival-scenes.png`.
+Four meaningful panels support the behaviour descriptions in Challenge 1.
+
+## Exact prompt
+
+Use case: scientific-educational. Asset type: four-panel learning illustration for a B2 English unit-finale quest called The Human Stories Festival. Scene: a warm community hall being prepared for a festival of people's memories and stories. Exact two-by-two grid, landscape 1536x1024, thin burgundy dividers. Rich editorial gouache in Asya's burgundy, beige and muted teal palette. Top left: a calm young female organiser examines a simple hall plan and points towards an indoor stage while rain is visible through the window and two worried volunteers hold wet outdoor bunting; her response looks level-headed. Top right: a kind young male volunteer brings a chair and a cup of tea to a nervous newcomer carrying an old photo album, a welcoming open gesture. Bottom left: a perceptive young adult compares a portrait in an old photograph with another photograph on an exhibition board and points out a small matching distinctive striped scarf, colleagues lean closer to notice. Bottom right: during a break, two volunteers spontaneously start a cheerful little dance when a visitor brings out an acoustic guitar; candid joy, not a planned stage performance. Clearly different characters and actions, inclusive ages and backgrounds, natural hands and faces. Educational meaningful props and readable silhouettes. No text, names, letters, numbers, logos, speech bubbles, watermark. Opaque background.

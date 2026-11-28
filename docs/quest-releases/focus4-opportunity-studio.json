@@ -12,7 +12,7 @@
   "errors": [],
   "date": "2026-11-26",
   "quest": "focus4-opportunity-studio",
-  "stage": "local-verified-ready-to-publish",
+  "stage": "published-and-live-verified",
   "closedAnswers": 25,
   "challenges": 6,
   "pdfPages": 9,
@@ -21,5 +21,9 @@
   ],
   "pdfForm": "printable worksheet",
   "publicTeacherKey": false,
-  "pdfVisualReview": "all nine pages, English text, separate CV/email pages and four learning outcomes"
+  "pdfVisualReview": "all nine pages, English text, separate CV/email pages and four learning outcomes",
+  "verifiedDate": "2026-11-28",
+  "commit": "72884f47aed1bb2ab5c5c840628404cbb5fcdc84",
+  "deploymentRun": 45792501742,
+  "liveURL": "https://english-with-asya.com/quests/focus4-opportunity-studio/"
 }

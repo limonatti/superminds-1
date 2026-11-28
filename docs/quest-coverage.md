@@ -1,7 +1,7 @@
 # Реестр покрытия квестами
 
-Дата: 2026-11-26. Фактический каталог: **15 курсов**. Реестр содержит **136 юнитов/учебных групп** для итоговых квестов и **3105 исходных записей** (именованные разделы, страницы, справочные блоки).
-Готовых проверенных пар веб + PDF в новом каталоге: **9**. Из них публикация и работа на живом сайте подтверждены для **7**.
+Дата: 2026-11-28. Фактический каталог: **15 курсов**. Реестр содержит **136 юнитов/учебных групп** для итоговых квестов и **3105 исходных записей** (именованные разделы, страницы, справочные блоки).
+Готовых проверенных пар веб + PDF в новом каталоге: **10**. Из них публикация и работа на живом сайте подтверждены для **9**.
 
 Количество исходных записей **не равно** количеству подразделов учебника. Там, где данные платформы описывают только страницы, точные границы подразделов отмечены как требующие сверки. Все такие страницы перечислены в JSON, а не скрыты из охвата.
 
@@ -13,7 +13,7 @@
 | Speakout B2+ | 8 | 76 | 0 |
 | Speakout B1+ | 8 | 133 | 0 |
 | Speakout B1 | 8 | 136 | 0 |
-| Focus 4 | 8 | 406 | 9 |
+| Focus 4 | 8 | 406 | 10 |
 | Focus 3 | 8 | 313 | 0 |
 | Focus 2 | 8 | 305 | 0 |
 | Focus 1 | 9 | 276 | 0 |
@@ -31,9 +31,10 @@
 - Focus 4, 1.4 Reading · Hidden talents: [The Idea Observatory](https://english-with-asya.com/quests/focus4-idea-observatory/) · [PDF](https://english-with-asya.com/quests/focus4-idea-observatory/focus4-idea-observatory.pdf) — публикация проверена.
 - Focus 4, 1.5 Grammar · Verb patterns: [The Pattern Workshop](https://english-with-asya.com/quests/focus4-pattern-workshop/) · [PDF](https://english-with-asya.com/quests/focus4-pattern-workshop/focus4-pattern-workshop.pdf) — публикация проверена.
 - Focus 4, 1.6 Speaking · Describing a photo: [The Photo Bureau](https://english-with-asya.com/quests/focus4-photo-bureau/) · [PDF](https://english-with-asya.com/quests/focus4-photo-bureau/focus4-photo-bureau.pdf) — публикация проверена.
-- Focus 4, 1.7 Use of English · Register: [The Exchange Desk](https://english-with-asya.com/quests/focus4-exchange-desk/) · [PDF](https://english-with-asya.com/quests/focus4-exchange-desk/focus4-exchange-desk.pdf) — готово, проверка публикации ещё не подтверждена.
-- Focus 4, 1.8 Writing · A CV and a covering email: [The Opportunity Studio](https://english-with-asya.com/quests/focus4-opportunity-studio/) · [PDF](https://english-with-asya.com/quests/focus4-opportunity-studio/focus4-opportunity-studio.pdf) — готово, проверка публикации ещё не подтверждена.
+- Focus 4, 1.7 Use of English · Register: [The Exchange Desk](https://english-with-asya.com/quests/focus4-exchange-desk/) · [PDF](https://english-with-asya.com/quests/focus4-exchange-desk/focus4-exchange-desk.pdf) — публикация проверена.
+- Focus 4, 1.8 Writing · A CV and a covering email: [The Opportunity Studio](https://english-with-asya.com/quests/focus4-opportunity-studio/) · [PDF](https://english-with-asya.com/quests/focus4-opportunity-studio/focus4-opportunity-studio.pdf) — публикация проверена.
 - Focus 4, Unit 1 · Live and learn: [The Academy Open Day](https://english-with-asya.com/quests/focus4-unit1-finale/) · [PDF](https://english-with-asya.com/quests/focus4-unit1-finale/focus4-unit1-finale.pdf) — публикация проверена.
+- Focus 4, Unit 2 · Human nature: [The Human Stories Festival](https://english-with-asya.com/quests/focus4-unit2-finale/) · [PDF](https://english-with-asya.com/quests/focus4-unit2-finale/focus4-unit2-finale.pdf) — готово, проверка публикации ещё не подтверждена.
 
 ## Точные пробелы и оставшаяся работа
 

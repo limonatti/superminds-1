@@ -1,0 +1,1322 @@
+{
+  "date": "2026-11-28",
+  "source": "docs/quest-coverage.json; actual platform course order",
+  "courseCount": 15,
+  "pairedCheckCount": 62,
+  "ready": 0,
+  "liveVerified": 0,
+  "limitations": [
+    "Pairs are verified course-unit targets, not authored assessments. Exact objectives, edition and source recordings still require verification for each target.",
+    "Introductory units and reference groups are kept separately. An odd final unit retains its own quest; it is not silently paired with a starter or another course.",
+    "Phonics pairs refer to sound groups, with shorter age-appropriate tasks and human recordings."
+  ],
+  "pairs": [
+    {
+      "id": "solutions-int-units-1-2",
+      "course": "solutions-int",
+      "courseTitle": "Solutions Intermediate",
+      "unitKind": "units",
+      "units": [
+        1,
+        2
+      ],
+      "titles": [
+        "Generations",
+        "Leisure time"
+      ],
+      "source": "solutions-int-active-teach/assets/course.js",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "solutions-int-units-3-4",
+      "course": "solutions-int",
+      "courseTitle": "Solutions Intermediate",
+      "unitKind": "units",
+      "units": [
+        3,
+        4
+      ],
+      "titles": [
+        "The human body",
+        "Home"
+      ],
+      "source": "solutions-int-active-teach/assets/course.js",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "solutions-int-units-5-6",
+      "course": "solutions-int",
+      "courseTitle": "Solutions Intermediate",
+      "unitKind": "units",
+      "units": [
+        5,
+        6
+      ],
+      "titles": [
+        "Technology",
+        "High flyers"
+      ],
+      "source": "solutions-int-active-teach/assets/course.js",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "solutions-int-units-7-8",
+      "course": "solutions-int",
+      "courseTitle": "Solutions Intermediate",
+      "unitKind": "units",
+      "units": [
+        7,
+        8
+      ],
+      "titles": [
+        "Artists",
+        "Messages"
+      ],
+      "source": "solutions-int-active-teach/assets/course.js",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "outcomes-beginner-units-1-2",
+      "course": "outcomes-beginner",
+      "courseTitle": "Outcomes Beginner",
+      "unitKind": "units",
+      "units": [
+        1,
+        2
+      ],
+      "titles": [
+        "Be",
+        "Live, work, eat"
+      ],
+      "source": "outcomes-beginner-active-teach/assets/course.js",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "outcomes-beginner-units-3-4",
+      "course": "outcomes-beginner",
+      "courseTitle": "Outcomes Beginner",
+      "unitKind": "units",
+      "units": [
+        3,
+        4
+      ],
+      "titles": [
+        "Love, want, need",
+        "Where and when?"
+      ],
+      "source": "outcomes-beginner-active-teach/assets/course.js",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "outcomes-beginner-units-5-6",
+      "course": "outcomes-beginner",
+      "courseTitle": "Outcomes Beginner",
+      "unitKind": "units",
+      "units": [
+        5,
+        6
+      ],
+      "titles": [
+        "Going places",
+        "Away from home"
+      ],
+      "source": "outcomes-beginner-active-teach/assets/course.js",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "outcomes-beginner-units-7-8",
+      "course": "outcomes-beginner",
+      "courseTitle": "Outcomes Beginner",
+      "unitKind": "units",
+      "units": [
+        7,
+        8
+      ],
+      "titles": [
+        "Going out and staying in",
+        "Here and there"
+      ],
+      "source": "outcomes-beginner-active-teach/assets/course.js",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "outcomes-beginner-units-9-10",
+      "course": "outcomes-beginner",
+      "courseTitle": "Outcomes Beginner",
+      "unitKind": "units",
+      "units": [
+        9,
+        10
+      ],
+      "titles": [
+        "Healthy and happy",
+        "News"
+      ],
+      "source": "outcomes-beginner-active-teach/assets/course.js",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "outcomes-beginner-units-11-12",
+      "course": "outcomes-beginner",
+      "courseTitle": "Outcomes Beginner",
+      "unitKind": "units",
+      "units": [
+        11,
+        12
+      ],
+      "titles": [
+        "Life and history",
+        "Thank you and goodbye"
+      ],
+      "source": "outcomes-beginner-active-teach/assets/course.js",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "speakout-a1-units-1-2",
+      "course": "speakout-a1",
+      "courseTitle": "Speakout A1",
+      "unitKind": "units",
+      "units": [
+        1,
+        2
+      ],
+      "titles": [
+        "Welcome!",
+        "People"
+      ],
+      "source": "speakout-a1-active-teach/assets/course-web.js",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "speakout-a1-units-3-4",
+      "course": "speakout-a1",
+      "courseTitle": "Speakout A1",
+      "unitKind": "units",
+      "units": [
+        3,
+        4
+      ],
+      "titles": [
+        "Things",
+        "Every day"
+      ],
+      "source": "speakout-a1-active-teach/assets/course-web.js",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "speakout-a1-units-5-6",
+      "course": "speakout-a1",
+      "courseTitle": "Speakout A1",
+      "unitKind": "units",
+      "units": [
+        5,
+        6
+      ],
+      "titles": [
+        "Action",
+        "Where?"
+      ],
+      "source": "speakout-a1-active-teach/assets/course-web.js",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "speakout-a1-units-7-8",
+      "course": "speakout-a1",
+      "courseTitle": "Speakout A1",
+      "unitKind": "units",
+      "units": [
+        7,
+        8
+      ],
+      "titles": [
+        "Healthy lives",
+        "Time out"
+      ],
+      "source": "speakout-a1-active-teach/assets/course-web.js",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "speakout-b2plus-units-1-2",
+      "course": "speakout-b2plus",
+      "courseTitle": "Speakout B2+",
+      "unitKind": "units",
+      "units": [
+        1,
+        2
+      ],
+      "titles": [
+        "connections",
+        "risk"
+      ],
+      "source": "speakout-b2plus-active-teach/data/index.js",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "speakout-b2plus-units-3-4",
+      "course": "speakout-b2plus",
+      "courseTitle": "Speakout B2+",
+      "unitKind": "units",
+      "units": [
+        3,
+        4
+      ],
+      "titles": [
+        "inspiration",
+        "image"
+      ],
+      "source": "speakout-b2plus-active-teach/data/index.js",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "speakout-b2plus-units-5-6",
+      "course": "speakout-b2plus",
+      "courseTitle": "Speakout B2+",
+      "unitKind": "units",
+      "units": [
+        5,
+        6
+      ],
+      "titles": [
+        "change",
+        "oops!"
+      ],
+      "source": "speakout-b2plus-active-teach/data/index.js",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "speakout-b2plus-units-7-8",
+      "course": "speakout-b2plus",
+      "courseTitle": "Speakout B2+",
+      "unitKind": "units",
+      "units": [
+        7,
+        8
+      ],
+      "titles": [
+        "trends",
+        "the future"
+      ],
+      "source": "speakout-b2plus-active-teach/data/index.js",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "speakout-b1plus-units-1-2",
+      "course": "speakout-b1plus",
+      "courseTitle": "Speakout B1+",
+      "unitKind": "units",
+      "units": [
+        1,
+        2
+      ],
+      "titles": [
+        "Me & mine",
+        "Behaviour"
+      ],
+      "source": "speakout-b1plus-active-teach/assets/course.js",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "speakout-b1plus-units-3-4",
+      "course": "speakout-b1plus",
+      "courseTitle": "Speakout B1+",
+      "unitKind": "units",
+      "units": [
+        3,
+        4
+      ],
+      "titles": [
+        "Working life",
+        "Fact or fiction?"
+      ],
+      "source": "speakout-b1plus-active-teach/assets/course.js",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "speakout-b1plus-units-5-6",
+      "course": "speakout-b1plus",
+      "courseTitle": "Speakout B1+",
+      "unitKind": "units",
+      "units": [
+        5,
+        6
+      ],
+      "titles": [
+        "Consumer",
+        "Places"
+      ],
+      "source": "speakout-b1plus-active-teach/assets/course.js",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "speakout-b1plus-units-7-8",
+      "course": "speakout-b1plus",
+      "courseTitle": "Speakout B1+",
+      "unitKind": "units",
+      "units": [
+        7,
+        8
+      ],
+      "titles": [
+        "Connect",
+        "Wisdom"
+      ],
+      "source": "speakout-b1plus-active-teach/assets/course.js",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "speakout-b1-units-1-2",
+      "course": "speakout-b1",
+      "courseTitle": "Speakout B1",
+      "unitKind": "units",
+      "units": [
+        1,
+        2
+      ],
+      "titles": [
+        "People",
+        "Tale tellers"
+      ],
+      "source": "speakout-b1-active-teach/assets/course.js",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "speakout-b1-units-3-4",
+      "course": "speakout-b1",
+      "courseTitle": "Speakout B1",
+      "unitKind": "units",
+      "units": [
+        3,
+        4
+      ],
+      "titles": [
+        "Questions",
+        "Winners"
+      ],
+      "source": "speakout-b1-active-teach/assets/course.js",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "speakout-b1-units-5-6",
+      "course": "speakout-b1",
+      "courseTitle": "Speakout B1",
+      "unitKind": "units",
+      "units": [
+        5,
+        6
+      ],
+      "titles": [
+        "News",
+        "Creators"
+      ],
+      "source": "speakout-b1-active-teach/assets/course.js",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "speakout-b1-units-7-8",
+      "course": "speakout-b1",
+      "courseTitle": "Speakout B1",
+      "unitKind": "units",
+      "units": [
+        7,
+        8
+      ],
+      "titles": [
+        "Travel",
+        "Know-how"
+      ],
+      "source": "speakout-b1-active-teach/assets/course.js",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "focus-4-units-1-2",
+      "course": "focus-4",
+      "courseTitle": "Focus 4",
+      "unitKind": "units",
+      "units": [
+        1,
+        2
+      ],
+      "titles": [
+        "Live and learn",
+        "Human nature"
+      ],
+      "source": "focus-4-active-teach/assets/course.js",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "focus-4-units-3-4",
+      "course": "focus-4",
+      "courseTitle": "Focus 4",
+      "unitKind": "units",
+      "units": [
+        3,
+        4
+      ],
+      "titles": [
+        "Living spaces",
+        "Shopping around"
+      ],
+      "source": "focus-4-active-teach/assets/course.js",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "focus-4-units-5-6",
+      "course": "focus-4",
+      "courseTitle": "Focus 4",
+      "unitKind": "units",
+      "units": [
+        5,
+        6
+      ],
+      "titles": [
+        "Off to work",
+        "A matter of fact"
+      ],
+      "source": "focus-4-active-teach/assets/course.js",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "focus-4-units-7-8",
+      "course": "focus-4",
+      "courseTitle": "Focus 4",
+      "unitKind": "units",
+      "units": [
+        7,
+        8
+      ],
+      "titles": [
+        "It’s not rocket science!",
+        "Costing the earth"
+      ],
+      "source": "focus-4-active-teach/assets/course.js",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "focus-3-units-1-2",
+      "course": "focus-3",
+      "courseTitle": "Focus 3",
+      "unitKind": "units",
+      "units": [
+        1,
+        2
+      ],
+      "titles": [
+        "A new look",
+        "It’s just a game"
+      ],
+      "source": "focus-3-active-teach/assets/course.js",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "focus-3-units-3-4",
+      "course": "focus-3",
+      "courseTitle": "Focus 3",
+      "unitKind": "units",
+      "units": [
+        3,
+        4
+      ],
+      "titles": [
+        "On the go",
+        "Eat, drink and be healthy"
+      ],
+      "source": "focus-3-active-teach/assets/course.js",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "focus-3-units-5-6",
+      "course": "focus-3",
+      "courseTitle": "Focus 3",
+      "unitKind": "units",
+      "units": [
+        5,
+        6
+      ],
+      "titles": [
+        "Planet Earth",
+        "Good health"
+      ],
+      "source": "focus-3-active-teach/assets/course.js",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "focus-3-units-7-8",
+      "course": "focus-3",
+      "courseTitle": "Focus 3",
+      "unitKind": "units",
+      "units": [
+        7,
+        8
+      ],
+      "titles": [
+        "Entertain me",
+        "Modern society"
+      ],
+      "source": "focus-3-active-teach/assets/course.js",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "focus-2-units-1-2",
+      "course": "focus-2",
+      "courseTitle": "Focus 2",
+      "unitKind": "units",
+      "units": [
+        1,
+        2
+      ],
+      "titles": [
+        "Lives people live",
+        "Science and technology"
+      ],
+      "source": "focus-2-active-teach/assets/course.js",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "focus-2-units-3-4",
+      "course": "focus-2",
+      "courseTitle": "Focus 2",
+      "unitKind": "units",
+      "units": [
+        3,
+        4
+      ],
+      "titles": [
+        "The arts",
+        "Home sweet home"
+      ],
+      "source": "focus-2-active-teach/assets/course.js",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "focus-2-units-5-6",
+      "course": "focus-2",
+      "courseTitle": "Focus 2",
+      "unitKind": "units",
+      "units": [
+        5,
+        6
+      ],
+      "titles": [
+        "Time to learn",
+        "Just the job"
+      ],
+      "source": "focus-2-active-teach/assets/course.js",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "focus-2-units-7-8",
+      "course": "focus-2",
+      "courseTitle": "Focus 2",
+      "unitKind": "units",
+      "units": [
+        7,
+        8
+      ],
+      "titles": [
+        "Consumer society",
+        "Well-being"
+      ],
+      "source": "focus-2-active-teach/assets/course.js",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "focus-1-units-1-2",
+      "course": "focus-1",
+      "courseTitle": "Focus 1",
+      "unitKind": "units",
+      "units": [
+        1,
+        2
+      ],
+      "titles": [
+        "Family and friends",
+        "Food"
+      ],
+      "source": "focus-1-active-teach/assets/course.js",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "focus-1-units-3-4",
+      "course": "focus-1",
+      "courseTitle": "Focus 1",
+      "unitKind": "units",
+      "units": [
+        3,
+        4
+      ],
+      "titles": [
+        "Work",
+        "People"
+      ],
+      "source": "focus-1-active-teach/assets/course.js",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "focus-1-units-5-6",
+      "course": "focus-1",
+      "courseTitle": "Focus 1",
+      "unitKind": "units",
+      "units": [
+        5,
+        6
+      ],
+      "titles": [
+        "Education",
+        "Health and sport"
+      ],
+      "source": "focus-1-active-teach/assets/course.js",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "focus-1-units-7-8",
+      "course": "focus-1",
+      "courseTitle": "Focus 1",
+      "unitKind": "units",
+      "units": [
+        7,
+        8
+      ],
+      "titles": [
+        "Travel",
+        "Nature"
+      ],
+      "source": "focus-1-active-teach/assets/course.js",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "solutions-el-units-1-2",
+      "course": "solutions-el",
+      "courseTitle": "Solutions Elementary",
+      "unitKind": "units",
+      "units": [
+        1,
+        2
+      ],
+      "titles": [
+        "Family and friends",
+        "School days"
+      ],
+      "source": "solutions-el-active-teach/assets/course.js",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "solutions-el-units-3-4",
+      "course": "solutions-el",
+      "courseTitle": "Solutions Elementary",
+      "unitKind": "units",
+      "units": [
+        3,
+        4
+      ],
+      "titles": [
+        "Style",
+        "Food"
+      ],
+      "source": "solutions-el-active-teach/assets/course.js",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "solutions-el-units-5-6",
+      "course": "solutions-el",
+      "courseTitle": "Solutions Elementary",
+      "unitKind": "units",
+      "units": [
+        5,
+        6
+      ],
+      "titles": [
+        "In the city",
+        "Going wild"
+      ],
+      "source": "solutions-el-active-teach/assets/course.js",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "solutions-el-units-7-8",
+      "course": "solutions-el",
+      "courseTitle": "Solutions Elementary",
+      "unitKind": "units",
+      "units": [
+        7,
+        8
+      ],
+      "titles": [
+        "Digital world",
+        "Be active!"
+      ],
+      "source": "solutions-el-active-teach/assets/course.js",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "solutions-pi-units-1-2",
+      "course": "solutions-pi",
+      "courseTitle": "Solutions Pre-Int",
+      "unitKind": "units",
+      "units": [
+        1,
+        2
+      ],
+      "titles": [
+        "Feelings",
+        "Adventure"
+      ],
+      "source": "solutions-pi-course.html",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "solutions-pi-units-3-4",
+      "course": "solutions-pi",
+      "courseTitle": "Solutions Pre-Int",
+      "unitKind": "units",
+      "units": [
+        3,
+        4
+      ],
+      "titles": [
+        "On screen",
+        "Our planet"
+      ],
+      "source": "solutions-pi-course.html",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "solutions-pi-units-5-6",
+      "course": "solutions-pi",
+      "courseTitle": "Solutions Pre-Int",
+      "unitKind": "units",
+      "units": [
+        5,
+        6
+      ],
+      "titles": [
+        "Ambition",
+        "Tourism"
+      ],
+      "source": "solutions-pi-course.html",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "solutions-pi-units-7-8",
+      "course": "solutions-pi",
+      "courseTitle": "Solutions Pre-Int",
+      "unitKind": "units",
+      "units": [
+        7,
+        8
+      ],
+      "titles": [
+        "Money",
+        "Crime"
+      ],
+      "source": "solutions-pi-course.html",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "gateway-a1p-units-1-2",
+      "course": "gateway-a1p",
+      "courseTitle": "Gateway A1+",
+      "unitKind": "units",
+      "units": [
+        1,
+        2
+      ],
+      "titles": [
+        "My ID",
+        "School days"
+      ],
+      "source": "gateway-a1p-course.html",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "gateway-a1p-units-3-4",
+      "course": "gateway-a1p",
+      "courseTitle": "Gateway A1+",
+      "unitKind": "units",
+      "units": [
+        3,
+        4
+      ],
+      "titles": [
+        "24/7",
+        "Home time"
+      ],
+      "source": "gateway-a1p-course.html",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "gateway-a1p-units-5-6",
+      "course": "gateway-a1p",
+      "courseTitle": "Gateway A1+",
+      "unitKind": "units",
+      "units": [
+        5,
+        6
+      ],
+      "titles": [
+        "Connected",
+        "Good buys"
+      ],
+      "source": "gateway-a1p-course.html",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "gateway-a1p-units-7-8",
+      "course": "gateway-a1p",
+      "courseTitle": "Gateway A1+",
+      "unitKind": "units",
+      "units": [
+        7,
+        8
+      ],
+      "titles": [
+        "Teamwork",
+        "Great job!"
+      ],
+      "source": "gateway-a1p-course.html",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "gateway-a1p-units-9-10",
+      "course": "gateway-a1p",
+      "courseTitle": "Gateway A1+",
+      "unitKind": "units",
+      "units": [
+        9,
+        10
+      ],
+      "titles": [
+        "Mother nature",
+        "Holiday planner"
+      ],
+      "source": "gateway-a1p-course.html",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "superminds-1-units-1-2",
+      "course": "superminds-1",
+      "courseTitle": "Super Minds 1",
+      "unitKind": "units",
+      "units": [
+        1,
+        2
+      ],
+      "titles": [
+        "At school",
+        "Play time!"
+      ],
+      "source": "words.js",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "superminds-1-units-3-4",
+      "course": "superminds-1",
+      "courseTitle": "Super Minds 1",
+      "unitKind": "units",
+      "units": [
+        3,
+        4
+      ],
+      "titles": [
+        "Pet show",
+        "Lunchtime"
+      ],
+      "source": "words.js",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "superminds-1-units-5-6",
+      "course": "superminds-1",
+      "courseTitle": "Super Minds 1",
+      "unitKind": "units",
+      "units": [
+        5,
+        6
+      ],
+      "titles": [
+        "Free time",
+        "The old house"
+      ],
+      "source": "words.js",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "superminds-1-units-7-8",
+      "course": "superminds-1",
+      "courseTitle": "Super Minds 1",
+      "unitKind": "units",
+      "units": [
+        7,
+        8
+      ],
+      "titles": [
+        "Get dressed!",
+        "The robot · body"
+      ],
+      "source": "words.js",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "phonics-units-1-2",
+      "course": "phonics",
+      "courseTitle": "Чтение · Phonics",
+      "unitKind": "sound-groups",
+      "units": [
+        1,
+        2
+      ],
+      "titles": [
+        "Group 1",
+        "Group 2"
+      ],
+      "source": "phonics.html",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "phonics-units-3-4",
+      "course": "phonics",
+      "courseTitle": "Чтение · Phonics",
+      "unitKind": "sound-groups",
+      "units": [
+        3,
+        4
+      ],
+      "titles": [
+        "Group 3",
+        "Group 4"
+      ],
+      "source": "phonics.html",
+      "format": "real-life-mission",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    },
+    {
+      "id": "phonics-units-5-6",
+      "course": "phonics",
+      "courseTitle": "Чтение · Phonics",
+      "unitKind": "sound-groups",
+      "units": [
+        5,
+        6
+      ],
+      "titles": [
+        "Group 5",
+        "Group 6"
+      ],
+      "source": "phonics.html",
+      "format": "case-file",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null
+    }
+  ],
+  "unpaired": [
+    {
+      "course": "solutions-int",
+      "unit": "9",
+      "title": "Journeys",
+      "source": "solutions-int-active-teach/assets/course.js",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "number": 9,
+      "note": "Keep the unit quest. No second consecutive unit exists in the current course inventory."
+    },
+    {
+      "course": "solutions-el",
+      "unit": "9",
+      "title": "Home sweet home!",
+      "source": "solutions-el-active-teach/assets/course.js",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "number": 9,
+      "note": "Keep the unit quest. No second consecutive unit exists in the current course inventory."
+    },
+    {
+      "course": "solutions-pi",
+      "unit": "9",
+      "title": "Science",
+      "source": "solutions-pi-course.html",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "number": 9,
+      "note": "Keep the unit quest. No second consecutive unit exists in the current course inventory."
+    },
+    {
+      "course": "superminds-1",
+      "unit": "Unit 9",
+      "title": "At the beach",
+      "source": "words.js",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "number": 9,
+      "note": "Keep the unit quest. No second consecutive unit exists in the current course inventory."
+    },
+    {
+      "course": "phonics",
+      "unit": "7",
+      "title": "Group 7",
+      "source": "phonics.html",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "number": 7,
+      "note": "Keep the unit quest. No second consecutive unit exists in the current course inventory."
+    }
+  ],
+  "introductory": [
+    {
+      "course": "solutions-int",
+      "unit": "0",
+      "title": "Introduction",
+      "source": "solutions-int-active-teach/assets/course.js",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "note": "Standalone introductory or reference group; do not shift the 1–2, 3–4 pairing."
+    },
+    {
+      "course": "focus-1",
+      "unit": "0",
+      "title": "Intro Unit",
+      "source": "focus-1-active-teach/assets/course.js",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "note": "Standalone introductory or reference group; do not shift the 1–2, 3–4 pairing."
+    },
+    {
+      "course": "solutions-el",
+      "unit": "0",
+      "title": "Introduction",
+      "source": "solutions-el-active-teach/assets/course.js",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "note": "Standalone introductory or reference group; do not shift the 1–2, 3–4 pairing."
+    },
+    {
+      "course": "solutions-pi",
+      "unit": "0",
+      "title": "Introduction",
+      "source": "solutions-pi-course.html",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "note": "Standalone introductory or reference group; do not shift the 1–2, 3–4 pairing."
+    },
+    {
+      "course": "gateway-a1p",
+      "unit": "0",
+      "title": "Starter unit",
+      "source": "gateway-a1p-course.html",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "note": "Standalone introductory or reference group; do not shift the 1–2, 3–4 pairing."
+    },
+    {
+      "course": "superminds-1",
+      "unit": "Welcome",
+      "title": "Friends · цвета",
+      "source": "words.js",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "note": "Standalone introductory or reference group; do not shift the 1–2, 3–4 pairing."
+    },
+    {
+      "course": "phonics",
+      "unit": "vowels",
+      "title": "Long and short vowels",
+      "source": "phonics.html",
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "note": "Standalone introductory or reference group; do not shift the 1–2, 3–4 pairing."
+    }
+  ]
+}

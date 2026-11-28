@@ -1,5 +1,4 @@
-/* Only reviewed, real web + PDF pairs belong in this learner catalogue.
- * Planned coverage lives in docs/quest-coverage.json, never as empty cards. */
+/* Only reviewed web + PDF pairs belong here; planned coverage stays in docs. */
 (function(root){
 'use strict';
 root.QuestCatalog=[
@@ -169,6 +168,25 @@ root.QuestCatalog=[
     "web": "/quests/focus4-unit1-finale/",
     "pdf": "/quests/focus4-unit1-finale/focus4-unit1-finale.pdf",
     "image": "/quests/focus4-unit1-finale/assets/open-day-scenes.png"
+  },
+  {
+    "id": "focus4-unit2-finale",
+    "scope": "unit",
+    "course": "focus-4",
+    "courseTitle": "Focus 4",
+    "edition": "Second Edition",
+    "unit": 2,
+    "section": "Unit 2 · Human nature",
+    "book": "sb",
+    "afterPage": 35,
+    "title": "The Human Stories Festival",
+    "description": "Connect people and their stories through personality, earlier events, listening, reading, relative clauses and an article.",
+    "level": "B2",
+    "challenges": 12,
+    "images": 1,
+    "web": "/quests/focus4-unit2-finale/",
+    "pdf": "/quests/focus4-unit2-finale/focus4-unit2-finale.pdf",
+    "image": "/quests/focus4-unit2-finale/assets/festival-scenes.png"
   }
 ];
 if(typeof module!=='undefined')module.exports=root.QuestCatalog;

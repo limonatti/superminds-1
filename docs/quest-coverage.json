@@ -1,11 +1,11 @@
 {
-  "date": "2026-11-26",
+  "date": "2026-11-28",
   "catalogueSource": "index.html COURSES",
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3105,
-  "readyPairs": 9,
-  "verifiedPublishedPairs": 7,
+  "readyPairs": 10,
+  "verifiedPublishedPairs": 9,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
   "courses": [
     {
@@ -702,9 +702,10 @@
       "unit": "2",
       "title": "Human nature",
       "source": "focus-4-active-teach/assets/course.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/focus4-unit2-finale/",
+      "pdf": "/quests/focus4-unit2-finale/focus4-unit2-finale.pdf",
+      "quest": "focus4-unit2-finale"
     },
     {
       "course": "focus-4",
@@ -31698,7 +31699,7 @@
         12,
         13
       ],
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/focus4-exchange-desk/",
       "pdf": "/quests/focus4-exchange-desk/focus4-exchange-desk.pdf",
       "unit": "1",
@@ -31722,7 +31723,7 @@
         14,
         15
       ],
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/focus4-opportunity-studio/",
       "pdf": "/quests/focus4-opportunity-studio/focus4-opportunity-studio.pdf",
       "unit": "1",

@@ -46,6 +46,10 @@ for index,t in enumerate(data['tasks']):
  if t.get('bank'):
   story.append(p('CARDS: '+' · '.join(o['label'] for o in t['bank']),'small' if t.get('compactPrint') else 'label'))
  if t['type']=='writing':
+  if t.get('planningPrompts'):
+   story.append(p('Plan your article','label'))
+   for prompt in t['planningPrompts']:story.extend([p(prompt,'small'),lines(2,20),Spacer(1,7)])
+   story.extend([PageBreak(),p(t['id']+' / '+t['title']+' (draft)','h')])
   for i,row in enumerate(t['rows']):
    if i:story.append(PageBreak());story.extend([p(t['id']+' / '+t['title']+' (continued)','h'),p(t.get('continuationNote','Continue your next draft here.'),'small')])
    story.append(p(row['prompt'],'label'))
