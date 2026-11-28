@@ -26,8 +26,8 @@
   "errors": [],
   "date": "2026-11-29",
   "quest": "gateway-a1p-unit1-finale",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 10,
   "pdfPages": 13,
   "pdfForm": "printable worksheet",
@@ -68,5 +68,11 @@
   },
   "teacherKeyTest": "Simulated teacher:44 answers, two rubrics/models, HELLO, print. Guest tools hidden and key cleared on account switch.",
   "legacyChecks": "Existing reading fixture preserved by real course/quest round trip; general coursework store tests cover drafts, offline/retry, account isolation and cross-course writes; no real student writes.",
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "verifiedDate": "2026-11-29",
+  "commit": "a5e6d4901d7c2337a41deded1ccd8879fa63523f",
+  "pagesRun": "46200845784",
+  "web": "https://english-with-asya.com/quests/gateway-a1p-unit1-finale/",
+  "pdf": "https://english-with-asya.com/quests/gateway-a1p-unit1-finale/gateway-a1p-unit1-finale.pdf",
+  "sourceFooterVerified": true
 }

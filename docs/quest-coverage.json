@@ -5,9 +5,9 @@
   "unitFinalCount": 136,
   "sourceEntryCount": 3145,
   "readyPairs": 29,
-  "verifiedPublishedPairs": 27,
+  "verifiedPublishedPairs": 29,
   "readyUnitQuests": 21,
-  "liveUnitQuests": 19,
+  "liveUnitQuests": 21,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -294,8 +294,11 @@
       ],
       "coverage": {
         "readyUnitFinales": 2,
-        "liveUnitFinales": 0,
-        "liveUnitNumbers": [],
+        "liveUnitFinales": 2,
+        "liveUnitNumbers": [
+          1,
+          2
+        ],
         "readySubsectionReviews": 0,
         "liveSubsectionReviews": 0
       }
@@ -1339,7 +1342,7 @@
       "unit": "1",
       "title": "My ID",
       "source": "gateway-a1p-course.html",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/gateway-a1p-unit1-finale/",
       "pdf": "/quests/gateway-a1p-unit1-finale/gateway-a1p-unit1-finale.pdf",
       "quest": "gateway-a1p-unit1-finale"
@@ -1349,7 +1352,7 @@
       "unit": "2",
       "title": "School days",
       "source": "gateway-a1p-course.html",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/gateway-a1p-unit2-finale/",
       "pdf": "/quests/gateway-a1p-unit2-finale/gateway-a1p-unit2-finale.pdf",
       "quest": "gateway-a1p-unit2-finale"

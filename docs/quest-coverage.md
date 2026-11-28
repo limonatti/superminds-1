@@ -1,9 +1,9 @@
 # Реестр покрытия квестами
 
 Дата: 2026-11-29. Фактический каталог: **15 курсов**. Реестр содержит **136 юнитов/учебных групп** для итоговых квестов и **3145 исходных записей** (именованные разделы, страницы, справочные блоки).
-Готовых проверенных пар веб + PDF в новом каталоге: **29**. Из них публикация и работа на живом сайте подтверждены для **27**.
+Готовых проверенных пар веб + PDF в новом каталоге: **29**. Из них публикация и работа на живом сайте подтверждены для **29**.
 
-Итоговые квесты юнитов: **21** готово, **19** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
+Итоговые квесты юнитов: **21** готово, **21** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
 
 Количество исходных записей **не равно** количеству подразделов учебника. Там, где данные платформы описывают только страницы, точные границы подразделов отмечены как требующие сверки. Все такие страницы перечислены в JSON, а не скрыты из охвата.
 
@@ -21,7 +21,7 @@
 | Focus 1 | 9 | 1 / 1 | 1 | 0 |
 | Solutions Elementary | 10 | 1 / 1 | 1 | 0 |
 | Solutions Pre-Int | 10 | 1 / 1 | 1 | 0 |
-| Gateway A1+ | 11 | 2 / 0 | — | 0 |
+| Gateway A1+ | 11 | 2 / 2 | 1, 2 | 0 |
 | Super Minds 1 | 10 | 1 / 1 | Unit 1 | 0 |
 | Чтение · Phonics | 8 | 0 / 0 | — | 0 |
 
@@ -54,8 +54,8 @@
 - Solutions Elementary, Unit 1 · Family and friends · complete-unit quest: [The Neighbourhood Portraits](https://english-with-asya.com/quests/solutions-el-unit1-finale/) · [PDF](https://english-with-asya.com/quests/solutions-el-unit1-finale/solutions-el-unit1-finale.pdf) — публикация проверена.
 - Super Minds 1, Unit 1 · At school · complete-unit quest: [The Classroom Treasure](https://english-with-asya.com/quests/sm1-unit1-finale/) · [PDF](https://english-with-asya.com/quests/sm1-unit1-finale/sm1-unit1-finale.pdf) — публикация проверена.
 - Solutions Pre-Intermediate, Unit 1 · Feelings · complete-unit quest: [The Story Replay Studio](https://english-with-asya.com/quests/solutions-pi-unit1-finale/) · [PDF](https://english-with-asya.com/quests/solutions-pi-unit1-finale/solutions-pi-unit1-finale.pdf) — публикация проверена.
-- Gateway A1+, Unit 1 · My ID · complete-unit quest: [The Welcome Wall](https://english-with-asya.com/quests/gateway-a1p-unit1-finale/) · [PDF](https://english-with-asya.com/quests/gateway-a1p-unit1-finale/gateway-a1p-unit1-finale.pdf) — готово, проверка публикации ещё не подтверждена.
-- Gateway A1+, Unit 2 · School days · complete-unit quest: [The School Discovery Trail](https://english-with-asya.com/quests/gateway-a1p-unit2-finale/) · [PDF](https://english-with-asya.com/quests/gateway-a1p-unit2-finale/gateway-a1p-unit2-finale.pdf) — готово, проверка публикации ещё не подтверждена.
+- Gateway A1+, Unit 1 · My ID · complete-unit quest: [The Welcome Wall](https://english-with-asya.com/quests/gateway-a1p-unit1-finale/) · [PDF](https://english-with-asya.com/quests/gateway-a1p-unit1-finale/gateway-a1p-unit1-finale.pdf) — публикация проверена.
+- Gateway A1+, Unit 2 · School days · complete-unit quest: [The School Discovery Trail](https://english-with-asya.com/quests/gateway-a1p-unit2-finale/) · [PDF](https://english-with-asya.com/quests/gateway-a1p-unit2-finale/gateway-a1p-unit2-finale.pdf) — публикация проверена.
 
 ## Точные пробелы и оставшаяся работа
 

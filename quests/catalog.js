@@ -661,5 +661,28 @@
     "pdf": "/quests/gateway-a1p-unit2-finale/gateway-a1p-unit2-finale.pdf",
     "image": "/quests/gateway-a1p-unit2-finale/assets/school-helpers.png",
     "sourceBoundary": "Complete current platform Unit2 and verified official Second Edition Unit2 assessment; original SB page boundaries pending."
+  },
+  {
+    "id": "gateway-a1p-progress-1-2",
+    "scope": "progress-check",
+    "format": "real-life-mission",
+    "course": "gateway-a1p",
+    "courseTitle": "Gateway A1+",
+    "edition": "Second Edition",
+    "unit": 2,
+    "units": [
+      1,
+      2
+    ],
+    "section": "Progress check · Units 1–2 · My ID and School days",
+    "book": "sb",
+    "title": "The Open Day Mission",
+    "description": "Prepare a school open day with visitor notes, family connections, kit choices and two familiar human recordings. Preserve first attempts, practise new examples and view a skill report.",
+    "level": "A1+",
+    "challenges": 12,
+    "images": 1,
+    "web": "/quests/gateway-a1p-progress-1-2/",
+    "pdf": "/quests/gateway-a1p-progress-1-2/gateway-a1p-progress-1-2.pdf",
+    "image": "/quests/gateway-a1p-progress-1-2/assets/visitor-kits.png"
   }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);

@@ -3,7 +3,7 @@
   "source": "docs/quest-coverage.json; actual platform course order",
   "courseCount": 15,
   "pairedCheckCount": 62,
-  "ready": 4,
+  "ready": 5,
   "liveVerified": 4,
   "limitations": [
     "Pairs are verified course-unit targets, not authored assessments. Exact objectives, edition and source recordings still require verification for each target.",
@@ -975,10 +975,10 @@
         "School days"
       ],
       "source": "gateway-a1p-course.html",
-      "format": "case-file",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "format": "real-life-mission",
+      "status": "ready-for-publication",
+      "web": "/quests/gateway-a1p-progress-1-2/",
+      "pdf": "/quests/gateway-a1p-progress-1-2/gateway-a1p-progress-1-2.pdf"
     },
     {
       "id": "gateway-a1p-units-3-4",
@@ -994,7 +994,7 @@
         "Home time"
       ],
       "source": "gateway-a1p-course.html",
-      "format": "real-life-mission",
+      "format": "case-file",
       "status": "needs-authoring",
       "web": null,
       "pdf": null
@@ -1013,7 +1013,7 @@
         "Good buys"
       ],
       "source": "gateway-a1p-course.html",
-      "format": "case-file",
+      "format": "real-life-mission",
       "status": "needs-authoring",
       "web": null,
       "pdf": null
@@ -1032,7 +1032,7 @@
         "Great job!"
       ],
       "source": "gateway-a1p-course.html",
-      "format": "real-life-mission",
+      "format": "case-file",
       "status": "needs-authoring",
       "web": null,
       "pdf": null
@@ -1051,7 +1051,7 @@
         "Holiday planner"
       ],
       "source": "gateway-a1p-course.html",
-      "format": "case-file",
+      "format": "real-life-mission",
       "status": "needs-authoring",
       "web": null,
       "pdf": null

@@ -1,0 +1,81 @@
+{
+  "layouts": 48,
+  "closedAnswers": 53,
+  "transferExamples": 10,
+  "firstAttemptImmutable": true,
+  "supportTracked": true,
+  "transferFirstTryPreserved": true,
+  "clearUndoPreservesAssessment": true,
+  "sequenceKeyboardAndFirstAttemptPreserved": true,
+  "reload": true,
+  "english": true,
+  "print": true,
+  "openResponsesNotGraded": true,
+  "twoWritingRanges": true,
+  "placement": "after Gateway Units1–2, alongside a separate Unit2 finale; absent from Unit1",
+  "skills": 7,
+  "audio": [
+    {
+      "source": "../gateway-a1p-unit1-finale/audio/unit1-01.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 106.994563
+    },
+    {
+      "source": "../gateway-a1p-unit2-finale/audio/unit2-02.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 118.253563
+    }
+  ],
+  "pdfBytes": 4730529,
+  "pdfSHA256": "612898fbdc53a54199dd1285f3af37cde07122fc88e18633d241e325431e1da6",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "gateway-a1p-progress-1-2",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 20,
+  "pdfForm": "printable worksheet with separate review appendix",
+  "pdfFinalHttpMatch": true,
+  "pdfVisualReview": "All20 pages rendered/reviewed; initial orphan line removed; revised nationality, hair-description and speaking pages checked separately.",
+  "sourceEdition": "Gateway A1+ Second Edition",
+  "sourceBoundary": "Current complete Units1–2 plus verified official unit assessments. Original SB subsection/page map missing.",
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "path": [
+      "Gateway A1+",
+      "UNIT 2 · School days",
+      "Урок →",
+      "The Open Day Mission",
+      "Start progress check →"
+    ],
+    "mobile": true,
+    "pdfVisible": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "mobileBuilderScrolledReview": true,
+  "transcriptSupportTrackedBeforeFirstAttemptAndReload": true,
+  "interactionCoverage": {
+    "closedResponses": 53,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "transferExamples": 10,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 2
+  },
+  "teacherKeyTest": "Simulated teacher:53 answers,10 transfer keys,two rubrics/models,INVITE,print; guest content hidden and cleared on account change.",
+  "requiredCheck": "check.py:97 passed"
+}

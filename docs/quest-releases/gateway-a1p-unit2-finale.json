@@ -27,8 +27,8 @@
   "pdfFinalHttpMatch": true,
   "date": "2026-11-29",
   "quest": "gateway-a1p-unit2-finale",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 15,
   "pdfForm": "printable worksheet",
@@ -69,5 +69,11 @@
   },
   "teacherKeyTest": "Simulated teacher:50 answers, two rubrics/models, SCHOOL, printable key; guest tools hidden and content cleared on account switch.",
   "legacyChecks": "Existing course reading fixture preserved on real catalogue/course/quest round trip, quest prefix separate; no actual student data writes.",
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "verifiedDate": "2026-11-29",
+  "commit": "a5e6d4901d7c2337a41deded1ccd8879fa63523f",
+  "pagesRun": "46200845784",
+  "web": "https://english-with-asya.com/quests/gateway-a1p-unit2-finale/",
+  "pdf": "https://english-with-asya.com/quests/gateway-a1p-unit2-finale/gateway-a1p-unit2-finale.pdf",
+  "sourceFooterVerified": true
 }
