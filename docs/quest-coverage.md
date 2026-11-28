@@ -1,7 +1,9 @@
 # Реестр покрытия квестами
 
 Дата: 2026-11-28. Фактический каталог: **15 курсов**. Реестр содержит **136 юнитов/учебных групп** для итоговых квестов и **3105 исходных записей** (именованные разделы, страницы, справочные блоки).
-Готовых проверенных пар веб + PDF в новом каталоге: **10**. Из них публикация и работа на живом сайте подтверждены для **10**.
+Готовых проверенных пар веб + PDF в новом каталоге: **11**. Из них публикация и работа на живом сайте подтверждены для **10**.
+
+Итоговые квесты юнитов: **3** готово, **2** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
 
 Количество исходных записей **не равно** количеству подразделов учебника. Там, где данные платформы описывают только страницы, точные границы подразделов отмечены как требующие сверки. Все такие страницы перечислены в JSON, а не скрыты из охвата.
 
@@ -13,7 +15,7 @@
 | Speakout B2+ | 8 | 76 | 0 |
 | Speakout B1+ | 8 | 133 | 0 |
 | Speakout B1 | 8 | 136 | 0 |
-| Focus 4 | 8 | 406 | 10 |
+| Focus 4 | 8 | 406 | 11 |
 | Focus 3 | 8 | 313 | 0 |
 | Focus 2 | 8 | 305 | 0 |
 | Focus 1 | 9 | 276 | 0 |
@@ -35,6 +37,7 @@
 - Focus 4, 1.8 Writing · A CV and a covering email: [The Opportunity Studio](https://english-with-asya.com/quests/focus4-opportunity-studio/) · [PDF](https://english-with-asya.com/quests/focus4-opportunity-studio/focus4-opportunity-studio.pdf) — публикация проверена.
 - Focus 4, Unit 1 · Live and learn: [The Academy Open Day](https://english-with-asya.com/quests/focus4-unit1-finale/) · [PDF](https://english-with-asya.com/quests/focus4-unit1-finale/focus4-unit1-finale.pdf) — публикация проверена.
 - Focus 4, Unit 2 · Human nature: [The Human Stories Festival](https://english-with-asya.com/quests/focus4-unit2-finale/) · [PDF](https://english-with-asya.com/quests/focus4-unit2-finale/focus4-unit2-finale.pdf) — публикация проверена.
+- Focus 4, Unit 3 · Living spaces · complete-unit quest: [The Riverside Design Studio](https://english-with-asya.com/quests/focus4-unit3-finale/) · [PDF](https://english-with-asya.com/quests/focus4-unit3-finale/focus4-unit3-finale.pdf) — готово, проверка публикации ещё не подтверждена.
 
 ## Точные пробелы и оставшаяся работа
 

@@ -1,7 +1,6 @@
-/* Reviewed web + PDF pairs only. Planned coverage stays in docs. */
 (function(root){
 'use strict';
-root.QuestCatalog=[
+root.QuestCatalog = [
   {
     "id": "focus4-live-and-learn",
     "course": "focus-4",
@@ -210,6 +209,25 @@ root.QuestCatalog=[
     "web": "/quests/focus4-progress-1-2/",
     "pdf": "/quests/focus4-progress-1-2/focus4-progress-1-2.pdf",
     "image": "/quests/focus4-progress-1-2/assets/northbridge-scenes.png"
+  },
+  {
+    "id": "focus4-unit3-finale",
+    "scope": "unit",
+    "course": "focus-4",
+    "courseTitle": "Focus 4",
+    "edition": "Second Edition",
+    "unit": 3,
+    "section": "Unit 3 · Living spaces · complete-unit quest",
+    "book": "sb",
+    "afterPage": 51,
+    "title": "The Riverside Design Studio",
+    "description": "Compare places to live, plan the future, interpret a housing recording and negotiate a fair choice before writing a balanced essay.",
+    "level": "B2",
+    "challenges": 12,
+    "images": 1,
+    "web": "/quests/focus4-unit3-finale/",
+    "pdf": "/quests/focus4-unit3-finale/focus4-unit3-finale.pdf",
+    "image": "/quests/focus4-unit3-finale/assets/riverside-scenes.png"
   }
 ];
 if(typeof module!=='undefined')module.exports=root.QuestCatalog;

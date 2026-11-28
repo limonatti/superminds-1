@@ -14,7 +14,7 @@ Asya explicitly prioritised **complete-unit quests across every course first**, 
 - Web and PDF share objectives, item IDs and content. Provide a separate teacher answer/criteria resource through the existing teacher workflow. Never expose that resource unconditionally on a learner route.
 - No compulsory timer or penalty. Human audio only; original course recordings plus transcripts. Each generated picture must support an actual task.
 
-Current implementation sequence: finish confirming the existing Unit 1 release, author the Unit 2 finale, then the Units 1–2 progress check. Expand complete-unit coverage across the verified course inventory; short subsection reviews come afterwards. The separate video audit remains an outstanding task; prior video fixes by other work must be inspected before changing them.
+Track the current release state in `quest-coverage.json`, `progress-check-coverage.json` and `quest-releases/`. Continue complete-unit quests across the verified course inventory and distinct checks after each pair; short subsection reviews follow. Existing subsection quests are preserved. The separate all-course video audit remains outstanding; prior video fixes by other work must be inspected before changing them.
 
 ## Release requirements
 

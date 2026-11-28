@@ -4,8 +4,12 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3105,
-  "readyPairs": 10,
+  "readyPairs": 11,
   "verifiedPublishedPairs": 10,
+  "readyUnitQuests": 3,
+  "liveUnitQuests": 2,
+  "readySubsectionReviews": 8,
+  "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
   "courses": [
     {
@@ -712,9 +716,10 @@
       "unit": "3",
       "title": "Living spaces",
       "source": "focus-4-active-teach/assets/course.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/focus4-unit3-finale/",
+      "pdf": "/quests/focus4-unit3-finale/focus4-unit3-finale.pdf",
+      "quest": "focus4-unit3-finale"
     },
     {
       "course": "focus-4",
