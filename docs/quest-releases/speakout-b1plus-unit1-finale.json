@@ -1,0 +1,70 @@
+{
+  "layouts": 48,
+  "closedAnswers": 54,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "speakingAndTwoDraftsReload": true,
+  "bothWritingRangesChecked": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "pictureLabels": true,
+  "checkedAnswerExplanations": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 8,
+  "audio": {
+    "source": "../../speakout-b1plus-active-teach/media/so3-b1-sb-1c-audio-1-04.mp3",
+    "muted": true,
+    "volume": 0,
+    "duration": 234.46898
+  },
+  "pdfBytes": 4343032,
+  "pdfSHA256": "810b0b1de8636ae537f67a0836ece5bdf9183ca2938f0677ff6b11a41e1d16b0",
+  "placement": "after SB page 18 and at the top of Speakout B1+ Unit 1",
+  "errors": [],
+  "date": "2026-11-28",
+  "quest": "speakout-b1plus-unit1-finale",
+  "stage": "local-verified-ready-to-publish",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 16,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Speakout Third Edition B1+",
+  "sourceSections": [
+    "1A The story of me",
+    "1B Less is more?",
+    "1C Don’t forget to …",
+    "1D Your gadgets"
+  ],
+  "pdfVisualReview": "All 16 pages inspected. Revised pages 6 and 16 independently rendered and inspected; transcript identifies Challenge 7.",
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "1. Me & mine",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "mobileBuilderScrolledReview": true,
+  "interactionCoverage": {
+    "closedResponses": 54,
+    "requiredTypedClosedResponses": 0,
+    "sentenceBuilderRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 2
+  },
+  "progressCheckRegression": "Passed simulated first-attempt/practice persistence, offline reload/reconnect, account isolation and unchanged textbook answers with the updated shared feedback."
+}

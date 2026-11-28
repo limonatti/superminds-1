@@ -445,7 +445,26 @@ root.QuestCatalog=[
     "web": "/quests/focus1-unit1-finale/",
     "pdf": "/quests/focus1-unit1-finale/focus1-unit1-finale.pdf",
     "image": "/quests/focus1-unit1-finale/assets/weekend-scenes.png"
-  }
+  } ,
+{
+  "id": "speakout-b1plus-unit1-finale",
+  "scope": "unit",
+  "course": "speakout-b1plus",
+  "courseTitle": "Speakout B1+",
+  "edition": "Third Edition",
+  "unit": 1,
+  "section": "Unit 1 · Me & mine",
+  "book": "sb",
+  "afterPage": 18,
+  "title": "The Object Stories Fair",
+  "description": "Explore object stories, compare preferences, understand phone messages, organise a fair and write an honest advert and gadget idea.",
+  "level": "B1+",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/speakout-b1plus-unit1-finale/",
+  "pdf": "/quests/speakout-b1plus-unit1-finale/speakout-b1plus-unit1-finale.pdf",
+  "image": "/quests/speakout-b1plus-unit1-finale/assets/object-stories.png"
+}
 ];
 if(typeof module!=='undefined')module.exports=root.QuestCatalog;
 })(typeof window==='undefined'?globalThis:window);

@@ -91,7 +91,7 @@ function put(i,value,repaint=true){
  undo=null;$('#clearAnswer').textContent='Clear this challenge';
 }
 function wordCount(){const el=$('#wordCount');if(el){const t=task(),v=values(t);if(t.wordRanges){el.textContent=t.wordRanges.map((range,i)=>`Draft ${i+1}: ${v[i].trim().split(/\s+/).filter(Boolean).length} words · aim for ${range[0]}–${range[1]}`).join(' / ');return;}const n=v.join(' ').trim().split(/\s+/).filter(Boolean).length,range=t.wordRange===undefined?[60,80]:t.wordRange;el.textContent=range?`${n} words · aim for ${range[0]}–${range[1]}`:`${n} words across your drafts · use the criteria below`;}}
-function mark(){const t=task(),v=values(t);t.rows.forEach((row,i)=>{const host=$(`[data-row="${i}"]`),ok=matches(v[i],row);host.dataset.result=ok?'correct':v[i]?'incorrect':'blank';$('#result-'+i).textContent=ok?'✓ That expression fits.':v[i]?'Try again. Read the surrounding words or open the hint.':'Choose an answer when you are ready.';const input=host.querySelector('.slot,input');if(input)input.setAttribute('aria-invalid',String(!!v[i]&&!ok));});}
+function mark(){const t=task(),v=values(t);t.rows.forEach((row,i)=>{const host=$(`[data-row="${i}"]`),ok=matches(v[i],row);host.dataset.result=ok?'correct':v[i]?'incorrect':'blank';$('#result-'+i).textContent=ok?'✓ That expression fits.'+(row.explanation?' '+row.explanation:''):v[i]?'Try again. Read the surrounding words or open the hint.':'Choose an answer when you are ready.';const input=host.querySelector('.slot,input');if(input)input.setAttribute('aria-invalid',String(!!v[i]&&!ok));});}
 function check(){
  const t=task(),r=record(t.id),v=values(t);
  if(isOpen(t)){

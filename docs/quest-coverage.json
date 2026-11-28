@@ -1,13 +1,13 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "catalogueSource": "index.html COURSES",
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3128,
-  "readyPairs": 20,
-  "verifiedPublishedPairs": 19,
-  "readyUnitQuests": 12,
-  "liveUnitQuests": 11,
+  "readyPairs": 21,
+  "verifiedPublishedPairs": 20,
+  "readyUnitQuests": 13,
+  "liveUnitQuests": 12,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -107,7 +107,7 @@
         "Source importer reports missing pages: {\"sb\":[138],\"wb\":[]}"
       ],
       "coverage": {
-        "readyUnitFinales": 0,
+        "readyUnitFinales": 1,
         "liveUnitFinales": 0,
         "liveUnitNumbers": [],
         "readySubsectionReviews": 0,
@@ -219,8 +219,10 @@
       ],
       "coverage": {
         "readyUnitFinales": 1,
-        "liveUnitFinales": 0,
-        "liveUnitNumbers": [],
+        "liveUnitFinales": 1,
+        "liveUnitNumbers": [
+          1
+        ],
         "readySubsectionReviews": 0,
         "liveSubsectionReviews": 0
       }
@@ -678,9 +680,10 @@
       "unit": "1",
       "title": "Me & mine",
       "source": "speakout-b1plus-active-teach/assets/course.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/speakout-b1plus-unit1-finale/",
+      "pdf": "/quests/speakout-b1plus-unit1-finale/speakout-b1plus-unit1-finale.pdf",
+      "quest": "speakout-b1plus-unit1-finale"
     },
     {
       "course": "speakout-b1plus",
@@ -1054,7 +1057,7 @@
       "unit": "1",
       "title": "Family and friends",
       "source": "focus-1-active-teach/assets/course.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/focus1-unit1-finale/",
       "pdf": "/quests/focus1-unit1-finale/focus1-unit1-finale.pdf",
       "quest": "focus1-unit1-finale"

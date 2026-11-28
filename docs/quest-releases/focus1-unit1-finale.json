@@ -23,8 +23,8 @@
   "errors": [],
   "date": "2026-11-28",
   "quest": "focus1-unit1-finale",
-  "stage": "local-verified-ready-to-publish",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 15,
   "pdfForm": "printable worksheet",
@@ -61,5 +61,10 @@
     1440
   ],
   "mobileBuilderScrolledReview": true,
-  "regression": "Focus 2 Unit 1: all 55 closed responses, reload, open tasks, print and audio passed with the updated shared player."
+  "regression": "Focus 2 Unit 1: all 55 closed responses, reload, open tasks, print and audio passed with the updated shared player.",
+  "verifiedDate": "2026-11-29",
+  "commit": "3debc17cb24a53f7c15d2685d903637565241dc9",
+  "pagesRun": "46188395971",
+  "web": "https://english-with-asya.com/quests/focus1-unit1-finale/",
+  "pdf": "https://english-with-asya.com/quests/focus1-unit1-finale/focus1-unit1-finale.pdf"
 }
