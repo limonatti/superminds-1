@@ -32,8 +32,8 @@
   "errors": [],
   "date": "2026-11-29",
   "quest": "solutions-el-unit1-finale",
-  "stage": "local-verified-ready-to-publish",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 12,
   "pdfForm": "printable worksheet",
@@ -80,5 +80,10 @@
   },
   "teacherKeyTest": "Simulated teacher: 50 answers, two rubrics and models, FAMILY and printable key; guest content hidden/cleared. No actual teacher impersonated.",
   "legacyChecks": "293 pages, 1462 exercises, 748 marking schemas, homework isolation and immutable submission; Unit1A ten activities, source banks, legacy versions, saved notes and reset/undo; no playback.",
-  "requiredCheck": "check.py: 97 passed"
+  "requiredCheck": "check.py: 97 passed",
+  "verifiedDate": "2026-11-29",
+  "commit": "d4a828d89c1f5db2d8332592f70bb9f6b4e14042",
+  "pagesRun": "46196138293",
+  "web": "https://english-with-asya.com/quests/solutions-el-unit1-finale/",
+  "pdf": "https://english-with-asya.com/quests/solutions-el-unit1-finale/solutions-el-unit1-finale.pdf"
 }

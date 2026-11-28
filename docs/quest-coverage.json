@@ -3,11 +3,11 @@
   "catalogueSource": "index.html COURSES",
   "courseCount": 15,
   "unitFinalCount": 136,
-  "sourceEntryCount": 3128,
-  "readyPairs": 25,
-  "verifiedPublishedPairs": 24,
-  "readyUnitQuests": 17,
-  "liveUnitQuests": 16,
+  "sourceEntryCount": 3137,
+  "readyPairs": 26,
+  "verifiedPublishedPairs": 25,
+  "readyUnitQuests": 18,
+  "liveUnitQuests": 17,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -250,8 +250,10 @@
       ],
       "coverage": {
         "readyUnitFinales": 1,
-        "liveUnitFinales": 0,
-        "liveUnitNumbers": [],
+        "liveUnitFinales": 1,
+        "liveUnitNumbers": [
+          1
+        ],
         "readySubsectionReviews": 0,
         "liveSubsectionReviews": 0
       }
@@ -304,12 +306,12 @@
       "source": "words.js",
       "inventoryMode": "named-source-sections",
       "unitCount": 10,
-      "sourceEntryCount": 15,
+      "sourceEntryCount": 24,
       "gaps": [
-        "The catalogue is vocabulary-led. Map the full original Student’s Book/Workbook sections and exact edition before claiming textbook-wide coverage."
+        "Second Edition Unit 1 At school is mapped to nine verified lesson strands on SB10–21. The existing Welcome review covers SB4–5 only. Remaining Student’s Book/Workbook boundaries and quests still require source review and authoring."
       ],
       "coverage": {
-        "readyUnitFinales": 0,
+        "readyUnitFinales": 1,
         "liveUnitFinales": 0,
         "liveUnitNumbers": [],
         "readySubsectionReviews": 0,
@@ -1151,7 +1153,7 @@
       "unit": "1",
       "title": "Family and friends",
       "source": "solutions-el-active-teach/assets/course.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/solutions-el-unit1-finale/",
       "pdf": "/quests/solutions-el-unit1-finale/solutions-el-unit1-finale.pdf",
       "quest": "solutions-el-unit1-finale"
@@ -1431,9 +1433,10 @@
       "unit": "Unit 1",
       "title": "At school",
       "source": "words.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/sm1-unit1-finale/",
+      "pdf": "/quests/sm1-unit1-finale/sm1-unit1-finale.pdf",
+      "quest": "sm1-unit1-finale"
     },
     {
       "course": "superminds-1",
@@ -68730,6 +68733,171 @@
       "pdf": null,
       "source": "workbook.html",
       "boundaryStatus": "needs-subsection-mapping"
+    },
+    {
+      "course": "superminds-1",
+      "id": "sb-section-1-vocabulary",
+      "title": "Classroom objects",
+      "book": "sb",
+      "pages": [
+        10
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "Unit 1",
+      "source": "quests/sm1-unit1-finale/SOURCE.md",
+      "kind": "subsection",
+      "boundaryStatus": "verified-original-pages",
+      "sourceAvailable": true,
+      "sourceVerification": "All Unit 1 pages 10–21 rendered and visually inspected; original audio/transcripts from Presentation Plus ebook481878."
+    },
+    {
+      "course": "superminds-1",
+      "id": "sb-section-1-questions",
+      "title": "Questions and short answers",
+      "book": "sb",
+      "pages": [
+        11
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "Unit 1",
+      "source": "quests/sm1-unit1-finale/SOURCE.md",
+      "kind": "subsection",
+      "boundaryStatus": "verified-original-pages",
+      "sourceAvailable": true,
+      "sourceVerification": "All Unit 1 pages 10–21 rendered and visually inspected; original audio/transcripts from Presentation Plus ebook481878."
+    },
+    {
+      "course": "superminds-1",
+      "id": "sb-section-1-song",
+      "title": "Singing for pleasure",
+      "book": "sb",
+      "pages": [
+        12
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "Unit 1",
+      "source": "quests/sm1-unit1-finale/SOURCE.md",
+      "kind": "subsection",
+      "boundaryStatus": "verified-original-pages",
+      "sourceAvailable": true,
+      "sourceVerification": "All Unit 1 pages 10–21 rendered and visually inspected; original audio/transcripts from Presentation Plus ebook481878."
+    },
+    {
+      "course": "superminds-1",
+      "id": "sb-section-1-instructions",
+      "title": "Classroom instructions",
+      "book": "sb",
+      "pages": [
+        13
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "Unit 1",
+      "source": "quests/sm1-unit1-finale/SOURCE.md",
+      "kind": "subsection",
+      "boundaryStatus": "verified-original-pages",
+      "sourceAvailable": true,
+      "sourceVerification": "All Unit 1 pages 10–21 rendered and visually inspected; original audio/transcripts from Presentation Plus ebook481878."
+    },
+    {
+      "course": "superminds-1",
+      "id": "sb-section-1-story-phonics",
+      "title": "Watch out, Flash! Helping each other and phonics a",
+      "book": "sb",
+      "pages": [
+        14,
+        15
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "Unit 1",
+      "source": "quests/sm1-unit1-finale/SOURCE.md",
+      "kind": "subsection",
+      "boundaryStatus": "verified-original-pages",
+      "sourceAvailable": true,
+      "sourceVerification": "All Unit 1 pages 10–21 rendered and visually inspected; original audio/transcripts from Presentation Plus ebook481878."
+    },
+    {
+      "course": "superminds-1",
+      "id": "sb-section-1-skills",
+      "title": "Listening, speaking, reading and question-card writing",
+      "book": "sb",
+      "pages": [
+        16,
+        17
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "Unit 1",
+      "source": "quests/sm1-unit1-finale/SOURCE.md",
+      "kind": "subsection",
+      "boundaryStatus": "verified-original-pages",
+      "sourceAvailable": true,
+      "sourceVerification": "All Unit 1 pages 10–21 rendered and visually inspected; original audio/transcripts from Presentation Plus ebook481878."
+    },
+    {
+      "course": "superminds-1",
+      "id": "sb-section-1-senses",
+      "title": "Think and learn: senses",
+      "book": "sb",
+      "pages": [
+        18,
+        19
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "Unit 1",
+      "source": "quests/sm1-unit1-finale/SOURCE.md",
+      "kind": "subsection",
+      "boundaryStatus": "verified-original-pages",
+      "sourceAvailable": true,
+      "sourceVerification": "All Unit 1 pages 10–21 rendered and visually inspected; original audio/transcripts from Presentation Plus ebook481878."
+    },
+    {
+      "course": "superminds-1",
+      "id": "sb-section-1-creativity",
+      "title": "Create that! Classroom picture",
+      "book": "sb",
+      "pages": [
+        20
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "Unit 1",
+      "source": "quests/sm1-unit1-finale/SOURCE.md",
+      "kind": "subsection",
+      "boundaryStatus": "verified-original-pages",
+      "sourceAvailable": true,
+      "sourceVerification": "All Unit 1 pages 10–21 rendered and visually inspected; original audio/transcripts from Presentation Plus ebook481878."
+    },
+    {
+      "course": "superminds-1",
+      "id": "sb-section-1-review",
+      "title": "Think back",
+      "book": "sb",
+      "pages": [
+        21
+      ],
+      "status": "needs-authoring",
+      "web": null,
+      "pdf": null,
+      "unit": "Unit 1",
+      "source": "quests/sm1-unit1-finale/SOURCE.md",
+      "kind": "subsection",
+      "boundaryStatus": "verified-original-pages",
+      "sourceAvailable": true,
+      "sourceVerification": "All Unit 1 pages 10–21 rendered and visually inspected; original audio/transcripts from Presentation Plus ebook481878."
     },
     {
       "course": "phonics",

@@ -36,6 +36,10 @@ if compact:
  styles['body'].fontSize=9.5;styles['body'].leading=13;styles['body'].spaceAfter=6
  styles['label'].fontSize=9;styles['label'].leading=12;styles['label'].spaceAfter=6
  styles['small'].spaceAfter=5
+if data.get('youngLearners'):
+ styles['body'].fontSize=12.5;styles['body'].leading=18
+ styles['label'].fontSize=11.5;styles['label'].leading=16
+ styles['small'].fontSize=10;styles['small'].leading=14
 def p(text,style='body'):
  return Paragraph(html.escape(str(text)).replace('\n','<br/>'),styles[style])
 def lines(count=1,height=22):
@@ -52,6 +56,8 @@ for index,t in enumerate(data['tasks']):
  story.extend([p(t['id']+' / '+t['title'],'h'),p(t['source'],'small'),p(t['instruction'],'label')])
  if t.get('image'):
   story.append(image(folder/t['image'],130 if compact else 220 if t.get('compactPrint') else 280));story.append(p(t.get('imageCaption') or ('Use the whole photograph.' if t.get('imagePanels') is False else 'Pictures: A = top left; B = top right; C = bottom left; D = bottom right.'),'small'))
+  if data.get('youngLearners') and t.get('imagePanels') is not False and t.get('imageCaption'):
+   story.append(p('A = top left; B = top right; C = bottom left; D = bottom right.','small'))
  if t.get('passage'):story.append(p(t['passage'],'small' if t.get('compactPrint') else 'body'))
  if t.get('bank'):
   story.append(p('CARDS: '+' · '.join(o['label'] for o in t['bank']),'small' if t.get('compactPrint') else 'label'))
@@ -67,6 +73,10 @@ for index,t in enumerate(data['tasks']):
    story.append(p(row['prompt'],'label'))
    row_lines=t.get('printLinesByRow',[])
    story.append(lines(row_lines[i] if i<len(row_lines) else t.get('printLines',15 if i==0 else 22)))
+   if t.get('printDrawingBox'):
+    story.append(p('Draw your classroom thing here.','small'))
+    drawing=Table([['']],colWidths=[499],rowHeights=[t['printDrawingBox']])
+    drawing.setStyle(TableStyle([('BOX',(0,0),(-1,-1),.6,LINE)]));story.append(drawing)
   story.append(p('REVIEW: '+'  /  '.join(t['criteria']),'small'))
  else:
   for row in t['rows']:

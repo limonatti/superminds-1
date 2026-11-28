@@ -1,0 +1,93 @@
+{
+  "layouts": 40,
+  "closedAnswers": 32,
+  "requiredTypedClosedResponses": 0,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "sequenceReloadRemoveReorderClearUndo": true,
+  "shortQuestionCardsReload": true,
+  "openResponsesNotGraded": true,
+  "english": true,
+  "print": true,
+  "outcomes": 8,
+  "audio": [
+    {
+      "source": "audio/track-012.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 48.169796
+    },
+    {
+      "source": "audio/track-021.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 31.634286
+    },
+    {
+      "source": "audio/track-019.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 29.178776
+    }
+  ],
+  "pdfBytes": 13029228,
+  "pdfSHA256": "15fab14e627e1baa75e0d0c618c1064458177f7de3bbcf6211f2d7337aaf6cb2",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "sm1-unit1-finale",
+  "stage": "local-verified-ready-to-publish",
+  "liveVerified": false,
+  "challenges": 10,
+  "pdfPages": 15,
+  "pdfForm": "printable worksheet with two drawing/card pages",
+  "sourceEdition": "Super Minds 1 Second Edition (2022)",
+  "sourcePages": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "pdfVisualReview": "All 15 final pages reviewed; larger child-friendly type, explicit picture positions and two drawing boxes. Initial code-fragment orphan corrected.",
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "path": [
+      "Super Minds 1",
+      "Unit 1 · At school",
+      "The Classroom Treasure",
+      "Start quest"
+    ],
+    "mobile": true,
+    "pdfVisible": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "mobileBuilderScrolledReview": true,
+  "interactionCoverage": {
+    "closedResponses": 32,
+    "requiredTypedClosedResponses": 0,
+    "sentenceBuilderRows": 3,
+    "optionalSpokenPrompts": 4,
+    "requiredWritingDrafts": 2,
+    "shortCodeLetters": 5
+  },
+  "teacherKeyTest": "Simulated teacher: 32 answers, two rubrics, dialogue and two card models, CLASS code, printable key. Guest content hidden and cleared on account change; no actual teacher impersonation.",
+  "legacyChecks": "Super Minds Welcome: 124 assertions, five existing source tasks, original keys, preserved legacy responses and reset/undo. No playback.",
+  "requiredCheck": "check.py: 97 passed"
+}

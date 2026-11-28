@@ -1,6 +1,4 @@
-(function(root){
-'use strict';
-root.QuestCatalog=[
+(function(root){const quests=[
   {
     "id": "focus4-live-and-learn",
     "course": "focus-4",
@@ -563,7 +561,36 @@ root.QuestCatalog=[
     "web": "/quests/solutions-el-unit1-finale/",
     "pdf": "/quests/solutions-el-unit1-finale/solutions-el-unit1-finale.pdf",
     "image": "/quests/solutions-el-unit1-finale/assets/portrait-scenes.png"
+  },
+  {
+    "id": "sm1-unit1-finale",
+    "course": "superminds-1",
+    "courseTitle": "Super Minds 1",
+    "edition": "Second Edition",
+    "unit": "Unit 1",
+    "scope": "unit",
+    "book": "sb",
+    "section": "Unit 1 · At school · complete-unit quest",
+    "level": "Pre-A1",
+    "afterPage": 21,
+    "sourcePages": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "title": "The Classroom Treasure",
+    "description": "Ten short challenges: find classroom things, listen, build questions, help a friend and make two game cards. Three original human recordings. Play online or print the booklet.",
+    "web": "/quests/sm1-unit1-finale/",
+    "pdf": "/quests/sm1-unit1-finale/sm1-unit1-finale.pdf",
+    "image": "/quests/sm1-unit1-finale/assets/classroom-actions.png"
   }
-];
-if(typeof module!=='undefined')module.exports=root.QuestCatalog;
-})(typeof window==='undefined'?globalThis:window);
+];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);

@@ -56,7 +56,9 @@ for(const c of catalogue){
  }else if(id==='superminds-1'){
   sourcePath='words.js';const chunk=read(sourcePath).match(/window\.SM_COURSE_DATA\["sm1"\]\s*=\s*(\[[\s\S]*?\n\]);/)[1],data=vm.runInNewContext('('+chunk+')');const groups=new Set();for(const u of data){if(!groups.has(u.unit)){groups.add(u.unit);unit(id,u.unit,u.title,sourcePath);}add(id,u.id,u.unit+' · '+u.title,'vocabulary',[],{unit:u.unit,source:sourcePath,kind:'platform-section',boundaryStatus:'source-defined',sourceAvailable:true,wordCount:u.words.length});}
   for(const file of ['unit2.html','unit3.html','studentbook.html','workbook.html'])if(fs.existsSync(file))add(id,'resource:'+file,file,'reference',[],{source:file,boundaryStatus:'needs-subsection-mapping'});
-  gaps.push('The catalogue is vocabulary-led. Map the full original Student’s Book/Workbook sections and exact edition before claiming textbook-wide coverage.');
+  const mapped=JSON.parse(read('docs/sm1-quest-section-map.json'));
+  for(const section of mapped.sections)add(id,'sb-section-'+section.code,section.title,'sb',section.pages,{unit:section.unit,source:'quests/sm1-unit1-finale/SOURCE.md',kind:'subsection',boundaryStatus:section.boundaryStatus,sourceAvailable:true,sourceVerification:mapped.verification});
+  gaps.push('Second Edition Unit 1 At school is mapped to nine verified lesson strands on SB10–21. The existing Welcome review covers SB4–5 only. Remaining Student’s Book/Workbook boundaries and quests still require source review and authoring.');
  }else if(id==='phonics'){
   sourcePath='phonics.html';const gs=literal(read(sourcePath),'GROUPS');for(const [i,g]of gs.entries()){unit(id,i+1,g.en,sourcePath);for(const s of g.sounds)add(id,s.id,s.disp+' '+s.ipa,'sound',[],{unit:String(i+1),source:sourcePath,kind:'subsection',boundaryStatus:'source-defined',sourceAvailable:true,wordCount:s.words.length});}
   const v=literal(read(sourcePath),'VOWELS');unit(id,'vowels','Long and short vowels',sourcePath);for(const vowel of v)add(id,'vowel:'+vowel.id,'Vowel '+vowel.id,'vowel',[],{unit:'vowels',source:sourcePath,kind:'subsection',boundaryStatus:'source-defined',sourceAvailable:true});

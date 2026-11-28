@@ -47,6 +47,7 @@
   .toprow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
   .revlink{display:block;width:max-content;margin:0 auto 18px;background:#fffdf8;border:1px solid #e0d5c2;border-radius:999px;padding:10px 20px;font:800 14px 'Nunito',sans-serif;color:#7c2340;text-decoration:none;box-shadow:0 4px 0 #e0d5c2}
   .foot{text-align:center;font:700 13px 'Nunito',sans-serif;color:#7d726a;margin-top:34px}
+.unit-quest{flex-basis:100%;border-top:1px solid #e0d5c2;padding-top:14px;margin-top:4px}.unit-quest h2{margin:0 0 8px;font-size:20px;color:#7c2340}.unit-quest p{margin:0 0 12px}.unit-quest nav{display:flex;flex-wrap:wrap;gap:10px}.unit-quest a{padding:10px 14px;border-radius:12px;background:#7c2340;color:#fff;font-weight:800;min-height:44px;display:inline-flex;align-items:center}.unit-quest a:focus-visible{outline:3px solid #aa7722;outline-offset:3px}
 </style>
 <link rel="stylesheet" href="sm-skin.css?v=1d0ce501">
 <!-- app: установка как приложение (manifest + sw) -->
@@ -97,6 +98,10 @@
           '<a class="act a-sp" href="speak.html?u='+u.id+'">🗣 Речь</a>'+
           '<a class="act a-qs" href="quest.html?u='+u.id+'">🗺 Квест</a>'+
         '</div>';
+      if(SM_COURSE.id==='sm1'&&u.id==='u1'){
+        const quest=document.createElement('section');quest.className='unit-quest';quest.id='u1-quest';quest.lang='en';quest.setAttribute('aria-label','Unit 1 complete quest');
+        quest.innerHTML='<h2>The Classroom Treasure</h2><p>After the complete Unit 1 · At school. Ten short challenges, original audio and a printable booklet.</p><nav aria-label="Classroom Treasure materials"><a href="quests/sm1-unit1-finale/">Start quest →</a><a href="quests/sm1-unit1-finale/sm1-unit1-finale.pdf" target="_blank" rel="noopener">Open / print PDF ↗</a><a href="quests/sm1-unit1-finale/sm1-unit1-finale.pdf" download>Download PDF ↓</a></nav>';el.appendChild(quest);
+      }
       list.appendChild(el);
     });
   </script>

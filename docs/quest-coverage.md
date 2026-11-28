@@ -1,9 +1,9 @@
 # Реестр покрытия квестами
 
-Дата: 2026-11-29. Фактический каталог: **15 курсов**. Реестр содержит **136 юнитов/учебных групп** для итоговых квестов и **3128 исходных записей** (именованные разделы, страницы, справочные блоки).
-Готовых проверенных пар веб + PDF в новом каталоге: **25**. Из них публикация и работа на живом сайте подтверждены для **24**.
+Дата: 2026-11-29. Фактический каталог: **15 курсов**. Реестр содержит **136 юнитов/учебных групп** для итоговых квестов и **3137 исходных записей** (именованные разделы, страницы, справочные блоки).
+Готовых проверенных пар веб + PDF в новом каталоге: **26**. Из них публикация и работа на живом сайте подтверждены для **25**.
 
-Итоговые квесты юнитов: **17** готово, **16** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
+Итоговые квесты юнитов: **18** готово, **17** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
 
 Количество исходных записей **не равно** количеству подразделов учебника. Там, где данные платформы описывают только страницы, точные границы подразделов отмечены как требующие сверки. Все такие страницы перечислены в JSON, а не скрыты из охвата.
 
@@ -19,10 +19,10 @@
 | Focus 3 | 8 | 1 / 1 | 1 | 0 |
 | Focus 2 | 8 | 1 / 1 | 1 | 0 |
 | Focus 1 | 9 | 1 / 1 | 1 | 0 |
-| Solutions Elementary | 10 | 1 / 0 | — | 0 |
+| Solutions Elementary | 10 | 1 / 1 | 1 | 0 |
 | Solutions Pre-Int | 10 | 0 / 0 | — | 0 |
 | Gateway A1+ | 11 | 0 / 0 | — | 0 |
-| Super Minds 1 | 10 | 0 / 0 | — | 0 |
+| Super Minds 1 | 10 | 1 / 0 | — | 0 |
 | Чтение · Phonics | 8 | 0 / 0 | — | 0 |
 
 ## Готовые материалы
@@ -51,7 +51,8 @@
 - Speakout B2+, Unit 1 · Connections: [The Connection Commons](https://english-with-asya.com/quests/speakout-b2plus-unit1-finale/) · [PDF](https://english-with-asya.com/quests/speakout-b2plus-unit1-finale/speakout-b2plus-unit1-finale.pdf) — публикация проверена.
 - Solutions Intermediate, Unit 1 · Generations: [The Memory Exchange](https://english-with-asya.com/quests/solutions-int-unit1-finale/) · [PDF](https://english-with-asya.com/quests/solutions-int-unit1-finale/solutions-int-unit1-finale.pdf) — публикация проверена.
 - Speakout A1, Unit 1 · Welcome! · complete-unit quest: [The Welcome Desk](https://english-with-asya.com/quests/speakout-a1-unit1-finale/) · [PDF](https://english-with-asya.com/quests/speakout-a1-unit1-finale/speakout-a1-unit1-finale.pdf) — публикация проверена.
-- Solutions Elementary, Unit 1 · Family and friends · complete-unit quest: [The Neighbourhood Portraits](https://english-with-asya.com/quests/solutions-el-unit1-finale/) · [PDF](https://english-with-asya.com/quests/solutions-el-unit1-finale/solutions-el-unit1-finale.pdf) — готово, проверка публикации ещё не подтверждена.
+- Solutions Elementary, Unit 1 · Family and friends · complete-unit quest: [The Neighbourhood Portraits](https://english-with-asya.com/quests/solutions-el-unit1-finale/) · [PDF](https://english-with-asya.com/quests/solutions-el-unit1-finale/solutions-el-unit1-finale.pdf) — публикация проверена.
+- Super Minds 1, Unit 1 · At school · complete-unit quest: [The Classroom Treasure](https://english-with-asya.com/quests/sm1-unit1-finale/) · [PDF](https://english-with-asya.com/quests/sm1-unit1-finale/sm1-unit1-finale.pdf) — готово, проверка публикации ещё не подтверждена.
 
 ## Точные пробелы и оставшаяся работа
 
@@ -92,7 +93,7 @@
 - These are the current platform sections, not a claim that every original textbook subsection has been imported. Verify the edition and original subsection pages before authoring.
 
 **Super Minds 1**
-- The catalogue is vocabulary-led. Map the full original Student’s Book/Workbook sections and exact edition before claiming textbook-wide coverage.
+- Second Edition Unit 1 At school is mapped to nine verified lesson strands on SB10–21. The existing Welcome review covers SB4–5 only. Remaining Student’s Book/Workbook boundaries and quests still require source review and authoring.
 
 **Чтение · Phonics**
 - Human-voice lesson audio must be supplied or located for each sound. Existing synthesis paths do not count as approved teaching audio.
