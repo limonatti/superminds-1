@@ -26,8 +26,8 @@
   "errors": [],
   "date": "2026-11-29",
   "quest": "solutions-pi-unit1-finale",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 15,
   "pdfForm": "printable worksheet",
@@ -77,5 +77,10 @@
   },
   "teacherKeyTest": "Simulated teacher:49 answers, two rubrics and models, REPLAY and printable key. Guest tools hidden and content cleared on account switch; no actual account impersonation.",
   "legacyChecks": "SolutionsPI1A34checks: original16-word bank, authentic key, open multi-answer behaviour, saved answers, notes, reset/undo and legacy record preservation; no playback.",
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "verifiedDate": "2026-11-29",
+  "commit": "08ab65343d9aab31053127fd48ee0ae5ed2c77a7",
+  "pagesRun": "46198732819",
+  "web": "https://english-with-asya.com/quests/solutions-pi-unit1-finale/",
+  "pdf": "https://english-with-asya.com/quests/solutions-pi-unit1-finale/solutions-pi-unit1-finale.pdf"
 }

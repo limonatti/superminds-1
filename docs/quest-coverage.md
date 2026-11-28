@@ -1,9 +1,9 @@
 # Реестр покрытия квестами
 
 Дата: 2026-11-29. Фактический каталог: **15 курсов**. Реестр содержит **136 юнитов/учебных групп** для итоговых квестов и **3145 исходных записей** (именованные разделы, страницы, справочные блоки).
-Готовых проверенных пар веб + PDF в новом каталоге: **27**. Из них публикация и работа на живом сайте подтверждены для **26**.
+Готовых проверенных пар веб + PDF в новом каталоге: **28**. Из них публикация и работа на живом сайте подтверждены для **27**.
 
-Итоговые квесты юнитов: **19** готово, **18** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
+Итоговые квесты юнитов: **20** готово, **19** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
 
 Количество исходных записей **не равно** количеству подразделов учебника. Там, где данные платформы описывают только страницы, точные границы подразделов отмечены как требующие сверки. Все такие страницы перечислены в JSON, а не скрыты из охвата.
 
@@ -20,8 +20,8 @@
 | Focus 2 | 8 | 1 / 1 | 1 | 0 |
 | Focus 1 | 9 | 1 / 1 | 1 | 0 |
 | Solutions Elementary | 10 | 1 / 1 | 1 | 0 |
-| Solutions Pre-Int | 10 | 1 / 0 | — | 0 |
-| Gateway A1+ | 11 | 0 / 0 | — | 0 |
+| Solutions Pre-Int | 10 | 1 / 1 | 1 | 0 |
+| Gateway A1+ | 11 | 1 / 0 | — | 0 |
 | Super Minds 1 | 10 | 1 / 1 | Unit 1 | 0 |
 | Чтение · Phonics | 8 | 0 / 0 | — | 0 |
 
@@ -53,7 +53,8 @@
 - Speakout A1, Unit 1 · Welcome! · complete-unit quest: [The Welcome Desk](https://english-with-asya.com/quests/speakout-a1-unit1-finale/) · [PDF](https://english-with-asya.com/quests/speakout-a1-unit1-finale/speakout-a1-unit1-finale.pdf) — публикация проверена.
 - Solutions Elementary, Unit 1 · Family and friends · complete-unit quest: [The Neighbourhood Portraits](https://english-with-asya.com/quests/solutions-el-unit1-finale/) · [PDF](https://english-with-asya.com/quests/solutions-el-unit1-finale/solutions-el-unit1-finale.pdf) — публикация проверена.
 - Super Minds 1, Unit 1 · At school · complete-unit quest: [The Classroom Treasure](https://english-with-asya.com/quests/sm1-unit1-finale/) · [PDF](https://english-with-asya.com/quests/sm1-unit1-finale/sm1-unit1-finale.pdf) — публикация проверена.
-- Solutions Pre-Intermediate, Unit 1 · Feelings · complete-unit quest: [The Story Replay Studio](https://english-with-asya.com/quests/solutions-pi-unit1-finale/) · [PDF](https://english-with-asya.com/quests/solutions-pi-unit1-finale/solutions-pi-unit1-finale.pdf) — готово, проверка публикации ещё не подтверждена.
+- Solutions Pre-Intermediate, Unit 1 · Feelings · complete-unit quest: [The Story Replay Studio](https://english-with-asya.com/quests/solutions-pi-unit1-finale/) · [PDF](https://english-with-asya.com/quests/solutions-pi-unit1-finale/solutions-pi-unit1-finale.pdf) — публикация проверена.
+- Gateway A1+, Unit 1 · My ID · complete-unit quest: [The Welcome Wall](https://english-with-asya.com/quests/gateway-a1p-unit1-finale/) · [PDF](https://english-with-asya.com/quests/gateway-a1p-unit1-finale/gateway-a1p-unit1-finale.pdf) — готово, проверка публикации ещё не подтверждена.
 
 ## Точные пробелы и оставшаяся работа
 
@@ -91,13 +92,13 @@
 - Third Edition Unit1 subsections1A–1H verified on SB8–17; remaining units need original subsection mapping. Legacy platform headings are additional practice, not proof of complete original textbook coverage.
 
 **Gateway A1+**
-- These are current platform sections, not a claim of complete original textbook import. Verify edition and original subsection pages before authoring.
+- Gateway A1+ Second Edition Unit1 official assessment and human audio verified against the current platform lesson. Original SB subsection/page boundaries are still missing; platform headings do not imply complete textbook import. Other units need the same source review.
 
 **Super Minds 1**
 - Second Edition Unit 1 At school is mapped to nine verified lesson strands on SB10–21. The existing Welcome review covers SB4–5 only. Remaining Student’s Book/Workbook boundaries and quests still require source review and authoring.
 
 **Чтение · Phonics**
-- Human-voice lesson audio must be supplied or located for each sound. Existing synthesis paths do not count as approved teaching audio.
+- Human-voice lesson audio must be supplied or located for each sound. All four supplied phonics-assets ZIP archives were inspected:33/33/65/65 image entries, zero audio. Existing synthesis paths do not count as approved teaching audio.
 
 Все непомеченные как опубликованные строки требуют авторских заданий, учебных иллюстраций, отдельного PDF и проверки. Наличие источника или общего плеера не считается готовым квестом.
 

@@ -56,7 +56,7 @@ for(const c of catalogue){
    const mapped=JSON.parse(read('docs/solutions-pi-quest-section-map.json'));
    for(const section of mapped.sections)add(id,'sb-section-'+section.code,section.code+' '+section.title,'sb',section.pages,{unit:section.unit,source:'quests/solutions-pi-unit1-finale/SOURCE.md',kind:'subsection',boundaryStatus:section.boundaryStatus,sourceAvailable:true,sourceVerification:mapped.verification});
    gaps.push('Third Edition Unit1 subsections1A–1H verified on SB8–17; remaining units need original subsection mapping. Legacy platform headings are additional practice, not proof of complete original textbook coverage.');
-  }else gaps.push('These are current platform sections, not a claim of complete original textbook import. Verify edition and original subsection pages before authoring.');
+  }else gaps.push('Gateway A1+ Second Edition Unit1 official assessment and human audio verified against the current platform lesson. Original SB subsection/page boundaries are still missing; platform headings do not imply complete textbook import. Other units need the same source review.');
  }else if(id==='superminds-1'){
   sourcePath='words.js';const chunk=read(sourcePath).match(/window\.SM_COURSE_DATA\["sm1"\]\s*=\s*(\[[\s\S]*?\n\]);/)[1],data=vm.runInNewContext('('+chunk+')');const groups=new Set();for(const u of data){if(!groups.has(u.unit)){groups.add(u.unit);unit(id,u.unit,u.title,sourcePath);}add(id,u.id,u.unit+' · '+u.title,'vocabulary',[],{unit:u.unit,source:sourcePath,kind:'platform-section',boundaryStatus:'source-defined',sourceAvailable:true,wordCount:u.words.length});}
   for(const file of ['unit2.html','unit3.html','studentbook.html','workbook.html'])if(fs.existsSync(file))add(id,'resource:'+file,file,'reference',[],{source:file,boundaryStatus:'needs-subsection-mapping'});
@@ -66,7 +66,7 @@ for(const c of catalogue){
  }else if(id==='phonics'){
   sourcePath='phonics.html';const gs=literal(read(sourcePath),'GROUPS');for(const [i,g]of gs.entries()){unit(id,i+1,g.en,sourcePath);for(const s of g.sounds)add(id,s.id,s.disp+' '+s.ipa,'sound',[],{unit:String(i+1),source:sourcePath,kind:'subsection',boundaryStatus:'source-defined',sourceAvailable:true,wordCount:s.words.length});}
   const v=literal(read(sourcePath),'VOWELS');unit(id,'vowels','Long and short vowels',sourcePath);for(const vowel of v)add(id,'vowel:'+vowel.id,'Vowel '+vowel.id,'vowel',[],{unit:'vowels',source:sourcePath,kind:'subsection',boundaryStatus:'source-defined',sourceAvailable:true});
-  gaps.push('Human-voice lesson audio must be supplied or located for each sound. Existing synthesis paths do not count as approved teaching audio.');
+  gaps.push('Human-voice lesson audio must be supplied or located for each sound. All four supplied phonics-assets ZIP archives were inspected:33/33/65/65 image entries, zero audio. Existing synthesis paths do not count as approved teaching audio.');
  }
  info.push({course:id,title:c.t,description:c.d,hub:c.hub,source:sourcePath,inventoryMode:mode,unitCount:units.length-us,sourceEntryCount:entries.length-start,gaps});
 }

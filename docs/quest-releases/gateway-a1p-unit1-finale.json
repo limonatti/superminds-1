@@ -1,0 +1,72 @@
+{
+  "layouts": 40,
+  "closedAnswers": 44,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "speakingAndWritingReload": true,
+  "writingRangeChecked": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "pictureLabels": true,
+  "checkedAnswerExplanations": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 8,
+  "audio": [
+    {
+      "source": "audio/unit1-01.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 106.994563
+    }
+  ],
+  "pdfBytes": 5554372,
+  "pdfSHA256": "09181483dcba9d85f33333071c4671ad7c836211cb8bbc294e2a720f5e7cdde9",
+  "placement": "after the complete Gateway A1+ Unit1 My ID; visible at the top of its lesson",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "gateway-a1p-unit1-finale",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 10,
+  "pdfPages": 13,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Gateway A1+ Second Edition",
+  "sourceBoundary": "Complete current platform Unit1 My ID and official Unit1 assessment; original SB page/subsection map missing.",
+  "pdfVisualReview": "All13 pages rendered and visually inspected; trailing grammar row fixed.",
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "path": [
+      "Gateway A1+",
+      "UNIT 1 · My ID",
+      "Урок →",
+      "The Welcome Wall",
+      "Start quest →"
+    ],
+    "mobile": true,
+    "pdfVisible": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "mobileBuilderScrolledReview": true,
+  "interactionCoverage": {
+    "closedResponses": 44,
+    "requiredTypedClosedResponses": 0,
+    "sentenceBuilderRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 1
+  },
+  "teacherKeyTest": "Simulated teacher:44 answers, two rubrics/models, HELLO, print. Guest tools hidden and key cleared on account switch.",
+  "legacyChecks": "Existing reading fixture preserved by real course/quest round trip; general coursework store tests cover drafts, offline/retry, account isolation and cross-course writes; no real student writes.",
+  "requiredCheck": "check.py:97 passed"
+}

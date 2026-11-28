@@ -4,10 +4,10 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3145,
-  "readyPairs": 27,
-  "verifiedPublishedPairs": 26,
-  "readyUnitQuests": 19,
-  "liveUnitQuests": 18,
+  "readyPairs": 28,
+  "verifiedPublishedPairs": 27,
+  "readyUnitQuests": 20,
+  "liveUnitQuests": 19,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -272,8 +272,10 @@
       ],
       "coverage": {
         "readyUnitFinales": 1,
-        "liveUnitFinales": 0,
-        "liveUnitNumbers": [],
+        "liveUnitFinales": 1,
+        "liveUnitNumbers": [
+          1
+        ],
         "readySubsectionReviews": 0,
         "liveSubsectionReviews": 0
       }
@@ -288,10 +290,10 @@
       "unitCount": 11,
       "sourceEntryCount": 219,
       "gaps": [
-        "These are current platform sections, not a claim of complete original textbook import. Verify edition and original subsection pages before authoring."
+        "Gateway A1+ Second Edition Unit1 official assessment and human audio verified against the current platform lesson. Original SB subsection/page boundaries are still missing; platform headings do not imply complete textbook import. Other units need the same source review."
       ],
       "coverage": {
-        "readyUnitFinales": 0,
+        "readyUnitFinales": 1,
         "liveUnitFinales": 0,
         "liveUnitNumbers": [],
         "readySubsectionReviews": 0,
@@ -330,7 +332,7 @@
       "unitCount": 8,
       "sourceEntryCount": 47,
       "gaps": [
-        "Human-voice lesson audio must be supplied or located for each sound. Existing synthesis paths do not count as approved teaching audio."
+        "Human-voice lesson audio must be supplied or located for each sound. All four supplied phonics-assets ZIP archives were inspected:33/33/65/65 image entries, zero audio. Existing synthesis paths do not count as approved teaching audio."
       ],
       "coverage": {
         "readyUnitFinales": 0,
@@ -1246,7 +1248,7 @@
       "unit": "1",
       "title": "Feelings",
       "source": "solutions-pi-course.html",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/solutions-pi-unit1-finale/",
       "pdf": "/quests/solutions-pi-unit1-finale/solutions-pi-unit1-finale.pdf",
       "quest": "solutions-pi-unit1-finale"
@@ -1337,9 +1339,10 @@
       "unit": "1",
       "title": "My ID",
       "source": "gateway-a1p-course.html",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/gateway-a1p-unit1-finale/",
+      "pdf": "/quests/gateway-a1p-unit1-finale/gateway-a1p-unit1-finale.pdf",
+      "quest": "gateway-a1p-unit1-finale"
     },
     {
       "course": "gateway-a1p",

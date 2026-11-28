@@ -623,5 +623,24 @@
     "web": "/quests/solutions-pi-unit1-finale/",
     "pdf": "/quests/solutions-pi-unit1-finale/solutions-pi-unit1-finale.pdf",
     "image": "/quests/solutions-pi-unit1-finale/assets/replay-scenes.png"
+  },
+  {
+    "id": "gateway-a1p-unit1-finale",
+    "scope": "unit",
+    "course": "gateway-a1p",
+    "courseTitle": "Gateway A1+",
+    "edition": "Second Edition",
+    "unit": 1,
+    "section": "Unit 1 · My ID · complete-unit quest",
+    "book": "sb",
+    "title": "The Welcome Wall",
+    "description": "Build a welcome wall with countries, family connections, question cards, five original human conversations and a personal profile.",
+    "level": "A1+",
+    "challenges": 10,
+    "images": 1,
+    "web": "/quests/gateway-a1p-unit1-finale/",
+    "pdf": "/quests/gateway-a1p-unit1-finale/gateway-a1p-unit1-finale.pdf",
+    "image": "/quests/gateway-a1p-unit1-finale/assets/welcome-scenes.png",
+    "sourceBoundary": "Current complete platform Unit1 plus verified official Second Edition Unit1 assessment; original SB page boundaries pending."
   }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);
