@@ -32,8 +32,8 @@
   "errors": [],
   "date": "2026-11-29",
   "quest": "solutions-int-unit1-finale",
-  "stage": "local-verified-ready-to-publish",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 16,
   "pdfForm": "printable worksheet",
@@ -78,5 +78,10 @@
     "optionalSpokenTurns": 4,
     "requiredWritingDrafts": 1
   },
-  "legacyChecks": "Solutions asset check passed with 430 unchanged resources SHA-verified against release Git blobs; marking check passed 5770 fields and 6195 accepted variants, including legacy homework preservation."
+  "legacyChecks": "Solutions asset check passed with 430 unchanged resources SHA-verified against release Git blobs; marking check passed 5770 fields and 6195 accepted variants, including legacy homework preservation.",
+  "verifiedDate": "2026-11-29",
+  "commit": "437d946ba160a420f1fd2ba634319573b3d56472",
+  "pagesRun": "46192533463",
+  "web": "https://english-with-asya.com/quests/solutions-int-unit1-finale/",
+  "pdf": "https://english-with-asya.com/quests/solutions-int-unit1-finale/solutions-int-unit1-finale.pdf"
 }

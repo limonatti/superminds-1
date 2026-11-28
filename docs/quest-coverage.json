@@ -4,10 +4,10 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3128,
-  "readyPairs": 23,
-  "verifiedPublishedPairs": 22,
-  "readyUnitQuests": 15,
-  "liveUnitQuests": 14,
+  "readyPairs": 24,
+  "verifiedPublishedPairs": 23,
+  "readyUnitQuests": 16,
+  "liveUnitQuests": 15,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -26,8 +26,10 @@
       ],
       "coverage": {
         "readyUnitFinales": 1,
-        "liveUnitFinales": 0,
-        "liveUnitNumbers": [],
+        "liveUnitFinales": 1,
+        "liveUnitNumbers": [
+          1
+        ],
         "readySubsectionReviews": 0,
         "liveSubsectionReviews": 0
       }
@@ -66,7 +68,7 @@
       "sourceEntryCount": 129,
       "gaps": [],
       "coverage": {
-        "readyUnitFinales": 2,
+        "readyUnitFinales": 3,
         "liveUnitFinales": 2,
         "liveUnitNumbers": [
           2,
@@ -349,7 +351,7 @@
       "unit": "1",
       "title": "Generations",
       "source": "solutions-int-active-teach/assets/course.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/solutions-int-unit1-finale/",
       "pdf": "/quests/solutions-int-unit1-finale/solutions-int-unit1-finale.pdf",
       "quest": "solutions-int-unit1-finale"
@@ -541,9 +543,10 @@
       "unit": "1",
       "title": "Welcome!",
       "source": "speakout-a1-active-teach/assets/course-web.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/speakout-a1-unit1-finale/",
+      "pdf": "/quests/speakout-a1-unit1-finale/speakout-a1-unit1-finale.pdf",
+      "quest": "speakout-a1-unit1-finale"
     },
     {
       "course": "speakout-a1",

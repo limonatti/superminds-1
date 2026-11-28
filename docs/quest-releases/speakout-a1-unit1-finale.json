@@ -1,0 +1,73 @@
+{
+  "layouts": 48,
+  "closedAnswers": 49,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "speakingAndThreeDraftsReload": true,
+  "shortA1Writing": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "pictureLabels": true,
+  "checkedAnswerExplanations": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 8,
+  "audio": [
+    {
+      "source": "../../speakout-a1-active-teach/web/059.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 234.864
+    }
+  ],
+  "pdfBytes": 8915500,
+  "pdfSHA256": "c02142ad6e69639ee43fc385863a1b635171bec5200b4953a56e539698150243",
+  "placement": "after SB page 16 and at the top of Speakout A1 Unit 1",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "speakout-a1-unit1-finale",
+  "stage": "local-verified-ready-to-publish",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 11,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Speakout Third Edition A1",
+  "sourceSections": [
+    "1A Hello",
+    "1B Two jobs",
+    "1C Checking in",
+    "1D What’s your name?"
+  ],
+  "pdfVisualReview": "All 11 pages rendered and visually inspected; revised pages 3 and 5 rechecked.",
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "1. Welcome!",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "interactionCoverage": {
+    "closedResponses": 49,
+    "requiredTypedClosedResponses": 0,
+    "sentenceBuilderRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 3
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "mobileBuilderScrolledReview": true,
+  "teacherKeyTest": "Simulated teacher role: 49 closed responses, two rubrics, three short draft models, FRIEND code and printable key. Guest content hidden and cleared on account change. Actual teacher account not impersonated.",
+  "requiredCheck": "check.py: 97 passed"
+}
