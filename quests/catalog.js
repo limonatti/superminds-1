@@ -369,6 +369,25 @@ root.QuestCatalog=[
     "web": "/quests/outcomes-beginner-progress-1-2/",
     "pdf": "/quests/outcomes-beginner-progress-1-2/outcomes-beginner-progress-1-2.pdf",
     "image": "/quests/outcomes-beginner-progress-1-2/assets/visitor-scenes.png"
+  },
+  {
+    "id": "speakout-b1-unit1-finale",
+    "scope": "unit",
+    "course": "speakout-b1",
+    "courseTitle": "Speakout B1",
+    "edition": "Third Edition",
+    "unit": 1,
+    "section": "Unit 1 · People",
+    "book": "sb",
+    "afterPage": 18,
+    "title": "The People Project",
+    "description": "Meet community helpers, explore relationships and routines, listen to conversations and create your magazine profile and blog.",
+    "level": "B1",
+    "challenges": 12,
+    "images": 1,
+    "web": "/quests/speakout-b1-unit1-finale/",
+    "pdf": "/quests/speakout-b1-unit1-finale/speakout-b1-unit1-finale.pdf",
+    "image": "/quests/speakout-b1-unit1-finale/assets/people-at-work.png"
   }
 ];
 if(typeof module!=='undefined')module.exports=root.QuestCatalog;

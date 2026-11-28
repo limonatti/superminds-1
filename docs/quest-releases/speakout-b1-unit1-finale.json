@@ -1,0 +1,58 @@
+{
+  "layouts": 48,
+  "closedAnswers": 54,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "speakingAndTwoDraftsReload": true,
+  "bothWritingRangesChecked": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 8,
+  "audio": {
+    "source": "../../speakout-b1-active-teach/media/speakout-3e-b1-sb-010-audio-1-06.mp3",
+    "muted": true,
+    "volume": 0,
+    "duration": 168.012971
+  },
+  "pdfBytes": 5593753,
+  "pdfSHA256": "b6d6688066f7728637ee93d69f18ffc0d12e1cbbb41ee5b8d7e4fd471aa9cc83",
+  "placement": "after SB page 18 and at the top of Speakout B1 Unit 1",
+  "errors": [],
+  "date": "2026-11-28",
+  "quest": "speakout-b1-unit1-finale",
+  "stage": "local-verified-ready-to-publish",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 16,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Speakout Third Edition B1",
+  "sourceSections": [
+    "1A Who are you?",
+    "1B Good people",
+    "1C Let’s talk!",
+    "1D Lifestyle"
+  ],
+  "pdfVisualReview": "All 16 pages reviewed; final picture-task spacing reviewed after adjustment. Two drafting pages, eight I can statements and full three-conversation transcript.",
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "1. People",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ]
+}

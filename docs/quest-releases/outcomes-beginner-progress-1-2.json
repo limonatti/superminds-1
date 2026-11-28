@@ -32,8 +32,8 @@
   "errors": [],
   "date": "2026-11-28",
   "quest": "outcomes-beginner-progress-1-2",
-  "stage": "local-verified-ready-to-publish",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 13,
   "pdfForm": "printable worksheet",
@@ -50,5 +50,26 @@
     390,
     820,
     1440
-  ]
+  ],
+  "verifiedDate": "2026-11-28",
+  "commit": "764e8e367c0f835ac1f1c0d7402908447392cc32",
+  "pagesRun": "46183759131",
+  "web": "https://english-with-asya.com/quests/outcomes-beginner-progress-1-2/",
+  "pdf": "https://english-with-asya.com/quests/outcomes-beginner-progress-1-2/outcomes-beginner-progress-1-2.pdf",
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "02Live, work, eat",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "returnUsesSourcePageId": true,
+    "unrelatedModesClear": true,
+    "errors": []
+  }
 }

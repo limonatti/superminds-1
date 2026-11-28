@@ -4,9 +4,9 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3105,
-  "readyPairs": 16,
+  "readyPairs": 17,
   "verifiedPublishedPairs": 16,
-  "readyUnitQuests": 8,
+  "readyUnitQuests": 9,
   "liveUnitQuests": 8,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
@@ -23,7 +23,14 @@
       "sourceEntryCount": 266,
       "gaps": [
         "The page inventory is complete. Exact subsection boundaries still need source verification; page counts below are not subsection counts."
-      ]
+      ],
+      "coverage": {
+        "readyUnitFinales": 0,
+        "liveUnitFinales": 0,
+        "liveUnitNumbers": [],
+        "readySubsectionReviews": 0,
+        "liveSubsectionReviews": 0
+      }
     },
     {
       "course": "outcomes-beginner",
@@ -36,7 +43,17 @@
       "sourceEntryCount": 340,
       "gaps": [
         "Subsection names and spreads need mapping from the source; all imported SB/WB pages are retained."
-      ]
+      ],
+      "coverage": {
+        "readyUnitFinales": 2,
+        "liveUnitFinales": 2,
+        "liveUnitNumbers": [
+          1,
+          2
+        ],
+        "readySubsectionReviews": 0,
+        "liveSubsectionReviews": 0
+      }
     },
     {
       "course": "speakout-a1",
@@ -47,7 +64,17 @@
       "inventoryMode": "named-source-sections",
       "unitCount": 8,
       "sourceEntryCount": 129,
-      "gaps": []
+      "gaps": [],
+      "coverage": {
+        "readyUnitFinales": 2,
+        "liveUnitFinales": 2,
+        "liveUnitNumbers": [
+          2,
+          3
+        ],
+        "readySubsectionReviews": 0,
+        "liveSubsectionReviews": 0
+      }
     },
     {
       "course": "speakout-b2plus",
@@ -58,7 +85,14 @@
       "inventoryMode": "named-source-sections",
       "unitCount": 8,
       "sourceEntryCount": 76,
-      "gaps": []
+      "gaps": [],
+      "coverage": {
+        "readyUnitFinales": 0,
+        "liveUnitFinales": 0,
+        "liveUnitNumbers": [],
+        "readySubsectionReviews": 0,
+        "liveSubsectionReviews": 0
+      }
     },
     {
       "course": "speakout-b1plus",
@@ -71,7 +105,14 @@
       "sourceEntryCount": 133,
       "gaps": [
         "Source importer reports missing pages: {\"sb\":[138],\"wb\":[]}"
-      ]
+      ],
+      "coverage": {
+        "readyUnitFinales": 0,
+        "liveUnitFinales": 0,
+        "liveUnitNumbers": [],
+        "readySubsectionReviews": 0,
+        "liveSubsectionReviews": 0
+      }
     },
     {
       "course": "speakout-b1",
@@ -84,7 +125,14 @@
       "sourceEntryCount": 136,
       "gaps": [
         "Source importer reports missing pages: {\"sb\":[146,147,148,149],\"wb\":[]}"
-      ]
+      ],
+      "coverage": {
+        "readyUnitFinales": 1,
+        "liveUnitFinales": 0,
+        "liveUnitNumbers": [],
+        "readySubsectionReviews": 0,
+        "liveSubsectionReviews": 0
+      }
     },
     {
       "course": "focus-4",
@@ -97,7 +145,19 @@
       "sourceEntryCount": 406,
       "gaps": [
         "All 64 Student’s Book lesson subsections are mapped to their source pages. Workbook, Word Store, reviews and reference boundaries still require separate mapping; unfilled lesson quests still require authoring."
-      ]
+      ],
+      "coverage": {
+        "readyUnitFinales": 4,
+        "liveUnitFinales": 4,
+        "liveUnitNumbers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "readySubsectionReviews": 8,
+        "liveSubsectionReviews": 8
+      }
     },
     {
       "course": "focus-3",
@@ -110,7 +170,14 @@
       "sourceEntryCount": 313,
       "gaps": [
         "The page inventory is complete. Exact subsection boundaries still need source verification; page counts below are not subsection counts."
-      ]
+      ],
+      "coverage": {
+        "readyUnitFinales": 0,
+        "liveUnitFinales": 0,
+        "liveUnitNumbers": [],
+        "readySubsectionReviews": 0,
+        "liveSubsectionReviews": 0
+      }
     },
     {
       "course": "focus-2",
@@ -123,7 +190,14 @@
       "sourceEntryCount": 305,
       "gaps": [
         "The page inventory is complete. Exact subsection boundaries still need source verification; page counts below are not subsection counts."
-      ]
+      ],
+      "coverage": {
+        "readyUnitFinales": 0,
+        "liveUnitFinales": 0,
+        "liveUnitNumbers": [],
+        "readySubsectionReviews": 0,
+        "liveSubsectionReviews": 0
+      }
     },
     {
       "course": "focus-1",
@@ -136,7 +210,14 @@
       "sourceEntryCount": 276,
       "gaps": [
         "The page inventory is complete. Exact subsection boundaries still need source verification; page counts below are not subsection counts."
-      ]
+      ],
+      "coverage": {
+        "readyUnitFinales": 0,
+        "liveUnitFinales": 0,
+        "liveUnitNumbers": [],
+        "readySubsectionReviews": 0,
+        "liveSubsectionReviews": 0
+      }
     },
     {
       "course": "solutions-el",
@@ -149,7 +230,14 @@
       "sourceEntryCount": 252,
       "gaps": [
         "The page inventory is complete. Exact subsection boundaries still need source verification; page counts below are not subsection counts."
-      ]
+      ],
+      "coverage": {
+        "readyUnitFinales": 0,
+        "liveUnitFinales": 0,
+        "liveUnitNumbers": [],
+        "readySubsectionReviews": 0,
+        "liveSubsectionReviews": 0
+      }
     },
     {
       "course": "solutions-pi",
@@ -162,7 +250,14 @@
       "sourceEntryCount": 192,
       "gaps": [
         "These are the current platform sections, not a claim that every original textbook subsection has been imported. Verify the edition and original subsection pages before authoring."
-      ]
+      ],
+      "coverage": {
+        "readyUnitFinales": 0,
+        "liveUnitFinales": 0,
+        "liveUnitNumbers": [],
+        "readySubsectionReviews": 0,
+        "liveSubsectionReviews": 0
+      }
     },
     {
       "course": "gateway-a1p",
@@ -175,7 +270,14 @@
       "sourceEntryCount": 219,
       "gaps": [
         "These are the current platform sections, not a claim that every original textbook subsection has been imported. Verify the edition and original subsection pages before authoring."
-      ]
+      ],
+      "coverage": {
+        "readyUnitFinales": 0,
+        "liveUnitFinales": 0,
+        "liveUnitNumbers": [],
+        "readySubsectionReviews": 0,
+        "liveSubsectionReviews": 0
+      }
     },
     {
       "course": "superminds-1",
@@ -188,7 +290,14 @@
       "sourceEntryCount": 15,
       "gaps": [
         "The catalogue is vocabulary-led. Map the full original Student’s Book/Workbook sections and exact edition before claiming textbook-wide coverage."
-      ]
+      ],
+      "coverage": {
+        "readyUnitFinales": 0,
+        "liveUnitFinales": 0,
+        "liveUnitNumbers": [],
+        "readySubsectionReviews": 0,
+        "liveSubsectionReviews": 0
+      }
     },
     {
       "course": "phonics",
@@ -201,7 +310,14 @@
       "sourceEntryCount": 47,
       "gaps": [
         "Human-voice lesson audio must be supplied or located for each sound. Existing synthesis paths do not count as approved teaching audio."
-      ]
+      ],
+      "coverage": {
+        "readyUnitFinales": 0,
+        "liveUnitFinales": 0,
+        "liveUnitNumbers": [],
+        "readySubsectionReviews": 0,
+        "liveSubsectionReviews": 0
+      }
     }
   ],
   "unitFinals": [
@@ -628,9 +744,10 @@
       "unit": "1",
       "title": "People",
       "source": "speakout-b1-active-teach/assets/course.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/speakout-b1-unit1-finale/",
+      "pdf": "/quests/speakout-b1-unit1-finale/speakout-b1-unit1-finale.pdf",
+      "quest": "speakout-b1-unit1-finale"
     },
     {
       "course": "speakout-b1",

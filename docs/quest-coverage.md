@@ -1,29 +1,29 @@
 # Реестр покрытия квестами
 
 Дата: 2026-11-28. Фактический каталог: **15 курсов**. Реестр содержит **136 юнитов/учебных групп** для итоговых квестов и **3105 исходных записей** (именованные разделы, страницы, справочные блоки).
-Готовых проверенных пар веб + PDF в новом каталоге: **16**. Из них публикация и работа на живом сайте подтверждены для **16**.
+Готовых проверенных пар веб + PDF в новом каталоге: **17**. Из них публикация и работа на живом сайте подтверждены для **16**.
 
-Итоговые квесты юнитов: **8** готово, **8** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
+Итоговые квесты юнитов: **9** готово, **8** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
 
 Количество исходных записей **не равно** количеству подразделов учебника. Там, где данные платформы описывают только страницы, точные границы подразделов отмечены как требующие сверки. Все такие страницы перечислены в JSON, а не скрыты из охвата.
 
-| Курс | Юнитов / групп | Исходных записей | Новых готовых пар |
-|---|---:|---:|---:|
-| Solutions Intermediate | 10 | 266 | 0 |
-| Outcomes Beginner | 12 | 340 | 2 |
-| Speakout A1 | 8 | 129 | 2 |
-| Speakout B2+ | 8 | 76 | 0 |
-| Speakout B1+ | 8 | 133 | 0 |
-| Speakout B1 | 8 | 136 | 0 |
-| Focus 4 | 8 | 406 | 12 |
-| Focus 3 | 8 | 313 | 0 |
-| Focus 2 | 8 | 305 | 0 |
-| Focus 1 | 9 | 276 | 0 |
-| Solutions Elementary | 10 | 252 | 0 |
-| Solutions Pre-Int | 10 | 192 | 0 |
-| Gateway A1+ | 11 | 219 | 0 |
-| Super Minds 1 | 10 | 15 | 0 |
-| Чтение · Phonics | 8 | 47 | 0 |
+| Курс | Юнитов / групп | Итоговые: готово / на сайте | Юниты на сайте | Мини-ревью на сайте |
+|---|---:|---:|---|---:|
+| Solutions Intermediate | 10 | 0 / 0 | — | 0 |
+| Outcomes Beginner | 12 | 2 / 2 | 1, 2 | 0 |
+| Speakout A1 | 8 | 2 / 2 | 2, 3 | 0 |
+| Speakout B2+ | 8 | 0 / 0 | — | 0 |
+| Speakout B1+ | 8 | 0 / 0 | — | 0 |
+| Speakout B1 | 8 | 1 / 0 | — | 0 |
+| Focus 4 | 8 | 4 / 4 | 1, 2, 3, 4 | 8 |
+| Focus 3 | 8 | 0 / 0 | — | 0 |
+| Focus 2 | 8 | 0 / 0 | — | 0 |
+| Focus 1 | 9 | 0 / 0 | — | 0 |
+| Solutions Elementary | 10 | 0 / 0 | — | 0 |
+| Solutions Pre-Int | 10 | 0 / 0 | — | 0 |
+| Gateway A1+ | 11 | 0 / 0 | — | 0 |
+| Super Minds 1 | 10 | 0 / 0 | — | 0 |
+| Чтение · Phonics | 8 | 0 / 0 | — | 0 |
 
 ## Готовые материалы
 
@@ -43,6 +43,7 @@
 - Speakout A1, Unit 3 · Things: [The Favourite Things Fair](https://english-with-asya.com/quests/speakout-a1-unit3-finale/) · [PDF](https://english-with-asya.com/quests/speakout-a1-unit3-finale/speakout-a1-unit3-finale.pdf) — публикация проверена.
 - Outcomes Beginner, Unit 1 · Be: [The Welcome Café](https://english-with-asya.com/quests/outcomes-beginner-unit1-finale/) · [PDF](https://english-with-asya.com/quests/outcomes-beginner-unit1-finale/outcomes-beginner-unit1-finale.pdf) — публикация проверена.
 - Outcomes Beginner, Unit 2 · Live, work, eat: [The New Neighbour](https://english-with-asya.com/quests/outcomes-beginner-unit2-finale/) · [PDF](https://english-with-asya.com/quests/outcomes-beginner-unit2-finale/outcomes-beginner-unit2-finale.pdf) — публикация проверена.
+- Speakout B1, Unit 1 · People: [The People Project](https://english-with-asya.com/quests/speakout-b1-unit1-finale/) · [PDF](https://english-with-asya.com/quests/speakout-b1-unit1-finale/speakout-b1-unit1-finale.pdf) — готово, проверка публикации ещё не подтверждена.
 
 ## Точные пробелы и оставшаяся работа
 
