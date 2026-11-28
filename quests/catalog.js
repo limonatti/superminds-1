@@ -642,5 +642,24 @@
     "pdf": "/quests/gateway-a1p-unit1-finale/gateway-a1p-unit1-finale.pdf",
     "image": "/quests/gateway-a1p-unit1-finale/assets/welcome-scenes.png",
     "sourceBoundary": "Current complete platform Unit1 plus verified official Second Edition Unit1 assessment; original SB page boundaries pending."
+  },
+  {
+    "id": "gateway-a1p-unit2-finale",
+    "scope": "unit",
+    "course": "gateway-a1p",
+    "courseTitle": "Gateway A1+",
+    "edition": "Second Edition",
+    "unit": 2,
+    "section": "Unit 2 · School days · complete-unit quest",
+    "book": "sb",
+    "title": "The School Discovery Trail",
+    "description": "Guide new students with school objects, question cards, clear descriptions, an original school interview and a short email.",
+    "level": "A1+",
+    "challenges": 12,
+    "images": 1,
+    "web": "/quests/gateway-a1p-unit2-finale/",
+    "pdf": "/quests/gateway-a1p-unit2-finale/gateway-a1p-unit2-finale.pdf",
+    "image": "/quests/gateway-a1p-unit2-finale/assets/school-helpers.png",
+    "sourceBoundary": "Complete current platform Unit2 and verified official Second Edition Unit2 assessment; original SB page boundaries pending."
   }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);

@@ -5,7 +5,7 @@ const Q=require('../quests/gateway-a1p-unit1-finale/quest.js'),base=process.env.
 if(!process.env.QUEST_LIVE){await ctx.route('**/sm-auth.js?*',r=>r.fulfill({contentType:'text/javascript',body:'window.SM={presentationSession:async()=>null,getUser:async()=>null,watchPresentationAuth:()=>()=>{}};'}));await ctx.route('**/npm/@supabase/**',r=>r.fulfill({body:''}));}
 await ctx.addInitScript(()=>document.addEventListener('loadedmetadata',e=>{if(e.target instanceof HTMLMediaElement){e.target.muted=true;e.target.volume=0;}},true));
 const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));try{
-await page.goto(base+'quests/gateway-a1p-unit1-finale/',{waitUntil:'domcontentloaded',timeout:60000});await page.waitForFunction(()=>document.querySelector('#saveStatus')?.textContent.includes('Guest'),{},{timeout:60000});await page.locator('#startQuest').click();
+await page.goto(base+'quests/gateway-a1p-unit1-finale/',{waitUntil:'domcontentloaded',timeout:60000});await page.waitForFunction(()=>document.querySelector('#saveStatus')?.textContent.includes('Guest'),{},{timeout:60000});assert((await page.locator('.quest-footer').innerText()).includes('Macmillan Education'));assert(!(await page.locator('.quest-footer').innerText()).includes('pages 8–17'));await page.locator('#startQuest').click();
 await page.locator('[data-slot="0"]').focus();await page.keyboard.press('Enter');await page.locator('[data-token="2"]').focus();await page.keyboard.press('Space');assert.equal(await page.locator('[data-slot="0"]').textContent(),Q.tasks[0].bank[2].value);await page.locator('#clearAnswer').click();
 let closed=0,layouts=0;
 for(const [n,t] of Q.tasks.entries()){

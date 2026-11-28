@@ -1,0 +1,73 @@
+{
+  "layouts": 48,
+  "closedAnswers": 50,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "speakingAndWritingReload": true,
+  "writingRangeChecked": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "pictureLabels": true,
+  "checkedAnswerExplanations": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 8,
+  "audio": [
+    {
+      "source": "audio/unit2-02.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 118.253563
+    }
+  ],
+  "pdfBytes": 4989453,
+  "pdfSHA256": "61dbf05d98e25a609a3d14e7197daf3b8ea7acd0cdc50bf3488241482206a44b",
+  "placement": "after the complete Gateway A1+ Unit2 School days; visible at the top of its lesson",
+  "errors": [],
+  "pdfFinalHttpMatch": true,
+  "date": "2026-11-29",
+  "quest": "gateway-a1p-unit2-finale",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 15,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Gateway A1+ Second Edition",
+  "sourceBoundary": "Complete current platform Unit2 School days and official Unit2 assessment; original SB page/subsection map missing.",
+  "pdfVisualReview": "Pages1–14 reviewed in rendered contacts; final compact complete transcript page15 reviewed separately.",
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "path": [
+      "Gateway A1+",
+      "UNIT 2 · School days",
+      "Урок →",
+      "The School Discovery Trail",
+      "Start quest →"
+    ],
+    "mobile": true,
+    "pdfVisible": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "mobileBuilderScrolledReview": true,
+  "interactionCoverage": {
+    "closedResponses": 50,
+    "requiredTypedClosedResponses": 0,
+    "sentenceBuilderRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 1
+  },
+  "teacherKeyTest": "Simulated teacher:50 answers, two rubrics/models, SCHOOL, printable key; guest tools hidden and content cleared on account switch.",
+  "legacyChecks": "Existing course reading fixture preserved on real catalogue/course/quest round trip, quest prefix separate; no actual student data writes.",
+  "requiredCheck": "check.py:97 passed"
+}

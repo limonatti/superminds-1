@@ -4,9 +4,9 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3145,
-  "readyPairs": 28,
+  "readyPairs": 29,
   "verifiedPublishedPairs": 27,
-  "readyUnitQuests": 20,
+  "readyUnitQuests": 21,
   "liveUnitQuests": 19,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
@@ -293,7 +293,7 @@
         "Gateway A1+ Second Edition Unit1 official assessment and human audio verified against the current platform lesson. Original SB subsection/page boundaries are still missing; platform headings do not imply complete textbook import. Other units need the same source review."
       ],
       "coverage": {
-        "readyUnitFinales": 1,
+        "readyUnitFinales": 2,
         "liveUnitFinales": 0,
         "liveUnitNumbers": [],
         "readySubsectionReviews": 0,
@@ -1349,9 +1349,10 @@
       "unit": "2",
       "title": "School days",
       "source": "gateway-a1p-course.html",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/gateway-a1p-unit2-finale/",
+      "pdf": "/quests/gateway-a1p-unit2-finale/gateway-a1p-unit2-finale.pdf",
+      "quest": "gateway-a1p-unit2-finale"
     },
     {
       "course": "gateway-a1p",
