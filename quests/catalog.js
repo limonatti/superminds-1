@@ -464,6 +464,25 @@ root.QuestCatalog=[
   "web": "/quests/speakout-b1plus-unit1-finale/",
   "pdf": "/quests/speakout-b1plus-unit1-finale/speakout-b1plus-unit1-finale.pdf",
   "image": "/quests/speakout-b1plus-unit1-finale/assets/object-stories.png"
+} ,
+{
+  "id": "speakout-b2plus-unit1-finale",
+  "scope": "unit",
+  "course": "speakout-b2plus",
+  "courseTitle": "Speakout B2+",
+  "edition": "Third Edition",
+  "unit": 1,
+  "section": "Unit 1 · Connections",
+  "book": "sb",
+  "afterPage": 18,
+  "title": "The Connection Commons",
+  "description": "Compare designs, listen to friendship and food stories, test a proposal against a brief and negotiate a welcoming shared space.",
+  "level": "B2+",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/speakout-b2plus-unit1-finale/",
+  "pdf": "/quests/speakout-b2plus-unit1-finale/speakout-b2plus-unit1-finale.pdf",
+  "image": "/quests/speakout-b2plus-unit1-finale/assets/commons-scenes.png"
 }
 ];
 if(typeof module!=='undefined')module.exports=root.QuestCatalog;

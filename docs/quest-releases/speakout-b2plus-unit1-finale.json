@@ -1,0 +1,79 @@
+{
+  "layouts": 48,
+  "closedAnswers": 55,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "speakingAndTwoDraftsReload": true,
+  "bothWritingRangesChecked": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "pictureLabels": true,
+  "checkedAnswerExplanations": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 8,
+  "audio": [
+    {
+      "source": "../../speakout-b2plus-active-teach/content/Speakout_Third_edition_B2_Plus_Class_Audio_www.frenglish.ru/006_SO3_B2P_SB_1A_Audio_1_05.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 139.248
+    },
+    {
+      "source": "../../speakout-b2plus-active-teach/content/Speakout_Third_edition_B2_Plus_Class_Audio_www.frenglish.ru/014_SO3_B2P_SB_1D_Audio_1_12.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 108.264
+    }
+  ],
+  "pdfBytes": 5431507,
+  "pdfSHA256": "75e4fc603801f1d1eb20198a8ec0879448866030f585c7d21e82d6ba2feeeb71",
+  "placement": "after SB page 18 and at the top of Speakout B2+ Unit 1",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "speakout-b2plus-unit1-finale",
+  "stage": "local-verified-ready-to-publish",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 18,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Speakout Third Edition B2+",
+  "sourceSections": [
+    "1A New friends",
+    "1B Places",
+    "1C Things we love",
+    "1D Comfort food"
+  ],
+  "pdfVisualReview": "All 18 pages inspected; revised page 7 with the corrected SB p. 12 reference independently rendered and inspected.",
+  "publicTeacherKey": false,
+  "teacherKeyTest": "Simulated teacher role: 55 closed answers, two rubrics, model texts, BELONG code and printable key. Guest/student/unknown roles hidden and cleared on account change. Actual teacher account not impersonated.",
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "entry": "Unit 1 → 1A New friends",
+      "unit": "Unit 1 · connections",
+      "book": "Student's Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "mobileBuilderScrolledReview": true,
+  "interactionCoverage": {
+    "closedResponses": 55,
+    "requiredTypedClosedResponses": 0,
+    "sentenceBuilderRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 2
+  }
+}

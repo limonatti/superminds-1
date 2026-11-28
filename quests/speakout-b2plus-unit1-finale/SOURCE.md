@@ -1,0 +1,29 @@
+# Speakout B2+ Unit 1 — source verification
+
+Confirmed exact edition: Speakout Third Edition B2+, Unit 1 **connections**. Student’s Book printed pp. 8–17, Review p. 18. Source SB PDF has 139 pages; PDF p. 7 = printed p. 8, so PDF page = printed page - 1. Most lesson pages are scans. Original source page images were rendered, not inferred from the manifest. Teacher’s Book PDF has 200 pages, physical PDF page = printed page - 7. Unit learning objectives: TB printed 27 / PDF 20; lessons and review: TB 28–46 / PDF 21–39.
+
+1A New friends, SB 8–10: relationships (bonded over, click with / hit it off with, confide in, mutual friend, same wavelength, socialise/party with); friendship phrasal verbs VB134. Past/present habits: will, would, used to, tend to, keep -ing, always with present/past continuous. Would cannot substitute for used to with past states. Tell a friendship story. Original audio 1.05 is a short continuation with Addy describing Jak, Dan and Nicole; audio 1.01 is the longer app interview. Both are B2P tracks; do not accidentally choose B2 tracks present in the manifest.
+
+1B Places, SB 11–13: environment and behaviour; transforming places (build in, modernise, demolish, spruce up, merge, restore, reconstruct, refurbish); reduced relative clauses (active -ing / passive -ed); design a working/social space. Write a **formal proposal with subheadings**, Writing Bank p. 104; Teacher’s Book explicitly suggests about **200 words** (TB38/PDF31). Use an adapted 180–220 range, not a beginner-length paragraph. New authored reading should present local evidence, not make unsupported scientific claims.
+
+1C Things we love, SB14–15: idioms (can’t get enough of, once-in-a-lifetime experience, adrenalin rush, time of your life, blown away, lose track of time, get stuck in, lose yourself); hypothetical preferences (jump at the chance, no way would I, run a mile at the thought of, given the choice, go for -ing, never catch me -ing, nothing would make me, sooner + base, if it was up to me, give -ing a miss). Ask follow-up questions and encourage elaboration. GB112.
+
+1D Comfort food, SB16–17: taste/appeal, -y food adjectives, discuss personal comfort foods and return to the main point politely; write an **informal social media post** with personal significance, caption-like first line, concise language. No source word limit; adapt to 60–80 words. Original audio1.12 is the discussion about whether comfort food is always unhealthy; B challenges the generalisation and links comfort food to childhood memories. Treat speakers’ views as views, not health advice. Transcript TB44/PDF37; separate original audioscripts also available.
+
+Selected rendered SB source pages already visually reviewed: printed9,10,13,14,15,17. Writing Bank p. 104 and Grammar Bank pp. 110–112 were additionally rendered and visually verified. Reduced relative clauses are on SB p. 12. Both full original audio transcripts (printed pp. 156–157) were visually checked. Complete extracted Teacher source pages are under tmp/qa/speakout-b2plus-unit1-source; Student PDF text contains mostly a watermark, not the lesson content.
+
+Source files now hydrated in this release clone: content/...Students_Book_with_Keys...pdf (89,723,393 bytes) and ...Class_Audio.../SO3_B2P_SB_Audioscripts.pdf. Existing additional source clone /Users/mak/project Asya's platform/tmp/speakout-b2plus/release contains Teacher’s Book and media; read it without editing the parallel checkout.
+
+Inventory warning: `data/index.js` has stale unit titles (e.g. Unit 2 called risk, while the verified B2+ source calls it competition) and mixes some B2 track names into the B2+ media inventory. Unit 1 lesson names match the source. Verify each future unit/track against the real B2+ source; do not silently use the stale title/track. This is not evidence that video playback has been audited.
+
+New authored connected mission: create a welcoming neighbourhood meeting place that supports different interests; evaluate local evidence and designs, describe habits and friendship, negotiate hypothetical choices, plan food and produce a formal proposal plus an informal post. Include new learning illustrations and original human recordings, with a separate printable PDF. The library entry is added after the authored web/PDF pair passes local checks. Publication status is tracked in docs/quest-releases/speakout-b2plus-unit1-finale.json.
+
+## New material and delivery
+
+12 original challenges, 55 closed responses, four optional spoken/written turns and two saved writing drafts. A generated four-panel illustration is evidence for the opening comparison, the project brief and the proposal. Budget/deadline/survey data are explicitly fictional. Code: BELONG.
+
+Original human audio: 1.05 (139.248 seconds) and 1.12 (108.264 seconds), using the B2P archive filenames 006_SO3_B2P_SB_1A_Audio_1_05.mp3 and 014_SO3_B2P_SB_1D_Audio_1_12.mp3. Both provide playback, repeat and complete transcripts online; transcripts are appended to the printable booklet. No generated voice.
+
+Closed tasks use picture matching, phrase cards, choice cards and four sentence builders. All work by click and keyboard; no closed answer requires typing. Dialogue uses criteria and spoken/written mode. Proposal 180–220 words and food post 60–80 words are independently saved and reviewed, never given a fabricated automatic grade. The large writing task can be assigned separately as homework after 25–40 minutes of quest work.
+
+Entry is visible at the top of Unit 1 and after its review on SB p. 18. From the catalogue, choose Speakout B2+ → Unit 1 → 1A New friends → Start quest. Existing textbook answers remain in B2Store; new quest answers use the separate existing CourseWorkStore namespace. Teacher answer/criteria resources use the role-gated teacher library.
