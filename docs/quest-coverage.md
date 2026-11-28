@@ -1,9 +1,9 @@
 # Реестр покрытия квестами
 
-Дата: 2026-11-28. Фактический каталог: **15 курсов**. Реестр содержит **136 юнитов/учебных групп** для итоговых квестов и **3113 исходных записей** (именованные разделы, страницы, справочные блоки).
-Готовых проверенных пар веб + PDF в новом каталоге: **18**. Из них публикация и работа на живом сайте подтверждены для **17**.
+Дата: 2026-11-28. Фактический каталог: **15 курсов**. Реестр содержит **136 юнитов/учебных групп** для итоговых квестов и **3121 исходных записей** (именованные разделы, страницы, справочные блоки).
+Готовых проверенных пар веб + PDF в новом каталоге: **19**. Из них публикация и работа на живом сайте подтверждены для **18**.
 
-Итоговые квесты юнитов: **10** готово, **9** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
+Итоговые квесты юнитов: **11** готово, **10** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
 
 Количество исходных записей **не равно** количеству подразделов учебника. Там, где данные платформы описывают только страницы, точные границы подразделов отмечены как требующие сверки. Все такие страницы перечислены в JSON, а не скрыты из охвата.
 
@@ -16,8 +16,8 @@
 | Speakout B1+ | 8 | 0 / 0 | — | 0 |
 | Speakout B1 | 8 | 1 / 1 | 1 | 0 |
 | Focus 4 | 8 | 4 / 4 | 1, 2, 3, 4 | 8 |
-| Focus 3 | 8 | 1 / 0 | — | 0 |
-| Focus 2 | 8 | 0 / 0 | — | 0 |
+| Focus 3 | 8 | 1 / 1 | 1 | 0 |
+| Focus 2 | 8 | 1 / 0 | — | 0 |
 | Focus 1 | 9 | 0 / 0 | — | 0 |
 | Solutions Elementary | 10 | 0 / 0 | — | 0 |
 | Solutions Pre-Int | 10 | 0 / 0 | — | 0 |
@@ -44,7 +44,8 @@
 - Outcomes Beginner, Unit 1 · Be: [The Welcome Café](https://english-with-asya.com/quests/outcomes-beginner-unit1-finale/) · [PDF](https://english-with-asya.com/quests/outcomes-beginner-unit1-finale/outcomes-beginner-unit1-finale.pdf) — публикация проверена.
 - Outcomes Beginner, Unit 2 · Live, work, eat: [The New Neighbour](https://english-with-asya.com/quests/outcomes-beginner-unit2-finale/) · [PDF](https://english-with-asya.com/quests/outcomes-beginner-unit2-finale/outcomes-beginner-unit2-finale.pdf) — публикация проверена.
 - Speakout B1, Unit 1 · People: [The People Project](https://english-with-asya.com/quests/speakout-b1-unit1-finale/) · [PDF](https://english-with-asya.com/quests/speakout-b1-unit1-finale/speakout-b1-unit1-finale.pdf) — публикация проверена.
-- Focus 3, Unit 1 · A new look: [The Style Exchange](https://english-with-asya.com/quests/focus3-unit1-finale/) · [PDF](https://english-with-asya.com/quests/focus3-unit1-finale/focus3-unit1-finale.pdf) — готово, проверка публикации ещё не подтверждена.
+- Focus 3, Unit 1 · A new look: [The Style Exchange](https://english-with-asya.com/quests/focus3-unit1-finale/) · [PDF](https://english-with-asya.com/quests/focus3-unit1-finale/focus3-unit1-finale.pdf) — публикация проверена.
+- Focus 2, Unit 1 · Lives people live: [The Good Neighbours Day](https://english-with-asya.com/quests/focus2-unit1-finale/) · [PDF](https://english-with-asya.com/quests/focus2-unit1-finale/focus2-unit1-finale.pdf) — готово, проверка публикации ещё не подтверждена.
 
 ## Точные пробелы и оставшаяся работа
 
@@ -67,7 +68,7 @@
 - Unit 1 Student’s Book lessons 1.1–1.8 are mapped to verified source pages. Remaining unit/subsection boundaries need source review; the Unit 1 finale does not count as eight mini reviews.
 
 **Focus 2**
-- The page inventory is complete. Exact subsection boundaries still need source verification; page counts below are not subsection counts.
+- Unit 1 Student’s Book lessons 1.1–1.8 are mapped to verified source pages. Remaining unit/subsection boundaries need source review; the Unit 1 finale does not count as eight mini reviews.
 
 **Focus 1**
 - The page inventory is complete. Exact subsection boundaries still need source verification; page counts below are not subsection counts.

@@ -407,6 +407,25 @@ root.QuestCatalog=[
     "web": "/quests/focus3-unit1-finale/",
     "pdf": "/quests/focus3-unit1-finale/focus3-unit1-finale.pdf",
     "image": "/quests/focus3-unit1-finale/assets/style-exchange-scene.png"
+  },
+  {
+    "id": "focus2-unit1-finale",
+    "scope": "unit",
+    "course": "focus-2",
+    "courseTitle": "Focus 2",
+    "edition": "Second Edition",
+    "unit": 1,
+    "section": "Unit 1 · Lives people live",
+    "book": "sb",
+    "afterPage": 17,
+    "title": "The Good Neighbours Day",
+    "description": "Build a volunteering team, read new profiles, listen to two volunteers and introduce yourself to a partner.",
+    "level": "A2+/B1",
+    "challenges": 12,
+    "images": 1,
+    "web": "/quests/focus2-unit1-finale/",
+    "pdf": "/quests/focus2-unit1-finale/focus2-unit1-finale.pdf",
+    "image": "/quests/focus2-unit1-finale/assets/volunteer-scenes.png"
   }
 ];
 if(typeof module!=='undefined')module.exports=root.QuestCatalog;

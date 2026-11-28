@@ -23,8 +23,8 @@
   "errors": [],
   "date": "2026-11-28",
   "quest": "focus3-unit1-finale",
-  "stage": "local-verified-ready-to-publish",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 15,
   "pdfForm": "printable worksheet",
@@ -60,5 +60,10 @@
     390,
     820,
     1440
-  ]
+  ],
+  "verifiedDate": "2026-11-28",
+  "commit": "4d620b2a6387d880a051941e63315b3b25988e34",
+  "pagesRun": "46186037526",
+  "web": "https://english-with-asya.com/quests/focus3-unit1-finale/",
+  "pdf": "https://english-with-asya.com/quests/focus3-unit1-finale/focus3-unit1-finale.pdf"
 }
