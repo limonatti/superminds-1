@@ -247,6 +247,25 @@ root.QuestCatalog = [
     "web": "/quests/speakout-a1-unit2-finale/",
     "pdf": "/quests/speakout-a1-unit2-finale/speakout-a1-unit2-finale.pdf",
     "image": "/quests/speakout-a1-unit2-finale/assets/picnic-scenes.png"
+  },
+  {
+    "id": "focus4-unit4-finale",
+    "scope": "unit",
+    "course": "focus-4",
+    "courseTitle": "Focus 4",
+    "edition": "Second Edition",
+    "unit": 4,
+    "section": "Unit 4 · Shopping around · complete-unit quest",
+    "book": "sb",
+    "afterPage": 67,
+    "title": "The Second Chance Market",
+    "description": "Plan a reuse market, interpret an interview, compare offers, explain decisions and write a formal complaint.",
+    "level": "B2",
+    "challenges": 12,
+    "images": 1,
+    "web": "/quests/focus4-unit4-finale/",
+    "pdf": "/quests/focus4-unit4-finale/focus4-unit4-finale.pdf",
+    "image": "/quests/focus4-unit4-finale/assets/market-scenes.png"
   }
 ];
 if(typeof module!=='undefined')module.exports=root.QuestCatalog;

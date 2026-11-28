@@ -4,10 +4,10 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3105,
-  "readyPairs": 12,
-  "verifiedPublishedPairs": 11,
-  "readyUnitQuests": 4,
-  "liveUnitQuests": 3,
+  "readyPairs": 13,
+  "verifiedPublishedPairs": 12,
+  "readyUnitQuests": 5,
+  "liveUnitQuests": 4,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -417,7 +417,7 @@
       "unit": "2",
       "title": "People",
       "source": "speakout-a1-active-teach/assets/course-web.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/speakout-a1-unit2-finale/",
       "pdf": "/quests/speakout-a1-unit2-finale/speakout-a1-unit2-finale.pdf",
       "quest": "speakout-a1-unit2-finale"
@@ -727,9 +727,10 @@
       "unit": "4",
       "title": "Shopping around",
       "source": "focus-4-active-teach/assets/course.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/focus4-unit4-finale/",
+      "pdf": "/quests/focus4-unit4-finale/focus4-unit4-finale.pdf",
+      "quest": "focus4-unit4-finale"
     },
     {
       "course": "focus-4",

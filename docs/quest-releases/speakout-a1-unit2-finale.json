@@ -21,7 +21,7 @@
   "errors": [],
   "date": "2026-11-28",
   "quest": "speakout-a1-unit2-finale",
-  "stage": "local-verified-ready-to-publish",
+  "stage": "published-and-live-verified",
   "challenges": 12,
   "pdfPages": 10,
   "sourceSections": [
@@ -46,5 +46,11 @@
     "questRecordSeparate": true,
     "roundTripAnswerRestored": true,
     "errors": []
-  }
+  },
+  "liveVerified": true,
+  "verifiedDate": "2026-11-28",
+  "commit": "93ec31f22dac1c73f70bd44b94f91721bb416a86",
+  "pagesRun": "46176621646",
+  "web": "https://english-with-asya.com/quests/speakout-a1-unit2-finale/",
+  "pdf": "https://english-with-asya.com/quests/speakout-a1-unit2-finale/speakout-a1-unit2-finale.pdf"
 }
