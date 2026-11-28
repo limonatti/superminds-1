@@ -29,8 +29,8 @@
   "errors": [],
   "date": "2026-11-28",
   "quest": "outcomes-beginner-unit2-finale",
-  "stage": "local-verified-ready-to-publish",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 9,
   "pdfForm": "printable worksheet",
@@ -41,5 +41,26 @@
   ],
   "sourceEdition": "Student’s Book with Spark, ISBN 979-8-214-17926-1, copyright 2019",
   "pdfVisualReview": "Pages 1–8 reviewed; both complete short transcripts share final page 9. No orphaned continuation. Seven I can statements and separate space for the spoken and written work.",
-  "publicTeacherKey": false
+  "publicTeacherKey": false,
+  "verifiedDate": "2026-11-28",
+  "commit": "b85341a9f94b0f979bee086de3bf2229fc561e87",
+  "pagesRun": "46182684057",
+  "web": "https://english-with-asya.com/quests/outcomes-beginner-unit2-finale/",
+  "pdf": "https://english-with-asya.com/quests/outcomes-beginner-unit2-finale/outcomes-beginner-unit2-finale.pdf",
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "02Live, work, eat",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "returnUsesSourcePageId": true,
+    "unrelatedModesClear": true,
+    "errors": []
+  }
 }

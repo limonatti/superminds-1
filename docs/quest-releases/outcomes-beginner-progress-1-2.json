@@ -1,0 +1,54 @@
+{
+  "layouts": 48,
+  "closedAnswers": 40,
+  "transferExamples": 10,
+  "firstAttemptImmutable": true,
+  "supportTracked": true,
+  "transferFirstTryPreserved": true,
+  "clearUndoPreservesAssessment": true,
+  "reload": true,
+  "english": true,
+  "print": true,
+  "openResponsesNotGraded": true,
+  "shortBeginnerWriting": true,
+  "placement": "after Unit 2 paired Review 1 on printed page 23; unit finale remains after page 21; absent from Unit 1",
+  "skills": 7,
+  "audio": [
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-019.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 64.692245
+    },
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-039.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 65.423673
+    }
+  ],
+  "pdfBytes": 5499867,
+  "pdfSHA256": "0ba189d54c938bc3503bde37dcddffbc13cc9351430afa9df54b120afca7473e",
+  "errors": [],
+  "date": "2026-11-28",
+  "quest": "outcomes-beginner-progress-1-2",
+  "stage": "local-verified-ready-to-publish",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 13,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Student’s Book with Spark, ISBN 979-8-214-17926-1, copyright 2019",
+  "sourceUnits": [
+    1,
+    2
+  ],
+  "sourcePages": "6–21; paired Review 1 on page 23",
+  "pdfVisualReview": "All 13 pages reviewed: six station pages, short open responses, seven I can statements, ten transfer examples and both complete human transcripts.",
+  "publicTeacherKey": false,
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ]
+}

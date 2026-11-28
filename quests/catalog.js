@@ -1,5 +1,6 @@
 (function(root){
-root.QuestCatalog = [
+'use strict';
+root.QuestCatalog=[
   {
     "id": "focus4-live-and-learn",
     "course": "focus-4",
@@ -345,6 +346,29 @@ root.QuestCatalog = [
     "web": "/quests/outcomes-beginner-unit2-finale/",
     "pdf": "/quests/outcomes-beginner-unit2-finale/outcomes-beginner-unit2-finale.pdf",
     "image": "/quests/outcomes-beginner-unit2-finale/assets/neighbourhood-scenes.png"
+  },
+  {
+    "id": "outcomes-beginner-progress-1-2",
+    "scope": "progress-check",
+    "course": "outcomes-beginner",
+    "courseTitle": "Outcomes Beginner",
+    "edition": "Student’s Book with Spark",
+    "unit": 2,
+    "units": [
+      1,
+      2
+    ],
+    "section": "Progress check · Units 1–2",
+    "book": "sb",
+    "afterPage": 23,
+    "title": "The Visitor File",
+    "description": "Help new visitors, read an invitation and a menu, listen for details and make a visitor card. Save your first answers, then try new examples.",
+    "level": "A0–A1",
+    "challenges": 12,
+    "images": 1,
+    "web": "/quests/outcomes-beginner-progress-1-2/",
+    "pdf": "/quests/outcomes-beginner-progress-1-2/outcomes-beginner-progress-1-2.pdf",
+    "image": "/quests/outcomes-beginner-progress-1-2/assets/visitor-scenes.png"
   }
 ];
 if(typeof module!=='undefined')module.exports=root.QuestCatalog;
