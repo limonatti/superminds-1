@@ -1,0 +1,85 @@
+{
+  "layouts": 48,
+  "closedAnswers": 46,
+  "transferExamples": 10,
+  "firstAttemptImmutable": true,
+  "supportTracked": true,
+  "transferFirstTryPreserved": true,
+  "clearUndoPreservesAssessment": true,
+  "sequenceKeyboardAndFirstAttemptPreserved": true,
+  "reload": true,
+  "english": true,
+  "print": true,
+  "openResponsesNotGraded": true,
+  "shortA1Writing": true,
+  "placement": "after Speakout A1 Unit 2 Review on page 26, next to the distinct unit finale; absent from Unit 1",
+  "skills": 7,
+  "audio": [
+    {
+      "source": "../../speakout-a1-active-teach/web/054.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 36.624
+    },
+    {
+      "source": "../../speakout-a1-active-teach/web/074.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 63.792
+    }
+  ],
+  "pdfBytes": 5148596,
+  "pdfSHA256": "564a155a120854d314af1cb6950111736e4799c170370f3da734dba4d15aad82",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "speakout-a1-progress-1-2",
+  "stage": "local-verified-ready-to-publish",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 13,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Speakout Third Edition A1",
+  "sourceSections": [
+    "1A Hello",
+    "1B Two jobs",
+    "1C Checking in",
+    "1D What’s your name?",
+    "2A Where are they?",
+    "2B Family and friends",
+    "2C Small talk",
+    "2D Best Home Cook"
+  ],
+  "pdfVisualReview": "All 13 pages rendered and visually inspected.",
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "2. People",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "interactionCoverage": {
+    "closedResponses": 46,
+    "requiredTypedClosedResponses": 0,
+    "sentenceBuilderRows": 4,
+    "transferExamples": 10,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 2
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "mobileBuilderScrolledReview": true,
+  "teacherKeyTest": "Simulated teacher role: 46 main responses, ten transfer keys, two rubrics and two short draft models, PHOTOS code and printable key. Guest content hidden and cleared on account change. Actual teacher account not impersonated.",
+  "requiredCheck": "check.py: 97 passed"
+}

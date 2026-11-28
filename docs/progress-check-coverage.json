@@ -1,9 +1,9 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "source": "docs/quest-coverage.json; actual platform course order",
   "courseCount": 15,
   "pairedCheckCount": 62,
-  "ready": 3,
+  "ready": 4,
   "liveVerified": 3,
   "limitations": [
     "Pairs are verified course-unit targets, not authored assessments. Exact objectives, edition and source recordings still require verification for each target.",
@@ -216,9 +216,9 @@
       ],
       "source": "speakout-a1-active-teach/assets/course-web.js",
       "format": "case-file",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/speakout-a1-progress-1-2/",
+      "pdf": "/quests/speakout-a1-progress-1-2/speakout-a1-progress-1-2.pdf"
     },
     {
       "id": "speakout-a1-units-3-4",

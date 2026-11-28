@@ -521,6 +521,29 @@ root.QuestCatalog=[
     "web": "/quests/speakout-a1-unit1-finale/",
     "pdf": "/quests/speakout-a1-unit1-finale/speakout-a1-unit1-finale.pdf",
     "image": "/quests/speakout-a1-unit1-finale/assets/welcome-jobs.png"
+  },
+  {
+    "id": "speakout-a1-progress-1-2",
+    "scope": "progress-check",
+    "course": "speakout-a1",
+    "courseTitle": "Speakout A1",
+    "edition": "Third Edition",
+    "unit": 2,
+    "units": [
+      1,
+      2
+    ],
+    "section": "Progress check · Units 1–2 · Welcome! and People",
+    "book": "sb",
+    "afterPage": 26,
+    "title": "The Class Photo File",
+    "description": "Restore a class photo file using names, ages, family notes and two recordings. Keep first attempts, review explanations and try new examples.",
+    "level": "A1",
+    "challenges": 12,
+    "images": 1,
+    "web": "/quests/speakout-a1-progress-1-2/",
+    "pdf": "/quests/speakout-a1-progress-1-2/speakout-a1-progress-1-2.pdf",
+    "image": "/quests/speakout-a1-progress-1-2/assets/photo-scenes.png"
   }
 ];
 if(typeof module!=='undefined')module.exports=root.QuestCatalog;

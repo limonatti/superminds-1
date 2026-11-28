@@ -26,8 +26,8 @@
   "errors": [],
   "date": "2026-11-29",
   "quest": "speakout-a1-unit1-finale",
-  "stage": "local-verified-ready-to-publish",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 11,
   "pdfForm": "printable worksheet",
@@ -69,5 +69,10 @@
   ],
   "mobileBuilderScrolledReview": true,
   "teacherKeyTest": "Simulated teacher role: 49 closed responses, two rubrics, three short draft models, FRIEND code and printable key. Guest content hidden and cleared on account change. Actual teacher account not impersonated.",
-  "requiredCheck": "check.py: 97 passed"
+  "requiredCheck": "check.py: 97 passed",
+  "verifiedDate": "2026-11-29",
+  "commit": "974c83258d7c056469b3d65a622512158c00189d",
+  "pagesRun": "46193677083",
+  "web": "https://english-with-asya.com/quests/speakout-a1-unit1-finale/",
+  "pdf": "https://english-with-asya.com/quests/speakout-a1-unit1-finale/speakout-a1-unit1-finale.pdf"
 }
