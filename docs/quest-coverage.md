@@ -1,9 +1,9 @@
 # Реестр покрытия квестами
 
 Дата: 2026-11-29. Фактический каталог: **15 курсов**. Реестр содержит **136 юнитов/учебных групп** для итоговых квестов и **3128 исходных записей** (именованные разделы, страницы, справочные блоки).
-Готовых проверенных пар веб + PDF в новом каталоге: **24**. Из них публикация и работа на живом сайте подтверждены для **24**.
+Готовых проверенных пар веб + PDF в новом каталоге: **25**. Из них публикация и работа на живом сайте подтверждены для **24**.
 
-Итоговые квесты юнитов: **16** готово, **16** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
+Итоговые квесты юнитов: **17** готово, **16** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
 
 Количество исходных записей **не равно** количеству подразделов учебника. Там, где данные платформы описывают только страницы, точные границы подразделов отмечены как требующие сверки. Все такие страницы перечислены в JSON, а не скрыты из охвата.
 
@@ -19,7 +19,7 @@
 | Focus 3 | 8 | 1 / 1 | 1 | 0 |
 | Focus 2 | 8 | 1 / 1 | 1 | 0 |
 | Focus 1 | 9 | 1 / 1 | 1 | 0 |
-| Solutions Elementary | 10 | 0 / 0 | — | 0 |
+| Solutions Elementary | 10 | 1 / 0 | — | 0 |
 | Solutions Pre-Int | 10 | 0 / 0 | — | 0 |
 | Gateway A1+ | 11 | 0 / 0 | — | 0 |
 | Super Minds 1 | 10 | 0 / 0 | — | 0 |
@@ -51,6 +51,7 @@
 - Speakout B2+, Unit 1 · Connections: [The Connection Commons](https://english-with-asya.com/quests/speakout-b2plus-unit1-finale/) · [PDF](https://english-with-asya.com/quests/speakout-b2plus-unit1-finale/speakout-b2plus-unit1-finale.pdf) — публикация проверена.
 - Solutions Intermediate, Unit 1 · Generations: [The Memory Exchange](https://english-with-asya.com/quests/solutions-int-unit1-finale/) · [PDF](https://english-with-asya.com/quests/solutions-int-unit1-finale/solutions-int-unit1-finale.pdf) — публикация проверена.
 - Speakout A1, Unit 1 · Welcome! · complete-unit quest: [The Welcome Desk](https://english-with-asya.com/quests/speakout-a1-unit1-finale/) · [PDF](https://english-with-asya.com/quests/speakout-a1-unit1-finale/speakout-a1-unit1-finale.pdf) — публикация проверена.
+- Solutions Elementary, Unit 1 · Family and friends · complete-unit quest: [The Neighbourhood Portraits](https://english-with-asya.com/quests/solutions-el-unit1-finale/) · [PDF](https://english-with-asya.com/quests/solutions-el-unit1-finale/solutions-el-unit1-finale.pdf) — готово, проверка публикации ещё не подтверждена.
 
 ## Точные пробелы и оставшаяся работа
 

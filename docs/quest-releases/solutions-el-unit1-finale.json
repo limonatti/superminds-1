@@ -1,0 +1,84 @@
+{
+  "layouts": 48,
+  "closedAnswers": 50,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "speakingAndWritingReload": true,
+  "writingRangeChecked": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "pictureLabels": true,
+  "checkedAnswerExplanations": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 8,
+  "audio": [
+    {
+      "source": "../../solutions-el-active-teach/audio/sb/p011_track1_20.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 26.592653
+    },
+    {
+      "source": "../../solutions-el-active-teach/audio/sb/p016_track1_23.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 38.844082
+    }
+  ],
+  "pdfBytes": 5405699,
+  "pdfSHA256": "00dcef2917f95352b7808fe018334ab68ebc7871e0e4757271e14e205238e12a",
+  "placement": "after SB page 17 and at the top of Solutions Elementary Unit 1",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "solutions-el-unit1-finale",
+  "stage": "local-verified-ready-to-publish",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 12,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Solutions Third Edition Elementary",
+  "sourceSections": [
+    "1A Family",
+    "1B Present simple affirmative",
+    "1C Spelling and pronunciation; housework",
+    "1D Present simple negative and interrogative",
+    "1E Singular and plural nouns",
+    "1F Sibling rivalry",
+    "1G Describing people",
+    "1H A personal profile"
+  ],
+  "pdfVisualReview": "All 12 pages rendered and visually inspected; initial code-fragment orphan removed.",
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "1 · Family and friends",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "mobileBuilderScrolledReview": true,
+  "interactionCoverage": {
+    "closedResponses": 50,
+    "requiredTypedClosedResponses": 0,
+    "sentenceBuilderRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 1
+  },
+  "teacherKeyTest": "Simulated teacher: 50 answers, two rubrics and models, FAMILY and printable key; guest content hidden/cleared. No actual teacher impersonated.",
+  "legacyChecks": "293 pages, 1462 exercises, 748 marking schemas, homework isolation and immutable submission; Unit1A ten activities, source banks, legacy versions, saved notes and reset/undo; no playback.",
+  "requiredCheck": "check.py: 97 passed"
+}

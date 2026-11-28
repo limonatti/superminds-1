@@ -544,6 +544,25 @@ root.QuestCatalog=[
     "web": "/quests/speakout-a1-progress-1-2/",
     "pdf": "/quests/speakout-a1-progress-1-2/speakout-a1-progress-1-2.pdf",
     "image": "/quests/speakout-a1-progress-1-2/assets/photo-scenes.png"
+  },
+  {
+    "id": "solutions-el-unit1-finale",
+    "scope": "unit",
+    "course": "solutions-el",
+    "courseTitle": "Solutions Elementary",
+    "edition": "Third Edition",
+    "unit": 1,
+    "section": "Unit 1 · Family and friends · complete-unit quest",
+    "book": "sb",
+    "afterPage": 17,
+    "title": "The Neighbourhood Portraits",
+    "description": "Create a portrait exhibition with family connections, everyday routines, vowel sounds, descriptions and a personal profile.",
+    "level": "A1–A2",
+    "challenges": 12,
+    "images": 1,
+    "web": "/quests/solutions-el-unit1-finale/",
+    "pdf": "/quests/solutions-el-unit1-finale/solutions-el-unit1-finale.pdf",
+    "image": "/quests/solutions-el-unit1-finale/assets/portrait-scenes.png"
   }
 ];
 if(typeof module!=='undefined')module.exports=root.QuestCatalog;

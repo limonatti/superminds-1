@@ -4,9 +4,9 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3128,
-  "readyPairs": 24,
+  "readyPairs": 25,
   "verifiedPublishedPairs": 24,
-  "readyUnitQuests": 16,
+  "readyUnitQuests": 17,
   "liveUnitQuests": 16,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
@@ -249,7 +249,7 @@
         "The page inventory is complete. Exact subsection boundaries still need source verification; page counts below are not subsection counts."
       ],
       "coverage": {
-        "readyUnitFinales": 0,
+        "readyUnitFinales": 1,
         "liveUnitFinales": 0,
         "liveUnitNumbers": [],
         "readySubsectionReviews": 0,
@@ -1151,9 +1151,10 @@
       "unit": "1",
       "title": "Family and friends",
       "source": "solutions-el-active-teach/assets/course.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/solutions-el-unit1-finale/",
+      "pdf": "/quests/solutions-el-unit1-finale/solutions-el-unit1-finale.pdf",
+      "quest": "solutions-el-unit1-finale"
     },
     {
       "course": "solutions-el",
