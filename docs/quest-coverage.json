@@ -4,10 +4,10 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3128,
-  "readyPairs": 22,
-  "verifiedPublishedPairs": 21,
-  "readyUnitQuests": 14,
-  "liveUnitQuests": 13,
+  "readyPairs": 23,
+  "verifiedPublishedPairs": 22,
+  "readyUnitQuests": 15,
+  "liveUnitQuests": 14,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -25,7 +25,7 @@
         "The page inventory is complete. Exact subsection boundaries still need source verification; page counts below are not subsection counts."
       ],
       "coverage": {
-        "readyUnitFinales": 0,
+        "readyUnitFinales": 1,
         "liveUnitFinales": 0,
         "liveUnitNumbers": [],
         "readySubsectionReviews": 0,
@@ -90,8 +90,10 @@
       ],
       "coverage": {
         "readyUnitFinales": 1,
-        "liveUnitFinales": 0,
-        "liveUnitNumbers": [],
+        "liveUnitFinales": 1,
+        "liveUnitNumbers": [
+          1
+        ],
         "readySubsectionReviews": 0,
         "liveSubsectionReviews": 0
       }
@@ -347,9 +349,10 @@
       "unit": "1",
       "title": "Generations",
       "source": "solutions-int-active-teach/assets/course.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/solutions-int-unit1-finale/",
+      "pdf": "/quests/solutions-int-unit1-finale/solutions-int-unit1-finale.pdf",
+      "quest": "solutions-int-unit1-finale"
     },
     {
       "course": "solutions-int",
@@ -612,7 +615,7 @@
       "unit": "1",
       "title": "connections",
       "source": "speakout-b2plus-active-teach/data/index.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/speakout-b2plus-unit1-finale/",
       "pdf": "/quests/speakout-b2plus-unit1-finale/speakout-b2plus-unit1-finale.pdf",
       "quest": "speakout-b2plus-unit1-finale"

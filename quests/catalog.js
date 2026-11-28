@@ -483,6 +483,25 @@ root.QuestCatalog=[
   "web": "/quests/speakout-b2plus-unit1-finale/",
   "pdf": "/quests/speakout-b2plus-unit1-finale/speakout-b2plus-unit1-finale.pdf",
   "image": "/quests/speakout-b2plus-unit1-finale/assets/commons-scenes.png"
+} ,
+{
+  "id": "solutions-int-unit1-finale",
+  "scope": "unit",
+  "course": "solutions-int",
+  "courseTitle": "Solutions Intermediate",
+  "edition": "Third Edition",
+  "unit": 1,
+  "section": "Unit 1 · Generations",
+  "book": "sb",
+  "afterPage": 19,
+  "title": "The Memory Exchange",
+  "description": "Restore archive notes, follow a timeline, listen for detail and attitude, and help an exchange visitor share a story.",
+  "level": "B1/B1+",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/solutions-int-unit1-finale/",
+  "pdf": "/quests/solutions-int-unit1-finale/solutions-int-unit1-finale.pdf",
+  "image": "/quests/solutions-int-unit1-finale/assets/memory-scenes.png"
 }
 ];
 if(typeof module!=='undefined')module.exports=root.QuestCatalog;

@@ -1,0 +1,82 @@
+{
+  "layouts": 48,
+  "closedAnswers": 56,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "speakingAndWritingReload": true,
+  "writingRangeChecked": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "pictureLabels": true,
+  "checkedAnswerExplanations": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 8,
+  "audio": [
+    {
+      "source": "../../solutions-int-active-teach/media/sb-1.08.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 228.205714
+    },
+    {
+      "source": "../../solutions-int-active-teach/media/sb-1.09.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 97.933061
+    }
+  ],
+  "pdfBytes": 5632455,
+  "pdfSHA256": "a252c3468afd3bd4f9b80777723ae980c7f0be6a386788ed07b0ac5b9a76ac89",
+  "placement": "after SB page 19 and at the top of Solutions Intermediate Unit 1",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "solutions-int-unit1-finale",
+  "stage": "local-verified-ready-to-publish",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 16,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Solutions Third Edition Intermediate",
+  "sourceSections": [
+    "1A Ages and stages",
+    "1B Past tense contrast",
+    "1C Family tensions",
+    "1D used to",
+    "1E Phrasal verbs (1)",
+    "1F Adolescence",
+    "1G Role-play",
+    "1H A message"
+  ],
+  "pdfVisualReview": "All 16 pages rendered and visually inspected.",
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "1 · Generations",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "mobileBuilderScrolledReview": true,
+  "interactionCoverage": {
+    "closedResponses": 56,
+    "requiredTypedClosedResponses": 0,
+    "sentenceBuilderRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 1
+  },
+  "legacyChecks": "Solutions asset check passed with 430 unchanged resources SHA-verified against release Git blobs; marking check passed 5770 fields and 6195 accepted variants, including legacy homework preservation."
+}

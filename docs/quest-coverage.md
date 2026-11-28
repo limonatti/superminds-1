@@ -1,18 +1,18 @@
 # Реестр покрытия квестами
 
 Дата: 2026-11-29. Фактический каталог: **15 курсов**. Реестр содержит **136 юнитов/учебных групп** для итоговых квестов и **3128 исходных записей** (именованные разделы, страницы, справочные блоки).
-Готовых проверенных пар веб + PDF в новом каталоге: **22**. Из них публикация и работа на живом сайте подтверждены для **21**.
+Готовых проверенных пар веб + PDF в новом каталоге: **23**. Из них публикация и работа на живом сайте подтверждены для **22**.
 
-Итоговые квесты юнитов: **14** готово, **13** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
+Итоговые квесты юнитов: **15** готово, **14** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
 
 Количество исходных записей **не равно** количеству подразделов учебника. Там, где данные платформы описывают только страницы, точные границы подразделов отмечены как требующие сверки. Все такие страницы перечислены в JSON, а не скрыты из охвата.
 
 | Курс | Юнитов / групп | Итоговые: готово / на сайте | Юниты на сайте | Мини-ревью на сайте |
 |---|---:|---:|---|---:|
-| Solutions Intermediate | 10 | 0 / 0 | — | 0 |
+| Solutions Intermediate | 10 | 1 / 0 | — | 0 |
 | Outcomes Beginner | 12 | 2 / 2 | 1, 2 | 0 |
 | Speakout A1 | 8 | 2 / 2 | 2, 3 | 0 |
-| Speakout B2+ | 8 | 1 / 0 | — | 0 |
+| Speakout B2+ | 8 | 1 / 1 | 1 | 0 |
 | Speakout B1+ | 8 | 1 / 1 | 1 | 0 |
 | Speakout B1 | 8 | 1 / 1 | 1 | 0 |
 | Focus 4 | 8 | 4 / 4 | 1, 2, 3, 4 | 8 |
@@ -48,7 +48,8 @@
 - Focus 2, Unit 1 · Lives people live: [The Good Neighbours Day](https://english-with-asya.com/quests/focus2-unit1-finale/) · [PDF](https://english-with-asya.com/quests/focus2-unit1-finale/focus2-unit1-finale.pdf) — публикация проверена.
 - Focus 1, Unit 1 · Family and friends: [The Weekend Welcome](https://english-with-asya.com/quests/focus1-unit1-finale/) · [PDF](https://english-with-asya.com/quests/focus1-unit1-finale/focus1-unit1-finale.pdf) — публикация проверена.
 - Speakout B1+, Unit 1 · Me & mine: [The Object Stories Fair](https://english-with-asya.com/quests/speakout-b1plus-unit1-finale/) · [PDF](https://english-with-asya.com/quests/speakout-b1plus-unit1-finale/speakout-b1plus-unit1-finale.pdf) — публикация проверена.
-- Speakout B2+, Unit 1 · Connections: [The Connection Commons](https://english-with-asya.com/quests/speakout-b2plus-unit1-finale/) · [PDF](https://english-with-asya.com/quests/speakout-b2plus-unit1-finale/speakout-b2plus-unit1-finale.pdf) — готово, проверка публикации ещё не подтверждена.
+- Speakout B2+, Unit 1 · Connections: [The Connection Commons](https://english-with-asya.com/quests/speakout-b2plus-unit1-finale/) · [PDF](https://english-with-asya.com/quests/speakout-b2plus-unit1-finale/speakout-b2plus-unit1-finale.pdf) — публикация проверена.
+- Solutions Intermediate, Unit 1 · Generations: [The Memory Exchange](https://english-with-asya.com/quests/solutions-int-unit1-finale/) · [PDF](https://english-with-asya.com/quests/solutions-int-unit1-finale/solutions-int-unit1-finale.pdf) — готово, проверка публикации ещё не подтверждена.
 
 ## Точные пробелы и оставшаяся работа
 
