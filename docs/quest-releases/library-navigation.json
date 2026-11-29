@@ -19,5 +19,6 @@
   "date": "2026-11-29",
   "stage": "local-verified",
   "liveVerified": false,
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "currentCatalogueCacheUrls": true
 }
