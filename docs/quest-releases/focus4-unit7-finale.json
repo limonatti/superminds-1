@@ -26,8 +26,8 @@
   "errors": [],
   "date": "2026-11-29",
   "quest": "focus4-unit7-finale",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 16,
   "pdfForm": "printable worksheet",
@@ -102,5 +102,10 @@
   },
   "teacherKeyTest": "Simulated teacher:56 answers,two rubrics/models,INVENT,print; guest content hidden and cleared on account change.",
   "pdfFinalHttpMatch": true,
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "verifiedDate": "2026-11-29",
+  "commit": "4492a83e1dcdbc7bdcd196d67f6463b10a5c5a86",
+  "pagesRun": "46206403333",
+  "web": "https://english-with-asya.com/quests/focus4-unit7-finale/",
+  "pdf": "https://english-with-asya.com/quests/focus4-unit7-finale/focus4-unit7-finale.pdf"
 }

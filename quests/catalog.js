@@ -766,5 +766,48 @@ const quests = [
     "web": "/quests/focus4-unit7-finale/",
     "pdf": "/quests/focus4-unit7-finale/focus4-unit7-finale.pdf",
     "image": "/quests/focus4-unit7-finale/assets/discovery-scenes.png"
+  },
+  {
+    "id": "focus4-unit8-finale",
+    "scope": "unit",
+    "course": "focus-4",
+    "courseTitle": "Focus 4",
+    "edition": "Second Edition",
+    "unit": 8,
+    "section": "Unit 8 · Costing the earth · complete-unit quest",
+    "book": "sb",
+    "afterPage": 131,
+    "title": "The River Commons Forum",
+    "description": "Explore a learning map, compare visitor priorities, present a balanced reserve plan and write a formal letter to an editor.",
+    "level": "B2",
+    "challenges": 12,
+    "images": 1,
+    "web": "/quests/focus4-unit8-finale/",
+    "pdf": "/quests/focus4-unit8-finale/focus4-unit8-finale.pdf",
+    "image": "/quests/focus4-unit8-finale/assets/river-commons-map.png"
+  },
+  {
+    "id": "focus4-progress-7-8",
+    "scope": "progress-check",
+    "format": "real-life-mission",
+    "course": "focus-4",
+    "courseTitle": "Focus 4",
+    "edition": "Second Edition",
+    "unit": 8,
+    "units": [
+      7,
+      8
+    ],
+    "section": "Progress check · Units 7–8 · Science and the environment",
+    "book": "sb",
+    "afterPage": 131,
+    "title": "The Field Lab Launch",
+    "description": "Prepare a community science event with a booking brief, a labelled pavilion and two original human recordings. Keep first attempts, try new examples and review seven skills.",
+    "level": "B2",
+    "challenges": 12,
+    "images": 1,
+    "web": "/quests/focus4-progress-7-8/",
+    "pdf": "/quests/focus4-progress-7-8/focus4-progress-7-8.pdf",
+    "image": "/quests/focus4-progress-7-8/assets/field-lab.png"
   }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);

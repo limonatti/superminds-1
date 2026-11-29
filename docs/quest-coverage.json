@@ -4,10 +4,10 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3145,
-  "readyPairs": 32,
-  "verifiedPublishedPairs": 31,
-  "readyUnitQuests": 24,
-  "liveUnitQuests": 23,
+  "readyPairs": 33,
+  "verifiedPublishedPairs": 32,
+  "readyUnitQuests": 25,
+  "liveUnitQuests": 24,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -158,15 +158,16 @@
         "All 64 Student’s Book lesson subsections are mapped to their source pages. Workbook, Word Store, reviews and reference boundaries still require separate mapping; unfilled lesson quests still require authoring."
       ],
       "coverage": {
-        "readyUnitFinales": 7,
-        "liveUnitFinales": 6,
+        "readyUnitFinales": 8,
+        "liveUnitFinales": 7,
         "liveUnitNumbers": [
           1,
           2,
           3,
           4,
           5,
-          6
+          6,
+          7
         ],
         "readySubsectionReviews": 8,
         "liveSubsectionReviews": 8
@@ -909,7 +910,7 @@
       "unit": "7",
       "title": "It’s not rocket science!",
       "source": "focus-4-active-teach/assets/course.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/focus4-unit7-finale/",
       "pdf": "/quests/focus4-unit7-finale/focus4-unit7-finale.pdf",
       "quest": "focus4-unit7-finale"
@@ -919,9 +920,10 @@
       "unit": "8",
       "title": "Costing the earth",
       "source": "focus-4-active-teach/assets/course.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/focus4-unit8-finale/",
+      "pdf": "/quests/focus4-unit8-finale/focus4-unit8-finale.pdf",
+      "quest": "focus4-unit8-finale"
     },
     {
       "course": "focus-3",

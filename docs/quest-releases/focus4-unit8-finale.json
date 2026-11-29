@@ -1,0 +1,107 @@
+{
+  "layouts": 48,
+  "closedAnswers": 56,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "speakingAndWritingReload": true,
+  "writingRangeChecked": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "pictureLabels": true,
+  "checkedAnswerExplanations": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 8,
+  "audio": [
+    {
+      "source": "../../focus-4-active-teach/media/sb-3.34.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 107.48175
+    }
+  ],
+  "pdfBytes": 5742784,
+  "pdfSHA256": "629088ea5eb4300c5553f7a9615a5f97d323055ea015b1154529c6459c14d71b",
+  "placement": "after SB page131 and visible at the top of Focus4 Unit8",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "focus4-unit8-finale",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 16,
+  "pdfForm": "printable worksheet",
+  "pdfVisualReview": "All17 initial pages reviewed; writing sheet reduced to17lines to remove isolated code-letter line; final pages14–16 inspected separately.",
+  "sourceEdition": "Focus4 Second Edition",
+  "sourceSections": [
+    "8.1",
+    "8.2",
+    "8.3",
+    "8.4",
+    "8.5",
+    "8.6",
+    "8.7",
+    "8.8"
+  ],
+  "sourceStudentPages": [
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127
+  ],
+  "sourceTeacherPdfPages": [
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "8 · Costing the earth",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "mobileBuilderScrolledReview": true,
+  "continuousLearningMap": true,
+  "interactionCoverage": {
+    "closedResponses": 56,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 1
+  },
+  "teacherKeyTest": "Simulated teacher:56 answers,two rubrics/models,NATURE,print; guest content hidden and cleared on account change.",
+  "pdfFinalHttpMatch": true,
+  "requiredCheck": "check.py:97 passed"
+}
