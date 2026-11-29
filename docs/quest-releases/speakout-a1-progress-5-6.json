@@ -1,0 +1,105 @@
+{
+  "layouts": 48,
+  "closedAnswers": 54,
+  "transferExamples": 10,
+  "firstAttemptImmutable": true,
+  "supportTracked": true,
+  "transferFirstTryPreserved": true,
+  "clearUndoPreservesAssessment": true,
+  "sequenceKeyboardAndFirstAttemptPreserved": true,
+  "reload": true,
+  "english": true,
+  "print": true,
+  "openResponsesNotGraded": true,
+  "shortA1Writing": true,
+  "placement": "after Speakout A1 Unit6 page66, alongside the separate Unit6 finale; absent from Unit5",
+  "skills": 7,
+  "audio": [
+    {
+      "source": "../../speakout-a1-active-teach/web/107.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 248.4
+    },
+    {
+      "source": "../../speakout-a1-active-teach/web/117.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 112.08
+    }
+  ],
+  "pdfBytes": 4702450,
+  "pdfSHA256": "c024c503b3605aabb6355d0e8821f03ce7abe08df8659b271c5280248c164525",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "speakout-a1-progress-5-6",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 14,
+  "pdfForm": "printable worksheet with separate review appendix",
+  "pdfVisualReview": "All 14 pages rendered and visually reviewed, including the ten transfer items and both complete transcripts.",
+  "sourceEdition": "Speakout Third Edition A1",
+  "sourceSections": [
+    "5A",
+    "5B",
+    "5C",
+    "5D",
+    "6A",
+    "6B",
+    "6C",
+    "6D"
+  ],
+  "sourceStudentPages": [
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "6. Where?",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "transcriptSupportTrackedBeforeFirstAttemptAndReload": true,
+  "interactionCoverage": {
+    "closedResponses": 54,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "transferExamples": 10,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 2
+  },
+  "teacherKeyTest": "Simulated teacher:54 responses,10 transfer keys,two rubrics,two short draft models,MEETUP,print; guest content hidden and cleared on account change.",
+  "requiredCheck": "check.py:97 passed",
+  "pdfFinalHttpMatch": true,
+  "mobileBuilderScrolledReview": true
+}

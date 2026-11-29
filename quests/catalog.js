@@ -871,5 +871,48 @@ const quests = [
   "web": "/quests/speakout-a1-unit5-finale/",
   "pdf": "/quests/speakout-a1-unit5-finale/speakout-a1-unit5-finale.pdf",
   "image": "/quests/speakout-a1-unit5-finale/assets/birthday-team.png"
+},
+{
+  "id": "speakout-a1-unit6-finale",
+  "scope": "unit",
+  "course": "speakout-a1",
+  "courseTitle": "Speakout A1",
+  "edition": "Third Edition",
+  "unit": 6,
+  "section": "Unit 6 · Where? · complete-unit quest",
+  "book": "sb",
+  "afterPage": 66,
+  "title": "The Welcome Walk",
+  "description": "Find objects in the visitor room, describe a neighbourhood, listen to neighbours, read signs and plan a short city tour.",
+  "level": "A1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/speakout-a1-unit6-finale/",
+  "pdf": "/quests/speakout-a1-unit6-finale/speakout-a1-unit6-finale.pdf",
+  "image": "/quests/speakout-a1-unit6-finale/assets/welcome-walk.png"
+},
+{
+  "id": "speakout-a1-progress-5-6",
+  "scope": "progress-check",
+  "format": "case-file",
+  "course": "speakout-a1",
+  "courseTitle": "Speakout A1",
+  "edition": "Third Edition",
+  "unit": 6,
+  "units": [
+    5,
+    6
+  ],
+  "section": "Progress check · Units 5–6 · Action and Where?",
+  "book": "sb",
+  "afterPage": 66,
+  "title": "The Meeting Point File",
+  "description": "Compare old and new messages, read a town plan, listen to requests and directions, then explain the meeting point. Keep first attempts and try new examples.",
+  "level": "A1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/speakout-a1-progress-5-6/",
+  "pdf": "/quests/speakout-a1-progress-5-6/speakout-a1-progress-5-6.pdf",
+  "image": "/quests/speakout-a1-progress-5-6/assets/meeting-point-map.png"
 }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);

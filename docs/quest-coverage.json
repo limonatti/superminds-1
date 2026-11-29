@@ -4,10 +4,10 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3145,
-  "readyPairs": 35,
-  "verifiedPublishedPairs": 34,
-  "readyUnitQuests": 27,
-  "liveUnitQuests": 26,
+  "readyPairs": 36,
+  "verifiedPublishedPairs": 35,
+  "readyUnitQuests": 28,
+  "liveUnitQuests": 27,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -68,13 +68,14 @@
       "sourceEntryCount": 129,
       "gaps": [],
       "coverage": {
-        "readyUnitFinales": 5,
-        "liveUnitFinales": 4,
+        "readyUnitFinales": 6,
+        "liveUnitFinales": 5,
         "liveUnitNumbers": [
           1,
           2,
           3,
-          4
+          4,
+          5
         ],
         "readySubsectionReviews": 0,
         "liveSubsectionReviews": 0
@@ -598,7 +599,7 @@
       "unit": "5",
       "title": "Action",
       "source": "speakout-a1-active-teach/assets/course-web.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/speakout-a1-unit5-finale/",
       "pdf": "/quests/speakout-a1-unit5-finale/speakout-a1-unit5-finale.pdf",
       "quest": "speakout-a1-unit5-finale"
@@ -608,9 +609,10 @@
       "unit": "6",
       "title": "Where?",
       "source": "speakout-a1-active-teach/assets/course-web.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/speakout-a1-unit6-finale/",
+      "pdf": "/quests/speakout-a1-unit6-finale/speakout-a1-unit6-finale.pdf",
+      "quest": "speakout-a1-unit6-finale"
     },
     {
       "course": "speakout-a1",

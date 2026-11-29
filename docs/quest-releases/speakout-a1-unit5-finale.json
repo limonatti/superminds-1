@@ -23,8 +23,8 @@
   "errors": [],
   "date": "2026-11-29",
   "quest": "speakout-a1-unit5-finale",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 10,
   "pdfForm": "printable worksheet",
@@ -77,5 +77,9 @@
   },
   "teacherKeyTest": "Simulated teacher:49 responses, two rubrics, dialogue and friend/birthday models, THANKS, print; guest content hidden and cleared on account change.",
   "pdfFinalHttpMatch": true,
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "commit": "188b2b09cfe565f71f82850b7e230f827f777ff1",
+  "pagesRun": "https://github.com/limonatti/superminds-1/actions/runs/46210754596",
+  "web": "https://english-with-asya.com/quests/speakout-a1-unit5-finale/",
+  "pdf": "https://english-with-asya.com/quests/speakout-a1-unit5-finale/speakout-a1-unit5-finale.pdf"
 }
