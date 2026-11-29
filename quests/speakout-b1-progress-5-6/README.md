@@ -24,3 +24,5 @@ All **20 PDF pages** visually checked. Review hints and ten new examples come af
 - PDF: `/quests/speakout-b1-progress-5-6/speakout-b1-progress-5-6.pdf`
 - Tests: `tests/speakout-b1-progress-5-6-browser.cjs`, `tests/speakout-b1-progress-5-6-quest-journey.cjs`.
 - Status: `docs/quest-releases/speakout-b1-progress-5-6.json`.
+
+Live verification: commit 4478a4f1a8500e34ef7bf1b331170873925e3f38, Pages 46235418186 succeeded. Live browser passed all 54 closed answers and 10 transfer examples, first-attempt/support/transfer preservation, 48 layouts, drafts, seven skills, two actively played muted original tracks, full PDF SHA256 and normal course journey. Library verified: 71 materials, nine Speakout B1 materials.

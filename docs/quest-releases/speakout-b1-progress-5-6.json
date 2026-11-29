@@ -39,8 +39,8 @@
   "finalCoverAndPDFRecheck": true,
   "date": "2026-11-29",
   "quest": "speakout-b1-progress-5-6",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "kind": "progress-check",
   "format": "case-file",
   "units": [
@@ -129,5 +129,10 @@
   ],
   "teacherKeyTest": "Simulated teacher: 54 answers, 10 transfer examples, two rubrics, editorial conversation and comment/nomination models, CREDIT and print; guest hidden and cleared on account change.",
   "pdfVisualReview": "All 20 final pages rendered and visually checked: complete case and update, two draft spaces, seven I can outcomes, ten distinct transfer examples in a separate review section and both complete transcripts.",
-  "requiredCheck": 97
+  "requiredCheck": 97,
+  "verifiedDate": "2026-11-29",
+  "commit": "4478a4f1a8500e34ef7bf1b331170873925e3f38",
+  "pagesRun": "46235418186",
+  "web": "https://english-with-asya.com/quests/speakout-b1-progress-5-6/",
+  "pdf": "https://english-with-asya.com/quests/speakout-b1-progress-5-6/speakout-b1-progress-5-6.pdf"
 }

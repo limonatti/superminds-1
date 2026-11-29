@@ -1,0 +1,112 @@
+{
+  "layouts": 48,
+  "closedAnswers": 56,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "speakingAndTwoDraftsReload": true,
+  "bothWritingRangesChecked": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 8,
+  "audio": [
+    {
+      "source": "../../speakout-b1-active-teach/media/speakout-3e-b1-sb-081-audio-7-03.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 194.26898,
+      "bytes": 2140233,
+      "sha256": "6672c0af0320d95d6eb8c3c5c818c1741a147da9650deb3d4bcc0fec70b4a1a4"
+    },
+    {
+      "source": "../../speakout-b1-active-teach/media/speakout-3e-b1-sb-082-audio-7-04.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 227.436984,
+      "bytes": 2470643,
+      "sha256": "3573da6a556f6737b7f63f24e41e0d17c308596af655a86d655ea1e7a11bc2fa"
+    }
+  ],
+  "pdfBytes": 5745715,
+  "pdfSHA256": "ee6e1987d52749fd08bc9d3a1266c189f5a8a1f5d0eb8fb7e89abdeb1bb2b3ec",
+  "placement": "after SB page 90 and at the top of Speakout B1 Unit 7",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "speakout-b1-unit7-finale",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 17,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Speakout Third Edition B1",
+  "sourceStudentPages": [
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90
+  ],
+  "sourceGrammarPages": [
+    128,
+    129,
+    130,
+    131
+  ],
+  "sourceVocabularyPages": [
+    142,
+    143
+  ],
+  "sourceAudioScriptPages": [
+    166,
+    167
+  ],
+  "sourceSections": [
+    "7A Good tourists",
+    "7B Globetrotters",
+    "7C You must see ...!",
+    "7D Go solo?"
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "7. Travel",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "interactionCoverage": {
+    "closedResponses": 56,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 2
+  },
+  "writingModelWordCounts": [
+    108,
+    146
+  ],
+  "pdfVisualReview": "All 17 pages rendered and visually checked: picture evidence, current and updated route information, complete task controls, two draft spaces, eight I can statements and both full original-audio transcripts.",
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "teacherKeyTest": "Simulated teacher: 56 closed answers, two rubrics, conversation and email/essay models, TRAVEL and print; guest hidden and key cleared on account change.",
+  "requiredCheck": "check.py:97 passed"
+}

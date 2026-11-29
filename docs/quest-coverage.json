@@ -4,9 +4,9 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3145,
-  "readyPairs": 53,
+  "readyPairs": 54,
   "verifiedPublishedPairs": 53,
-  "readyUnitQuests": 45,
+  "readyUnitQuests": 46,
   "liveUnitQuests": 45,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
@@ -151,7 +151,7 @@
         "Source importer reports missing pages: {\"sb\":[146,147,148,149],\"wb\":[]}"
       ],
       "coverage": {
-        "readyUnitFinales": 6,
+        "readyUnitFinales": 7,
         "liveUnitFinales": 6,
         "liveUnitNumbers": [
           1,
@@ -873,9 +873,10 @@
       "unit": "7",
       "title": "Travel",
       "source": "speakout-b1-active-teach/assets/course.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/speakout-b1-unit7-finale/",
+      "pdf": "/quests/speakout-b1-unit7-finale/speakout-b1-unit7-finale.pdf",
+      "quest": "speakout-b1-unit7-finale"
     },
     {
       "course": "speakout-b1",

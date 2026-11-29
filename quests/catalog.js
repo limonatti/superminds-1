@@ -1453,5 +1453,24 @@ const quests = [
   "web": "/quests/speakout-b1-progress-5-6/",
   "pdf": "/quests/speakout-b1-progress-5-6/speakout-b1-progress-5-6.pdf",
   "image": "/quests/speakout-b1-progress-5-6/assets/exhibition-news.png"
+},
+{
+  "id": "speakout-b1-unit7-finale",
+  "scope": "unit",
+  "course": "speakout-b1",
+  "courseTitle": "Speakout B1",
+  "edition": "Third Edition",
+  "unit": 7,
+  "section": "Unit 7 finale · Travel",
+  "book": "sb",
+  "afterPage": 90,
+  "title": "The Thoughtful Traveller",
+  "description": "Build a considerate travel plan from an updated route file. Listen to new experiences, adapt recommendations and write an experience email and an opinion essay.",
+  "level": "B1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/speakout-b1-unit7-finale/",
+  "pdf": "/quests/speakout-b1-unit7-finale/speakout-b1-unit7-finale.pdf",
+  "image": "/quests/speakout-b1-unit7-finale/assets/thoughtful-traveller.png"
 }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);
