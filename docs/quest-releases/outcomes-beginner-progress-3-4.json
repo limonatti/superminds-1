@@ -1,0 +1,109 @@
+{
+  "layouts": 48,
+  "closedAnswers": 50,
+  "transferExamples": 10,
+  "firstAttemptImmutable": true,
+  "supportTracked": true,
+  "transferFirstTryPreserved": true,
+  "clearUndoPreservesAssessment": true,
+  "sequenceKeyboardAndFirstAttemptPreserved": true,
+  "reload": true,
+  "english": true,
+  "print": true,
+  "openResponsesNotGraded": true,
+  "beginnerShortResponses": true,
+  "placement": "after Outcomes Beginner Review2 page41, alongside the separate Unit4 finale on page39; absent from Unit3",
+  "skills": 7,
+  "audio": [
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-063.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 62.210612,
+      "bytes": 996295,
+      "sha256": "3366191af49286dd1b33a9da5592e117b59f2344e30d47373a21ea349598bd75"
+    },
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-075.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 32.718367,
+      "bytes": 524419,
+      "sha256": "f0d570dcfe08c27e102500383d50190a3038df2291dbc4262aff4d8a6291d92c"
+    }
+  ],
+  "pdfBytes": 5628400,
+  "pdfSHA256": "d084facb36ca6b5c02e1ecfdc05915f1122e4eada20e6660a0afbacbcee0ad7c",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "outcomes-beginner-progress-3-4",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 14,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Outcomes Beginner Student’s Book with Spark, ISBN9798214179261, ©2019",
+  "sourceStudentPages": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "pairedReviewPage": 41,
+  "sourceSections": [
+    "How is it?",
+    "Things I want in life",
+    "Do you need anything?",
+    "Is there a bank near here?",
+    "When are you free?",
+    "Can you help me?"
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "04Where and when?",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "returnUsesSourcePageId": true,
+    "unrelatedModesClear": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "interactionCoverage": {
+    "closedResponses": 50,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 2
+  },
+  "teacherKeyTest": "Simulated teacher:50 closed responses, ten transfer keys, two rubrics, wishes and area-comparison models, SUNDAY, print; guest content hidden and cleared on account change.",
+  "transcriptSupportTest": "Transcript before first submission marks four listening responses supported and is retained after reload.",
+  "pdfVisualReview": "All 14 pages rendered and visually reviewed, including first-attempt tasks, separate transfer examples and two complete transcripts.",
+  "mobileBuilderScrolledReview": true,
+  "pdfFinalHttpMatch": true,
+  "requiredCheck": "check.py:97 passed"
+}

@@ -1,0 +1,95 @@
+{
+  "layouts": 48,
+  "closedAnswers": 54,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "checkedAnswerExplanations": true,
+  "speakingAndWritingReload": true,
+  "beginnerShortResponses": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 7,
+  "audio": [
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-091.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 79.686531,
+      "bytes": 1275910,
+      "sha256": "7a8f5aa220574b2fdb29879f90aa26c2baa260c6c789c96add80207b27be7fb2"
+    },
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-092.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 111.608163,
+      "bytes": 1786656,
+      "sha256": "4ab2b7b8999ec2fb658450bcf030cc13007f2e302bf2acea0613d31f235facd0"
+    }
+  ],
+  "pdfBytes": 5509046,
+  "pdfSHA256": "cc9cc498e37f9715c45af3e87f6b1cf0cb2e6f8ab1c4d57b6171e6c9725d2f78",
+  "placement": "after SB page 49 and at the top of Outcomes Beginner Unit 5",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "outcomes-beginner-unit5-finale",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 11,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Outcomes Beginner Student’s Book with Spark, ISBN9798214179261, ©2019",
+  "sourceStudentPages": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+  ],
+  "sourceSections": [
+    "Good places to go",
+    "Have a good trip!",
+    "Good plan!"
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "05Going places",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "returnUsesSourcePageId": true,
+    "unrelatedModesClear": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "interactionCoverage": {
+    "closedResponses": 54,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 1
+  },
+  "teacherKeyTest": "Simulated teacher:54 responses, two rubrics, ticket conversation and travel-plan models, TICKET, print; guest content hidden and cleared on account change.",
+  "pdfVisualReview": "All 11 pages rendered and visually reviewed, including pictures, train cards, sentence builders, short writing and two complete transcripts.",
+  "mobileBuilderScrolledReview": true,
+  "pdfFinalHttpMatch": true,
+  "journeyTestCorrection": "The test now checks existing Workbook Unit5, whose special focus screen is implemented. Workbook Unit6 uses the generic course screen. No production course code was changed for this test correction.",
+  "requiredCheck": "check.py:97 passed"
+}

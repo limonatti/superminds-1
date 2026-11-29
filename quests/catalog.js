@@ -1014,5 +1014,48 @@ const quests = [
   "web": "/quests/outcomes-beginner-unit4-finale/",
   "pdf": "/quests/outcomes-beginner-unit4-finale/outcomes-beginner-unit4-finale.pdf",
   "image": "/quests/outcomes-beginner-unit4-finale/assets/meetup-desk.png"
+},
+{
+  "id": "outcomes-beginner-progress-3-4",
+  "scope": "progress-check",
+  "format": "real-life-mission",
+  "course": "outcomes-beginner",
+  "courseTitle": "Outcomes Beginner",
+  "edition": "Student’s Book with Spark, ISBN 9798214179261",
+  "unit": 4,
+  "units": [
+    3,
+    4
+  ],
+  "section": "Progress check · Units 3–4 · Love, want, need; Where and when?",
+  "book": "sb",
+  "afterPage": 41,
+  "title": "The Learning Weekend",
+  "description": "Help a new student get what he needs, find places and plan time for shopping, English and a drink. Save first attempts, then practise new examples.",
+  "level": "A0 → A1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/outcomes-beginner-progress-3-4/",
+  "pdf": "/quests/outcomes-beginner-progress-3-4/outcomes-beginner-progress-3-4.pdf",
+  "image": "/quests/outcomes-beginner-progress-3-4/assets/learning-weekend.png"
+},
+{
+  "id": "outcomes-beginner-unit5-finale",
+  "scope": "unit",
+  "course": "outcomes-beginner",
+  "courseTitle": "Outcomes Beginner",
+  "edition": "Student’s Book with Spark, ISBN 9798214179261",
+  "unit": 5,
+  "section": "Unit 5 · Going places · complete-unit quest",
+  "book": "sb",
+  "afterPage": 49,
+  "title": "The Daytrip Desk",
+  "description": "Choose destinations, compare train journeys, buy a ticket and arrange a meeting. Use travel phrases and plans to help two visitors enjoy a day away.",
+  "level": "A0 → A1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/outcomes-beginner-unit5-finale/",
+  "pdf": "/quests/outcomes-beginner-unit5-finale/outcomes-beginner-unit5-finale.pdf",
+  "image": "/quests/outcomes-beginner-unit5-finale/assets/daytrip-desk.png"
 }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);

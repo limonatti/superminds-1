@@ -35,8 +35,8 @@
   "errors": [],
   "date": "2026-11-29",
   "quest": "outcomes-beginner-unit3-finale",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 11,
   "pdfForm": "printable worksheet",
@@ -90,5 +90,9 @@
   "pdfVisualReview": "All 11 pages rendered and visually reviewed, including picture tasks, four-card sentence building, short writing, debrief and two full transcripts.",
   "mobileBuilderScrolledReview": true,
   "pdfFinalHttpMatch": true,
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "commit": "98b9ec612fc9bc73e17d96b770c4e76291a4a7f4",
+  "pagesRun": "https://github.com/limonatti/superminds-1/actions/runs/46215264497",
+  "web": "https://english-with-asya.com/quests/outcomes-beginner-unit3-finale/",
+  "pdf": "https://english-with-asya.com/quests/outcomes-beginner-unit3-finale/outcomes-beginner-unit3-finale.pdf"
 }
