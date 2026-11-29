@@ -1,4 +1,5 @@
-(function(root){'use strict';const quests=[
+(function(root){
+const quests = [
   {
     "id": "focus4-live-and-learn",
     "course": "focus-4",
@@ -722,5 +723,29 @@
     "web": "/quests/focus4-unit6-finale/",
     "pdf": "/quests/focus4-unit6-finale/focus4-unit6-finale.pdf",
     "image": "/quests/focus4-unit6-finale/assets/media-scenes.png"
+  },
+  {
+    "id": "focus4-progress-5-6",
+    "scope": "progress-check",
+    "format": "case-file",
+    "course": "focus-4",
+    "courseTitle": "Focus 4",
+    "edition": "Second Edition",
+    "unit": 6,
+    "units": [
+      5,
+      6
+    ],
+    "section": "Progress check · Units 5–6 · Work and media",
+    "book": "sb",
+    "afterPage": 99,
+    "title": "The Fair Report File",
+    "description": "Investigate a misleading career report through complete documents, image evidence and original human recordings. Preserve first attempts, try new examples and build a skill report.",
+    "level": "B2",
+    "challenges": 12,
+    "images": 1,
+    "web": "/quests/focus4-progress-5-6/",
+    "pdf": "/quests/focus4-progress-5-6/focus4-progress-5-6.pdf",
+    "image": "/quests/focus4-progress-5-6/assets/evidence-scenes.png"
   }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);
