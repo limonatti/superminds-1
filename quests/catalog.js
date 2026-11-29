@@ -852,5 +852,24 @@ const quests = [
   "web": "/quests/speakout-a1-progress-3-4/",
   "pdf": "/quests/speakout-a1-progress-3-4/speakout-a1-progress-3-4.pdf",
   "image": "/quests/speakout-a1-progress-3-4/assets/saturday-club.png"
+},
+{
+  "id": "speakout-a1-unit5-finale",
+  "scope": "unit",
+  "course": "speakout-a1",
+  "courseTitle": "Speakout A1",
+  "edition": "Third Edition",
+  "unit": 5,
+  "section": "Unit 5 · Action · complete-unit quest",
+  "book": "sb",
+  "afterPage": 56,
+  "title": "The Birthday Team",
+  "description": "Choose helpful birthday roles, use object pronouns and can, listen to real conversations, check dates and practise requests, offers and two short texts.",
+  "level": "A1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/speakout-a1-unit5-finale/",
+  "pdf": "/quests/speakout-a1-unit5-finale/speakout-a1-unit5-finale.pdf",
+  "image": "/quests/speakout-a1-unit5-finale/assets/birthday-team.png"
 }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);

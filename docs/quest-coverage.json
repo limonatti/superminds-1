@@ -4,10 +4,10 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3145,
-  "readyPairs": 34,
-  "verifiedPublishedPairs": 33,
-  "readyUnitQuests": 26,
-  "liveUnitQuests": 25,
+  "readyPairs": 35,
+  "verifiedPublishedPairs": 34,
+  "readyUnitQuests": 27,
+  "liveUnitQuests": 26,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -68,12 +68,13 @@
       "sourceEntryCount": 129,
       "gaps": [],
       "coverage": {
-        "readyUnitFinales": 4,
-        "liveUnitFinales": 3,
+        "readyUnitFinales": 5,
+        "liveUnitFinales": 4,
         "liveUnitNumbers": [
           1,
           2,
-          3
+          3,
+          4
         ],
         "readySubsectionReviews": 0,
         "liveSubsectionReviews": 0
@@ -587,7 +588,7 @@
       "unit": "4",
       "title": "Every day",
       "source": "speakout-a1-active-teach/assets/course-web.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/speakout-a1-unit4-finale/",
       "pdf": "/quests/speakout-a1-unit4-finale/speakout-a1-unit4-finale.pdf",
       "quest": "speakout-a1-unit4-finale"
@@ -597,9 +598,10 @@
       "unit": "5",
       "title": "Action",
       "source": "speakout-a1-active-teach/assets/course-web.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/speakout-a1-unit5-finale/",
+      "pdf": "/quests/speakout-a1-unit5-finale/speakout-a1-unit5-finale.pdf",
+      "quest": "speakout-a1-unit5-finale"
     },
     {
       "course": "speakout-a1",

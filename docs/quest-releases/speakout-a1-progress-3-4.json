@@ -33,8 +33,8 @@
   "errors": [],
   "date": "2026-11-29",
   "quest": "speakout-a1-progress-3-4",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 14,
   "pdfForm": "printable worksheet with separate review appendix",
@@ -101,5 +101,9 @@
   },
   "teacherKeyTest": "Simulated teacher: 50 responses, 10 transfer keys, two rubrics, two short writing models, FRIEND, print; guest content hidden and cleared on account change.",
   "pdfFinalHttpMatch": true,
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "commit": "214857a823d33055a02d630ade5256f051ae9930",
+  "pagesRun": "https://github.com/limonatti/superminds-1/actions/runs/46209325510",
+  "web": "https://english-with-asya.com/quests/speakout-a1-progress-3-4/",
+  "pdf": "https://english-with-asya.com/quests/speakout-a1-progress-3-4/speakout-a1-progress-3-4.pdf"
 }
