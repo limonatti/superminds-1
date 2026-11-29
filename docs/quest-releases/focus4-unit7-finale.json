@@ -1,0 +1,106 @@
+{
+  "layouts": 48,
+  "closedAnswers": 56,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "speakingAndWritingReload": true,
+  "writingRangeChecked": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "pictureLabels": true,
+  "checkedAnswerExplanations": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 8,
+  "audio": [
+    {
+      "source": "../../focus-4-active-teach/media/sb-3.13.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 129.556688
+    }
+  ],
+  "pdfBytes": 5513951,
+  "pdfSHA256": "90ffe166220cde2b860d0df081da77fe9f66eb6a875e65fc722811633bde2769",
+  "placement": "after SB page115 and visible at the top of Focus4 Unit7",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "focus4-unit7-finale",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 16,
+  "pdfForm": "printable worksheet",
+  "pdfVisualReview": "All17 initial pages reviewed; writing sheet condensed to18lines to keep criteria/hint/code together; final pages14–16 inspected separately.",
+  "sourceEdition": "Focus4 Second Edition",
+  "sourceSections": [
+    "7.1",
+    "7.2",
+    "7.3",
+    "7.4",
+    "7.5",
+    "7.6",
+    "7.7",
+    "7.8"
+  ],
+  "sourceStudentPages": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111
+  ],
+  "sourceTeacherPdfPages": [
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "7 · It’s not rocket science!",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "mobileBuilderScrolledReview": true,
+  "interactionCoverage": {
+    "closedResponses": 56,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 1
+  },
+  "teacherKeyTest": "Simulated teacher:56 answers,two rubrics/models,INVENT,print; guest content hidden and cleared on account change.",
+  "pdfFinalHttpMatch": true,
+  "requiredCheck": "check.py:97 passed"
+}

@@ -4,9 +4,9 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3145,
-  "readyPairs": 31,
+  "readyPairs": 32,
   "verifiedPublishedPairs": 31,
-  "readyUnitQuests": 23,
+  "readyUnitQuests": 24,
   "liveUnitQuests": 23,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
@@ -158,7 +158,7 @@
         "All 64 Student’s Book lesson subsections are mapped to their source pages. Workbook, Word Store, reviews and reference boundaries still require separate mapping; unfilled lesson quests still require authoring."
       ],
       "coverage": {
-        "readyUnitFinales": 6,
+        "readyUnitFinales": 7,
         "liveUnitFinales": 6,
         "liveUnitNumbers": [
           1,
@@ -909,9 +909,10 @@
       "unit": "7",
       "title": "It’s not rocket science!",
       "source": "focus-4-active-teach/assets/course.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/focus4-unit7-finale/",
+      "pdf": "/quests/focus4-unit7-finale/focus4-unit7-finale.pdf",
+      "quest": "focus4-unit7-finale"
     },
     {
       "course": "focus-4",

@@ -747,5 +747,24 @@ const quests = [
     "web": "/quests/focus4-progress-5-6/",
     "pdf": "/quests/focus4-progress-5-6/focus4-progress-5-6.pdf",
     "image": "/quests/focus4-progress-5-6/assets/evidence-scenes.png"
+  },
+  {
+    "id": "focus4-unit7-finale",
+    "scope": "unit",
+    "course": "focus-4",
+    "courseTitle": "Focus 4",
+    "edition": "Second Edition",
+    "unit": 7,
+    "section": "Unit7 · It’s not rocket science! · complete-unit quest",
+    "book": "sb",
+    "afterPage": 115,
+    "title": "The Discovery Night",
+    "description": "Prepare a science exhibition, investigate a pioneering idea, explain a prototype and write an original AI narrative.",
+    "level": "B2",
+    "challenges": 12,
+    "images": 1,
+    "web": "/quests/focus4-unit7-finale/",
+    "pdf": "/quests/focus4-unit7-finale/focus4-unit7-finale.pdf",
+    "image": "/quests/focus4-unit7-finale/assets/discovery-scenes.png"
   }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);
