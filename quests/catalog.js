@@ -1472,5 +1472,24 @@ const quests = [
   "web": "/quests/speakout-b1-unit7-finale/",
   "pdf": "/quests/speakout-b1-unit7-finale/speakout-b1-unit7-finale.pdf",
   "image": "/quests/speakout-b1-unit7-finale/assets/thoughtful-traveller.png"
+},
+{
+  "id": "speakout-b1-unit8-finale",
+  "scope": "unit",
+  "course": "speakout-b1",
+  "courseTitle": "Speakout B1",
+  "edition": "Third Edition",
+  "unit": 8,
+  "section": "Unit 8 finale · Know-how",
+  "book": "sb",
+  "afterPage": 102,
+  "title": "The Know-how Exchange",
+  "description": "Help a group share useful skills. Follow a video project, describe technical problems and learning experiences, then write an anecdote and five realistic language-learning tips.",
+  "level": "B1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/speakout-b1-unit8-finale/",
+  "pdf": "/quests/speakout-b1-unit8-finale/speakout-b1-unit8-finale.pdf",
+  "image": "/quests/speakout-b1-unit8-finale/assets/know-how-exchange.png"
 }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);

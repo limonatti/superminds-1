@@ -34,8 +34,8 @@
   "errors": [],
   "date": "2026-11-29",
   "quest": "speakout-b1-unit7-finale",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 17,
   "pdfForm": "printable worksheet",
@@ -108,5 +108,10 @@
     1440
   ],
   "teacherKeyTest": "Simulated teacher: 56 closed answers, two rubrics, conversation and email/essay models, TRAVEL and print; guest hidden and key cleared on account change.",
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "verifiedDate": "2026-11-29",
+  "commit": "e76367b84f89efbf6d38af31dd69e789216c3aa7",
+  "pagesRun": "46236729701",
+  "web": "https://english-with-asya.com/quests/speakout-b1-unit7-finale/",
+  "pdf": "https://english-with-asya.com/quests/speakout-b1-unit7-finale/speakout-b1-unit7-finale.pdf"
 }

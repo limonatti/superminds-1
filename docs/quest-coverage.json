@@ -4,10 +4,10 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3145,
-  "readyPairs": 54,
-  "verifiedPublishedPairs": 53,
-  "readyUnitQuests": 46,
-  "liveUnitQuests": 45,
+  "readyPairs": 55,
+  "verifiedPublishedPairs": 54,
+  "readyUnitQuests": 47,
+  "liveUnitQuests": 46,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -151,15 +151,16 @@
         "Source importer reports missing pages: {\"sb\":[146,147,148,149],\"wb\":[]}"
       ],
       "coverage": {
-        "readyUnitFinales": 7,
-        "liveUnitFinales": 6,
+        "readyUnitFinales": 8,
+        "liveUnitFinales": 7,
         "liveUnitNumbers": [
           1,
           2,
           3,
           4,
           5,
-          6
+          6,
+          7
         ],
         "readySubsectionReviews": 0,
         "liveSubsectionReviews": 0
@@ -873,7 +874,7 @@
       "unit": "7",
       "title": "Travel",
       "source": "speakout-b1-active-teach/assets/course.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/speakout-b1-unit7-finale/",
       "pdf": "/quests/speakout-b1-unit7-finale/speakout-b1-unit7-finale.pdf",
       "quest": "speakout-b1-unit7-finale"
@@ -883,9 +884,10 @@
       "unit": "8",
       "title": "Know-how",
       "source": "speakout-b1-active-teach/assets/course.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/speakout-b1-unit8-finale/",
+      "pdf": "/quests/speakout-b1-unit8-finale/speakout-b1-unit8-finale.pdf",
+      "quest": "speakout-b1-unit8-finale"
     },
     {
       "course": "focus-4",

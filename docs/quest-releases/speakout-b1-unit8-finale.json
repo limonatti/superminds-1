@@ -1,0 +1,113 @@
+{
+  "layouts": 48,
+  "closedAnswers": 58,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "speakingAndTwoDraftsReload": true,
+  "bothWritingRangesChecked": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 8,
+  "audio": [
+    {
+      "source": "../../speakout-b1-active-teach/media/speakout-3e-b1-sb-089-audio-8-01.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 202.884966,
+      "bytes": 2614677,
+      "sha256": "6adb002ef6b078d80ea4d41bccf485b6b5f1419709042fed9101b4fef75449e1"
+    },
+    {
+      "source": "../../speakout-b1-active-teach/media/speakout-3e-b1-sb-096-audio-8-06.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 199.812971,
+      "bytes": 2438089,
+      "sha256": "62713669c3dab407f59f3ff1a0d93db8726d88d49658f3b317e605210a8fe100"
+    }
+  ],
+  "pdfBytes": 5443020,
+  "pdfSHA256": "0cfd4d2c60ae6dd5d5aadbf2eb6272aa81c80453390a2c39a4bc0472301e37fa",
+  "placement": "after SB page 102 and at the top of Speakout B1 Unit 8",
+  "errors": [],
+  "finalReadingHintRecheck": true,
+  "date": "2026-11-29",
+  "quest": "speakout-b1-unit8-finale",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 17,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Speakout Third Edition B1",
+  "sourceStudentPages": [
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102
+  ],
+  "sourceGrammarPages": [
+    132,
+    133,
+    134,
+    135
+  ],
+  "sourceVocabularyPages": [
+    144,
+    145
+  ],
+  "sourceAudioScriptPages": [
+    168,
+    169
+  ],
+  "sourceSections": [
+    "8A Doers and dreamers",
+    "8B Video everywhere",
+    "8C Help!",
+    "8D A gifted learner"
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "8. Know-how",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "interactionCoverage": {
+    "closedResponses": 58,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 2
+  },
+  "writingModelWordCounts": [
+    119,
+    112
+  ],
+  "teacherKeyTest": "Simulated teacher: 58 answers, two rubrics, workshop conversation and anecdote/forum models, SKILLS and print; guest hidden and cleared on account change.",
+  "pdfVisualReview": "All 17 final pages rendered and visually checked. The complete reading task, hint, clue and letter fit on one page. Two draft spaces, eight I can outcomes and both complete audio transcripts are included.",
+  "requiredCheck": "check.py:97 passed"
+}

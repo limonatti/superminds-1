@@ -14,3 +14,5 @@ Email practice 100–120 words (model 108); opinion essay 130–160 (model 146).
 Local browser: all blank/wrong/correct states, 48 layouts, sequence keyboard/remove/reorder/clear/undo, reload, both draft lengths, code TRAVEL, eight outcomes, PDF bytes and active muted playback passed. Normal catalogue → 7. Travel → Student’s Book entry is visible at top and after page 90; existing textbook answer preserved and quest stored separately. All 17 PDF pages visually checked. Live verification pending.
 
 Final local checks: check.py 97 passed. Four hero widths and simulated-teacher key (56 answers, two rubrics, models, TRAVEL, print) passed; key hidden for guests and cleared on account change.
+
+Live verification: commit e76367b84f89efbf6d38af31dd69e789216c3aa7, Pages 46236729701 succeeded. All 56 closed responses, saved drafts, eight outcomes, 48 layouts, two original recordings with muted active playback, full PDF SHA256 and catalogue journey passed. Existing textbook answer preserved; separate quest answer restored. Library: 72 materials, ten Speakout B1 cards.
