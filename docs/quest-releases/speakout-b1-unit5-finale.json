@@ -1,0 +1,108 @@
+{
+  "layouts": 48,
+  "closedAnswers": 56,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "speakingAndTwoDraftsReload": true,
+  "bothWritingRangesChecked": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 8,
+  "audio": [
+    {
+      "source": "../../speakout-b1-active-teach/media/speakout-3e-b1-sb-060-audio-5-04.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 289.116984,
+      "bytes": 3130491,
+      "sha256": "6ce1186e7354a2f16a9cf3f63beaf4ee5fb0283c546e26d2726ecd9b7b5d6fb5"
+    },
+    {
+      "source": "../../speakout-b1-active-teach/media/speakout-3e-b1-sb-061-audio-5-05.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 170.676984,
+      "bytes": 1712330,
+      "sha256": "66b368c95a5fab55abc76940068c2e16edefc0598362c306560441aff4c4f15c"
+    }
+  ],
+  "pdfBytes": 5398541,
+  "pdfSHA256": "f513e5662ac6e86644eb3df6d55baf013772a2a871149697be7c6da7ef5019be",
+  "placement": "after SB page 66 and at the top of Speakout B1 Unit 5",
+  "errors": [],
+  "finalListeningWordingRecheck": true,
+  "date": "2026-11-29",
+  "quest": "speakout-b1-unit5-finale",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 17,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Speakout Third Edition B1",
+  "sourceStudentPages": [
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66
+  ],
+  "sourceGrammarPages": [
+    120,
+    121,
+    122,
+    123
+  ],
+  "sourceVocabularyPages": [
+    141
+  ],
+  "sourceSections": [
+    "5A Fake news",
+    "5B Newsmakers",
+    "5C Good news",
+    "5D The future of news"
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "5. News",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "interactionCoverage": {
+    "closedResponses": 56,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 2
+  },
+  "writingModelWordCounts": [
+    101,
+    132
+  ],
+  "teacherKeyTest": "Simulated teacher: 56 answers, two rubrics, editorial conversation and comment/webpage models, REPORT and print; guest hidden and cleared on account change.",
+  "pdfVisualReview": "All 17 final pages visually reviewed, including the final glasses wording, source evidence, two draft spaces, eight outcomes and complete podcast and six personal-news conversations.",
+  "requiredCheck": "check.py:97 passed"
+}

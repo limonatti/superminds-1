@@ -39,8 +39,8 @@
   "finalCoverAndPDFRecheck": true,
   "date": "2026-11-29",
   "quest": "speakout-b1-progress-3-4",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 20,
   "pdfForm": "printable worksheet",
@@ -131,5 +131,10 @@
   ],
   "teacherKeyTest": "Simulated teacher: 54 responses, 10 transfer explanations, two rubrics, email/forum models, ACTION and print; guest key hidden and cleared on account change.",
   "pdfVisualReview": "All final 20 pages visually checked; cover link fits, full programme and update, two draft spaces, seven outcomes, ten transfer items and both full transcripts.",
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "verifiedDate": "2026-11-29",
+  "commit": "e2e0db66ed82ba1e3270a54dd06b496571e9baa1",
+  "pagesRun": "46230914911",
+  "web": "https://english-with-asya.com/quests/speakout-b1-progress-3-4/",
+  "pdf": "https://english-with-asya.com/quests/speakout-b1-progress-3-4/speakout-b1-progress-3-4.pdf"
 }

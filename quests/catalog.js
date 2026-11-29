@@ -1391,5 +1391,24 @@ const quests = [
   "web": "/quests/speakout-b1-progress-3-4/",
   "pdf": "/quests/speakout-b1-progress-3-4/speakout-b1-progress-3-4.pdf",
   "image": "/quests/speakout-b1-progress-3-4/assets/skill-swap.png"
+},
+{
+  "id": "speakout-b1-unit5-finale",
+  "scope": "unit",
+  "course": "speakout-b1",
+  "courseTitle": "Speakout B1",
+  "edition": "Third Edition",
+  "unit": 5,
+  "section": "Unit 5 · News · complete-unit quest",
+  "book": "sb",
+  "afterPage": 66,
+  "title": "The Neighbourhood Newsroom",
+  "description": "Check a park story against its sources, report what people said and respond to personal news. Write a helpful comment and a webpage for a proposed news app.",
+  "level": "B1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/speakout-b1-unit5-finale/",
+  "pdf": "/quests/speakout-b1-unit5-finale/speakout-b1-unit5-finale.pdf",
+  "image": "/quests/speakout-b1-unit5-finale/assets/neighbourhood-newsroom.png"
 }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);

@@ -4,9 +4,9 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3145,
-  "readyPairs": 51,
+  "readyPairs": 52,
   "verifiedPublishedPairs": 51,
-  "readyUnitQuests": 43,
+  "readyUnitQuests": 44,
   "liveUnitQuests": 43,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
@@ -151,7 +151,7 @@
         "Source importer reports missing pages: {\"sb\":[146,147,148,149],\"wb\":[]}"
       ],
       "coverage": {
-        "readyUnitFinales": 4,
+        "readyUnitFinales": 5,
         "liveUnitFinales": 4,
         "liveUnitNumbers": [
           1,
@@ -851,9 +851,10 @@
       "unit": "5",
       "title": "News",
       "source": "speakout-b1-active-teach/assets/course.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/speakout-b1-unit5-finale/",
+      "pdf": "/quests/speakout-b1-unit5-finale/speakout-b1-unit5-finale.pdf",
+      "quest": "speakout-b1-unit5-finale"
     },
     {
       "course": "speakout-b1",

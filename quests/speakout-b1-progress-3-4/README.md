@@ -24,3 +24,5 @@ The final **20-page printable PDF** has all tasks, two draft spaces, seven I can
 - PDF: `/quests/speakout-b1-progress-3-4/speakout-b1-progress-3-4.pdf`
 - Tests: `tests/speakout-b1-progress-3-4-browser.cjs`, `tests/speakout-b1-progress-3-4-quest-journey.cjs`.
 - Status: `docs/quest-releases/speakout-b1-progress-3-4.json`.
+
+Published and live-verified: commit e2e0db66ed82ba1e3270a54dd06b496571e9baa1; Pages run 46230914911 succeeded. Live browser, catalogue/course journey, silent playback of both tracks and exact PDF SHA passed. Library filter verified: 68 cards, 6 Speakout B1 materials, two progress checks.
