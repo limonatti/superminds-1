@@ -1,16 +1,16 @@
 # Реестр покрытия квестами
 
 Дата: 2026-11-29. Фактический каталог: **15 курсов**. Реестр содержит **136 юнитов/учебных групп** для итоговых квестов и **3145 исходных записей** (именованные разделы, страницы, справочные блоки).
-Готовых проверенных пар веб + PDF в новом каталоге: **44**. Из них публикация и работа на живом сайте подтверждены для **42**.
+Готовых проверенных пар веб + PDF в новом каталоге: **45**. Из них публикация и работа на живом сайте подтверждены для **44**.
 
-Итоговые квесты юнитов: **36** готово, **34** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
+Итоговые квесты юнитов: **37** готово, **36** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
 
 Количество исходных записей **не равно** количеству подразделов учебника. Там, где данные платформы описывают только страницы, точные границы подразделов отмечены как требующие сверки. Все такие страницы перечислены в JSON, а не скрыты из охвата.
 
 | Курс | Юнитов / групп | Итоговые: готово / на сайте | Юниты на сайте | Мини-ревью на сайте |
 |---|---:|---:|---|---:|
 | Solutions Intermediate | 10 | 1 / 1 | 1 | 0 |
-| Outcomes Beginner | 12 | 8 / 6 | 1, 2, 3, 4, 5, 6 | 0 |
+| Outcomes Beginner | 12 | 9 / 8 | 1, 2, 3, 4, 5, 6, 7, 8 | 0 |
 | Speakout A1 | 8 | 8 / 8 | 1, 2, 3, 4, 5, 6, 7, 8 | 0 |
 | Speakout B2+ | 8 | 1 / 1 | 1 | 0 |
 | Speakout B1+ | 8 | 1 / 1 | 1 | 0 |
@@ -69,8 +69,9 @@
 - Outcomes Beginner, Unit 4 · Where and when? · complete-unit quest: [The Meetup Desk](https://english-with-asya.com/quests/outcomes-beginner-unit4-finale/) · [PDF](https://english-with-asya.com/quests/outcomes-beginner-unit4-finale/outcomes-beginner-unit4-finale.pdf) — публикация проверена.
 - Outcomes Beginner, Unit 5 · Going places · complete-unit quest: [The Daytrip Desk](https://english-with-asya.com/quests/outcomes-beginner-unit5-finale/) · [PDF](https://english-with-asya.com/quests/outcomes-beginner-unit5-finale/outcomes-beginner-unit5-finale.pdf) — публикация проверена.
 - Outcomes Beginner, Unit 6 · Away from home · complete-unit quest: [The Weekend Album](https://english-with-asya.com/quests/outcomes-beginner-unit6-finale/) · [PDF](https://english-with-asya.com/quests/outcomes-beginner-unit6-finale/outcomes-beginner-unit6-finale.pdf) — публикация проверена.
-- Outcomes Beginner, Unit 7 · Going out and staying in · complete-unit quest: [The Free-time Studio](https://english-with-asya.com/quests/outcomes-beginner-unit7-finale/) · [PDF](https://english-with-asya.com/quests/outcomes-beginner-unit7-finale/outcomes-beginner-unit7-finale.pdf) — готово, проверка публикации ещё не подтверждена.
-- Outcomes Beginner, Unit 8 · Here and there · complete-unit quest: [The Home Studio](https://english-with-asya.com/quests/outcomes-beginner-unit8-finale/) · [PDF](https://english-with-asya.com/quests/outcomes-beginner-unit8-finale/outcomes-beginner-unit8-finale.pdf) — готово, проверка публикации ещё не подтверждена.
+- Outcomes Beginner, Unit 7 · Going out and staying in · complete-unit quest: [The Free-time Studio](https://english-with-asya.com/quests/outcomes-beginner-unit7-finale/) · [PDF](https://english-with-asya.com/quests/outcomes-beginner-unit7-finale/outcomes-beginner-unit7-finale.pdf) — публикация проверена.
+- Outcomes Beginner, Unit 8 · Here and there · complete-unit quest: [The Home Studio](https://english-with-asya.com/quests/outcomes-beginner-unit8-finale/) · [PDF](https://english-with-asya.com/quests/outcomes-beginner-unit8-finale/outcomes-beginner-unit8-finale.pdf) — публикация проверена.
+- Outcomes Beginner, Unit 9 · Healthy and happy · complete-unit quest: [The Community Notebook](https://english-with-asya.com/quests/outcomes-beginner-unit9-finale/) · [PDF](https://english-with-asya.com/quests/outcomes-beginner-unit9-finale/outcomes-beginner-unit9-finale.pdf) — готово, проверка публикации ещё не подтверждена.
 
 ## Точные пробелы и оставшаяся работа
 

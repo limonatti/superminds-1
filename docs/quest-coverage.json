@@ -4,10 +4,10 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3145,
-  "readyPairs": 44,
-  "verifiedPublishedPairs": 42,
-  "readyUnitQuests": 36,
-  "liveUnitQuests": 34,
+  "readyPairs": 45,
+  "verifiedPublishedPairs": 44,
+  "readyUnitQuests": 37,
+  "liveUnitQuests": 36,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -47,15 +47,17 @@
         "Subsection names and spreads need mapping from the source; all imported SB/WB pages are retained."
       ],
       "coverage": {
-        "readyUnitFinales": 8,
-        "liveUnitFinales": 6,
+        "readyUnitFinales": 9,
+        "liveUnitFinales": 8,
         "liveUnitNumbers": [
           1,
           2,
           3,
           4,
           5,
-          6
+          6,
+          7,
+          8
         ],
         "readySubsectionReviews": 0,
         "liveSubsectionReviews": 0
@@ -516,7 +518,7 @@
       "unit": "7",
       "title": "Going out and staying in",
       "source": "outcomes-beginner-active-teach/assets/course.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/outcomes-beginner-unit7-finale/",
       "pdf": "/quests/outcomes-beginner-unit7-finale/outcomes-beginner-unit7-finale.pdf",
       "quest": "outcomes-beginner-unit7-finale"
@@ -526,7 +528,7 @@
       "unit": "8",
       "title": "Here and there",
       "source": "outcomes-beginner-active-teach/assets/course.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/outcomes-beginner-unit8-finale/",
       "pdf": "/quests/outcomes-beginner-unit8-finale/outcomes-beginner-unit8-finale.pdf",
       "quest": "outcomes-beginner-unit8-finale"
@@ -536,9 +538,10 @@
       "unit": "9",
       "title": "Healthy and happy",
       "source": "outcomes-beginner-active-teach/assets/course.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/outcomes-beginner-unit9-finale/",
+      "pdf": "/quests/outcomes-beginner-unit9-finale/outcomes-beginner-unit9-finale.pdf",
+      "quest": "outcomes-beginner-unit9-finale"
     },
     {
       "course": "outcomes-beginner",

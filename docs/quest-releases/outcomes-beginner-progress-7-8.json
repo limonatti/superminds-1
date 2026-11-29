@@ -1,0 +1,111 @@
+{
+  "layouts": 48,
+  "closedAnswers": 52,
+  "transferExamples": 10,
+  "firstAttemptImmutable": true,
+  "supportTracked": true,
+  "transferFirstTryPreserved": true,
+  "clearUndoPreservesAssessment": true,
+  "sequenceKeyboardAndFirstAttemptPreserved": true,
+  "reload": true,
+  "english": true,
+  "print": true,
+  "openResponsesNotGraded": true,
+  "beginnerShortResponses": true,
+  "placement": "after Outcomes Beginner Review4 page77, alongside the separate Unit8 finale on page75; absent from Unit7",
+  "skills": 7,
+  "audio": [
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-122.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 104.476735,
+      "bytes": 1672553,
+      "sha256": "929368051898e0b59d547c6cd367c7422d19c5ebf8381b00a769b5b1dfa79ada"
+    },
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-136.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 41.861224,
+      "bytes": 670706,
+      "sha256": "1e132302b6899513745beea617efa50bb8636d3fd18e0efb39b9e037b05417de"
+    }
+  ],
+  "pdfBytes": 4855166,
+  "pdfSHA256": "cade280fc15876a5e28924f48a684b1dff9c9433bec55f2e63fbb590f1757c99",
+  "errors": [],
+  "finalPdfRecheck": "HTTP200; byte-for-byte final PDF match after spacing the timetable;14 pages visually reviewed.",
+  "date": "2026-11-29",
+  "quest": "outcomes-beginner-progress-7-8",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 14,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Outcomes Beginner Student’s Book with Spark, ISBN9798214179261, ©2019",
+  "sourceStudentPages": [
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75
+  ],
+  "pairedReviewPage": 77,
+  "sourceSections": [
+    "I love going out",
+    "What are you reading?",
+    "This one looks good",
+    "Where is everyone?",
+    "I can’t find my keys",
+    "Working at home"
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "08Here and there",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "returnUsesSourcePageId": true,
+    "unrelatedModesClear": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "interactionCoverage": {
+    "closedResponses": 52,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 2
+  },
+  "teacherKeyTest": "Simulated teacher:52 closed responses, ten transfer keys, two rubrics, reading-note and worker-profile models, CHOICE, print; guest content hidden and cleared on account change.",
+  "transcriptSupportTest": "Transcript before first submission marks four listening responses supported and is retained after reload.",
+  "pdfVisualReview": "All14 pages rendered and visually reviewed, including two timed activities, price/fit choices, separate transfer practice, two writing spaces and full transcripts. Timetable line breaks improved and final page6 reviewed again.",
+  "mobileBuilderScrolledReview": true,
+  "pdfFinalHttpMatch": true,
+  "timetableFourWidths": true,
+  "requiredCheck": "check.py:97 passed"
+}

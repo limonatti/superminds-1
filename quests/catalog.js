@@ -1138,5 +1138,48 @@ const quests = [
   "web": "/quests/outcomes-beginner-unit8-finale/",
   "pdf": "/quests/outcomes-beginner-unit8-finale/outcomes-beginner-unit8-finale.pdf",
   "image": "/quests/outcomes-beginner-unit8-finale/assets/home-studio.png"
+},
+{
+  "id": "outcomes-beginner-progress-7-8",
+  "scope": "progress-check",
+  "format": "real-life-mission",
+  "course": "outcomes-beginner",
+  "courseTitle": "Outcomes Beginner",
+  "edition": "Student’s Book with Spark, ISBN 9798214179261",
+  "unit": 8,
+  "units": [
+    7,
+    8
+  ],
+  "section": "Progress check · Units 7–8 · Going out and staying in; Here and there",
+  "book": "sb",
+  "afterPage": 77,
+  "title": "The Club Open House",
+  "description": "Plan activities for two guests, compare times and clothes, explain current work and respond to a lost-item problem. Keep first attempts separate from new practice.",
+  "level": "A0 → A1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/outcomes-beginner-progress-7-8/",
+  "pdf": "/quests/outcomes-beginner-progress-7-8/outcomes-beginner-progress-7-8.pdf",
+  "image": "/quests/outcomes-beginner-progress-7-8/assets/club-open-house.png"
+},
+{
+  "id": "outcomes-beginner-unit9-finale",
+  "scope": "unit",
+  "course": "outcomes-beginner",
+  "courseTitle": "Outcomes Beginner",
+  "edition": "Student’s Book with Spark, ISBN 9798214179261",
+  "unit": 9,
+  "section": "Unit 9 · Healthy and happy · complete-unit quest",
+  "book": "sb",
+  "afterPage": 85,
+  "title": "The Community Notebook",
+  "description": "Compare fictional towns, place past events, respond kindly to a problem and ask about connections and visits. Describe your area with quantities and opinions.",
+  "level": "A0 → A1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/outcomes-beginner-unit9-finale/",
+  "pdf": "/quests/outcomes-beginner-unit9-finale/outcomes-beginner-unit9-finale.pdf",
+  "image": "/quests/outcomes-beginner-unit9-finale/assets/community-notebook.png"
 }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);

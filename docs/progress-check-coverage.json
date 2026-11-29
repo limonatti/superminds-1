@@ -3,7 +3,7 @@
   "source": "docs/quest-coverage.json; actual platform course order",
   "courseCount": 15,
   "pairedCheckCount": 62,
-  "ready": 12,
+  "ready": 13,
   "liveVerified": 12,
   "limitations": [
     "Pairs are verified course-unit targets, not authored assessments. Exact objectives, edition and source recordings still require verification for each target.",
@@ -159,9 +159,9 @@
       ],
       "source": "outcomes-beginner-active-teach/assets/course.js",
       "format": "real-life-mission",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/outcomes-beginner-progress-7-8/",
+      "pdf": "/quests/outcomes-beginner-progress-7-8/outcomes-beginner-progress-7-8.pdf"
     },
     {
       "id": "outcomes-beginner-units-9-10",

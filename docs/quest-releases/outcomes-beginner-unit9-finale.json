@@ -1,0 +1,94 @@
+{
+  "layouts": 48,
+  "closedAnswers": 56,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "checkedAnswerExplanations": true,
+  "speakingAndWritingReload": true,
+  "beginnerShortResponses": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 7,
+  "audio": [
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-146.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 86.478367,
+      "bytes": 1384580,
+      "sha256": "48d1f10586941595fb2269cac31ae28f5d483678d4b13d01d8a96ebedbdf901e"
+    },
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-152.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 48.940408,
+      "bytes": 783973,
+      "sha256": "e695a6b83d456bf15601d71e4e0d69ce31c253cc57f4374a50c478bb4b9eb03d"
+    }
+  ],
+  "pdfBytes": 5358859,
+  "pdfSHA256": "45cf87109dc80d429bcfe27421ae8a2f61ec2ee66ac577b9c05ccc4a60c11cba",
+  "placement": "after SB page 85 and at the top of Outcomes Beginner Unit 9",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "outcomes-beginner-unit9-finale",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 12,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Outcomes Beginner Student’s Book with Spark, ISBN9798214179261, ©2019",
+  "sourceStudentPages": [
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85
+  ],
+  "sourceSections": [
+    "I hurt my back",
+    "A beautiful environment",
+    "Living abroad"
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "09Healthy and happy",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "returnUsesSourcePageId": true,
+    "unrelatedModesClear": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "interactionCoverage": {
+    "closedResponses": 56,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 1
+  },
+  "teacherKeyTest": "Simulated teacher:56 responses, two rubrics, visitor conversation and area-note models, PEOPLE, print; guest content hidden and cleared on account change.",
+  "pdfVisualReview": "All12 pages rendered and visually reviewed, including society pictures, two fictional towns, sentence builders, debrief, six-sentence area note and both complete transcripts.",
+  "mobileBuilderScrolledReview": true,
+  "pdfFinalHttpMatch": true,
+  "requiredCheck": "check.py:97 passed"
+}

@@ -35,8 +35,8 @@
   "errors": [],
   "date": "2026-11-29",
   "quest": "outcomes-beginner-unit7-finale",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 12,
   "pdfForm": "printable worksheet",
@@ -90,5 +90,9 @@
   "pdfVisualReview": "All12 pages rendered and visually reviewed, including picture matching, context messages, sentence builders, debrief, short writing and two complete transcripts.",
   "mobileBuilderScrolledReview": true,
   "pdfFinalHttpMatch": true,
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "commit": "28df6c802b54731c8c77475e64efe980caf4a9f6",
+  "pagesRun": "https://github.com/limonatti/superminds-1/actions/runs/46219287406",
+  "web": "https://english-with-asya.com/quests/outcomes-beginner-unit7-finale/",
+  "pdf": "https://english-with-asya.com/quests/outcomes-beginner-unit7-finale/outcomes-beginner-unit7-finale.pdf"
 }
