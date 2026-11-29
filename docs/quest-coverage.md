@@ -1,16 +1,16 @@
 # Реестр покрытия квестами
 
 Дата: 2026-11-29. Фактический каталог: **15 курсов**. Реестр содержит **136 юнитов/учебных групп** для итоговых квестов и **3145 исходных записей** (именованные разделы, страницы, справочные блоки).
-Готовых проверенных пар веб + PDF в новом каталоге: **41**. Из них публикация и работа на живом сайте подтверждены для **40**.
+Готовых проверенных пар веб + PDF в новом каталоге: **42**. Из них публикация и работа на живом сайте подтверждены для **41**.
 
-Итоговые квесты юнитов: **33** готово, **32** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
+Итоговые квесты юнитов: **34** готово, **33** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
 
 Количество исходных записей **не равно** количеству подразделов учебника. Там, где данные платформы описывают только страницы, точные границы подразделов отмечены как требующие сверки. Все такие страницы перечислены в JSON, а не скрыты из охвата.
 
 | Курс | Юнитов / групп | Итоговые: готово / на сайте | Юниты на сайте | Мини-ревью на сайте |
 |---|---:|---:|---|---:|
 | Solutions Intermediate | 10 | 1 / 1 | 1 | 0 |
-| Outcomes Beginner | 12 | 5 / 4 | 1, 2, 3, 4 | 0 |
+| Outcomes Beginner | 12 | 6 / 5 | 1, 2, 3, 4, 5 | 0 |
 | Speakout A1 | 8 | 8 / 8 | 1, 2, 3, 4, 5, 6, 7, 8 | 0 |
 | Speakout B2+ | 8 | 1 / 1 | 1 | 0 |
 | Speakout B1+ | 8 | 1 / 1 | 1 | 0 |
@@ -67,7 +67,8 @@
 - Speakout A1, Unit 8 · Time out · complete-unit quest: [The Weekend Ticket](https://english-with-asya.com/quests/speakout-a1-unit8-finale/) · [PDF](https://english-with-asya.com/quests/speakout-a1-unit8-finale/speakout-a1-unit8-finale.pdf) — публикация проверена.
 - Outcomes Beginner, Unit 3 · Love, want, need · complete-unit quest: [The Guest Kit](https://english-with-asya.com/quests/outcomes-beginner-unit3-finale/) · [PDF](https://english-with-asya.com/quests/outcomes-beginner-unit3-finale/outcomes-beginner-unit3-finale.pdf) — публикация проверена.
 - Outcomes Beginner, Unit 4 · Where and when? · complete-unit quest: [The Meetup Desk](https://english-with-asya.com/quests/outcomes-beginner-unit4-finale/) · [PDF](https://english-with-asya.com/quests/outcomes-beginner-unit4-finale/outcomes-beginner-unit4-finale.pdf) — публикация проверена.
-- Outcomes Beginner, Unit 5 · Going places · complete-unit quest: [The Daytrip Desk](https://english-with-asya.com/quests/outcomes-beginner-unit5-finale/) · [PDF](https://english-with-asya.com/quests/outcomes-beginner-unit5-finale/outcomes-beginner-unit5-finale.pdf) — готово, проверка публикации ещё не подтверждена.
+- Outcomes Beginner, Unit 5 · Going places · complete-unit quest: [The Daytrip Desk](https://english-with-asya.com/quests/outcomes-beginner-unit5-finale/) · [PDF](https://english-with-asya.com/quests/outcomes-beginner-unit5-finale/outcomes-beginner-unit5-finale.pdf) — публикация проверена.
+- Outcomes Beginner, Unit 6 · Away from home · complete-unit quest: [The Weekend Album](https://english-with-asya.com/quests/outcomes-beginner-unit6-finale/) · [PDF](https://english-with-asya.com/quests/outcomes-beginner-unit6-finale/outcomes-beginner-unit6-finale.pdf) — готово, проверка публикации ещё не подтверждена.
 
 ## Точные пробелы и оставшаяся работа
 

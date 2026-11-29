@@ -1057,5 +1057,48 @@ const quests = [
   "web": "/quests/outcomes-beginner-unit5-finale/",
   "pdf": "/quests/outcomes-beginner-unit5-finale/outcomes-beginner-unit5-finale.pdf",
   "image": "/quests/outcomes-beginner-unit5-finale/assets/daytrip-desk.png"
+},
+{
+  "id": "outcomes-beginner-unit6-finale",
+  "scope": "unit",
+  "course": "outcomes-beginner",
+  "courseTitle": "Outcomes Beginner",
+  "edition": "Student’s Book with Spark, ISBN 9798214179261",
+  "unit": 6,
+  "section": "Unit 6 · Away from home · complete-unit quest",
+  "book": "sb",
+  "afterPage": 57,
+  "title": "The Weekend Album",
+  "description": "Explain travel problems, compare holiday stays, check in and share yesterday’s activities. Complete an album with regular and irregular past forms.",
+  "level": "A0 → A1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/outcomes-beginner-unit6-finale/",
+  "pdf": "/quests/outcomes-beginner-unit6-finale/outcomes-beginner-unit6-finale.pdf",
+  "image": "/quests/outcomes-beginner-unit6-finale/assets/weekend-album.png"
+},
+{
+  "id": "outcomes-beginner-progress-5-6",
+  "scope": "progress-check",
+  "format": "case-file",
+  "course": "outcomes-beginner",
+  "courseTitle": "Outcomes Beginner",
+  "edition": "Student’s Book with Spark, ISBN 9798214179261",
+  "unit": 6,
+  "units": [
+    5,
+    6
+  ],
+  "section": "Progress check · Units 5–6 · Going places; Away from home",
+  "book": "sb",
+  "afterPage": 59,
+  "title": "The Arrival File",
+  "description": "Compare an old plan, a confirmed hostel booking and a note about yesterday. Explain the journey and check a workable route home, keeping first attempts separate.",
+  "level": "A0 → A1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/outcomes-beginner-progress-5-6/",
+  "pdf": "/quests/outcomes-beginner-progress-5-6/outcomes-beginner-progress-5-6.pdf",
+  "image": "/quests/outcomes-beginner-progress-5-6/assets/arrival-file.png"
 }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);

@@ -1,0 +1,109 @@
+{
+  "layouts": 48,
+  "closedAnswers": 52,
+  "transferExamples": 10,
+  "firstAttemptImmutable": true,
+  "supportTracked": true,
+  "transferFirstTryPreserved": true,
+  "clearUndoPreservesAssessment": true,
+  "sequenceKeyboardAndFirstAttemptPreserved": true,
+  "reload": true,
+  "english": true,
+  "print": true,
+  "openResponsesNotGraded": true,
+  "beginnerShortResponses": true,
+  "placement": "after Outcomes Beginner Review3 page59, alongside the separate Unit6 finale on page57; absent from Unit5",
+  "skills": 7,
+  "audio": [
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-088.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 29.061224,
+      "bytes": 465905,
+      "sha256": "066c3f0d8756594a4caf570b2a70525c7cd0f0d4439faf777b636221420d5234"
+    },
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-102.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 58.945306,
+      "bytes": 944050,
+      "sha256": "917257ccdc56000d9c72061669218cf6dd4a119a9684c3f51e24de1a493e86c3"
+    }
+  ],
+  "pdfBytes": 5663459,
+  "pdfSHA256": "b142ca9cabac241fb0001724464869acbe116e9ecc1fda35113df6e2e112dfa8",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "outcomes-beginner-progress-5-6",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 14,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Outcomes Beginner Student’s Book with Spark, ISBN9798214179261, ©2019",
+  "sourceStudentPages": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57
+  ],
+  "pairedReviewPage": 59,
+  "sourceSections": [
+    "Good places",
+    "Have a good trip",
+    "Good plan",
+    "How was your flight?",
+    "We loved it",
+    "What did you do?"
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "06Away from home",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "returnUsesSourcePageId": true,
+    "unrelatedModesClear": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "interactionCoverage": {
+    "closedResponses": 52,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 2
+  },
+  "teacherKeyTest": "Simulated teacher:52 closed responses, ten transfer keys, two rubrics, next-trip and past-stay models, ARRIVE, print; guest content hidden and cleared on account change.",
+  "transcriptSupportTest": "Transcript before first submission marks four listening responses supported and is retained after reload.",
+  "pdfVisualReview": "All14 pages rendered and visually reviewed, including the old and confirmed booking, past note, first attempts, separate transfer examples, two writing spaces and complete transcripts.",
+  "mobileBuilderScrolledReview": true,
+  "pdfFinalHttpMatch": true,
+  "requiredCheck": "check.py:97 passed"
+}

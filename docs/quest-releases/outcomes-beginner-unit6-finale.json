@@ -1,0 +1,95 @@
+{
+  "layouts": 48,
+  "closedAnswers": 56,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "checkedAnswerExplanations": true,
+  "speakingAndWritingReload": true,
+  "beginnerShortResponses": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 7,
+  "audio": [
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-107.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 74.383673,
+      "bytes": 1191064,
+      "sha256": "71f5a047bc9fbd92ed8d8c2208b31614ad39934a77ba0a90b7f2b6d167982a99"
+    },
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-110.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 110.328163,
+      "bytes": 1766176,
+      "sha256": "b87f25f660255b05e703713d8a5824e2701e4b38aab0df3828893577c1ccb941"
+    }
+  ],
+  "pdfBytes": 5679806,
+  "pdfSHA256": "12b63cf89dca2f40cfdc310119efb9223974c772e804e4ed71a9c3b070af3563",
+  "placement": "after SB page 57 and at the top of Outcomes Beginner Unit 6",
+  "errors": [],
+  "finalPdfRecheck": "HTTP200; byte-for-byte final PDF match after print-only page-break adjustment; all12 final pages visually reviewed.",
+  "date": "2026-11-29",
+  "quest": "outcomes-beginner-unit6-finale",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 12,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Outcomes Beginner Student’s Book with Spark, ISBN9798214179261, ©2019",
+  "sourceStudentPages": [
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57
+  ],
+  "sourceSections": [
+    "How was your flight?",
+    "We loved it",
+    "What did you do?"
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "06Away from home",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "returnUsesSourcePageId": true,
+    "unrelatedModesClear": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "interactionCoverage": {
+    "closedResponses": 56,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 1
+  },
+  "teacherKeyTest": "Simulated teacher:56 responses, two rubrics, hotel conversation and holiday-stay models, MEMORY, print; guest content hidden and cleared on account change.",
+  "pdfVisualReview": "All12 final pages rendered and visually reviewed. Challenge2 moved to its own page to remove an orphan hint/code. Full transcripts and writing area reviewed.",
+  "mobileBuilderScrolledReview": true,
+  "pdfFinalHttpMatch": true,
+  "requiredCheck": "check.py:97 passed"
+}

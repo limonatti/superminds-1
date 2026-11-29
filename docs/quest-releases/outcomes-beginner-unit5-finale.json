@@ -35,8 +35,8 @@
   "errors": [],
   "date": "2026-11-29",
   "quest": "outcomes-beginner-unit5-finale",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 11,
   "pdfForm": "printable worksheet",
@@ -91,5 +91,9 @@
   "mobileBuilderScrolledReview": true,
   "pdfFinalHttpMatch": true,
   "journeyTestCorrection": "The test now checks existing Workbook Unit5, whose special focus screen is implemented. Workbook Unit6 uses the generic course screen. No production course code was changed for this test correction.",
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "commit": "ba457d8c02ce6f4bbe08c188aaf7a3f75604d32d",
+  "pagesRun": "https://github.com/limonatti/superminds-1/actions/runs/46216569774",
+  "web": "https://english-with-asya.com/quests/outcomes-beginner-unit5-finale/",
+  "pdf": "https://english-with-asya.com/quests/outcomes-beginner-unit5-finale/outcomes-beginner-unit5-finale.pdf"
 }

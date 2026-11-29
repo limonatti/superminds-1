@@ -4,10 +4,10 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3145,
-  "readyPairs": 41,
-  "verifiedPublishedPairs": 40,
-  "readyUnitQuests": 33,
-  "liveUnitQuests": 32,
+  "readyPairs": 42,
+  "verifiedPublishedPairs": 41,
+  "readyUnitQuests": 34,
+  "liveUnitQuests": 33,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -47,13 +47,14 @@
         "Subsection names and spreads need mapping from the source; all imported SB/WB pages are retained."
       ],
       "coverage": {
-        "readyUnitFinales": 5,
-        "liveUnitFinales": 4,
+        "readyUnitFinales": 6,
+        "liveUnitFinales": 5,
         "liveUnitNumbers": [
           1,
           2,
           3,
-          4
+          4,
+          5
         ],
         "readySubsectionReviews": 0,
         "liveSubsectionReviews": 0
@@ -494,7 +495,7 @@
       "unit": "5",
       "title": "Going places",
       "source": "outcomes-beginner-active-teach/assets/course.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/outcomes-beginner-unit5-finale/",
       "pdf": "/quests/outcomes-beginner-unit5-finale/outcomes-beginner-unit5-finale.pdf",
       "quest": "outcomes-beginner-unit5-finale"
@@ -504,9 +505,10 @@
       "unit": "6",
       "title": "Away from home",
       "source": "outcomes-beginner-active-teach/assets/course.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/outcomes-beginner-unit6-finale/",
+      "pdf": "/quests/outcomes-beginner-unit6-finale/outcomes-beginner-unit6-finale.pdf",
+      "quest": "outcomes-beginner-unit6-finale"
     },
     {
       "course": "outcomes-beginner",
