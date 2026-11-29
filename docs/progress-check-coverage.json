@@ -4,7 +4,7 @@
   "courseCount": 15,
   "pairedCheckCount": 62,
   "ready": 16,
-  "liveVerified": 15,
+  "liveVerified": 16,
   "limitations": [
     "Pairs are verified course-unit targets, not authored assessments. Exact objectives, edition and source recordings still require verification for each target.",
     "Introductory units and reference groups are kept separately. An odd final unit retains its own quest; it is not silently paired with a starter or another course.",
@@ -444,7 +444,7 @@
       ],
       "source": "speakout-b1-active-teach/assets/course.js",
       "format": "case-file",
-      "status": "ready-for-publication",
+      "status": "published-and-live-verified",
       "web": "/quests/speakout-b1-progress-1-2/",
       "pdf": "/quests/speakout-b1-progress-1-2/speakout-b1-progress-1-2.pdf"
     },

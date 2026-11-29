@@ -1329,5 +1329,24 @@ const quests = [
   "web": "/quests/speakout-b1-progress-1-2/",
   "pdf": "/quests/speakout-b1-progress-1-2/speakout-b1-progress-1-2.pdf",
   "image": "/quests/speakout-b1-progress-1-2/assets/community-premiere.png"
+},
+{
+  "id": "speakout-b1-unit3-finale",
+  "scope": "unit",
+  "course": "speakout-b1",
+  "courseTitle": "Speakout B1",
+  "edition": "Third Edition",
+  "unit": 3,
+  "section": "Unit 3 · Questions · complete-unit quest",
+  "book": "sb",
+  "afterPage": 42,
+  "title": "The Curiosity Exchange",
+  "description": "Compare learning opportunities, ask useful questions and make plans that fit your priorities. Practise polite inquiries and phrasal verbs, then write an email and a forum comment.",
+  "level": "B1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/speakout-b1-unit3-finale/",
+  "pdf": "/quests/speakout-b1-unit3-finale/speakout-b1-unit3-finale.pdf",
+  "image": "/quests/speakout-b1-unit3-finale/assets/curiosity-exchange.png"
 }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);

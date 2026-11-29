@@ -1,9 +1,9 @@
 # Реестр покрытия квестами
 
 Дата: 2026-11-29. Фактический каталог: **15 курсов**. Реестр содержит **136 юнитов/учебных групп** для итоговых квестов и **3145 исходных записей** (именованные разделы, страницы, справочные блоки).
-Готовых проверенных пар веб + PDF в новом каталоге: **49**. Из них публикация и работа на живом сайте подтверждены для **49**.
+Готовых проверенных пар веб + PDF в новом каталоге: **50**. Из них публикация и работа на живом сайте подтверждены для **49**.
 
-Итоговые квесты юнитов: **41** готово, **41** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
+Итоговые квесты юнитов: **42** готово, **41** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
 
 Количество исходных записей **не равно** количеству подразделов учебника. Там, где данные платформы описывают только страницы, точные границы подразделов отмечены как требующие сверки. Все такие страницы перечислены в JSON, а не скрыты из охвата.
 
@@ -14,7 +14,7 @@
 | Speakout A1 | 8 | 8 / 8 | 1, 2, 3, 4, 5, 6, 7, 8 | 0 |
 | Speakout B2+ | 8 | 1 / 1 | 1 | 0 |
 | Speakout B1+ | 8 | 1 / 1 | 1 | 0 |
-| Speakout B1 | 8 | 2 / 2 | 1, 2 | 0 |
+| Speakout B1 | 8 | 3 / 2 | 1, 2 | 0 |
 | Focus 4 | 8 | 8 / 8 | 1, 2, 3, 4, 5, 6, 7, 8 | 8 |
 | Focus 3 | 8 | 1 / 1 | 1 | 0 |
 | Focus 2 | 8 | 1 / 1 | 1 | 0 |
@@ -76,6 +76,7 @@
 - Outcomes Beginner, Unit 11 · Life and history · complete-unit quest: [The Story Calendar](https://english-with-asya.com/quests/outcomes-beginner-unit11-finale/) · [PDF](https://english-with-asya.com/quests/outcomes-beginner-unit11-finale/outcomes-beginner-unit11-finale.pdf) — публикация проверена.
 - Outcomes Beginner, Unit 12 · Thank you and goodbye · complete-unit quest: [The Farewell Crew](https://english-with-asya.com/quests/outcomes-beginner-unit12-finale/) · [PDF](https://english-with-asya.com/quests/outcomes-beginner-unit12-finale/outcomes-beginner-unit12-finale.pdf) — публикация проверена.
 - Speakout B1, Unit 2 · Tale tellers · complete-unit quest: [The Story House Premiere](https://english-with-asya.com/quests/speakout-b1-unit2-finale/) · [PDF](https://english-with-asya.com/quests/speakout-b1-unit2-finale/speakout-b1-unit2-finale.pdf) — публикация проверена.
+- Speakout B1, Unit 3 · Questions · complete-unit quest: [The Curiosity Exchange](https://english-with-asya.com/quests/speakout-b1-unit3-finale/) · [PDF](https://english-with-asya.com/quests/speakout-b1-unit3-finale/speakout-b1-unit3-finale.pdf) — готово, проверка публикации ещё не подтверждена.
 
 ## Точные пробелы и оставшаяся работа
 

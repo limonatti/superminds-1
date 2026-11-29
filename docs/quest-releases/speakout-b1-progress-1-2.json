@@ -38,8 +38,8 @@
   "errors": [],
   "date": "2026-11-29",
   "quest": "speakout-b1-progress-1-2",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 20,
   "pdfForm": "printable worksheet",
@@ -115,5 +115,10 @@
   ],
   "teacherKeyTest": "Simulated teacher: 54 closed responses, 10 transfer explanations, two rubrics, profile and narrative models, REPAIR; print; guest key hidden and cleared on account change.",
   "pdfVisualReview": "All 20 pages reviewed, including full evidence reading, two draft spaces, seven I can outcomes, ten new transfer items and both full human transcripts.",
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "verifiedDate": "2026-11-29",
+  "commit": "876f46641143cc79b2a35cc5e361078efd69364b",
+  "pagesRun": "46227227823",
+  "web": "https://english-with-asya.com/quests/speakout-b1-progress-1-2/",
+  "pdf": "https://english-with-asya.com/quests/speakout-b1-progress-1-2/speakout-b1-progress-1-2.pdf"
 }

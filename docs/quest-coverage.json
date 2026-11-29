@@ -4,9 +4,9 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3145,
-  "readyPairs": 49,
+  "readyPairs": 50,
   "verifiedPublishedPairs": 49,
-  "readyUnitQuests": 41,
+  "readyUnitQuests": 42,
   "liveUnitQuests": 41,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
@@ -151,7 +151,7 @@
         "Source importer reports missing pages: {\"sb\":[146,147,148,149],\"wb\":[]}"
       ],
       "coverage": {
-        "readyUnitFinales": 2,
+        "readyUnitFinales": 3,
         "liveUnitFinales": 2,
         "liveUnitNumbers": [
           1,
@@ -829,9 +829,10 @@
       "unit": "3",
       "title": "Questions",
       "source": "speakout-b1-active-teach/assets/course.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/speakout-b1-unit3-finale/",
+      "pdf": "/quests/speakout-b1-unit3-finale/speakout-b1-unit3-finale.pdf",
+      "quest": "speakout-b1-unit3-finale"
     },
     {
       "course": "speakout-b1",

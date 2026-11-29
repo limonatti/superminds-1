@@ -1,0 +1,98 @@
+{
+  "layouts": 48,
+  "closedAnswers": 56,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "speakingAndTwoDraftsReload": true,
+  "bothWritingRangesChecked": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 8,
+  "audio": {
+    "source": "../../speakout-b1-active-teach/media/speakout-3e-b1-sb-038-audio-3-08.mp3",
+    "muted": true,
+    "volume": 0,
+    "duration": 198.396984,
+    "bytes": 2432036,
+    "sha256": "4e525fa8be4c7366e5bb2e17cee5746e5e43077d88cb774953279ed4b94116ac"
+  },
+  "pdfBytes": 4981614,
+  "pdfSHA256": "ac653d9960329f52e80a24a4d473dc7f6b1f1b30cf863eaf9ff0c0240d910247",
+  "placement": "after SB page 42 and at the top of Speakout B1 Unit 3",
+  "errors": [],
+  "finalPhrasalObjectRecheck": true,
+  "date": "2026-11-29",
+  "quest": "speakout-b1-unit3-finale",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 16,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Speakout Third Edition B1",
+  "sourceStudentPages": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42
+  ],
+  "sourceGrammarPages": [
+    112,
+    113,
+    114,
+    115
+  ],
+  "sourceVocabularyPages": [
+    138
+  ],
+  "sourceSections": [
+    "3A Facts and figures",
+    "3B Decisions",
+    "3C Can I ask you …?",
+    "3D What matters most?"
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "3. Questions",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "interactionCoverage": {
+    "closedResponses": 56,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 2
+  },
+  "writingModelWordCounts": [
+    90,
+    86
+  ],
+  "teacherKeyTest": "Simulated teacher: 56 answers, two rubrics, conversation and email/forum models, WONDER, print; guest key hidden and cleared on account change.",
+  "pdfVisualReview": "All final 16 pages visually reviewed, including revised noun object in the phrasal-verb bank, separate writing spaces, eight outcomes and complete three-conversation transcript.",
+  "requiredCheck": "check.py:97 passed"
+}
