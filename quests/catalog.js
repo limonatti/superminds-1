@@ -1367,5 +1367,29 @@ const quests = [
   "web": "/quests/speakout-b1-unit4-finale/",
   "pdf": "/quests/speakout-b1-unit4-finale/speakout-b1-unit4-finale.pdf",
   "image": "/quests/speakout-b1-unit4-finale/assets/first-try-club.png"
+},
+{
+  "id": "speakout-b1-progress-3-4",
+  "scope": "progress-check",
+  "format": "real-life-mission",
+  "course": "speakout-b1",
+  "courseTitle": "Speakout B1",
+  "edition": "Third Edition",
+  "unit": 4,
+  "units": [
+    3,
+    4
+  ],
+  "section": "Progress check · Units 3–4 · Questions and Winners",
+  "book": "sb",
+  "afterPage": 54,
+  "title": "Skill Swap Saturday",
+  "description": "Choose activities within a budget and timetable, ask for missing details and respond to a changed programme. Explain a game and write an inquiry email and a learning reflection.",
+  "level": "B1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/speakout-b1-progress-3-4/",
+  "pdf": "/quests/speakout-b1-progress-3-4/speakout-b1-progress-3-4.pdf",
+  "image": "/quests/speakout-b1-progress-3-4/assets/skill-swap.png"
 }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);

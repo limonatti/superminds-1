@@ -1,0 +1,135 @@
+{
+  "layouts": 48,
+  "closedAnswers": 54,
+  "transferExamples": 10,
+  "firstAttemptImmutable": true,
+  "supportTracked": true,
+  "transcriptFirstAttemptSupported": true,
+  "transferFirstTryPreserved": true,
+  "clearUndoPreservesAssessment": true,
+  "sequenceKeyboardAndFirstAttemptPreserved": true,
+  "reload": true,
+  "english": true,
+  "print": true,
+  "openResponsesNotGraded": true,
+  "twoWritingRangesChecked": true,
+  "placement": "after Speakout B1 SB page 54, alongside the separate Unit 4 finale; absent from Unit 1",
+  "skills": 7,
+  "audio": [
+    {
+      "source": "../../speakout-b1-active-teach/media/speakout-3e-b1-sb-035-audio-3-05.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 73.30898,
+      "bytes": 740593,
+      "sha256": "dc667c2c8f290fc9bc0116901f967801db2f3f11efbd05f73baacf20037f90a9"
+    },
+    {
+      "source": "../../speakout-b1-active-teach/media/speakout-3e-b1-sb-045-audio-4-01.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 243.684966,
+      "bytes": 2649759,
+      "sha256": "bc2b76bd0ff6b1af2d4830163d04a7b5a7cf7602e63de8f75c723ea24ee97ceb"
+    }
+  ],
+  "pdfBytes": 5209428,
+  "pdfSHA256": "63028ff6e2c883c3ec44532b7f4bde4fda49b8966c8c5f9eed111ad3c6679a34",
+  "errors": [],
+  "finalCoverAndPDFRecheck": true,
+  "date": "2026-11-29",
+  "quest": "speakout-b1-progress-3-4",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 20,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Speakout Third Edition B1",
+  "sourceStudentPages": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54
+  ],
+  "sourceGrammarPages": [
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119
+  ],
+  "sourceVocabularyPages": [
+    138,
+    139,
+    140
+  ],
+  "sourceSections": [
+    "3A Facts and figures",
+    "3B Decisions",
+    "3C Can I ask you …?",
+    "3D What matters most?",
+    "4A Success",
+    "4B First!",
+    "4C Taking part",
+    "4D Top Gear: Nepal"
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "4. Winners",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "interactionCoverage": {
+    "closedResponses": 54,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 2,
+    "transferExamples": 10
+  },
+  "writingModelWordCounts": [
+    97,
+    112
+  ],
+  "teacherKeyTest": "Simulated teacher: 54 responses, 10 transfer explanations, two rubrics, email/forum models, ACTION and print; guest key hidden and cleared on account change.",
+  "pdfVisualReview": "All final 20 pages visually checked; cover link fits, full programme and update, two draft spaces, seven outcomes, ten transfer items and both full transcripts.",
+  "requiredCheck": "check.py:97 passed"
+}

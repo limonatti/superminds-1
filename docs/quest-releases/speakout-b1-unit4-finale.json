@@ -34,8 +34,8 @@
   "errors": [],
   "date": "2026-11-29",
   "quest": "speakout-b1-unit4-finale",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 17,
   "pdfForm": "printable worksheet",
@@ -104,5 +104,10 @@
   ],
   "teacherKeyTest": "Simulated teacher: 56 answers, two rubrics, game conversation and advice/travel models, TRAILS, print; guest hidden and cleared on account change.",
   "pdfVisualReview": "All 17 pages visually reviewed, including website evidence, separate writing spaces, eight outcomes and both full transcripts.",
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "verifiedDate": "2026-11-29",
+  "commit": "231a5f486615dbb17ec4147022e60b166896c791",
+  "pagesRun": "46229496538",
+  "web": "https://english-with-asya.com/quests/speakout-b1-unit4-finale/",
+  "pdf": "https://english-with-asya.com/quests/speakout-b1-unit4-finale/speakout-b1-unit4-finale.pdf"
 }
