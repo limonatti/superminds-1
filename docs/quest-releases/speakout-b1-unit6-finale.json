@@ -35,8 +35,8 @@
   "finalReadingHintRecheck": true,
   "date": "2026-11-29",
   "quest": "speakout-b1-unit6-finale",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 17,
   "pdfForm": "printable worksheet",
@@ -104,5 +104,10 @@
   ],
   "teacherKeyTest": "Simulated teacher: 58 answers, two rubrics, selection conversation and review/nomination models, CREATE and print; guest hidden and cleared on account change.",
   "pdfVisualReview": "All 17 final pages rendered and visually checked; reading clue and letter stay together; eight review-language items together; two draft spaces, eight outcomes, both complete transcripts.",
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "verifiedDate": "2026-11-29",
+  "commit": "9116f6da05a1a7f3ec9b5232cc3864ab4e97715c",
+  "pagesRun": "46233646674",
+  "web": "https://english-with-asya.com/quests/speakout-b1-unit6-finale/",
+  "pdf": "https://english-with-asya.com/quests/speakout-b1-unit6-finale/speakout-b1-unit6-finale.pdf"
 }

@@ -1,0 +1,133 @@
+{
+  "layouts": 48,
+  "closedAnswers": 54,
+  "transferExamples": 10,
+  "firstAttemptImmutable": true,
+  "supportTracked": true,
+  "transcriptFirstAttemptSupported": true,
+  "transferFirstTryPreserved": true,
+  "clearUndoPreservesAssessment": true,
+  "sequenceKeyboardAndFirstAttemptPreserved": true,
+  "reload": true,
+  "english": true,
+  "print": true,
+  "openResponsesNotGraded": true,
+  "twoWritingRangesChecked": true,
+  "placement": "after Speakout B1 SB page 78, alongside the separate Unit 6 finale; absent from Unit 1",
+  "skills": 7,
+  "audio": [
+    {
+      "source": "../../speakout-b1-active-teach/media/speakout-3e-b1-sb-061-audio-5-05.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 170.676984,
+      "bytes": 1712330,
+      "sha256": "66b368c95a5fab55abc76940068c2e16edefc0598362c306560441aff4c4f15c"
+    },
+    {
+      "source": "../../speakout-b1-active-teach/media/speakout-3e-b1-sb-072-audio-6-05.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 129.324966,
+      "bytes": 1321363,
+      "sha256": "5a4d2f2b47bfeb752921c395169e40c50590a7f02aae9116bfdd2b15812540af"
+    }
+  ],
+  "pdfBytes": 5185981,
+  "pdfSHA256": "80c06644e02ba60993b584968dcd7a0a2c97d3e817332c0af967f93295a35db8",
+  "errors": [],
+  "finalCoverAndPDFRecheck": true,
+  "date": "2026-11-29",
+  "quest": "speakout-b1-progress-5-6",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "kind": "progress-check",
+  "format": "case-file",
+  "units": [
+    5,
+    6
+  ],
+  "challenges": 12,
+  "pdfPages": 20,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Speakout Third Edition B1",
+  "sourceStudentPages": [
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78
+  ],
+  "sourceGrammarPages": [
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127
+  ],
+  "sourceVocabularyPages": [
+    141
+  ],
+  "sourceAudioScriptPages": [
+    164,
+    166
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "6. Creators",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "interactionCoverage": {
+    "closedResponses": 54,
+    "newTransferResponses": 10,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 2
+  },
+  "writingModelWordCounts": [
+    103,
+    123
+  ],
+  "teacherKeyTest": "Simulated teacher: 54 answers, 10 transfer examples, two rubrics, editorial conversation and comment/nomination models, CREDIT and print; guest hidden and cleared on account change.",
+  "pdfVisualReview": "All 20 final pages rendered and visually checked: complete case and update, two draft spaces, seven I can outcomes, ten distinct transfer examples in a separate review section and both complete transcripts.",
+  "requiredCheck": 97
+}

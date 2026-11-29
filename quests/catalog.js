@@ -1429,5 +1429,29 @@ const quests = [
   "web": "/quests/speakout-b1-unit6-finale/",
   "pdf": "/quests/speakout-b1-unit6-finale/speakout-b1-unit6-finale.pdf",
   "image": "/quests/speakout-b1-unit6-finale/assets/makers-showcase.png"
+},
+{
+  "id": "speakout-b1-progress-5-6",
+  "scope": "progress-check",
+  "format": "case-file",
+  "course": "speakout-b1",
+  "courseTitle": "Speakout B1",
+  "edition": "Third Edition",
+  "unit": 6,
+  "units": [
+    5,
+    6
+  ],
+  "section": "Progress check · Units 5–6 · News and Creators",
+  "book": "sb",
+  "afterPage": 78,
+  "title": "The Exhibition News File",
+  "description": "Investigate a misleading post, restore its context and apply updated information. Give both artists credit, then write a public correction and a supported award nomination.",
+  "level": "B1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/speakout-b1-progress-5-6/",
+  "pdf": "/quests/speakout-b1-progress-5-6/speakout-b1-progress-5-6.pdf",
+  "image": "/quests/speakout-b1-progress-5-6/assets/exhibition-news.png"
 }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);

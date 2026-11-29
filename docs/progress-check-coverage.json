@@ -3,7 +3,7 @@
   "source": "docs/quest-coverage.json; actual platform course order",
   "courseCount": 15,
   "pairedCheckCount": 62,
-  "ready": 17,
+  "ready": 18,
   "liveVerified": 17,
   "limitations": [
     "Pairs are verified course-unit targets, not authored assessments. Exact objectives, edition and source recordings still require verification for each target.",
@@ -482,9 +482,9 @@
       ],
       "source": "speakout-b1-active-teach/assets/course.js",
       "format": "case-file",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/speakout-b1-progress-5-6/",
+      "pdf": "/quests/speakout-b1-progress-5-6/speakout-b1-progress-5-6.pdf"
     },
     {
       "id": "speakout-b1-units-7-8",

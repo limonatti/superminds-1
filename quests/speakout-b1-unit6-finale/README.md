@@ -24,3 +24,5 @@ All **17 PDF pages** rendered and visually checked. No orphaned code letters. Se
 - PDF: `/quests/speakout-b1-unit6-finale/speakout-b1-unit6-finale.pdf`
 - Tests: `tests/speakout-b1-unit6-finale-browser.cjs`, `tests/speakout-b1-unit6-quest-journey.cjs`.
 - Status: `docs/quest-releases/speakout-b1-unit6-finale.json`.
+
+Live verification: published commit `9116f6da05a1a7f3ec9b5232cc3864ab4e97715c`, Pages run `46233646674` succeeded. Live browser checked all 58 closed responses, two drafts, eight outcomes, both original audio tracks with muted active playback, full PDF SHA256, 48 layouts, autosave and the normal course journey. Library smoke: 70 materials, eight Speakout B1 materials.

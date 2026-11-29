@@ -1,9 +1,9 @@
 # Реестр покрытия квестами
 
 Дата: 2026-11-29. Фактический каталог: **15 курсов**. Реестр содержит **136 юнитов/учебных групп** для итоговых квестов и **3145 исходных записей** (именованные разделы, страницы, справочные блоки).
-Готовых проверенных пар веб + PDF в новом каталоге: **53**. Из них публикация и работа на живом сайте подтверждены для **52**.
+Готовых проверенных пар веб + PDF в новом каталоге: **53**. Из них публикация и работа на живом сайте подтверждены для **53**.
 
-Итоговые квесты юнитов: **45** готово, **44** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
+Итоговые квесты юнитов: **45** готово, **45** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
 
 Количество исходных записей **не равно** количеству подразделов учебника. Там, где данные платформы описывают только страницы, точные границы подразделов отмечены как требующие сверки. Все такие страницы перечислены в JSON, а не скрыты из охвата.
 
@@ -14,7 +14,7 @@
 | Speakout A1 | 8 | 8 / 8 | 1, 2, 3, 4, 5, 6, 7, 8 | 0 |
 | Speakout B2+ | 8 | 1 / 1 | 1 | 0 |
 | Speakout B1+ | 8 | 1 / 1 | 1 | 0 |
-| Speakout B1 | 8 | 6 / 5 | 1, 2, 3, 4, 5 | 0 |
+| Speakout B1 | 8 | 6 / 6 | 1, 2, 3, 4, 5, 6 | 0 |
 | Focus 4 | 8 | 8 / 8 | 1, 2, 3, 4, 5, 6, 7, 8 | 8 |
 | Focus 3 | 8 | 1 / 1 | 1 | 0 |
 | Focus 2 | 8 | 1 / 1 | 1 | 0 |
@@ -79,7 +79,7 @@
 - Speakout B1, Unit 3 · Questions · complete-unit quest: [The Curiosity Exchange](https://english-with-asya.com/quests/speakout-b1-unit3-finale/) · [PDF](https://english-with-asya.com/quests/speakout-b1-unit3-finale/speakout-b1-unit3-finale.pdf) — публикация проверена.
 - Speakout B1, Unit 4 · Winners · complete-unit quest: [The First Try Club](https://english-with-asya.com/quests/speakout-b1-unit4-finale/) · [PDF](https://english-with-asya.com/quests/speakout-b1-unit4-finale/speakout-b1-unit4-finale.pdf) — публикация проверена.
 - Speakout B1, Unit 5 · News · complete-unit quest: [The Neighbourhood Newsroom](https://english-with-asya.com/quests/speakout-b1-unit5-finale/) · [PDF](https://english-with-asya.com/quests/speakout-b1-unit5-finale/speakout-b1-unit5-finale.pdf) — публикация проверена.
-- Speakout B1, Unit 6 · Creators · complete-unit quest: [The Makers’ Showcase](https://english-with-asya.com/quests/speakout-b1-unit6-finale/) · [PDF](https://english-with-asya.com/quests/speakout-b1-unit6-finale/speakout-b1-unit6-finale.pdf) — готово, проверка публикации ещё не подтверждена.
+- Speakout B1, Unit 6 · Creators · complete-unit quest: [The Makers’ Showcase](https://english-with-asya.com/quests/speakout-b1-unit6-finale/) · [PDF](https://english-with-asya.com/quests/speakout-b1-unit6-finale/speakout-b1-unit6-finale.pdf) — публикация проверена.
 
 ## Точные пробелы и оставшаяся работа
 
