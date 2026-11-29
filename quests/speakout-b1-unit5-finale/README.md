@@ -24,3 +24,5 @@ The final **17-page printable PDF** was rendered and visually reviewed, includin
 - PDF: `/quests/speakout-b1-unit5-finale/speakout-b1-unit5-finale.pdf`
 - Tests: `tests/speakout-b1-unit5-finale-browser.cjs`, `tests/speakout-b1-unit5-quest-journey.cjs`.
 - Status: `docs/quest-releases/speakout-b1-unit5-finale.json`.
+
+Published and live-verified: commit 8edb4a86e3946db867c82dd39eacf43dab276dcc, Pages 46232264579 succeeded. Live tasks/persistence/silent audio/printing passed before an initial PDF body timeout; full PDF then downloaded in 29.8 seconds and matched SHA256. Remaining placement/store/WB checks and separate live catalogue journey passed. Details in release JSON.

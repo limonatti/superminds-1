@@ -35,8 +35,8 @@
   "finalListeningWordingRecheck": true,
   "date": "2026-11-29",
   "quest": "speakout-b1-unit5-finale",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 17,
   "pdfForm": "printable worksheet",
@@ -104,5 +104,19 @@
   ],
   "teacherKeyTest": "Simulated teacher: 56 answers, two rubrics, editorial conversation and comment/webpage models, REPORT and print; guest hidden and cleared on account change.",
   "pdfVisualReview": "All 17 final pages visually reviewed, including the final glasses wording, source evidence, two draft spaces, eight outcomes and complete podcast and six personal-news conversations.",
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "resumedVerification": {
+    "reason": "Initial live browser run passed all task, persistence, audio, print and layout assertions through line 45, then its PDF body download timed out after HTTP 200. Full body downloaded separately with curl and matched local bytes. Remaining course-store/placement/WB/other-unit checks passed in this resume.",
+    "initialFailedAt": "tests/speakout-b1-unit5-finale-browser.cjs:46 PDF GET",
+    "liveTaskEvidence": [
+      "tmp/qa/neighbourhood-newsroom-live/answers-print.pdf",
+      "tmp/qa/neighbourhood-newsroom-live/mobile.png"
+    ],
+    "pageErrorScope": "resumed navigation and independently passed live catalogue journey"
+  },
+  "verifiedDate": "2026-11-29",
+  "commit": "8edb4a86e3946db867c82dd39eacf43dab276dcc",
+  "pagesRun": "46232264579",
+  "web": "https://english-with-asya.com/quests/speakout-b1-unit5-finale/",
+  "pdf": "https://english-with-asya.com/quests/speakout-b1-unit5-finale/speakout-b1-unit5-finale.pdf"
 }

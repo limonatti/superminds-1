@@ -1410,5 +1410,24 @@ const quests = [
   "web": "/quests/speakout-b1-unit5-finale/",
   "pdf": "/quests/speakout-b1-unit5-finale/speakout-b1-unit5-finale.pdf",
   "image": "/quests/speakout-b1-unit5-finale/assets/neighbourhood-newsroom.png"
+},
+{
+  "id": "speakout-b1-unit6-finale",
+  "scope": "unit",
+  "course": "speakout-b1",
+  "courseTitle": "Speakout B1",
+  "edition": "Third Edition",
+  "unit": 6,
+  "section": "Unit 6 · Creators · complete-unit quest",
+  "book": "sb",
+  "afterPage": 78,
+  "title": "The Makers’ Showcase",
+  "description": "Explore creative work, compare options and discuss different opinions. Review an exhibition and nominate a creative person using specific evidence.",
+  "level": "B1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/speakout-b1-unit6-finale/",
+  "pdf": "/quests/speakout-b1-unit6-finale/speakout-b1-unit6-finale.pdf",
+  "image": "/quests/speakout-b1-unit6-finale/assets/makers-showcase.png"
 }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);

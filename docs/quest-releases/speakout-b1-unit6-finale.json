@@ -1,0 +1,108 @@
+{
+  "layouts": 48,
+  "closedAnswers": 58,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "speakingAndTwoDraftsReload": true,
+  "bothWritingRangesChecked": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 8,
+  "audio": [
+    {
+      "source": "../../speakout-b1-active-teach/media/speakout-3e-b1-sb-070-audio-6-03.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 286.572971,
+      "bytes": 3011248,
+      "sha256": "b08bc74831d19c1d8de92bcaa76a25822a36a6196bc13fb59110ed76f1aa685d"
+    },
+    {
+      "source": "../../speakout-b1-active-teach/media/speakout-3e-b1-sb-074-audio-6-07.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 86.796984,
+      "bytes": 922506,
+      "sha256": "cc693d3210b0d46a9ef10117a28eccb39c760f329161328579829dc75b283597"
+    }
+  ],
+  "pdfBytes": 5135983,
+  "pdfSHA256": "772994f47b8779bb23c349835ea93b787035a7de2cc86af0f76e417af3465147",
+  "placement": "after SB page 78 and at the top of Speakout B1 Unit 6",
+  "errors": [],
+  "finalReadingHintRecheck": true,
+  "date": "2026-11-29",
+  "quest": "speakout-b1-unit6-finale",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 17,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Speakout Third Edition B1",
+  "sourceStudentPages": [
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78
+  ],
+  "sourceGrammarPages": [
+    124,
+    125,
+    126,
+    127
+  ],
+  "sourceVocabularyPages": [
+    141
+  ],
+  "sourceSections": [
+    "6A The two Pablos",
+    "6B Be creative",
+    "6C Why do you think that?",
+    "6D An artist at work"
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "6. Creators",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "interactionCoverage": {
+    "closedResponses": 58,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 2
+  },
+  "writingModelWordCounts": [
+    107,
+    120
+  ],
+  "teacherKeyTest": "Simulated teacher: 58 answers, two rubrics, selection conversation and review/nomination models, CREATE and print; guest hidden and cleared on account change.",
+  "pdfVisualReview": "All 17 final pages rendered and visually checked; reading clue and letter stay together; eight review-language items together; two draft spaces, eight outcomes, both complete transcripts.",
+  "requiredCheck": "check.py:97 passed"
+}
