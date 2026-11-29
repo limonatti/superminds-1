@@ -25,8 +25,8 @@
   "finalPhrasalObjectRecheck": true,
   "date": "2026-11-29",
   "quest": "speakout-b1-unit3-finale",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 16,
   "pdfForm": "printable worksheet",
@@ -94,5 +94,10 @@
   ],
   "teacherKeyTest": "Simulated teacher: 56 answers, two rubrics, conversation and email/forum models, WONDER, print; guest key hidden and cleared on account change.",
   "pdfVisualReview": "All final 16 pages visually reviewed, including revised noun object in the phrasal-verb bank, separate writing spaces, eight outcomes and complete three-conversation transcript.",
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "verifiedDate": "2026-11-29",
+  "commit": "3ef4bc2e21159a975909e92a02117ee46ca8e056",
+  "pagesRun": "46228434768",
+  "web": "https://english-with-asya.com/quests/speakout-b1-unit3-finale/",
+  "pdf": "https://english-with-asya.com/quests/speakout-b1-unit3-finale/speakout-b1-unit3-finale.pdf"
 }

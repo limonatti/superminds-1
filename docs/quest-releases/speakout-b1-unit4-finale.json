@@ -1,0 +1,108 @@
+{
+  "layouts": 48,
+  "closedAnswers": 56,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "speakingAndTwoDraftsReload": true,
+  "bothWritingRangesChecked": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 8,
+  "audio": [
+    {
+      "source": "../../speakout-b1-active-teach/media/speakout-3e-b1-sb-049-audio-4-04.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 155.676984,
+      "bytes": 1733262,
+      "sha256": "f7133ff717c343eb9c49b220956fb66b6f9e4d49f79cf14e887a42b76424cd95"
+    },
+    {
+      "source": "../../speakout-b1-active-teach/media/speakout-3e-b1-sb-051-audio-4-06.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 86.220975,
+      "bytes": 909508,
+      "sha256": "6d8d032f357497b0d170d2c8acd7419f7ea357edaf6b556d688efc08342e1667"
+    }
+  ],
+  "pdfBytes": 5275314,
+  "pdfSHA256": "625b3a0c8d9799f41704f5d4cc2e4fd514a132b7da3118e1f6c4fda202daca6e",
+  "placement": "after SB page 54 and at the top of Speakout B1 Unit 4",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "speakout-b1-unit4-finale",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 17,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Speakout Third Edition B1",
+  "sourceStudentPages": [
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54
+  ],
+  "sourceGrammarPages": [
+    116,
+    117,
+    118,
+    119
+  ],
+  "sourceVocabularyPages": [
+    139,
+    140
+  ],
+  "sourceSections": [
+    "4A Success",
+    "4B First!",
+    "4C Taking part",
+    "4D Top Gear: Nepal"
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "4. Winners",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "interactionCoverage": {
+    "closedResponses": 56,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 2
+  },
+  "writingModelWordCounts": [
+    102,
+    120
+  ],
+  "teacherKeyTest": "Simulated teacher: 56 answers, two rubrics, game conversation and advice/travel models, TRAILS, print; guest hidden and cleared on account change.",
+  "pdfVisualReview": "All 17 pages visually reviewed, including website evidence, separate writing spaces, eight outcomes and both full transcripts.",
+  "requiredCheck": "check.py:97 passed"
+}

@@ -1348,5 +1348,24 @@ const quests = [
   "web": "/quests/speakout-b1-unit3-finale/",
   "pdf": "/quests/speakout-b1-unit3-finale/speakout-b1-unit3-finale.pdf",
   "image": "/quests/speakout-b1-unit3-finale/assets/curiosity-exchange.png"
+},
+{
+  "id": "speakout-b1-unit4-finale",
+  "scope": "unit",
+  "course": "speakout-b1",
+  "courseTitle": "Speakout B1",
+  "edition": "Third Edition",
+  "unit": 4,
+  "section": "Unit 4 · Winners · complete-unit quest",
+  "book": "sb",
+  "afterPage": 54,
+  "title": "The First Try Club",
+  "description": "Help beginners try a game, follow a website launch and explain rules clearly. Write an advice email and a memorable travel story.",
+  "level": "B1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/speakout-b1-unit4-finale/",
+  "pdf": "/quests/speakout-b1-unit4-finale/speakout-b1-unit4-finale.pdf",
+  "image": "/quests/speakout-b1-unit4-finale/assets/first-try-club.png"
 }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);

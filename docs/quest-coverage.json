@@ -4,10 +4,10 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3145,
-  "readyPairs": 50,
-  "verifiedPublishedPairs": 49,
-  "readyUnitQuests": 42,
-  "liveUnitQuests": 41,
+  "readyPairs": 51,
+  "verifiedPublishedPairs": 50,
+  "readyUnitQuests": 43,
+  "liveUnitQuests": 42,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -151,11 +151,12 @@
         "Source importer reports missing pages: {\"sb\":[146,147,148,149],\"wb\":[]}"
       ],
       "coverage": {
-        "readyUnitFinales": 3,
-        "liveUnitFinales": 2,
+        "readyUnitFinales": 4,
+        "liveUnitFinales": 3,
         "liveUnitNumbers": [
           1,
-          2
+          2,
+          3
         ],
         "readySubsectionReviews": 0,
         "liveSubsectionReviews": 0
@@ -829,7 +830,7 @@
       "unit": "3",
       "title": "Questions",
       "source": "speakout-b1-active-teach/assets/course.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/speakout-b1-unit3-finale/",
       "pdf": "/quests/speakout-b1-unit3-finale/speakout-b1-unit3-finale.pdf",
       "quest": "speakout-b1-unit3-finale"
@@ -839,9 +840,10 @@
       "unit": "4",
       "title": "Winners",
       "source": "speakout-b1-active-teach/assets/course.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/speakout-b1-unit4-finale/",
+      "pdf": "/quests/speakout-b1-unit4-finale/speakout-b1-unit4-finale.pdf",
+      "quest": "speakout-b1-unit4-finale"
     },
     {
       "course": "speakout-b1",
