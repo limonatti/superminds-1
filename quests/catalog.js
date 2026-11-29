@@ -914,5 +914,24 @@ const quests = [
   "web": "/quests/speakout-a1-progress-5-6/",
   "pdf": "/quests/speakout-a1-progress-5-6/speakout-a1-progress-5-6.pdf",
   "image": "/quests/speakout-a1-progress-5-6/assets/meeting-point-map.png"
+},
+{
+  "id": "speakout-a1-unit7-finale",
+  "scope": "unit",
+  "course": "speakout-a1",
+  "courseTitle": "Speakout A1",
+  "edition": "Third Edition",
+  "unit": 7,
+  "section": "Unit 7 · Healthy lives · complete-unit quest",
+  "book": "sb",
+  "afterPage": 76,
+  "title": "The Little Things Club",
+  "description": "Share everyday activities, ask wh-questions, read about a childhood hero, listen to changing plans and write a post and hobby tips.",
+  "level": "A1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/speakout-a1-unit7-finale/",
+  "pdf": "/quests/speakout-a1-unit7-finale/speakout-a1-unit7-finale.pdf",
+  "image": "/quests/speakout-a1-unit7-finale/assets/little-things.png"
 }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);

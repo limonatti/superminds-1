@@ -33,8 +33,8 @@
   "errors": [],
   "date": "2026-11-29",
   "quest": "speakout-a1-progress-5-6",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 14,
   "pdfForm": "printable worksheet with separate review appendix",
@@ -101,5 +101,9 @@
   "teacherKeyTest": "Simulated teacher:54 responses,10 transfer keys,two rubrics,two short draft models,MEETUP,print; guest content hidden and cleared on account change.",
   "requiredCheck": "check.py:97 passed",
   "pdfFinalHttpMatch": true,
-  "mobileBuilderScrolledReview": true
+  "mobileBuilderScrolledReview": true,
+  "commit": "59f4947cbc49a6120a2737e81f53b0a5be5d0cd1",
+  "pagesRun": "https://github.com/limonatti/superminds-1/actions/runs/46211736723",
+  "web": "https://english-with-asya.com/quests/speakout-a1-progress-5-6/",
+  "pdf": "https://english-with-asya.com/quests/speakout-a1-progress-5-6/speakout-a1-progress-5-6.pdf"
 }

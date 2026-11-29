@@ -23,8 +23,8 @@
   "errors": [],
   "date": "2026-11-29",
   "quest": "speakout-a1-unit6-finale",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 11,
   "pdfForm": "printable worksheet",
@@ -77,5 +77,9 @@
   "pdfFinalHttpMatch": true,
   "pdfVisualReview": "All 11 final pages rendered and visually reviewed, including the separated picture-preposition task, two drafts and full transcript.",
   "mobileBuilderScrolledReview": true,
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "commit": "59f4947cbc49a6120a2737e81f53b0a5be5d0cd1",
+  "pagesRun": "https://github.com/limonatti/superminds-1/actions/runs/46211736723",
+  "web": "https://english-with-asya.com/quests/speakout-a1-unit6-finale/",
+  "pdf": "https://english-with-asya.com/quests/speakout-a1-unit6-finale/speakout-a1-unit6-finale.pdf"
 }

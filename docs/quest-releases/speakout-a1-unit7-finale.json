@@ -1,0 +1,81 @@
+{
+  "layouts": 48,
+  "closedAnswers": 53,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "checkedAnswerExplanations": true,
+  "speakingAndTwoDraftsReload": true,
+  "shortA1Writing": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 7,
+  "audio": {
+    "source": "../../speakout-a1-active-teach/web/131.mp3",
+    "muted": true,
+    "volume": 0,
+    "duration": 112.464
+  },
+  "pdfBytes": 5838914,
+  "pdfSHA256": "aa3e58ca7d650a1f9f9d88acc87a7b9675e66d688292ca7129af51d54449c507",
+  "placement": "after SB page 76 and at the top of Speakout A1 Unit 7",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "speakout-a1-unit7-finale",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 10,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Speakout Third Edition A1",
+  "sourceSections": [
+    "7A",
+    "7B",
+    "7C",
+    "7D"
+  ],
+  "sourceStudentPages": [
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "7. Healthy lives",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "interactionCoverage": {
+    "closedResponses": 53,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 2
+  },
+  "teacherKeyTest": "Simulated teacher:53 responses, two rubrics, post and hobby-tip models, ACTIVE, print; guest content hidden and cleared on account change.",
+  "pdfVisualReview": "All 10 final pages rendered and visually reviewed; revised cooking cue, post and hobby tips, debrief and full transcript checked.",
+  "mobileBuilderScrolledReview": true,
+  "pdfFinalHttpMatch": true,
+  "requiredCheck": "check.py:97 passed"
+}
