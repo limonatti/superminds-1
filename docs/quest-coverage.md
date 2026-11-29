@@ -1,9 +1,9 @@
 # Реестр покрытия квестами
 
 Дата: 2026-11-29. Фактический каталог: **15 курсов**. Реестр содержит **136 юнитов/учебных групп** для итоговых квестов и **3145 исходных записей** (именованные разделы, страницы, справочные блоки).
-Готовых проверенных пар веб + PDF в новом каталоге: **33**. Из них публикация и работа на живом сайте подтверждены для **32**.
+Готовых проверенных пар веб + PDF в новом каталоге: **34**. Из них публикация и работа на живом сайте подтверждены для **33**.
 
-Итоговые квесты юнитов: **25** готово, **24** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
+Итоговые квесты юнитов: **26** готово, **25** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
 
 Количество исходных записей **не равно** количеству подразделов учебника. Там, где данные платформы описывают только страницы, точные границы подразделов отмечены как требующие сверки. Все такие страницы перечислены в JSON, а не скрыты из охвата.
 
@@ -11,11 +11,11 @@
 |---|---:|---:|---|---:|
 | Solutions Intermediate | 10 | 1 / 1 | 1 | 0 |
 | Outcomes Beginner | 12 | 2 / 2 | 1, 2 | 0 |
-| Speakout A1 | 8 | 3 / 3 | 1, 2, 3 | 0 |
+| Speakout A1 | 8 | 4 / 3 | 1, 2, 3 | 0 |
 | Speakout B2+ | 8 | 1 / 1 | 1 | 0 |
 | Speakout B1+ | 8 | 1 / 1 | 1 | 0 |
 | Speakout B1 | 8 | 1 / 1 | 1 | 0 |
-| Focus 4 | 8 | 8 / 7 | 1, 2, 3, 4, 5, 6, 7 | 8 |
+| Focus 4 | 8 | 8 / 8 | 1, 2, 3, 4, 5, 6, 7, 8 | 8 |
 | Focus 3 | 8 | 1 / 1 | 1 | 0 |
 | Focus 2 | 8 | 1 / 1 | 1 | 0 |
 | Focus 1 | 9 | 1 / 1 | 1 | 0 |
@@ -59,7 +59,8 @@
 - Focus 4, Unit 5 · Off to work · complete-unit quest: [The Career Futures Fair](https://english-with-asya.com/quests/focus4-unit5-finale/) · [PDF](https://english-with-asya.com/quests/focus4-unit5-finale/focus4-unit5-finale.pdf) — публикация проверена.
 - Focus 4, Unit 6 · A matter of fact · complete-unit quest: [The Media Makers Festival](https://english-with-asya.com/quests/focus4-unit6-finale/) · [PDF](https://english-with-asya.com/quests/focus4-unit6-finale/focus4-unit6-finale.pdf) — публикация проверена.
 - Focus 4, Unit7 · It’s not rocket science! · complete-unit quest: [The Discovery Night](https://english-with-asya.com/quests/focus4-unit7-finale/) · [PDF](https://english-with-asya.com/quests/focus4-unit7-finale/focus4-unit7-finale.pdf) — публикация проверена.
-- Focus 4, Unit 8 · Costing the earth · complete-unit quest: [The River Commons Forum](https://english-with-asya.com/quests/focus4-unit8-finale/) · [PDF](https://english-with-asya.com/quests/focus4-unit8-finale/focus4-unit8-finale.pdf) — готово, проверка публикации ещё не подтверждена.
+- Focus 4, Unit 8 · Costing the earth · complete-unit quest: [The River Commons Forum](https://english-with-asya.com/quests/focus4-unit8-finale/) · [PDF](https://english-with-asya.com/quests/focus4-unit8-finale/focus4-unit8-finale.pdf) — публикация проверена.
+- Speakout A1, Unit 4 · Every day · complete-unit quest: [The Everyday Café](https://english-with-asya.com/quests/speakout-a1-unit4-finale/) · [PDF](https://english-with-asya.com/quests/speakout-a1-unit4-finale/speakout-a1-unit4-finale.pdf) — готово, проверка публикации ещё не подтверждена.
 
 ## Точные пробелы и оставшаяся работа
 

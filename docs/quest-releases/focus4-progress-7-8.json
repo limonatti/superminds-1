@@ -33,8 +33,8 @@
   "errors": [],
   "date": "2026-11-29",
   "quest": "focus4-progress-7-8",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 21,
   "pdfForm": "printable worksheet with separate review appendix",
@@ -117,5 +117,10 @@
   },
   "teacherKeyTest": "Simulated teacher: 54 responses, 10 transfer keys, two rubrics/models, CREATE, print; guest content hidden and cleared on account change.",
   "pdfFinalHttpMatch": true,
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "verifiedDate": "2026-11-29",
+  "commit": "0bfdacaf965ed202a014bb3c5df1b009c0522c5a",
+  "pagesRun": "46207842254",
+  "web": "https://english-with-asya.com/quests/focus4-progress-7-8/",
+  "pdf": "https://english-with-asya.com/quests/focus4-progress-7-8/focus4-progress-7-8.pdf"
 }

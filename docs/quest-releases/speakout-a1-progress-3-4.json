@@ -1,0 +1,105 @@
+{
+  "layouts": 48,
+  "closedAnswers": 50,
+  "transferExamples": 10,
+  "firstAttemptImmutable": true,
+  "supportTracked": true,
+  "transferFirstTryPreserved": true,
+  "clearUndoPreservesAssessment": true,
+  "sequenceKeyboardAndFirstAttemptPreserved": true,
+  "reload": true,
+  "english": true,
+  "print": true,
+  "openResponsesNotGraded": true,
+  "shortA1Writing": true,
+  "placement": "after Speakout A1 Unit4 page46, alongside the separate Unit4 finale; absent from Unit3",
+  "skills": 7,
+  "audio": [
+    {
+      "source": "../../speakout-a1-active-teach/web/084.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 160.368
+    },
+    {
+      "source": "../../speakout-a1-active-teach/web/098.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 79.656
+    }
+  ],
+  "pdfBytes": 5504431,
+  "pdfSHA256": "387741698d3dfceac3a3f92988374d49a8bee7d6ed91e143449791475153ee53",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "speakout-a1-progress-3-4",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 14,
+  "pdfForm": "printable worksheet with separate review appendix",
+  "pdfVisualReview": "All 14 pages rendered and visually reviewed; revised transcript source note on final page 14 inspected separately.",
+  "sourceEdition": "Speakout Third Edition A1",
+  "sourceSections": [
+    "3A",
+    "3B",
+    "3C",
+    "3D",
+    "4A",
+    "4B",
+    "4C",
+    "4D"
+  ],
+  "sourceStudentPages": [
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "4. Every day",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "mobileBuilderScrolledReview": true,
+  "transcriptSupportTrackedBeforeFirstAttemptAndReload": true,
+  "interactionCoverage": {
+    "closedResponses": 50,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "transferExamples": 10,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 2
+  },
+  "teacherKeyTest": "Simulated teacher: 50 responses, 10 transfer keys, two rubrics, two short writing models, FRIEND, print; guest content hidden and cleared on account change.",
+  "pdfFinalHttpMatch": true,
+  "requiredCheck": "check.py:97 passed"
+}

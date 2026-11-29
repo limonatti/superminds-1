@@ -809,5 +809,48 @@ const quests = [
     "web": "/quests/focus4-progress-7-8/",
     "pdf": "/quests/focus4-progress-7-8/focus4-progress-7-8.pdf",
     "image": "/quests/focus4-progress-7-8/assets/field-lab.png"
-  }
+  },
+{
+  "id": "speakout-a1-unit4-finale",
+  "scope": "unit",
+  "course": "speakout-a1",
+  "courseTitle": "Speakout A1",
+  "edition": "Third Edition",
+  "unit": 4,
+  "section": "Unit 4 · Every day · complete-unit quest",
+  "book": "sb",
+  "afterPage": 46,
+  "title": "The Everyday Café",
+  "description": "Help at a café: name foods, build daily-routine sentences, read a time plan, listen to customers, order politely and write an email and a quiz.",
+  "level": "A1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/speakout-a1-unit4-finale/",
+  "pdf": "/quests/speakout-a1-unit4-finale/speakout-a1-unit4-finale.pdf",
+  "image": "/quests/speakout-a1-unit4-finale/assets/everyday-cafe.png"
+},
+{
+  "id": "speakout-a1-progress-3-4",
+  "scope": "progress-check",
+  "format": "real-life-mission",
+  "course": "speakout-a1",
+  "courseTitle": "Speakout A1",
+  "edition": "Third Edition",
+  "unit": 4,
+  "units": [
+    3,
+    4
+  ],
+  "section": "Progress check · Units 3–4 · Things and Every day",
+  "book": "sb",
+  "afterPage": 46,
+  "title": "The Saturday Club",
+  "description": "Read club notes, listen to shoppers and a job conversation, help a visitor choose clothes and lunch, then write for a friend. Keep first attempts and try new examples.",
+  "level": "A1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/speakout-a1-progress-3-4/",
+  "pdf": "/quests/speakout-a1-progress-3-4/speakout-a1-progress-3-4.pdf",
+  "image": "/quests/speakout-a1-progress-3-4/assets/saturday-club.png"
+}
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);

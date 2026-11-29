@@ -4,10 +4,10 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3145,
-  "readyPairs": 33,
-  "verifiedPublishedPairs": 32,
-  "readyUnitQuests": 25,
-  "liveUnitQuests": 24,
+  "readyPairs": 34,
+  "verifiedPublishedPairs": 33,
+  "readyUnitQuests": 26,
+  "liveUnitQuests": 25,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -68,7 +68,7 @@
       "sourceEntryCount": 129,
       "gaps": [],
       "coverage": {
-        "readyUnitFinales": 3,
+        "readyUnitFinales": 4,
         "liveUnitFinales": 3,
         "liveUnitNumbers": [
           1,
@@ -159,7 +159,7 @@
       ],
       "coverage": {
         "readyUnitFinales": 8,
-        "liveUnitFinales": 7,
+        "liveUnitFinales": 8,
         "liveUnitNumbers": [
           1,
           2,
@@ -167,7 +167,8 @@
           4,
           5,
           6,
-          7
+          7,
+          8
         ],
         "readySubsectionReviews": 8,
         "liveSubsectionReviews": 8
@@ -586,9 +587,10 @@
       "unit": "4",
       "title": "Every day",
       "source": "speakout-a1-active-teach/assets/course-web.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/speakout-a1-unit4-finale/",
+      "pdf": "/quests/speakout-a1-unit4-finale/speakout-a1-unit4-finale.pdf",
+      "quest": "speakout-a1-unit4-finale"
     },
     {
       "course": "speakout-a1",
@@ -920,7 +922,7 @@
       "unit": "8",
       "title": "Costing the earth",
       "source": "focus-4-active-teach/assets/course.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/focus4-unit8-finale/",
       "pdf": "/quests/focus4-unit8-finale/focus4-unit8-finale.pdf",
       "quest": "focus4-unit8-finale"
