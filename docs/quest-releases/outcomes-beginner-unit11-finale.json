@@ -35,8 +35,8 @@
   "errors": [],
   "date": "2026-11-29",
   "quest": "outcomes-beginner-unit11-finale",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 12,
   "pdfForm": "printable worksheet",
@@ -90,5 +90,9 @@
   "pdfVisualReview": "All12 pages rendered and visually reviewed, including life pictures, biography, invitation/tour card, six-event writing, debrief and two full scripts.",
   "mobileBuilderScrolledReview": true,
   "pdfFinalHttpMatch": true,
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "commit": "d13cd5c4fea21b3927fa49e7fb34d49e37760dd5",
+  "pagesRun": "https://github.com/limonatti/superminds-1/actions/runs/46222709126",
+  "web": "https://english-with-asya.com/quests/outcomes-beginner-unit11-finale/",
+  "pdf": "https://english-with-asya.com/quests/outcomes-beginner-unit11-finale/outcomes-beginner-unit11-finale.pdf"
 }

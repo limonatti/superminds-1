@@ -1,0 +1,94 @@
+{
+  "layouts": 48,
+  "closedAnswers": 56,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "checkedAnswerExplanations": true,
+  "speakingAndWritingReload": true,
+  "beginnerShortResponses": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 7,
+  "audio": [
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-176.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 98.964898,
+      "bytes": 1584109,
+      "sha256": "665f7970cffa99d796ba8acf7c5c3677c2044438b1fee6ae52afa2e4336a3b78"
+    },
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-181.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 60.90449,
+      "bytes": 975398,
+      "sha256": "af74fde1f8900f08ca8ceb9d3251e993eff79b5971db4a25d686eeb9ee91bf08"
+    }
+  ],
+  "pdfBytes": 5421790,
+  "pdfSHA256": "c1ea3c7dad34deda30b059e4d61c3ead966dcffb928da1e43f7c7405c2b86519",
+  "placement": "after SB page 111 and at the top of Outcomes Beginner Unit 12",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "outcomes-beginner-unit12-finale",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 12,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Outcomes Beginner Student’s Book with Spark, ISBN 9798214179261, ©2019",
+  "sourceStudentPages": [
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111
+  ],
+  "sourceSections": [
+    "I’ll do it for you",
+    "What a lovely gift",
+    "Saying goodbye is hard to do"
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "12Thank you and goodbye",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "returnUsesSourcePageId": true,
+    "unrelatedModesClear": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "interactionCoverage": {
+    "closedResponses": 56,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 1
+  },
+  "teacherKeyTest": "Simulated teacher: 56 responses, two rubrics, departure conversation and four purpose-sentence models, THANKS, print; guest key hidden and cleared on account change.",
+  "pdfVisualReview": "All 12 pages rendered and visually reviewed, including four-picture departure story, gift notes, complete Track 181 continuation, four purpose sentences, debrief and full scripts.",
+  "mobileBuilderScrolledReview": true,
+  "pdfFinalHttpMatch": true,
+  "requiredCheck": "check.py:97 passed"
+}

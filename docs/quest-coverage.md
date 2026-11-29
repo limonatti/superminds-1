@@ -1,16 +1,16 @@
 # Реестр покрытия квестами
 
 Дата: 2026-11-29. Фактический каталог: **15 курсов**. Реестр содержит **136 юнитов/учебных групп** для итоговых квестов и **3145 исходных записей** (именованные разделы, страницы, справочные блоки).
-Готовых проверенных пар веб + PDF в новом каталоге: **47**. Из них публикация и работа на живом сайте подтверждены для **46**.
+Готовых проверенных пар веб + PDF в новом каталоге: **48**. Из них публикация и работа на живом сайте подтверждены для **47**.
 
-Итоговые квесты юнитов: **39** готово, **38** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
+Итоговые квесты юнитов: **40** готово, **39** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
 
 Количество исходных записей **не равно** количеству подразделов учебника. Там, где данные платформы описывают только страницы, точные границы подразделов отмечены как требующие сверки. Все такие страницы перечислены в JSON, а не скрыты из охвата.
 
 | Курс | Юнитов / групп | Итоговые: готово / на сайте | Юниты на сайте | Мини-ревью на сайте |
 |---|---:|---:|---|---:|
 | Solutions Intermediate | 10 | 1 / 1 | 1 | 0 |
-| Outcomes Beginner | 12 | 11 / 10 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 | 0 |
+| Outcomes Beginner | 12 | 12 / 11 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 | 0 |
 | Speakout A1 | 8 | 8 / 8 | 1, 2, 3, 4, 5, 6, 7, 8 | 0 |
 | Speakout B2+ | 8 | 1 / 1 | 1 | 0 |
 | Speakout B1+ | 8 | 1 / 1 | 1 | 0 |
@@ -73,7 +73,8 @@
 - Outcomes Beginner, Unit 8 · Here and there · complete-unit quest: [The Home Studio](https://english-with-asya.com/quests/outcomes-beginner-unit8-finale/) · [PDF](https://english-with-asya.com/quests/outcomes-beginner-unit8-finale/outcomes-beginner-unit8-finale.pdf) — публикация проверена.
 - Outcomes Beginner, Unit 9 · Healthy and happy · complete-unit quest: [The Community Notebook](https://english-with-asya.com/quests/outcomes-beginner-unit9-finale/) · [PDF](https://english-with-asya.com/quests/outcomes-beginner-unit9-finale/outcomes-beginner-unit9-finale.pdf) — публикация проверена.
 - Outcomes Beginner, Unit 10 · News · complete-unit quest: [The Festival Newsroom](https://english-with-asya.com/quests/outcomes-beginner-unit10-finale/) · [PDF](https://english-with-asya.com/quests/outcomes-beginner-unit10-finale/outcomes-beginner-unit10-finale.pdf) — публикация проверена.
-- Outcomes Beginner, Unit 11 · Life and history · complete-unit quest: [The Story Calendar](https://english-with-asya.com/quests/outcomes-beginner-unit11-finale/) · [PDF](https://english-with-asya.com/quests/outcomes-beginner-unit11-finale/outcomes-beginner-unit11-finale.pdf) — готово, проверка публикации ещё не подтверждена.
+- Outcomes Beginner, Unit 11 · Life and history · complete-unit quest: [The Story Calendar](https://english-with-asya.com/quests/outcomes-beginner-unit11-finale/) · [PDF](https://english-with-asya.com/quests/outcomes-beginner-unit11-finale/outcomes-beginner-unit11-finale.pdf) — публикация проверена.
+- Outcomes Beginner, Unit 12 · Thank you and goodbye · complete-unit quest: [The Farewell Crew](https://english-with-asya.com/quests/outcomes-beginner-unit12-finale/) · [PDF](https://english-with-asya.com/quests/outcomes-beginner-unit12-finale/outcomes-beginner-unit12-finale.pdf) — готово, проверка публикации ещё не подтверждена.
 
 ## Точные пробелы и оставшаяся работа
 

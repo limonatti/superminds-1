@@ -1,0 +1,110 @@
+{
+  "layouts": 48,
+  "closedAnswers": 52,
+  "transferExamples": 10,
+  "firstAttemptImmutable": true,
+  "supportTracked": true,
+  "transferFirstTryPreserved": true,
+  "clearUndoPreservesAssessment": true,
+  "sequenceKeyboardAndFirstAttemptPreserved": true,
+  "reload": true,
+  "english": true,
+  "print": true,
+  "openResponsesNotGraded": true,
+  "beginnerShortResponses": true,
+  "placement": "after Outcomes Beginner Review 6 page 113, alongside the separate Unit 12 finale on page 111; absent from Unit 11",
+  "skills": 7,
+  "audio": [
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-170.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 42.801633,
+      "bytes": 685753,
+      "sha256": "727a9db75107ae4640118b4edddc1e6e07bbd54924fc4123e172a5002ab341c2"
+    },
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-183.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 166.778776,
+      "bytes": 2669387,
+      "sha256": "e061f6ec2e3b47bbc2a8c47d39e2b3017a03cb355fb9dd0190cb34a02011c978"
+    }
+  ],
+  "pdfBytes": 5355177,
+  "pdfSHA256": "92ff17286a0b74bd4c9981b83563bd635b5b323566a85df0c1ba15d886e269a3",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "outcomes-beginner-progress-11-12",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 15,
+  "pdfForm": "printable worksheet",
+  "format": "real-life-mission",
+  "sourceEdition": "Outcomes Beginner Student’s Book with Spark, ISBN 9798214179261, ©2019",
+  "sourceStudentPages": [
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111
+  ],
+  "pairedReviewPage": 113,
+  "sourceSections": [
+    "Celebrate",
+    "Personal history",
+    "Ancient history",
+    "I’ll do it for you",
+    "What a lovely gift",
+    "Saying goodbye is hard to do"
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "12Thank you and goodbye",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "returnUsesSourcePageId": true,
+    "unrelatedModesClear": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "interactionCoverage": {
+    "closedResponses": 52,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 2
+  },
+  "teacherKeyTest": "Simulated teacher: 52 responses, ten transfer keys, two rubrics, life-story and purpose models, MUSEUM, print; guest content hidden and cleared on account change.",
+  "transcriptSupportTest": "Transcript before first submission marks four listening responses supported and survives reload.",
+  "pdfVisualReview": "All 15 pages rendered and visually reviewed; full museum-day brief and questions together, two writing spaces, ten transfer examples and two complete scripts.",
+  "mobileBuilderScrolledReview": true,
+  "pdfFinalHttpMatch": true,
+  "requiredCheck": "check.py:97 passed"
+}

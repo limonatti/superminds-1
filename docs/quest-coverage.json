@@ -4,10 +4,10 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3145,
-  "readyPairs": 47,
-  "verifiedPublishedPairs": 46,
-  "readyUnitQuests": 39,
-  "liveUnitQuests": 38,
+  "readyPairs": 48,
+  "verifiedPublishedPairs": 47,
+  "readyUnitQuests": 40,
+  "liveUnitQuests": 39,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -47,8 +47,8 @@
         "Subsection names and spreads need mapping from the source; all imported SB/WB pages are retained."
       ],
       "coverage": {
-        "readyUnitFinales": 11,
-        "liveUnitFinales": 10,
+        "readyUnitFinales": 12,
+        "liveUnitFinales": 11,
         "liveUnitNumbers": [
           1,
           2,
@@ -59,7 +59,8 @@
           7,
           8,
           9,
-          10
+          10,
+          11
         ],
         "readySubsectionReviews": 0,
         "liveSubsectionReviews": 0
@@ -560,7 +561,7 @@
       "unit": "11",
       "title": "Life and history",
       "source": "outcomes-beginner-active-teach/assets/course.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/outcomes-beginner-unit11-finale/",
       "pdf": "/quests/outcomes-beginner-unit11-finale/outcomes-beginner-unit11-finale.pdf",
       "quest": "outcomes-beginner-unit11-finale"
@@ -570,9 +571,10 @@
       "unit": "12",
       "title": "Thank you and goodbye",
       "source": "outcomes-beginner-active-teach/assets/course.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/outcomes-beginner-unit12-finale/",
+      "pdf": "/quests/outcomes-beginner-unit12-finale/outcomes-beginner-unit12-finale.pdf",
+      "quest": "outcomes-beginner-unit12-finale"
     },
     {
       "course": "speakout-a1",

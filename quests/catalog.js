@@ -1243,5 +1243,48 @@ const quests = [
   "web": "/quests/outcomes-beginner-unit11-finale/",
   "pdf": "/quests/outcomes-beginner-unit11-finale/outcomes-beginner-unit11-finale.pdf",
   "image": "/quests/outcomes-beginner-unit11-finale/assets/story-calendar.png"
+},
+{
+  "id": "outcomes-beginner-unit12-finale",
+  "scope": "unit",
+  "course": "outcomes-beginner",
+  "courseTitle": "Outcomes Beginner",
+  "edition": "Student’s Book with Spark, ISBN 9798214179261",
+  "unit": 12,
+  "section": "Unit 12 · Thank you and goodbye · complete-unit quest",
+  "book": "sb",
+  "afterPage": 111,
+  "title": "The Farewell Crew",
+  "description": "Offer useful help, choose a thoughtful gift, explain purpose and say goodbye. Practise the departure scene with pictures and write four for/to sentences.",
+  "level": "A0 → A1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/outcomes-beginner-unit12-finale/",
+  "pdf": "/quests/outcomes-beginner-unit12-finale/outcomes-beginner-unit12-finale.pdf",
+  "image": "/quests/outcomes-beginner-unit12-finale/assets/farewell-crew.png"
+},
+{
+  "id": "outcomes-beginner-progress-11-12",
+  "scope": "progress-check",
+  "format": "real-life-mission",
+  "course": "outcomes-beginner",
+  "courseTitle": "Outcomes Beginner",
+  "edition": "Student’s Book with Spark, ISBN 9798214179261",
+  "unit": 12,
+  "units": [
+    11,
+    12
+  ],
+  "section": "Progress check · Units 11–12 · Life and history; Thank you and goodbye",
+  "book": "sb",
+  "afterPage": 113,
+  "title": "The Museum Farewell Day",
+  "description": "Combine a biography, an invitation and a museum-day brief. Choose a gift, offer help and say goodbye, then write a life story and purpose sentences.",
+  "level": "A0 → A1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/outcomes-beginner-progress-11-12/",
+  "pdf": "/quests/outcomes-beginner-progress-11-12/outcomes-beginner-progress-11-12.pdf",
+  "image": "/quests/outcomes-beginner-progress-11-12/assets/museum-farewell.png"
 }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);

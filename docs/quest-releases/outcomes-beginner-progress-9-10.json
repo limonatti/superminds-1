@@ -38,8 +38,8 @@
   "finalPdfRecheck": "HTTP200; byte-for-byte final PDF match after keeping the complete case documents and six questions on a separate page;15 final pages visually reviewed.",
   "date": "2026-11-29",
   "quest": "outcomes-beginner-progress-9-10",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 15,
   "pdfForm": "printable worksheet",
@@ -106,5 +106,9 @@
   "pdfVisualReview": "All15 final pages rendered and visually reviewed; changed event documents and all six questions kept together on their own page, with separate transfer practice, two writing spaces and full transcripts.",
   "mobileBuilderScrolledReview": true,
   "pdfFinalHttpMatch": true,
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "commit": "d13cd5c4fea21b3927fa49e7fb34d49e37760dd5",
+  "pagesRun": "https://github.com/limonatti/superminds-1/actions/runs/46222709126",
+  "web": "https://english-with-asya.com/quests/outcomes-beginner-progress-9-10/",
+  "pdf": "https://english-with-asya.com/quests/outcomes-beginner-progress-9-10/outcomes-beginner-progress-9-10.pdf"
 }
