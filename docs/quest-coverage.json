@@ -4,9 +4,9 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3145,
-  "readyPairs": 45,
+  "readyPairs": 46,
   "verifiedPublishedPairs": 44,
-  "readyUnitQuests": 37,
+  "readyUnitQuests": 38,
   "liveUnitQuests": 36,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
@@ -47,7 +47,7 @@
         "Subsection names and spreads need mapping from the source; all imported SB/WB pages are retained."
       ],
       "coverage": {
-        "readyUnitFinales": 9,
+        "readyUnitFinales": 10,
         "liveUnitFinales": 8,
         "liveUnitNumbers": [
           1,
@@ -548,9 +548,10 @@
       "unit": "10",
       "title": "News",
       "source": "outcomes-beginner-active-teach/assets/course.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/outcomes-beginner-unit10-finale/",
+      "pdf": "/quests/outcomes-beginner-unit10-finale/outcomes-beginner-unit10-finale.pdf",
+      "quest": "outcomes-beginner-unit10-finale"
     },
     {
       "course": "outcomes-beginner",

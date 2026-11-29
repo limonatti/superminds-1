@@ -1181,5 +1181,24 @@ const quests = [
   "web": "/quests/outcomes-beginner-unit9-finale/",
   "pdf": "/quests/outcomes-beginner-unit9-finale/outcomes-beginner-unit9-finale.pdf",
   "image": "/quests/outcomes-beginner-unit9-finale/assets/community-notebook.png"
+},
+{
+  "id": "outcomes-beginner-unit10-finale",
+  "scope": "unit",
+  "course": "outcomes-beginner",
+  "courseTitle": "Outcomes Beginner",
+  "edition": "Student’s Book with Spark, ISBN 9798214179261",
+  "unit": 10,
+  "section": "Unit 10 · News · complete-unit quest",
+  "book": "sb",
+  "afterPage": 93,
+  "title": "The Festival Newsroom",
+  "description": "Read a festival brief, compare weather plans and past news, then arrange a day together using event pictures. Write a short festival report.",
+  "level": "A0 → A1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/outcomes-beginner-unit10-finale/",
+  "pdf": "/quests/outcomes-beginner-unit10-finale/outcomes-beginner-unit10-finale.pdf",
+  "image": "/quests/outcomes-beginner-unit10-finale/assets/festival-newsroom.png"
 }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);

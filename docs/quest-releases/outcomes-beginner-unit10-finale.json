@@ -1,0 +1,95 @@
+{
+  "layouts": 48,
+  "closedAnswers": 56,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "checkedAnswerExplanations": true,
+  "speakingAndWritingReload": true,
+  "beginnerShortResponses": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 7,
+  "audio": [
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-156.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 110.902857,
+      "bytes": 1775372,
+      "sha256": "aa5c21f7f5d56d0fdda3dbb5c8dc916625cfadf8a19a5087009d070023bf2865"
+    },
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-160.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 59.128163,
+      "bytes": 946977,
+      "sha256": "9c243c638e0dffe40a1e0157899ad6603e899b2f173e2417c96b2463ced99f53"
+    }
+  ],
+  "pdfBytes": 5071111,
+  "pdfSHA256": "23ef615ed522440dce5b5b966ed6f3bb14d2aa91909227c4963606a8a6f1168a",
+  "placement": "after SB page 93 and at the top of Outcomes Beginner Unit 10",
+  "errors": [],
+  "finalPdfRecheck": "HTTP200; byte-for-byte final PDF match after separating music-room news from the exhibition-room role card; final print pages reviewed.",
+  "date": "2026-11-29",
+  "quest": "outcomes-beginner-unit10-finale",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 12,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Outcomes Beginner Student’s Book with Spark, ISBN9798214179261, ©2019",
+  "sourceStudentPages": [
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93
+  ],
+  "sourceSections": [
+    "It’s going to stay like this",
+    "A festival",
+    "Did you see the news?"
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "10News",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "returnUsesSourcePageId": true,
+    "unrelatedModesClear": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "interactionCoverage": {
+    "closedResponses": 56,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 1
+  },
+  "teacherKeyTest": "Simulated teacher:56 responses, two rubrics, festival conversation and report models, REPORT, print; guest content hidden and cleared on account change.",
+  "pdfVisualReview": "All12 pages rendered and visually reviewed; music-room price in training news is distinct from unknown exhibition-room price in final dialogue. Final revised pages reviewed again.",
+  "mobileBuilderScrolledReview": true,
+  "pdfFinalHttpMatch": true,
+  "requiredCheck": "check.py:97 passed"
+}
