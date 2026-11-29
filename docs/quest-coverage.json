@@ -4,10 +4,10 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3145,
-  "readyPairs": 48,
-  "verifiedPublishedPairs": 47,
-  "readyUnitQuests": 40,
-  "liveUnitQuests": 39,
+  "readyPairs": 49,
+  "verifiedPublishedPairs": 48,
+  "readyUnitQuests": 41,
+  "liveUnitQuests": 40,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -48,7 +48,7 @@
       ],
       "coverage": {
         "readyUnitFinales": 12,
-        "liveUnitFinales": 11,
+        "liveUnitFinales": 12,
         "liveUnitNumbers": [
           1,
           2,
@@ -60,7 +60,8 @@
           8,
           9,
           10,
-          11
+          11,
+          12
         ],
         "readySubsectionReviews": 0,
         "liveSubsectionReviews": 0
@@ -150,7 +151,7 @@
         "Source importer reports missing pages: {\"sb\":[146,147,148,149],\"wb\":[]}"
       ],
       "coverage": {
-        "readyUnitFinales": 1,
+        "readyUnitFinales": 2,
         "liveUnitFinales": 1,
         "liveUnitNumbers": [
           1
@@ -571,7 +572,7 @@
       "unit": "12",
       "title": "Thank you and goodbye",
       "source": "outcomes-beginner-active-teach/assets/course.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/outcomes-beginner-unit12-finale/",
       "pdf": "/quests/outcomes-beginner-unit12-finale/outcomes-beginner-unit12-finale.pdf",
       "quest": "outcomes-beginner-unit12-finale"
@@ -817,9 +818,10 @@
       "unit": "2",
       "title": "Tale tellers",
       "source": "speakout-b1-active-teach/assets/course.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/speakout-b1-unit2-finale/",
+      "pdf": "/quests/speakout-b1-unit2-finale/speakout-b1-unit2-finale.pdf",
+      "quest": "speakout-b1-unit2-finale"
     },
     {
       "course": "speakout-b1",

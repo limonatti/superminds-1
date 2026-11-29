@@ -35,8 +35,8 @@
   "errors": [],
   "date": "2026-11-29",
   "quest": "outcomes-beginner-unit12-finale",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 12,
   "pdfForm": "printable worksheet",
@@ -90,5 +90,9 @@
   "pdfVisualReview": "All 12 pages rendered and visually reviewed, including four-picture departure story, gift notes, complete Track 181 continuation, four purpose sentences, debrief and full scripts.",
   "mobileBuilderScrolledReview": true,
   "pdfFinalHttpMatch": true,
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "commit": "573444cc841302e6f0c9aa530dca15b218845532",
+  "pagesRun": "https://github.com/limonatti/superminds-1/actions/runs/46224175640",
+  "web": "https://english-with-asya.com/quests/outcomes-beginner-unit12-finale/",
+  "pdf": "https://english-with-asya.com/quests/outcomes-beginner-unit12-finale/outcomes-beginner-unit12-finale.pdf"
 }

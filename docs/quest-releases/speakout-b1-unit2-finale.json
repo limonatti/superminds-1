@@ -1,0 +1,100 @@
+{
+  "layouts": 48,
+  "closedAnswers": 58,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "speakingAndTwoDraftsReload": true,
+  "bothWritingRangesChecked": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 8,
+  "audio": {
+    "source": "../../speakout-b1-active-teach/media/speakout-3e-b1-sb-017-audio-2-01.mp3",
+    "muted": true,
+    "volume": 0,
+    "duration": 248.940975,
+    "bytes": 2676033,
+    "sha256": "95aca8768925ff5efcb2d431ce51a0a87c5f6672c572ad20d5f19706e3063cde"
+  },
+  "pdfBytes": 4959440,
+  "pdfSHA256": "2a907397bbe4b964c61d24ff850e21e99ca5932e460eeddbbc11093f2d5a0a6f",
+  "placement": "after SB page 30 and at the top of Speakout B1 Unit 2",
+  "errors": [],
+  "finalReadingAndRoleBriefRecheck": true,
+  "date": "2026-11-29",
+  "quest": "speakout-b1-unit2-finale",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 16,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Speakout Third Edition B1",
+  "sourceStudentPages": [
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "sourceSections": [
+    "2A What happened?",
+    "2B Storytelling",
+    "2C A likely story!",
+    "2D The story of a place"
+  ],
+  "sourceGrammarPages": [
+    108,
+    109,
+    110,
+    111
+  ],
+  "sourceVocabularyPages": [
+    137
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "2. Tale tellers",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "interactionCoverage": {
+    "closedResponses": 58,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 2
+  },
+  "writingModelWordCounts": [
+    127,
+    111
+  ],
+  "teacherKeyTest": "Simulated teacher: 58 responses, two rubrics, premiere conversation and two writing models, STAGES, print; guest content hidden and cleared on account change.",
+  "pdfVisualReview": "All final 16 pages visually reviewed, with orphaned code-letter/hint pages removed, complete eight-row time activity, four-picture roleplay, two separate drafts, eight outcomes and the whole human narrative.",
+  "mobileBuilderScrolledReview": true,
+  "pdfFinalHttpMatch": true,
+  "requiredCheck": "check.py:97 passed"
+}

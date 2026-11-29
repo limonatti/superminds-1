@@ -39,3 +39,8 @@ Track the current release state in `quest-coverage.json`, `progress-check-covera
 The Future Academy is **Focus 4 Second Edition, Unit 1.1 Vocabulary, Live and learn, SB pp. 4–5**. Its insertion point is after `sb-5`, before `sb-6` (Unit 1.2). It is not Word Store 1A and not textbook exercises 10–15: it has twelve new authored challenges. Its optional human conversation is SB track 1.02, with transcript from Teacher's Book printed p. 197 (PDF p. 219).
 
 Track pedagogical coverage and interaction coverage separately. A usable reusable player does not mean any unfilled course or unit is complete.
+
+
+## Quest library navigation · 2026-11-29
+
+The generated library supports course, activity type and free-text filters. Shareable parameters are `?course=outcomes-beginner`, `type=unit|progress-check|review` and `q=...`. Course entries keep their existing visible unit shortcuts. Cards retain separate Start quest, Open / print PDF and Download PDF actions. Filters only change visibility, never learner records or permissions. Without JavaScript all available cards and PDF links remain visible. Invalid course/type values fall back to all. Tests: `tests/quest-library-browser.cjs`; evidence: `docs/quest-releases/library-navigation.json`. A catalogue entry is not proof of publication: the per-quest release must separately record a successful deployment and live verification.

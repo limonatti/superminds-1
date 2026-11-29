@@ -1286,5 +1286,24 @@ const quests = [
   "web": "/quests/outcomes-beginner-progress-11-12/",
   "pdf": "/quests/outcomes-beginner-progress-11-12/outcomes-beginner-progress-11-12.pdf",
   "image": "/quests/outcomes-beginner-progress-11-12/assets/museum-farewell.png"
+},
+{
+  "id": "speakout-b1-unit2-finale",
+  "scope": "unit",
+  "course": "speakout-b1",
+  "courseTitle": "Speakout B1",
+  "edition": "Third Edition",
+  "unit": 2,
+  "section": "Unit 2 · Tale tellers · complete-unit quest",
+  "book": "sb",
+  "afterPage": 30,
+  "title": "The Story House Premiere",
+  "description": "Retell a surprising premiere, compare storytelling formats, apologise and explain changes in an old cinema. Write a personal story and a place review.",
+  "level": "B1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/speakout-b1-unit2-finale/",
+  "pdf": "/quests/speakout-b1-unit2-finale/speakout-b1-unit2-finale.pdf",
+  "image": "/quests/speakout-b1-unit2-finale/assets/story-house.png"
 }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);

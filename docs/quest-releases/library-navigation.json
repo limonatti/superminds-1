@@ -1,0 +1,23 @@
+{
+  "cards": 64,
+  "allCourseFilters": true,
+  "allActivityFilters": true,
+  "combinedSearch": true,
+  "shareableUrlAndReload": true,
+  "emptyAndClear": true,
+  "keyboard": true,
+  "widths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "pdfActionsPreserved": true,
+  "invalidParametersSafe": true,
+  "noJavaScriptFallback": true,
+  "errors": [],
+  "date": "2026-11-29",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "requiredCheck": "check.py:97 passed"
+}
