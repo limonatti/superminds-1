@@ -35,8 +35,8 @@
   "errors": [],
   "date": "2026-11-29",
   "quest": "outcomes-beginner-unit9-finale",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 12,
   "pdfForm": "printable worksheet",
@@ -90,5 +90,9 @@
   "pdfVisualReview": "All12 pages rendered and visually reviewed, including society pictures, two fictional towns, sentence builders, debrief, six-sentence area note and both complete transcripts.",
   "mobileBuilderScrolledReview": true,
   "pdfFinalHttpMatch": true,
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "commit": "dd12cc0c6c3d8d49761b2af6d6929ee86effaa02",
+  "pagesRun": "https://github.com/limonatti/superminds-1/actions/runs/46220823601",
+  "web": "https://english-with-asya.com/quests/outcomes-beginner-unit9-finale/",
+  "pdf": "https://english-with-asya.com/quests/outcomes-beginner-unit9-finale/outcomes-beginner-unit9-finale.pdf"
 }

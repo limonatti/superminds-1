@@ -1,0 +1,94 @@
+{
+  "layouts": 48,
+  "closedAnswers": 56,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "checkedAnswerExplanations": true,
+  "speakingAndWritingReload": true,
+  "beginnerShortResponses": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 7,
+  "audio": [
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-168.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 152.176327,
+      "bytes": 2435748,
+      "sha256": "a844697ce8a01b812d3acba76f1cb323baca1ba832f6485b065f1e7b8d299f6d"
+    },
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-173.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 106.853878,
+      "bytes": 1710589,
+      "sha256": "e5b234229c03cd0875a6b250db272e5332a2a363febf6e59732bc5c21a1895f6"
+    }
+  ],
+  "pdfBytes": 5465584,
+  "pdfSHA256": "6de1076b6cea46dc8751c01cd570b94927f4c09e4599c064f7339fdde951aa0e",
+  "placement": "after SB page 103 and at the top of Outcomes Beginner Unit 11",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "outcomes-beginner-unit11-finale",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 12,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Outcomes Beginner Student’s Book with Spark, ISBN9798214179261, ©2019",
+  "sourceStudentPages": [
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103
+  ],
+  "sourceSections": [
+    "Celebrate",
+    "Personal history",
+    "Ancient history"
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "11Life and history",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "returnUsesSourcePageId": true,
+    "unrelatedModesClear": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "interactionCoverage": {
+    "closedResponses": 56,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 1
+  },
+  "teacherKeyTest": "Simulated teacher:56 responses, two rubrics, invitation/tour conversation and life-story models, RECORD, print; guest content hidden and cleared on account change.",
+  "pdfVisualReview": "All12 pages rendered and visually reviewed, including life pictures, biography, invitation/tour card, six-event writing, debrief and two full scripts.",
+  "mobileBuilderScrolledReview": true,
+  "pdfFinalHttpMatch": true,
+  "requiredCheck": "check.py:97 passed"
+}

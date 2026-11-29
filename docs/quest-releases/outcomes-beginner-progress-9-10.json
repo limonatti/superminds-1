@@ -1,0 +1,110 @@
+{
+  "layouts": 48,
+  "closedAnswers": 52,
+  "transferExamples": 10,
+  "firstAttemptImmutable": true,
+  "supportTracked": true,
+  "transferFirstTryPreserved": true,
+  "clearUndoPreservesAssessment": true,
+  "sequenceKeyboardAndFirstAttemptPreserved": true,
+  "reload": true,
+  "english": true,
+  "print": true,
+  "openResponsesNotGraded": true,
+  "beginnerShortResponses": true,
+  "placement": "after Outcomes Beginner Review5 page95, alongside the separate Unit10 finale on page93; absent from Unit9",
+  "skills": 7,
+  "audio": [
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-147.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 34.546939,
+      "bytes": 553678,
+      "sha256": "80940794987085163546a74028261671d194e71b82e2af45a3430f6b158bb098"
+    },
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-157.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 33.502041,
+      "bytes": 536959,
+      "sha256": "f5090f8cb2d34c417ce4208c8ec3011f5b26e84301b2128eacb93b26c5ecc0a7"
+    }
+  ],
+  "pdfBytes": 5350031,
+  "pdfSHA256": "e26a4e0d09eb25668a720c746bf78515fac70a97036bfd1008b6e6a53af07cdd",
+  "errors": [],
+  "finalPdfRecheck": "HTTP200; byte-for-byte final PDF match after keeping the complete case documents and six questions on a separate page;15 final pages visually reviewed.",
+  "date": "2026-11-29",
+  "quest": "outcomes-beginner-progress-9-10",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 15,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Outcomes Beginner Student’s Book with Spark, ISBN9798214179261, ©2019",
+  "sourceStudentPages": [
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93
+  ],
+  "pairedReviewPage": 95,
+  "sourceSections": [
+    "I hurt my back",
+    "A beautiful environment",
+    "Living abroad",
+    "It’s going to stay like this",
+    "A festival",
+    "Did you see the news?"
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "10News",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "returnUsesSourcePageId": true,
+    "unrelatedModesClear": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "interactionCoverage": {
+    "closedResponses": 52,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 2
+  },
+  "teacherKeyTest": "Simulated teacher:52 closed responses, ten transfer keys, two rubrics, area-note and event models, NOTICE, print; guest content hidden and cleared on account change.",
+  "transcriptSupportTest": "Transcript before first submission marks four listening responses supported and is retained after reload.",
+  "pdfVisualReview": "All15 final pages rendered and visually reviewed; changed event documents and all six questions kept together on their own page, with separate transfer practice, two writing spaces and full transcripts.",
+  "mobileBuilderScrolledReview": true,
+  "pdfFinalHttpMatch": true,
+  "requiredCheck": "check.py:97 passed"
+}

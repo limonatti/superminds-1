@@ -1200,5 +1200,48 @@ const quests = [
   "web": "/quests/outcomes-beginner-unit10-finale/",
   "pdf": "/quests/outcomes-beginner-unit10-finale/outcomes-beginner-unit10-finale.pdf",
   "image": "/quests/outcomes-beginner-unit10-finale/assets/festival-newsroom.png"
+},
+{
+  "id": "outcomes-beginner-progress-9-10",
+  "scope": "progress-check",
+  "format": "case-file",
+  "course": "outcomes-beginner",
+  "courseTitle": "Outcomes Beginner",
+  "edition": "Student’s Book with Spark, ISBN 9798214179261",
+  "unit": 10,
+  "units": [
+    9,
+    10
+  ],
+  "section": "Progress check · Units 9–10 · Healthy and happy; News",
+  "book": "sb",
+  "afterPage": 95,
+  "title": "The Town Weekend File",
+  "description": "Compare an old flyer with a new notice. Combine town facts, weather, times and prices, then explain the plan and write two short texts.",
+  "level": "A0 → A1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/outcomes-beginner-progress-9-10/",
+  "pdf": "/quests/outcomes-beginner-progress-9-10/outcomes-beginner-progress-9-10.pdf",
+  "image": "/quests/outcomes-beginner-progress-9-10/assets/town-weekend-file.png"
+},
+{
+  "id": "outcomes-beginner-unit11-finale",
+  "scope": "unit",
+  "course": "outcomes-beginner",
+  "courseTitle": "Outcomes Beginner",
+  "edition": "Student’s Book with Spark, ISBN 9798214179261",
+  "unit": 11,
+  "section": "Unit 11 · Life and history · complete-unit quest",
+  "book": "sb",
+  "afterPage": 103,
+  "title": "The Story Calendar",
+  "description": "Connect life events, dates and reasons. Listen to invitations and a guided tour, invite a visitor and write six life events with their times.",
+  "level": "A0 → A1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/outcomes-beginner-unit11-finale/",
+  "pdf": "/quests/outcomes-beginner-unit11-finale/outcomes-beginner-unit11-finale.pdf",
+  "image": "/quests/outcomes-beginner-unit11-finale/assets/story-calendar.png"
 }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);

@@ -4,10 +4,10 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3145,
-  "readyPairs": 46,
-  "verifiedPublishedPairs": 44,
-  "readyUnitQuests": 38,
-  "liveUnitQuests": 36,
+  "readyPairs": 47,
+  "verifiedPublishedPairs": 46,
+  "readyUnitQuests": 39,
+  "liveUnitQuests": 38,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -47,8 +47,8 @@
         "Subsection names and spreads need mapping from the source; all imported SB/WB pages are retained."
       ],
       "coverage": {
-        "readyUnitFinales": 10,
-        "liveUnitFinales": 8,
+        "readyUnitFinales": 11,
+        "liveUnitFinales": 10,
         "liveUnitNumbers": [
           1,
           2,
@@ -57,7 +57,9 @@
           5,
           6,
           7,
-          8
+          8,
+          9,
+          10
         ],
         "readySubsectionReviews": 0,
         "liveSubsectionReviews": 0
@@ -538,7 +540,7 @@
       "unit": "9",
       "title": "Healthy and happy",
       "source": "outcomes-beginner-active-teach/assets/course.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/outcomes-beginner-unit9-finale/",
       "pdf": "/quests/outcomes-beginner-unit9-finale/outcomes-beginner-unit9-finale.pdf",
       "quest": "outcomes-beginner-unit9-finale"
@@ -548,7 +550,7 @@
       "unit": "10",
       "title": "News",
       "source": "outcomes-beginner-active-teach/assets/course.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/outcomes-beginner-unit10-finale/",
       "pdf": "/quests/outcomes-beginner-unit10-finale/outcomes-beginner-unit10-finale.pdf",
       "quest": "outcomes-beginner-unit10-finale"
@@ -558,9 +560,10 @@
       "unit": "11",
       "title": "Life and history",
       "source": "outcomes-beginner-active-teach/assets/course.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/outcomes-beginner-unit11-finale/",
+      "pdf": "/quests/outcomes-beginner-unit11-finale/outcomes-beginner-unit11-finale.pdf",
+      "quest": "outcomes-beginner-unit11-finale"
     },
     {
       "course": "outcomes-beginner",
