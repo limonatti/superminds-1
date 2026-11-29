@@ -37,8 +37,8 @@
   "errors": [],
   "date": "2026-11-29",
   "quest": "speakout-a1-progress-7-8",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 14,
   "pdfForm": "printable worksheet",
@@ -104,5 +104,9 @@
   "pdfVisualReview": "All 14 pages rendered and visually reviewed, including first-attempt pages, separate transfer examples and two full transcripts.",
   "mobileBuilderScrolledReview": true,
   "pdfFinalHttpMatch": true,
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "commit": "81f2d80cc9270b6cb538830624b19d053d9d8d47",
+  "pagesRun": "https://github.com/limonatti/superminds-1/actions/runs/46213954288",
+  "web": "https://english-with-asya.com/quests/speakout-a1-progress-7-8/",
+  "pdf": "https://english-with-asya.com/quests/speakout-a1-progress-7-8/speakout-a1-progress-7-8.pdf"
 }

@@ -1,0 +1,94 @@
+{
+  "layouts": 48,
+  "closedAnswers": 54,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "checkedAnswerExplanations": true,
+  "speakingAndWritingReload": true,
+  "beginnerShortResponses": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 7,
+  "audio": [
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-055.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 59.676735,
+      "bytes": 955753,
+      "sha256": "7882d1480ca66598ef3f4927180a1a670e70e25c05fc93dc67c20d31328fce03"
+    },
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-064.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 109.831837,
+      "bytes": 1758235,
+      "sha256": "57e52b8b3a6cee4402f92b128cff323282e8850c3b72df4a3aefd75e3eac9dc2"
+    }
+  ],
+  "pdfBytes": 4922635,
+  "pdfSHA256": "29bfc1b32b150f949176d1dc5ae3f18a48950ed4b72de5c7702f0a477726a4c4",
+  "placement": "after SB page 31 and at the top of Outcomes Beginner Unit 3",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "outcomes-beginner-unit3-finale",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 11,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Outcomes Beginner Student’s Book with Spark, ISBN9798214179261, ©2019",
+  "sourceStudentPages": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "sourceSections": [
+    "How is it?",
+    "Things I want in life",
+    "Do you need anything?"
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "03Love, want, need",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "returnUsesSourcePageId": true,
+    "unrelatedModesClear": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "interactionCoverage": {
+    "closedResponses": 54,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 1
+  },
+  "teacherKeyTest": "Simulated teacher:54 responses, two rubrics, guest conversation and wishes model, TRAVEL, print; guest content hidden and cleared on account change.",
+  "pdfVisualReview": "All 11 pages rendered and visually reviewed, including picture tasks, four-card sentence building, short writing, debrief and two full transcripts.",
+  "mobileBuilderScrolledReview": true,
+  "pdfFinalHttpMatch": true,
+  "requiredCheck": "check.py:97 passed"
+}

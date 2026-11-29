@@ -24,8 +24,8 @@
   "finalPdfRecheck": "Unit heading corrected to Time out; final PDF HTTP bytes checked after rebuild.",
   "date": "2026-11-29",
   "quest": "speakout-a1-unit8-finale",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 10,
   "pdfForm": "printable worksheet",
@@ -78,5 +78,9 @@
   "pdfFinalHttpMatch": true,
   "pdfVisualReview": "All 10 pages rendered and visually reviewed, including revised Time out heading, two drafts and full transcript.",
   "mobileBuilderScrolledReview": true,
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "commit": "81f2d80cc9270b6cb538830624b19d053d9d8d47",
+  "pagesRun": "https://github.com/limonatti/superminds-1/actions/runs/46213954288",
+  "web": "https://english-with-asya.com/quests/speakout-a1-unit8-finale/",
+  "pdf": "https://english-with-asya.com/quests/speakout-a1-unit8-finale/speakout-a1-unit8-finale.pdf"
 }

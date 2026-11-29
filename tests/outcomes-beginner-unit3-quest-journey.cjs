@@ -1,0 +1,20 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright');
+const base=process.env.QUEST_BASE||'http://127.0.0.1:8766/',out=process.env.QUEST_QA_DIR||'tmp/qa/guest-kit-journey';
+(async()=>{fs.mkdirSync(out,{recursive:true});const browser=await chromium.launch({channel:'chrome',headless:true,args:['--mute-audio']});try{
+ const ctx=await browser.newContext({viewport:{width:1440,height:1000}}),page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base,{waitUntil:'domcontentloaded',timeout:60000});
+ const key='coursework-v2:outcomes-beginner:guest',id='sb-10-454-215',seed={values:['My existing answer'],note:'My existing note',updatedAt:100};
+ await page.evaluate(({key,id,seed})=>localStorage.setItem(key,JSON.stringify({records:{[id]:seed},pending:{}})),{key,id,seed});
+ await page.locator('.crs-row').filter({has:page.locator('.t',{hasText:/Outcomes/})}).click();await page.waitForSelector('[data-cf-unit]');await page.locator('[data-cf-unit]').selectOption('3');
+ const play=page.locator('.course-quest-shortcuts').getByRole('link',{name:'Start The Guest Kit',exact:true});await play.waitFor();assert(await play.isVisible());assert((await play.boundingBox()).y<650);
+ const labels={unit:await page.locator('[data-cf-unit] option:checked').innerText(),book:await page.locator('[data-book="sb"]').innerText(),start:await play.innerText()};
+ const saved=()=>page.evaluate(({key,id})=>JSON.parse(localStorage.getItem(key)).records[id],{key,id});assert.deepEqual(await saved(),seed);
+ await page.setViewportSize({width:390,height:844});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await page.screenshot({path:path.join(out,'course-mobile.png'),fullPage:true});
+ await play.click();await page.waitForFunction(()=>document.querySelector('#saveStatus')?.textContent.includes('Guest'),{},{timeout:60000});await page.locator('#startQuest').click();await page.locator('[data-slot="0"]').click();await page.locator('[data-token="0"]').click();
+ await page.locator('#backToCourse').click();await page.waitForSelector('.course-quest-shortcuts');assert.deepEqual(await saved(),seed);assert.equal(await page.locator('[data-cf-page]').inputValue(),'31');
+ const ids=await page.evaluate(key=>Object.keys(JSON.parse(localStorage.getItem(key)).records),key);assert(ids.some(x=>x.startsWith('quest:outcomes-beginner-unit3-finale:')));assert.equal(await page.locator('[data-focus-open^="quest:"]').count(),0);
+ await page.locator('.course-quest-shortcuts').getByRole('link',{name:'Start The Guest Kit',exact:true}).click();await page.waitForFunction(()=>document.querySelector('#saveStatus')?.textContent.includes('Guest'),{},{timeout:60000});await page.locator('#startQuest').click();assert.equal(await page.locator('[data-slot="0"]').textContent(),'a towel');
+ await page.locator('#backToCourse').click();await page.waitForSelector('.course-quest-shortcuts');await page.locator('[data-book="vocab"]').click();assert.equal(await page.locator('.course-quest-entry,.course-quest-shortcuts').count(),0,'vocabulary mode must clear old quest links');
+ await page.goto(base+'outcomes-beginner-active-teach/index.html?book=wb&unit=5',{waitUntil:'domcontentloaded',timeout:60000});await page.waitForSelector('#focusUnitHome');assert.equal(await page.locator('.course-quest-entry,.course-quest-shortcuts').count(),0);assert.deepEqual(await saved(),seed);
+ assert.deepEqual(errors,[]);const report={fromCatalogue:true,labels,mobile:true,visibleAtTop:true,existingTextbookAnswerPreserved:true,questRecordSeparate:true,roundTripAnswerRestored:true,returnUsesSourcePageId:true,unrelatedModesClear:true,errors};fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});

@@ -976,5 +976,43 @@ const quests = [
   "web": "/quests/speakout-a1-progress-7-8/",
   "pdf": "/quests/speakout-a1-progress-7-8/speakout-a1-progress-7-8.pdf",
   "image": "/quests/speakout-a1-progress-7-8/assets/new-day.png"
+},
+{
+  "id": "outcomes-beginner-unit3-finale",
+  "scope": "unit",
+  "course": "outcomes-beginner",
+  "courseTitle": "Outcomes Beginner",
+  "edition": "Student’s Book with Spark, ISBN 9798214179261",
+  "unit": 3,
+  "section": "Unit 3 · Love, want, need · complete-unit quest",
+  "book": "sb",
+  "afterPage": 31,
+  "title": "The Guest Kit",
+  "description": "Help two guests, name travel things, ask how things are, use does and any, listen and practise asking again.",
+  "level": "A0 → A1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/outcomes-beginner-unit3-finale/",
+  "pdf": "/quests/outcomes-beginner-unit3-finale/outcomes-beginner-unit3-finale.pdf",
+  "image": "/quests/outcomes-beginner-unit3-finale/assets/guest-kit.png"
+},
+{
+  "id": "outcomes-beginner-unit4-finale",
+  "scope": "unit",
+  "course": "outcomes-beginner",
+  "courseTitle": "Outcomes Beginner",
+  "edition": "Student’s Book with Spark, ISBN 9798214179261",
+  "unit": 4,
+  "section": "Unit 4 · Where and when? · complete-unit quest",
+  "book": "sb",
+  "afterPage": 39,
+  "title": "The Meetup Desk",
+  "description": "Find a shared free evening, ask about places, follow directions, make classroom requests and compare two school areas.",
+  "level": "A0 → A1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/outcomes-beginner-unit4-finale/",
+  "pdf": "/quests/outcomes-beginner-unit4-finale/outcomes-beginner-unit4-finale.pdf",
+  "image": "/quests/outcomes-beginner-unit4-finale/assets/meetup-desk.png"
 }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);

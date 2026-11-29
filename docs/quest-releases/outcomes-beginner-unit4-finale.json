@@ -1,0 +1,94 @@
+{
+  "layouts": 48,
+  "closedAnswers": 52,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "checkedAnswerExplanations": true,
+  "speakingAndWritingReload": true,
+  "beginnerShortResponses": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 7,
+  "audio": [
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-074.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 125.714286,
+      "bytes": 2012099,
+      "sha256": "8840eeb3b46a25d4a16a7953242dc72ca96bdccdf621a52c87bca5944f83f818"
+    },
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-080.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 113.880816,
+      "bytes": 1823019,
+      "sha256": "af4bc71f292d62203c3358ddfe24cd4312d753b2948d3e11c1a9a4bcadaa6e98"
+    }
+  ],
+  "pdfBytes": 5072817,
+  "pdfSHA256": "449d08d0abcebc54d7fb658d5a686cd856e24466d652ff6caafbadadf4809fb5",
+  "placement": "after SB page 39 and at the top of Outcomes Beginner Unit 4",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "outcomes-beginner-unit4-finale",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 11,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Outcomes Beginner Student’s Book with Spark, ISBN9798214179261, ©2019",
+  "sourceStudentPages": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "sourceSections": [
+    "Is there a bank near here?",
+    "When are you free?",
+    "Can you help me?"
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "04Where and when?",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "returnUsesSourcePageId": true,
+    "unrelatedModesClear": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "interactionCoverage": {
+    "closedResponses": 52,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 1
+  },
+  "teacherKeyTest": "Simulated teacher:52 responses, two rubrics, meetup conversation and five comparisons, COFFEE, print; guest content hidden and cleared on account change.",
+  "pdfVisualReview": "All 11 pages rendered and visually reviewed, including picture tasks, sentence builders, five comparison sentences, debrief and two full transcripts.",
+  "mobileBuilderScrolledReview": true,
+  "pdfFinalHttpMatch": true,
+  "requiredCheck": "check.py:97 passed"
+}

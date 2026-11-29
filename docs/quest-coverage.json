@@ -4,10 +4,10 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3145,
-  "readyPairs": 38,
-  "verifiedPublishedPairs": 37,
-  "readyUnitQuests": 30,
-  "liveUnitQuests": 29,
+  "readyPairs": 40,
+  "verifiedPublishedPairs": 38,
+  "readyUnitQuests": 32,
+  "liveUnitQuests": 30,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -47,7 +47,7 @@
         "Subsection names and spreads need mapping from the source; all imported SB/WB pages are retained."
       ],
       "coverage": {
-        "readyUnitFinales": 2,
+        "readyUnitFinales": 4,
         "liveUnitFinales": 2,
         "liveUnitNumbers": [
           1,
@@ -69,7 +69,7 @@
       "gaps": [],
       "coverage": {
         "readyUnitFinales": 8,
-        "liveUnitFinales": 7,
+        "liveUnitFinales": 8,
         "liveUnitNumbers": [
           1,
           2,
@@ -77,7 +77,8 @@
           4,
           5,
           6,
-          7
+          7,
+          8
         ],
         "readySubsectionReviews": 0,
         "liveSubsectionReviews": 0
@@ -471,18 +472,20 @@
       "unit": "3",
       "title": "Love, want, need",
       "source": "outcomes-beginner-active-teach/assets/course.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/outcomes-beginner-unit3-finale/",
+      "pdf": "/quests/outcomes-beginner-unit3-finale/outcomes-beginner-unit3-finale.pdf",
+      "quest": "outcomes-beginner-unit3-finale"
     },
     {
       "course": "outcomes-beginner",
       "unit": "4",
       "title": "Where and when?",
       "source": "outcomes-beginner-active-teach/assets/course.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/outcomes-beginner-unit4-finale/",
+      "pdf": "/quests/outcomes-beginner-unit4-finale/outcomes-beginner-unit4-finale.pdf",
+      "quest": "outcomes-beginner-unit4-finale"
     },
     {
       "course": "outcomes-beginner",
@@ -631,7 +634,7 @@
       "unit": "8",
       "title": "Time out",
       "source": "speakout-a1-active-teach/assets/course-web.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/speakout-a1-unit8-finale/",
       "pdf": "/quests/speakout-a1-unit8-finale/speakout-a1-unit8-finale.pdf",
       "quest": "speakout-a1-unit8-finale"
