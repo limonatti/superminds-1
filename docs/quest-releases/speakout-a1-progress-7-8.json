@@ -1,0 +1,108 @@
+{
+  "layouts": 48,
+  "closedAnswers": 52,
+  "transferExamples": 10,
+  "firstAttemptImmutable": true,
+  "supportTracked": true,
+  "transferFirstTryPreserved": true,
+  "clearUndoPreservesAssessment": true,
+  "sequenceKeyboardAndFirstAttemptPreserved": true,
+  "reload": true,
+  "english": true,
+  "print": true,
+  "openResponsesNotGraded": true,
+  "shortA1Writing": true,
+  "placement": "after Speakout A1 Unit8 page86, alongside the separate Unit8 finale; absent from Unit7",
+  "skills": 7,
+  "audio": [
+    {
+      "source": "../../speakout-a1-active-teach/web/127.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 264.888,
+      "bytes": 4238208,
+      "sha256": "a9bfb8a29c758491e486d0c3c835a14b90d4dde81590836ae3b8e794c6c9c16f"
+    },
+    {
+      "source": "../../speakout-a1-active-teach/web/144.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 51.216,
+      "bytes": 819456,
+      "sha256": "41ed190a35d207b49e797410bcbacde898f70de8cb3fce20b36bef5d9677021c"
+    }
+  ],
+  "pdfBytes": 5617208,
+  "pdfSHA256": "67248ab2b5d759e9ea5a3773a73cb92f03ed9c4cc95859a664e06a083de5a52a",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "speakout-a1-progress-7-8",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 14,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Speakout Third Edition A1",
+  "sourceSections": [
+    "7A",
+    "7B",
+    "7C",
+    "7D",
+    "8A",
+    "8B",
+    "8C",
+    "8D"
+  ],
+  "sourceStudentPages": [
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "8. Time out",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "interactionCoverage": {
+    "closedResponses": 52,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 2
+  },
+  "teacherKeyTest": "Simulated teacher:52 responses, ten transfer keys, two rubrics, memory and choices models, CHOOSE, print; guest content hidden and cleared on account change.",
+  "transcriptSupportTest": "Transcript opened before first submission marks six listening responses as supported; retained after reload.",
+  "pdfVisualReview": "All 14 pages rendered and visually reviewed, including first-attempt pages, separate transfer examples and two full transcripts.",
+  "mobileBuilderScrolledReview": true,
+  "pdfFinalHttpMatch": true,
+  "requiredCheck": "check.py:97 passed"
+}

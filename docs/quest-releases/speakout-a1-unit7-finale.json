@@ -23,8 +23,8 @@
   "errors": [],
   "date": "2026-11-29",
   "quest": "speakout-a1-unit7-finale",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 10,
   "pdfForm": "printable worksheet",
@@ -77,5 +77,9 @@
   "pdfVisualReview": "All 10 final pages rendered and visually reviewed; revised cooking cue, post and hobby tips, debrief and full transcript checked.",
   "mobileBuilderScrolledReview": true,
   "pdfFinalHttpMatch": true,
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "commit": "46f696c1633bf769c4bdbc1c3d652439dc5dc068",
+  "pagesRun": "https://github.com/limonatti/superminds-1/actions/runs/46212941040",
+  "web": "https://english-with-asya.com/quests/speakout-a1-unit7-finale/",
+  "pdf": "https://english-with-asya.com/quests/speakout-a1-unit7-finale/speakout-a1-unit7-finale.pdf"
 }

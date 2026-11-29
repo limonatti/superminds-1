@@ -4,10 +4,10 @@
   "courseCount": 15,
   "unitFinalCount": 136,
   "sourceEntryCount": 3145,
-  "readyPairs": 37,
-  "verifiedPublishedPairs": 36,
-  "readyUnitQuests": 29,
-  "liveUnitQuests": 28,
+  "readyPairs": 38,
+  "verifiedPublishedPairs": 37,
+  "readyUnitQuests": 30,
+  "liveUnitQuests": 29,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -68,15 +68,16 @@
       "sourceEntryCount": 129,
       "gaps": [],
       "coverage": {
-        "readyUnitFinales": 7,
-        "liveUnitFinales": 6,
+        "readyUnitFinales": 8,
+        "liveUnitFinales": 7,
         "liveUnitNumbers": [
           1,
           2,
           3,
           4,
           5,
-          6
+          6,
+          7
         ],
         "readySubsectionReviews": 0,
         "liveSubsectionReviews": 0
@@ -620,7 +621,7 @@
       "unit": "7",
       "title": "Healthy lives",
       "source": "speakout-a1-active-teach/assets/course-web.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/speakout-a1-unit7-finale/",
       "pdf": "/quests/speakout-a1-unit7-finale/speakout-a1-unit7-finale.pdf",
       "quest": "speakout-a1-unit7-finale"
@@ -630,9 +631,10 @@
       "unit": "8",
       "title": "Time out",
       "source": "speakout-a1-active-teach/assets/course-web.js",
-      "status": "needs-authoring",
-      "web": null,
-      "pdf": null
+      "status": "ready-for-publication",
+      "web": "/quests/speakout-a1-unit8-finale/",
+      "pdf": "/quests/speakout-a1-unit8-finale/speakout-a1-unit8-finale.pdf",
+      "quest": "speakout-a1-unit8-finale"
     },
     {
       "course": "speakout-b2plus",

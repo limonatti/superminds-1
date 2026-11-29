@@ -933,5 +933,48 @@ const quests = [
   "web": "/quests/speakout-a1-unit7-finale/",
   "pdf": "/quests/speakout-a1-unit7-finale/speakout-a1-unit7-finale.pdf",
   "image": "/quests/speakout-a1-unit7-finale/assets/little-things.png"
+},
+{
+  "id": "speakout-a1-unit8-finale",
+  "scope": "unit",
+  "course": "speakout-a1",
+  "courseTitle": "Speakout A1",
+  "edition": "Third Edition",
+  "unit": 8,
+  "section": "Unit 8 · Time out · complete-unit quest",
+  "book": "sb",
+  "afterPage": 86,
+  "title": "The Weekend Ticket",
+  "description": "Follow a changed weekend plan, use past forms, listen for ticket details, help a traveller and choose a new activity.",
+  "level": "A1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/speakout-a1-unit8-finale/",
+  "pdf": "/quests/speakout-a1-unit8-finale/speakout-a1-unit8-finale.pdf",
+  "image": "/quests/speakout-a1-unit8-finale/assets/weekend-ticket.png"
+},
+{
+  "id": "speakout-a1-progress-7-8",
+  "scope": "progress-check",
+  "format": "real-life-mission",
+  "course": "speakout-a1",
+  "courseTitle": "Speakout A1",
+  "edition": "Third Edition",
+  "unit": 8,
+  "units": [
+    7,
+    8
+  ],
+  "section": "Progress check · Units 7–8 · Healthy lives and Time out",
+  "book": "sb",
+  "afterPage": 86,
+  "title": "Try Something New Day",
+  "description": "Help visitors choose workshops, check a changed plan and travel details, then share a past memory and a new wish. Save first attempts and try new examples.",
+  "level": "A1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/speakout-a1-progress-7-8/",
+  "pdf": "/quests/speakout-a1-progress-7-8/speakout-a1-progress-7-8.pdf",
+  "image": "/quests/speakout-a1-progress-7-8/assets/new-day.png"
 }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);

@@ -1,9 +1,9 @@
 # Реестр покрытия квестами
 
 Дата: 2026-11-29. Фактический каталог: **15 курсов**. Реестр содержит **136 юнитов/учебных групп** для итоговых квестов и **3145 исходных записей** (именованные разделы, страницы, справочные блоки).
-Готовых проверенных пар веб + PDF в новом каталоге: **37**. Из них публикация и работа на живом сайте подтверждены для **36**.
+Готовых проверенных пар веб + PDF в новом каталоге: **38**. Из них публикация и работа на живом сайте подтверждены для **37**.
 
-Итоговые квесты юнитов: **29** готово, **28** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
+Итоговые квесты юнитов: **30** готово, **29** опубликовано и проверено. Квесты подразделов: **8** готово, **8** опубликовано и проверено. Progress checks после пар юнитов ведутся отдельно в progress-check-coverage.md и не прибавляются к покрытию итоговых квестов.
 
 Количество исходных записей **не равно** количеству подразделов учебника. Там, где данные платформы описывают только страницы, точные границы подразделов отмечены как требующие сверки. Все такие страницы перечислены в JSON, а не скрыты из охвата.
 
@@ -11,7 +11,7 @@
 |---|---:|---:|---|---:|
 | Solutions Intermediate | 10 | 1 / 1 | 1 | 0 |
 | Outcomes Beginner | 12 | 2 / 2 | 1, 2 | 0 |
-| Speakout A1 | 8 | 7 / 6 | 1, 2, 3, 4, 5, 6 | 0 |
+| Speakout A1 | 8 | 8 / 7 | 1, 2, 3, 4, 5, 6, 7 | 0 |
 | Speakout B2+ | 8 | 1 / 1 | 1 | 0 |
 | Speakout B1+ | 8 | 1 / 1 | 1 | 0 |
 | Speakout B1 | 8 | 1 / 1 | 1 | 0 |
@@ -63,7 +63,8 @@
 - Speakout A1, Unit 4 · Every day · complete-unit quest: [The Everyday Café](https://english-with-asya.com/quests/speakout-a1-unit4-finale/) · [PDF](https://english-with-asya.com/quests/speakout-a1-unit4-finale/speakout-a1-unit4-finale.pdf) — публикация проверена.
 - Speakout A1, Unit 5 · Action · complete-unit quest: [The Birthday Team](https://english-with-asya.com/quests/speakout-a1-unit5-finale/) · [PDF](https://english-with-asya.com/quests/speakout-a1-unit5-finale/speakout-a1-unit5-finale.pdf) — публикация проверена.
 - Speakout A1, Unit 6 · Where? · complete-unit quest: [The Welcome Walk](https://english-with-asya.com/quests/speakout-a1-unit6-finale/) · [PDF](https://english-with-asya.com/quests/speakout-a1-unit6-finale/speakout-a1-unit6-finale.pdf) — публикация проверена.
-- Speakout A1, Unit 7 · Healthy lives · complete-unit quest: [The Little Things Club](https://english-with-asya.com/quests/speakout-a1-unit7-finale/) · [PDF](https://english-with-asya.com/quests/speakout-a1-unit7-finale/speakout-a1-unit7-finale.pdf) — готово, проверка публикации ещё не подтверждена.
+- Speakout A1, Unit 7 · Healthy lives · complete-unit quest: [The Little Things Club](https://english-with-asya.com/quests/speakout-a1-unit7-finale/) · [PDF](https://english-with-asya.com/quests/speakout-a1-unit7-finale/speakout-a1-unit7-finale.pdf) — публикация проверена.
+- Speakout A1, Unit 8 · Time out · complete-unit quest: [The Weekend Ticket](https://english-with-asya.com/quests/speakout-a1-unit8-finale/) · [PDF](https://english-with-asya.com/quests/speakout-a1-unit8-finale/speakout-a1-unit8-finale.pdf) — готово, проверка публикации ещё не подтверждена.
 
 ## Точные пробелы и оставшаяся работа
 
