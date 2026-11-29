@@ -1,0 +1,119 @@
+{
+  "layouts": 48,
+  "closedAnswers": 54,
+  "transferExamples": 10,
+  "firstAttemptImmutable": true,
+  "supportTracked": true,
+  "transcriptFirstAttemptSupported": true,
+  "transferFirstTryPreserved": true,
+  "clearUndoPreservesAssessment": true,
+  "sequenceKeyboardAndFirstAttemptPreserved": true,
+  "reload": true,
+  "english": true,
+  "print": true,
+  "openResponsesNotGraded": true,
+  "twoWritingRangesChecked": true,
+  "placement": "after Speakout B1 SB page 30, alongside the separate Unit 2 finale; absent from Unit 1",
+  "skills": 7,
+  "audio": [
+    {
+      "source": "../../speakout-b1-active-teach/media/speakout-3e-b1-sb-010-audio-1-06.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 168.012971,
+      "bytes": 2034232,
+      "sha256": "00f8d9d0d52d04ca0160e3f266027f9153f2f0a01c7ad6657fab8ca51e84d579"
+    },
+    {
+      "source": "../../speakout-b1-active-teach/media/speakout-3e-b1-sb-023-audio-2-06.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 123.636984,
+      "bytes": 1406775,
+      "sha256": "2b1aa638425a8f535f5757e1485d93c845ab55bd345ab89532beb75f8035d293"
+    }
+  ],
+  "pdfBytes": 5593708,
+  "pdfSHA256": "95f2154c2c5d1e8ea8d62a0b5ce932813f4ed3355575d970f194a7306427be99",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "speakout-b1-progress-1-2",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 20,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Speakout Third Edition B1",
+  "sourceStudentPages": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "sourceSections": [
+    "1A Who are you?",
+    "1B Good people",
+    "1C Let’s talk!",
+    "1D Lifestyle",
+    "2A What happened?",
+    "2B Storytelling",
+    "2C A likely story!",
+    "2D The story of a place"
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "2. Tale tellers",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "interactionCoverage": {
+    "closedResponses": 54,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 2,
+    "transferExamples": 10
+  },
+  "writingModelWordCounts": [
+    71,
+    131
+  ],
+  "teacherKeyTest": "Simulated teacher: 54 closed responses, 10 transfer explanations, two rubrics, profile and narrative models, REPAIR; print; guest key hidden and cleared on account change.",
+  "pdfVisualReview": "All 20 pages reviewed, including full evidence reading, two draft spaces, seven I can outcomes, ten new transfer items and both full human transcripts.",
+  "requiredCheck": "check.py:97 passed"
+}

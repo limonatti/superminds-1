@@ -25,8 +25,8 @@
   "finalReadingAndRoleBriefRecheck": true,
   "date": "2026-11-29",
   "quest": "speakout-b1-unit2-finale",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 16,
   "pdfForm": "printable worksheet",
@@ -96,5 +96,10 @@
   "pdfVisualReview": "All final 16 pages visually reviewed, with orphaned code-letter/hint pages removed, complete eight-row time activity, four-picture roleplay, two separate drafts, eight outcomes and the whole human narrative.",
   "mobileBuilderScrolledReview": true,
   "pdfFinalHttpMatch": true,
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "verifiedDate": "2026-11-29",
+  "commit": "319791aaa75472e3a96f2dbd14b59a7caab9f68b",
+  "pagesRun": "46225743163",
+  "web": "https://english-with-asya.com/quests/speakout-b1-unit2-finale/",
+  "pdf": "https://english-with-asya.com/quests/speakout-b1-unit2-finale/speakout-b1-unit2-finale.pdf"
 }

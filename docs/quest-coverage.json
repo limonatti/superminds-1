@@ -5,9 +5,9 @@
   "unitFinalCount": 136,
   "sourceEntryCount": 3145,
   "readyPairs": 49,
-  "verifiedPublishedPairs": 48,
+  "verifiedPublishedPairs": 49,
   "readyUnitQuests": 41,
-  "liveUnitQuests": 40,
+  "liveUnitQuests": 41,
   "readySubsectionReviews": 8,
   "liveSubsectionReviews": 8,
   "limitations": "Source entries include page-level and reference rows. Their total must not be reported as an exact textbook-subsection denominator. Only explicitly verified/source-defined boundaries are named subsections.",
@@ -152,9 +152,10 @@
       ],
       "coverage": {
         "readyUnitFinales": 2,
-        "liveUnitFinales": 1,
+        "liveUnitFinales": 2,
         "liveUnitNumbers": [
-          1
+          1,
+          2
         ],
         "readySubsectionReviews": 0,
         "liveSubsectionReviews": 0
@@ -818,7 +819,7 @@
       "unit": "2",
       "title": "Tale tellers",
       "source": "speakout-b1-active-teach/assets/course.js",
-      "status": "ready-for-publication",
+      "status": "published",
       "web": "/quests/speakout-b1-unit2-finale/",
       "pdf": "/quests/speakout-b1-unit2-finale/speakout-b1-unit2-finale.pdf",
       "quest": "speakout-b1-unit2-finale"

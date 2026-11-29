@@ -1305,5 +1305,29 @@ const quests = [
   "web": "/quests/speakout-b1-unit2-finale/",
   "pdf": "/quests/speakout-b1-unit2-finale/speakout-b1-unit2-finale.pdf",
   "image": "/quests/speakout-b1-unit2-finale/assets/story-house.png"
+},
+{
+  "id": "speakout-b1-progress-1-2",
+  "scope": "progress-check",
+  "format": "case-file",
+  "course": "speakout-b1",
+  "courseTitle": "Speakout B1",
+  "edition": "Third Edition",
+  "unit": 2,
+  "units": [
+    1,
+    2
+  ],
+  "section": "Progress check · Units 1–2 · People and Tale tellers",
+  "book": "sb",
+  "afterPage": 30,
+  "title": "The Community Premiere File",
+  "description": "Compare volunteer profiles, an invitation, messages and a technical log. Explain the mistake, choose a backup storyteller and write a profile and a personal story.",
+  "level": "B1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/speakout-b1-progress-1-2/",
+  "pdf": "/quests/speakout-b1-progress-1-2/speakout-b1-progress-1-2.pdf",
+  "image": "/quests/speakout-b1-progress-1-2/assets/community-premiere.png"
 }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);
