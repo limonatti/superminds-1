@@ -36,8 +36,8 @@
   "finalPdfRecheck": "HTTP200; byte-for-byte final PDF match after print-only page-break adjustment; all12 final pages visually reviewed.",
   "date": "2026-11-29",
   "quest": "outcomes-beginner-unit6-finale",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 12,
   "pdfForm": "printable worksheet",
@@ -91,5 +91,9 @@
   "pdfVisualReview": "All12 final pages rendered and visually reviewed. Challenge2 moved to its own page to remove an orphan hint/code. Full transcripts and writing area reviewed.",
   "mobileBuilderScrolledReview": true,
   "pdfFinalHttpMatch": true,
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "commit": "dd37f901f890f135588da6bca94d378212796c8d",
+  "pagesRun": "https://github.com/limonatti/superminds-1/actions/runs/46218176317",
+  "web": "https://english-with-asya.com/quests/outcomes-beginner-unit6-finale/",
+  "pdf": "https://english-with-asya.com/quests/outcomes-beginner-unit6-finale/outcomes-beginner-unit6-finale.pdf"
 }

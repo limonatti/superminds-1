@@ -1,0 +1,94 @@
+{
+  "layouts": 48,
+  "closedAnswers": 56,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "checkedAnswerExplanations": true,
+  "speakingAndWritingReload": true,
+  "beginnerShortResponses": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 7,
+  "audio": [
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-130.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 154.788571,
+      "bytes": 2477544,
+      "sha256": "ccb50aa41696cfc2488af901e4ba65478c5a061085d599f653b53e581075c589"
+    },
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-135.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 81.933061,
+      "bytes": 1311855,
+      "sha256": "ccb93aebdada6f34c58542cb572f9ed19e4e7d0518889d194f0fc12a64506ccd"
+    }
+  ],
+  "pdfBytes": 5222556,
+  "pdfSHA256": "eb54e286fba4ba105c04014d25e866d18084af99a8199ad377faf40edba70a89",
+  "placement": "after SB page 75 and at the top of Outcomes Beginner Unit 8",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "outcomes-beginner-unit8-finale",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 12,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Outcomes Beginner Student’s Book with Spark, ISBN9798214179261, ©2019",
+  "sourceStudentPages": [
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75
+  ],
+  "sourceSections": [
+    "Where is everyone?",
+    "I can’t find my keys",
+    "Working at home"
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "08Here and there",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "returnUsesSourcePageId": true,
+    "unrelatedModesClear": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "interactionCoverage": {
+    "closedResponses": 56,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 1
+  },
+  "teacherKeyTest": "Simulated teacher:56 responses, two rubrics, lost-key conversation and worker-profile models, SEARCH, print; guest content hidden and cleared on account change.",
+  "pdfVisualReview": "All12 pages rendered and visually reviewed, including room pictures, two worker profiles, sentence builders, debrief, seven-point writing task and two complete transcripts.",
+  "mobileBuilderScrolledReview": true,
+  "pdfFinalHttpMatch": true,
+  "requiredCheck": "check.py:97 passed"
+}

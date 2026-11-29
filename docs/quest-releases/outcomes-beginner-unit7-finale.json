@@ -1,0 +1,94 @@
+{
+  "layouts": 48,
+  "closedAnswers": 56,
+  "blankWrongCorrect": true,
+  "keyboard": true,
+  "sequenceKeyboardReloadRemoveReorderClearUndo": true,
+  "checkedAnswerExplanations": true,
+  "speakingAndWritingReload": true,
+  "beginnerShortResponses": true,
+  "honestOpenReview": true,
+  "english": true,
+  "print": true,
+  "outcomes": 7,
+  "audio": [
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-120.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 121.613061,
+      "bytes": 1946734,
+      "sha256": "247a5627b8386604f54c4b53c71a1aa4d168a4e15bb8a9f62bba41a924350f07"
+    },
+    {
+      "source": "../../outcomes-beginner-active-teach/media/sb-126.mp3",
+      "muted": true,
+      "volume": 0,
+      "duration": 75.637551,
+      "bytes": 1211126,
+      "sha256": "79184e54548d6c0723a578a86b8dbfb9b5e60e8b0a7c10e7dda8ae4367a516b4"
+    }
+  ],
+  "pdfBytes": 5258977,
+  "pdfSHA256": "159f242bd6c67af23d3451b17a2f7e3012bd45613b208a47ad6e6952bc988339",
+  "placement": "after SB page 67 and at the top of Outcomes Beginner Unit 7",
+  "errors": [],
+  "date": "2026-11-29",
+  "quest": "outcomes-beginner-unit7-finale",
+  "stage": "local-verified",
+  "liveVerified": false,
+  "challenges": 12,
+  "pdfPages": 12,
+  "pdfForm": "printable worksheet",
+  "sourceEdition": "Outcomes Beginner Student’s Book with Spark, ISBN9798214179261, ©2019",
+  "sourceStudentPages": [
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67
+  ],
+  "sourceSections": [
+    "I love going out",
+    "What are you reading?",
+    "This one looks good"
+  ],
+  "publicTeacherKey": false,
+  "journey": {
+    "fromCatalogue": true,
+    "labels": {
+      "unit": "07Going out and staying in",
+      "book": "Student’s Book",
+      "start": "Start quest →"
+    },
+    "mobile": true,
+    "visibleAtTop": true,
+    "existingTextbookAnswerPreserved": true,
+    "questRecordSeparate": true,
+    "roundTripAnswerRestored": true,
+    "returnUsesSourcePageId": true,
+    "unrelatedModesClear": true,
+    "errors": []
+  },
+  "heroWidths": [
+    320,
+    390,
+    820,
+    1440
+  ],
+  "interactionCoverage": {
+    "closedResponses": 56,
+    "requiredTypedClosedResponses": 0,
+    "sequenceRows": 4,
+    "optionalSpokenTurns": 4,
+    "requiredWritingDrafts": 1
+  },
+  "teacherKeyTest": "Simulated teacher:56 responses, two rubrics, club conversation and reading-note models, STUDIO, print; guest content hidden and cleared on account change.",
+  "pdfVisualReview": "All12 pages rendered and visually reviewed, including picture matching, context messages, sentence builders, debrief, short writing and two complete transcripts.",
+  "mobileBuilderScrolledReview": true,
+  "pdfFinalHttpMatch": true,
+  "requiredCheck": "check.py:97 passed"
+}

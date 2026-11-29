@@ -37,8 +37,8 @@
   "errors": [],
   "date": "2026-11-29",
   "quest": "outcomes-beginner-progress-5-6",
-  "stage": "local-verified",
-  "liveVerified": false,
+  "stage": "published-and-live-verified",
+  "liveVerified": true,
   "challenges": 12,
   "pdfPages": 14,
   "pdfForm": "printable worksheet",
@@ -105,5 +105,9 @@
   "pdfVisualReview": "All14 pages rendered and visually reviewed, including the old and confirmed booking, past note, first attempts, separate transfer examples, two writing spaces and complete transcripts.",
   "mobileBuilderScrolledReview": true,
   "pdfFinalHttpMatch": true,
-  "requiredCheck": "check.py:97 passed"
+  "requiredCheck": "check.py:97 passed",
+  "commit": "dd37f901f890f135588da6bca94d378212796c8d",
+  "pagesRun": "https://github.com/limonatti/superminds-1/actions/runs/46218176317",
+  "web": "https://english-with-asya.com/quests/outcomes-beginner-progress-5-6/",
+  "pdf": "https://english-with-asya.com/quests/outcomes-beginner-progress-5-6/outcomes-beginner-progress-5-6.pdf"
 }

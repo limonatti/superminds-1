@@ -1100,5 +1100,43 @@ const quests = [
   "web": "/quests/outcomes-beginner-progress-5-6/",
   "pdf": "/quests/outcomes-beginner-progress-5-6/outcomes-beginner-progress-5-6.pdf",
   "image": "/quests/outcomes-beginner-progress-5-6/assets/arrival-file.png"
+},
+{
+  "id": "outcomes-beginner-unit7-finale",
+  "scope": "unit",
+  "course": "outcomes-beginner",
+  "courseTitle": "Outcomes Beginner",
+  "edition": "Student’s Book with Spark, ISBN 9798214179261",
+  "unit": 7,
+  "section": "Unit 7 · Going out and staying in · complete-unit quest",
+  "book": "sb",
+  "afterPage": 67,
+  "title": "The Free-time Studio",
+  "description": "Choose activities, compare interests and clothes, and share a reading or TV note. Use like + -ing, now and usually, this/these and one/ones.",
+  "level": "A0 → A1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/outcomes-beginner-unit7-finale/",
+  "pdf": "/quests/outcomes-beginner-unit7-finale/outcomes-beginner-unit7-finale.pdf",
+  "image": "/quests/outcomes-beginner-unit7-finale/assets/freetime-studio.png"
+},
+{
+  "id": "outcomes-beginner-unit8-finale",
+  "scope": "unit",
+  "course": "outcomes-beginner",
+  "courseTitle": "Outcomes Beginner",
+  "edition": "Student’s Book with Spark, ISBN 9798214179261",
+  "unit": 8,
+  "section": "Unit 8 · Here and there · complete-unit quest",
+  "book": "sb",
+  "afterPage": 75,
+  "title": "The Home Studio",
+  "description": "Find the rooms and missing people, compare home studios, help with lost keys and describe a worker. Practise current activities, object pronouns and job words.",
+  "level": "A0 → A1",
+  "challenges": 12,
+  "images": 1,
+  "web": "/quests/outcomes-beginner-unit8-finale/",
+  "pdf": "/quests/outcomes-beginner-unit8-finale/outcomes-beginner-unit8-finale.pdf",
+  "image": "/quests/outcomes-beginner-unit8-finale/assets/home-studio.png"
 }
 ];root.QuestCatalog=quests;if(typeof module!=='undefined')module.exports=quests;})(typeof window==='undefined'?globalThis:window);
