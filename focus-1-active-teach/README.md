@@ -17,3 +17,11 @@ With Python 3 and Pillow installed, run `python3 focus-1-active-teach/build.py`.
 Run `node tests/focus-1.cjs`, `node tests/focus-1-video-content.cjs` and `python3 check.py`. For browser checks, serve the repository on localhost:8788 and run `node tests/focus-1-browser.cjs`, `node tests/focus-1-activities-browser.cjs` `node tests/focus-1-all-exercises.cjs` and `node tests/focus-1-interactive-regressions.cjs` with Playwright and Chrome installed; `PLAYWRIGHT_MODULE` and `FOCUS_TEST_BASE` can override the module location and server URL. Browser tests mock accounts and never write to Supabase. Chrome is muted, and any test playback is forced to muted/zero volume before Play. The exhaustive test opens every task at 1440 px and 390 px, checks field counts, correct/incorrect marking, reachable controls and overflow; reviewed semantic fixtures are checked separately. They cover grading, local restore, cloud failure/retry, homework snapshots, teacher assignment, audio, mobile layout and the live iframe adapter.
 
 After rebuilding generated JS, refresh the content hashes in `focus-homework.js` and this reader’s `index.html`; root page dependencies use `stamp.py`. Root `focus-1-u*.html` pages redirect to this reader, preserving query parameters. Do not rerun the old Focus page generator over those redirects.
+
+### 2026-11-30 sentence completion correction
+
+SB29 exercise7 and SB37 exercises8/12 use their own sentence gaps, not the linked Word Store completion keys. The 19 editable gaps exclude the printed examples, retain the source vocabulary context, and use word cards or preposition choices. Exercise12 keeps optional oral reflection without grading personal answers. Previous-version responses remain visible as previous answers. The source vocabulary includes printed examples and alternatives (including waiter/waitress in Word Store3A).
+
+Regression fixture: `node tests/focus-1-wordstore-quality.cjs`. This review covers these three tasks only; other Word Store references remain in the audit queue.
+
+The Focus 1 source viewer now explicitly uses the shared width-fitting mode. Its figures scale inside the scrollable source area on mobile instead of being held at 100% by the shared mobile document rule. Desktop/mobile zoom and return to answers are checked in the audit evidence.

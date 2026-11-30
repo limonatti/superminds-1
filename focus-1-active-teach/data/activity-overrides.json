@@ -29435,5 +29435,419 @@
         }
       ]
     }
+  },
+  "sb-29-7": {
+    "wordStore": null,
+    "answerSpec": [
+      {
+        "label": "2",
+        "accepted": [
+          "delicious"
+        ]
+      },
+      {
+        "label": "3",
+        "accepted": [
+          "traditional"
+        ]
+      },
+      {
+        "label": "4",
+        "accepted": [
+          "spicy"
+        ]
+      },
+      {
+        "label": "5",
+        "accepted": [
+          "grilled"
+        ]
+      },
+      {
+        "label": "6",
+        "accepted": [
+          "fresh"
+        ]
+      },
+      {
+        "label": "7",
+        "accepted": [
+          "local"
+        ]
+      }
+    ],
+    "keySource": {
+      "book": "teacher",
+      "pdfPage": 49,
+      "review": "2026-11-30: Focus 1 Second Edition (2020), original SB29, red teacher-spans[29], linked printed Word Store vocabulary. Sentence gaps are independent of the Word Store completion activity."
+    },
+    "marking": {
+      "mode": "automatic"
+    },
+    "activity": {
+      "instruction": "Заполни предложения 2–7 словами из WORD STORE 2E: выбери поле и нажми на карточку слова. Пункт 1 (vegetarian) уже дан как пример.",
+      "fields": [
+        {
+          "label": "2",
+          "prompt": "I always say food is ___ when it tastes very good."
+        },
+        {
+          "label": "3",
+          "prompt": "Pizza is a ___ Italian food. It’s a recipe from that country."
+        },
+        {
+          "label": "4",
+          "prompt": "I don’t like ___ food because it has a hot strong taste."
+        },
+        {
+          "label": "5",
+          "prompt": "I only eat ___ fish. It’s the best way to cook it!"
+        },
+        {
+          "label": "6",
+          "prompt": "I enjoy eating ___ fruit because it isn’t old."
+        },
+        {
+          "label": "7",
+          "prompt": "My parents never buy ___ food from places near our home."
+        }
+      ],
+      "bank": [
+        "delicious",
+        "fresh",
+        "grilled",
+        "local",
+        "spicy",
+        "traditional",
+        "vegetarian"
+      ]
+    }
+  },
+  "sb-37-8": {
+    "wordStore": null,
+    "answerSpec": [
+      {
+        "label": "2",
+        "accepted": [
+          "waiter",
+          "waitress"
+        ]
+      },
+      {
+        "label": "3",
+        "accepted": [
+          "hairdresser"
+        ]
+      },
+      {
+        "label": "4",
+        "accepted": [
+          "mechanic"
+        ]
+      },
+      {
+        "label": "5",
+        "accepted": [
+          "journalist"
+        ]
+      },
+      {
+        "label": "6",
+        "accepted": [
+          "receptionist"
+        ]
+      },
+      {
+        "label": "7",
+        "accepted": [
+          "accountant"
+        ]
+      },
+      {
+        "label": "8",
+        "accepted": [
+          "teacher"
+        ]
+      }
+    ],
+    "keySource": {
+      "book": "teacher",
+      "pdfPage": 57,
+      "review": "2026-11-30: Focus 1 Second Edition (2020), original SB37, red teacher-spans[37], linked printed Word Store vocabulary. Sentence gaps are independent of the Word Store completion activity."
+    },
+    "marking": {
+      "mode": "automatic"
+    },
+    "activity": {
+      "instruction": "Заполни предложения 2–8 названиями профессий из WORD STORE 3A. Выбери поле и нажми на карточку профессии. Пункт 1 (nurse) уже дан как пример.",
+      "fields": [
+        {
+          "label": "2",
+          "prompt": "In a restaurant, the ___ brings you the menu."
+        },
+        {
+          "label": "3",
+          "prompt": "A ___ cuts people’s hair."
+        },
+        {
+          "label": "4",
+          "prompt": "I need a ___ because there’s a problem with my car."
+        },
+        {
+          "label": "5",
+          "prompt": "A ___ usually works for a newspaper or a TV station."
+        },
+        {
+          "label": "6",
+          "prompt": "Maria works at that hotel as a ___."
+        },
+        {
+          "label": "7",
+          "prompt": "An ___ works with numbers and financial documents."
+        },
+        {
+          "label": "8",
+          "prompt": "Jorge is a ___ in the local school. There are fifteen students in his class."
+        }
+      ],
+      "bank": [
+        "accountant",
+        "architect",
+        "artist",
+        "astronaut",
+        "builder",
+        "dentist",
+        "doctor",
+        "engineer",
+        "factory worker",
+        "farmer",
+        "gardener",
+        "hairdresser",
+        "journalist",
+        "lawyer",
+        "mechanic",
+        "nurse",
+        "plumber",
+        "receptionist",
+        "scientist",
+        "shop assistant",
+        "soldier",
+        "taxi driver",
+        "teacher",
+        "vet",
+        "waiter",
+        "waitress"
+      ]
+    }
+  },
+  "sb-37-12": {
+    "wordStore": null,
+    "answerSpec": [
+      {
+        "label": "2",
+        "accepted": [
+          "with"
+        ]
+      },
+      {
+        "label": "3",
+        "accepted": [
+          "in"
+        ]
+      },
+      {
+        "label": "4",
+        "accepted": [
+          "with"
+        ]
+      },
+      {
+        "label": "5",
+        "accepted": [
+          "from"
+        ]
+      },
+      {
+        "label": "6a",
+        "accepted": [
+          "on"
+        ]
+      },
+      {
+        "label": "6b",
+        "accepted": [
+          "in"
+        ]
+      }
+    ],
+    "keySource": {
+      "book": "teacher",
+      "pdfPage": 57,
+      "review": "2026-11-30: Focus 1 Second Edition (2020), original SB37, red teacher-spans[37], linked printed Word Store vocabulary. Sentence gaps are independent of the Word Store completion activity."
+    },
+    "marking": {
+      "mode": "mixed"
+    },
+    "activity": {
+      "instruction": "Выбери предлоги для вопросов 2–6. В вопросе 6 два пропуска: 6a и 6b. Пункт 1 (for) уже дан как пример. Затем задайте друг другу все вопросы 1–6 и ответьте устно. Автопроверка проверяет только предлоги; личные ответы не оцениваются. Заметки необязательны.",
+      "fields": [
+        {
+          "label": "2",
+          "prompt": "Would you like to work ___ children? Why?/Why not?",
+          "options": [
+            {
+              "value": "for",
+              "label": "for"
+            },
+            {
+              "value": "from",
+              "label": "from"
+            },
+            {
+              "value": "in",
+              "label": "in"
+            },
+            {
+              "value": "on",
+              "label": "on"
+            },
+            {
+              "value": "with",
+              "label": "with"
+            }
+          ]
+        },
+        {
+          "label": "3",
+          "prompt": "Would you like to work ___ a café?",
+          "options": [
+            {
+              "value": "for",
+              "label": "for"
+            },
+            {
+              "value": "from",
+              "label": "from"
+            },
+            {
+              "value": "in",
+              "label": "in"
+            },
+            {
+              "value": "on",
+              "label": "on"
+            },
+            {
+              "value": "with",
+              "label": "with"
+            }
+          ]
+        },
+        {
+          "label": "4",
+          "prompt": "Do you like to work ___ your hands?",
+          "options": [
+            {
+              "value": "for",
+              "label": "for"
+            },
+            {
+              "value": "from",
+              "label": "from"
+            },
+            {
+              "value": "in",
+              "label": "in"
+            },
+            {
+              "value": "on",
+              "label": "on"
+            },
+            {
+              "value": "with",
+              "label": "with"
+            }
+          ]
+        },
+        {
+          "label": "5",
+          "prompt": "Would you like to work ___ home? Why?/Why not?",
+          "options": [
+            {
+              "value": "for",
+              "label": "for"
+            },
+            {
+              "value": "from",
+              "label": "from"
+            },
+            {
+              "value": "in",
+              "label": "in"
+            },
+            {
+              "value": "on",
+              "label": "on"
+            },
+            {
+              "value": "with",
+              "label": "with"
+            }
+          ]
+        },
+        {
+          "label": "6a",
+          "prompt": "Do you prefer to work ___ a project alone",
+          "options": [
+            {
+              "value": "for",
+              "label": "for"
+            },
+            {
+              "value": "from",
+              "label": "from"
+            },
+            {
+              "value": "in",
+              "label": "in"
+            },
+            {
+              "value": "on",
+              "label": "on"
+            },
+            {
+              "value": "with",
+              "label": "with"
+            }
+          ]
+        },
+        {
+          "label": "6b",
+          "prompt": "or ___ a team?",
+          "options": [
+            {
+              "value": "for",
+              "label": "for"
+            },
+            {
+              "value": "from",
+              "label": "from"
+            },
+            {
+              "value": "in",
+              "label": "in"
+            },
+            {
+              "value": "on",
+              "label": "on"
+            },
+            {
+              "value": "with",
+              "label": "with"
+            }
+          ]
+        }
+      ]
+    }
   }
 }
