@@ -38,7 +38,9 @@ for book, name in [('sb', 'students_book'), ('wb', 'workbook'), ('ws', 'word_sto
                 temporary.replace(out)
     (ROOT / f'data/{book}-text.json').write_text(json.dumps(text, ensure_ascii=False, separators=(',', ':')))
     print(book, len(doc), flush=True)
-resources = []
+# Preserve owner-authored companion PDFs when the publisher archives are reimported.
+resource_file = ROOT / 'data/resources.json'
+resources = [r for r in json.loads(resource_file.read_text()) if r.get('ownerSupplied')] if resource_file.exists() else []
 media = []
 for path in sorted(source.rglob('*')):
     if path.suffix.lower() not in ['.pdf', '.mp3']: continue

@@ -5,7 +5,7 @@ const params=new URLSearchParams(location.search), NS='focus-4:responses:v1';
 let book=['wb','ws'].includes(params.get('book'))?params.get('book'):'sb',unit=params.get('unit')||'1',page=null,active=null,user=null,responses={},storageKey='',ready=false,syncTimer,queue=Promise.resolve(),workStore=null;
 const M=window.Focus4Marking;
 const audioPath=t=>'media/'+(String(t).startsWith('4.')?'ws':'sb')+'-'+t+'.mp3';
-let shownRecord='',previousAnswers=[],homework=null,submitting=false,assigner=null;
+let shownRecord='',previousAnswers=[],homework=null,submitting=false,assigner=null,teacherMaterialsOpened=false;
 const H=window.Focus4HW;H.setData(D);
 const list=()=>D.pages.filter(p=>p.book===book&&String(p.unit)===String(unit));
 function status(text){$('#saveStatus').textContent=text;}
@@ -147,6 +147,10 @@ function updateAssignMarkers(){
  });
  $('#assignExercise').hidden=!assigner?.allowed;
  $('#assignExercise').textContent=active&&assigner?.has(active.id)?'Убрать из домашки':'В домашку';
+ if($('#materialsDialog').open)renderMaterials();
+ $('#teacherMaterials').hidden=!assigner?.allowed;
+ if(!assigner?.allowed&&$('#teacherMaterialsDialog').open)$('#teacherMaterialsDialog').close();
+ if(assigner?.allowed&&params.has('teacher-materials')&&!teacherMaterialsOpened){teacherMaterialsOpened=true;openTeacherMaterials();}
 }
 $('#assignExercise').onclick=()=>{if(active&&assigner?.allowed){assigner.toggle(active.id,true);$('#exercise').close();}};
 function renderHomework(){
@@ -181,8 +185,16 @@ async function loadHomework(){
  workStore=new CourseWorkStore({course:"focus-4",legacy(u){try{return JSON.parse(localStorage.getItem(NS+':'+(u?.id||'guest'))||'{}')}catch{return {}}},onStatus:status,onAccountChange:()=>CourseWorkUI.accountChanged(),onChange(rows,change){responses=rows;if(ready&&change.remote){renderProgress();if(active&&$('#exercise').open&&shownRecord!==JSON.stringify(rows[active.id]||{}))openExercise(active.id);}}});
  await workStore.start();user=workStore.user;responses=workStore.records;storageKey=workStore.key();CourseWorkUI.bind(workStore,()=>{save(false);return sync()});
  ready=true;page=params.has('page')?D.pages.find(p=>p.book===book&&p.page===Number(params.get('page'))):null;if(page)unit=String(page.unit);render();persist();assigner=window.Focus4Assign.create({getUser:()=>user,getPage:()=>page,onChange:updateAssignMarkers});assigner.init();await loadHomework();const wanted=params.get('ex');if(wanted&&page.exercises.some(e=>e.id===wanted))openExercise(wanted);})();
-function renderMaterials(){const category=$('#resourceCategory').value,query=$('#resourceSearch').value.toLowerCase();$('#resourceList').innerHTML=D.resources.filter(r=>r.category===category&&r.title.toLowerCase().includes(query)).map(r=>`<a class="resource" href="${esc(r.path)}" target="_blank" rel="noopener">${esc(r.title)} ↗</a>`).join('')||'<p>Материалов по этому запросу нет.</p>';}
+function renderMaterials(){const category=$('#resourceCategory').value,query=$('#resourceSearch').value.toLowerCase();$('#resourceList').innerHTML=D.resources.filter(r=>r.category===category&&(!r.teacherOnly||assigner?.allowed)&&r.title.toLowerCase().includes(query)).map(r=>`<a class="resource" href="${esc(r.path)}" target="_blank" rel="noopener">${esc(r.title)} ↗${r.description?`<small style="display:block;margin-top:6px">${esc(r.description)}</small>`:''}</a>`).join('')||'<p>Материалов по этому запросу нет.</p>';}
 $('#materials').onclick=()=>{renderMaterials();$('#materialsDialog').showModal();};$('#closeMaterials').onclick=()=>$('#materialsDialog').close();$('#resourceCategory').onchange=renderMaterials;$('#resourceSearch').oninput=renderMaterials;
+function openTeacherMaterials(){
+ if(!assigner?.allowed)return;
+ const resources=D.resources.filter(r=>r.category==='teacher-materials'),units=[...new Set(resources.map(r=>r.unit))];
+ $('#teacherResourceList').innerHTML=units.map(unit=>`<section><h3>Unit ${esc(unit)}</h3>${[...new Set(resources.filter(r=>r.unit===unit).map(r=>r.section))].map(section=>`<section><h4>${esc(section)}</h4>${resources.filter(r=>r.unit===unit&&r.section===section).map(r=>`<a class="resource" href="${esc(r.path)}" target="_blank" rel="noopener">${esc(r.title)} ↗<small style="display:block;margin-top:6px">${esc(r.description||'')}</small></a>`).join('')}</section>`).join('')}</section>`).join('');
+ $('#teacherMaterialsDialog').showModal();
+}
+$('#teacherMaterials').onclick=openTeacherMaterials;
+$('#closeTeacherMaterials').onclick=()=>$('#teacherMaterialsDialog').close();
 window.LiveCourse?.connect({
  course:'focus-4',
  view:()=>ready&&page?{book,page:page.page,exercise:$('#exercise').open?active?.id||null:null}:null,

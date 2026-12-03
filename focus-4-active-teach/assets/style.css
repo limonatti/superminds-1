@@ -104,3 +104,5 @@ dialog#exercise.reviewed-task.cf-dialog .cf-location{display:none}
 dialog#exercise.reviewed-task.cf-dialog .cf-heading h2{font-size:24px;margin-bottom:6px}
 dialog#exercise.reviewed-task.cf-dialog .cf-instruction{margin:0;line-height:1.45}
 dialog#exercise.reviewed-task.cf-dialog .cf-view-tools{margin-bottom:8px;padding-bottom:0;top:44px}
+
+#teacherMaterialsDialog{width:min(880px,94vw);max-height:86dvh}#teacherResourceList .resource{margin:10px 0}#teacherResourceList h3{margin-top:24px}#teacherResourceList h4{margin:16px 0 10px}
