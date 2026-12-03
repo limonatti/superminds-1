@@ -25,12 +25,13 @@ The course uses the supplied Second Edition books; Focus 3 remains unchanged.
 - The checker handles printed alternatives, optional words, unordered lists,
   separate subparts, corrections, punctuation and stress. Factual text responses
   are checked against the supplied key formulations, without an AI semantic grader.
-- 123 supplied audio tracks and 317 downloadable resources: books, tests with
+- 123 supplied audio tracks and 318 downloadable resources: books, tests with
   audio, photocopiable materials, lesson plans and video lesson plans.
   Video recordings were not supplied; the player does not promise playback.
-- The two owner-authored PDFs for SB/WB 1.4–1.6 and Word Store Unit 1 are under
-  Teacher materials → Unit 1 → 1.4–1.6: the 132-page teacher guide and two-page coverage
-  report (3 December 2026). Their cards use the existing teacher/admin role gate.
+- The three owner-authored PDFs for SB/WB 1.4–1.6 and Word Store Unit 1 are under
+  Teacher materials → Unit 1 → 1.4–1.6: the 10-page printable answer guide first
+  (five sheets when printed double-sided), the 132-page electronic reference and
+  the two-page coverage report (3 December 2026). Their cards use the existing teacher/admin role gate.
   Like the other static course PDFs, their direct file URLs are public; this is
   a role-filtered catalogue, not private document storage. `ownerSupplied`
   metadata preserves these resources when publisher archives are reimported.
