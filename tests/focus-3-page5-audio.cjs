@@ -1,10 +1,14 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 
 const root = path.resolve(__dirname, '..');
 const courseRoot = path.join(root, 'focus-3-active-teach');
 const script = fs.readFileSync(path.join(courseRoot, 'assets/course.js'), 'utf8');
+const html = fs.readFileSync(path.join(courseRoot, 'index.html'), 'utf8');
+const assetHash = crypto.createHash('md5').update(script).digest('hex').slice(0, 8);
+assert.ok(html.includes(`assets/course.js?v=${assetHash}`), 'page cache key must match the current course data asset');
 const course = JSON.parse(script.slice(script.indexOf('=') + 1).trim().replace(/;$/, ''));
 const page = course.pages.find((item) => item.id === 'sb-5');
 const expected = new Map([
