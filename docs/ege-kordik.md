@@ -51,7 +51,7 @@ a different-edition filter. In particular Idioms sports/nature/technology
 are 36/43/45 and Vocabulary Advanced technology is 55–58. Do not blindly
 copy the old unit references. The previously received Grammar for First
 Certificate is still first edition 2003, printing 2006; second edition 2008
-is the outstanding replacement. No page-by-page completeness claim.
+is the edition in the bibliography. After Asya could not find it, the replacement was removed from required downloads: keep the available first edition as an optional source, checking its own pages/exercises; MyGrammarLab remains the main grammar book. No page-by-page completeness claim.
 
 Second-batch validation: `tests/ege-book-editions.cjs` covers 46 catalogue
 entries, 14 received title/level entries (five different editions), both
