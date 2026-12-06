@@ -14,7 +14,7 @@ const data=JSON.parse(fs.readFileSync('ege-kordik/assets/content.json'));
   for(let i=0;i<25;i++){await page.locator('#weekSelect').selectOption(String(i));assert.equal(await page.locator('.session').count(),3);assert.equal(await page.locator('.homework li').count(),5);assert.match(await page.locator('.week-date').textContent(),new RegExp('Неделя '+(i+1)+' ·'));}
   assert(await page.locator('#nextWeek').isDisabled());await page.locator('#previousWeek').click();assert.match(page.url(),/week=24/);
   await page.locator('#bookSearch').fill('Gateway');assert.equal(await page.locator('.book-row').count(),3);
-  await page.locator('#bookFilter').selectOption('available');assert.equal(await page.locator('.book-row').count(),1);
+  await page.locator('#bookFilter').selectOption('available');assert.equal(await page.locator('.book-row').count(),2);
   await page.locator('#bookSearch').fill('');await page.locator('#bookFilter').selectOption('all');assert.equal(await page.locator('.book-row').count(),46);
   for(const width of [320,390,820,1440]){await page.setViewportSize({width,height:1000});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'route overflow '+width);await page.screenshot({path:'/private/tmp/kordik-book-audit/route-'+width+'.png',fullPage:false});}
   await page.goto(base+'ege-kordik/index.html?module=book-lesson-1&ex=book-lesson-1-5');await page.locator('#bookAudio').waitFor();

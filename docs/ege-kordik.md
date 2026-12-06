@@ -35,6 +35,29 @@ homework selection regressions pass. `tests/ege-books-browser.cjs` contains
 the additional browser checks. PDF teacher notes and weekly route have
 editable Markdown copies in `ege-kordik/downloads/`.
 
+Additional materials audit (2026-12-06, second batch): 12 unique archives,
+30 overall; seven repeated Gateway attachment paths were deduplicated.
+Gateway B1+ SB/WB/TB are 2nd edition 2016. Teacher's Book is a separate
+186-page book with all ten units, scripts and keys. Selected tasks and
+script/key references were checked at SB 18 (travel), 44 (food), 122
+(shopping). The route now uses these concrete fragments in weeks 5 and 22;
+other B1+ topics remain optional. No full textbook or new audio was uploaded.
+
+The four new Cambridge books have different editions from the bibliography:
+Collocations Advanced, Idioms Intermediate and Phrasal Verbs Intermediate
+are second edition 2017; Vocabulary in Use Advanced is third edition 2017.
+The catalogue now exposes received edition and checked differences and has
+a different-edition filter. In particular Idioms sports/nature/technology
+are 36/43/45 and Vocabulary Advanced technology is 55–58. Do not blindly
+copy the old unit references. The previously received Grammar for First
+Certificate is still first edition 2003, printing 2006; second edition 2008
+is the outstanding replacement. No page-by-page completeness claim.
+
+Second-batch validation: `tests/ege-book-editions.cjs` covers 46 catalogue
+entries, 14 received title/level entries (five different editions), both
+Gateway levels, exact changed week references, PDF download and responsive
+layout. Original exercise content and stored response identifiers unchanged.
+
 55 original practice modules, 475 activities: 4 introductory 60-minute lessons,
 19 thematic directions, 12 syntax modules, 10 morphology modules, 6 lexical
 modules, pronunciation and 3 exam-skills modules. Coverage codes T1–T19,
