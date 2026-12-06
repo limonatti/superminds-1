@@ -90,7 +90,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="words.js?v=0d33bb0a"></script>
+<script src="words.js?v=9d4a8020"></script>
 <script src="speakout-words.js?v=3094c556"></script>
 <script src="course-words.js?v=39777793"></script>
 <script src="sm-auth.js?v=c859cc9d"></script>
@@ -98,12 +98,12 @@
 <script>/* Эта страница сама ждёт SM_ready и перерисовывается — перезагрузка не нужна */
 window.SM_HANDLES_COURSE = true;
 </script>
-<script src="focus-4-homework.js?v=f0b0ea05"></script><script src="focus-3-homework.js?v=bca9b981"></script><script src="focus-2-homework.js?v=4dcbc2ca"></script><script src="focus-homework.js?v=5c5b9f3a61"></script><script src="solutions-el-homework.js?v=d20d4749"></script><script src="sm-homework.js?v=8262d5d6"></script><script src="solutions-homework.js?v=cd998778"></script>
+<script src="focus-4-homework.js?v=f0b0ea05"></script><script src="focus-3-homework.js?v=bca9b981"></script><script src="focus-2-homework.js?v=4dcbc2ca"></script><script src="focus-homework.js?v=5c5b9f3a61"></script><script src="solutions-el-homework.js?v=d20d4749"></script><script src="sm-homework.js?v=a6b12517"></script><script src="solutions-homework.js?v=cd998778"></script>
 <script src="sm-shell.js?v=d0bc2de0"></script>
 <script>
 const esc = SMUI.esc, icon = SMUI.icon;
 const SPK = [["solutions-el","Solutions Elementary"],["solutions-int","Solutions Intermediate"],["speakout-b1","Speakout B1"],["speakout-b1plus","Speakout B1+"],["speakout-b2plus","Speakout B2+"],["focus-1","Focus 1"],["focus-4","Focus 4"],["focus-3","Focus 3"],["focus-2","Focus 2"],["solutions-pi","Solutions Pre-Int"]];
-const SPK_L = { "outcomes-beginner":"Outcomes Beginner", "solutions-int":"Solutions Intermediate", "speakout-b1":"Speakout B1", "speakout-b1plus":"Speakout B1+", "speakout-b2plus":"Speakout B2+", "focus-1":"Focus 1", "focus-4":"Focus 4", "focus-3":"Focus 3", "focus-2":"Focus 2", "solutions-el":"Solutions Elementary", "solutions-pi":"Solutions Pre-Int", "gateway-a1p":"Gateway A1+", "superminds-1":"Super Minds 1" };
+const SPK_L = { "ege-kordik":"Английский к ЕГЭ", "outcomes-beginner":"Outcomes Beginner", "solutions-int":"Solutions Intermediate", "speakout-b1":"Speakout B1", "speakout-b1plus":"Speakout B1+", "speakout-b2plus":"Speakout B2+", "focus-1":"Focus 1", "focus-4":"Focus 4", "focus-3":"Focus 3", "focus-2":"Focus 2", "solutions-el":"Solutions Elementary", "solutions-pi":"Solutions Pre-Int", "gateway-a1p":"Gateway A1+", "superminds-1":"Super Minds 1" };
 const KIND_L = { trainer:"Тренажёр", games:"Игры", worksheet:"Лист" };
 const PART_L = { lesson:"Урок", grammar:"Грамматика", workbook:"Workbook" };
 
@@ -446,6 +446,7 @@ function speakoutB1Responses(data){
 }
 
 const PAGE_COURSES = {
+  "ege-kordik": {title:"Английский к ЕГЭ",units:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55]},
   "speakout-a1": {title:"Speakout A1",units:[0,1,2,3,4,5,6,7,8]},
   "outcomes-beginner": { title: "Outcomes Beginner", units: [1,2,3,4,5,6,7,8,9,10,11,12] },
   "solutions-int": { title: "Solutions Intermediate", units: [0,1,2,3,4,5,6,7,8,9] },

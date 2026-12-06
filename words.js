@@ -197,6 +197,7 @@ window.SM_COURSE_DATA["sm1"] = [
 
 /* ---- Реестр учебников (курсов) ---- */
 window.SM_COURSES = [
+  { id: "ege-kordik", title: "Английский к ЕГЭ", subtitle: "Все разделы · интерактивная практика", emoji: "📖", color: "#f4e7d5", ready: true, presentation: true, hub: "ege-kordik/index.html", img: "ege-kordik/assets/cover.svg" },
   { id: "sm1",  title: "Super Minds 1", subtitle: "2nd edition · 6–8 лет", emoji: "📗", color: "#dfeadd", ready: true, img: "https://d8j0ntlcm91z4.cloudfront.net/user_3F1b5KRx5p4EogfpaQRR3sEXIP5/hf_20260713_054541_850dabec-bbfc-4814-8d79-266c06b5b0b2_min.webp" },
   { id: "speakout-b2plus", title: "Speakout B2+", subtitle: "Presentation Tool · 8 юнитов", emoji: "📘", color: "#f6e2cf", ready: true, presentation: true, hub: "speakout-b2plus-active-teach/index.html", img: "img/course-icons/speakout-b2plus.jpg" },
   { id: "focus-2", title: "Focus 2", subtitle: "2nd edition · 8 юнитов", emoji: "📙", color: "#f2e6df", ready: true, presentation: true, hub: "focus-2-active-teach/index.html" },
