@@ -170,7 +170,12 @@ exec((ROOT/'scripts/build-ege-grammar.py').read_text(),globals())
 exec((ROOT/'scripts/build-ege-start.py').read_text(),globals())
 modules.sort(key=lambda m: {'Первые уроки':0,'Темы':1,'Грамматика':2,'Лексика':3,'Произношение':4,'Экзамен':5}[m['group']])
 for i,m in enumerate(modules,1):m['unit']=str(i)
-data=dict(version=1,title='Английский к ЕГЭ',modules=modules,source={'title':'Тематические направления программы Полины Кордик, 2021','url':'https://polinaenglish.ru/ege_free','note':'Авторские практикумы English with Asya по тематическим направлениям программы. Не официальный курс Полины Кордик и не цифровые копии перечисленных учебников.'})
+# Keep all existing units/ids stable when adding the book-based lessons.
+exec((ROOT/'scripts/build-ege-books.py').read_text(),globals())
+modules.sort(key=lambda m: 0 if m['id'].startswith('book-lesson-') else 1)
+for m in modules:
+    if m['group']=='Первые уроки':m['group']='Дополнительный старт'
+data=dict(version=1,title='Английский к ЕГЭ',modules=modules,source={'title':'Тематические направления программы Полины Кордик, 2021','url':'https://polinaenglish.ru/ege_free','note':'Маршрут и выбранные упражнения из присланных книг плюс авторские практикумы по тематическим направлениям. Не официальный курс Полины Кордик; не полные цифровые копии учебников.'})
 (ROOT/'ege-kordik/assets/content.json').write_text(json.dumps(data,ensure_ascii=False,indent=2))
 items=[]
 for m in modules:

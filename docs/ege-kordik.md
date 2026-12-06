@@ -2,6 +2,39 @@
 
 Entry: `ege-kordik/index.html`. Course id: `ege-kordik`.
 
+Book-based entry: `ege-kordik/route.html` (added 2026-12-06 after the user
+clarified that the route must follow the actual books listed by Kordik).
+The route has 25 weeks, three 60-minute lessons and five 25–30-minute homework
+blocks per week. Its JSON is `ege-kordik/assets/book-route.json`.
+`book-audit.json` records the audit of the 18 user-supplied archives against
+the 46 bibliography entries. This is an inventory/selected-page check, not a
+full-page audit of every supplied book.
+
+Four book-based introductory lessons add 51 activities (59 modules / 526
+activities overall). They use selected MyGrammarLab Elementary Units 35–38
+and Gateway B1 Unit 1 exercises, with source/page/exercise references and
+separately labelled teacher-created diagnostic/transfer tasks. Original
+Gateway Unit 1 track 02 is a human recording extracted from the supplied
+archive. No complete textbooks are published. Gateway SB/WB scans include
+handwritten answers, some incorrect; SB 6 ex.7 also differs from the supplied
+teacher key. New exercise keys were checked against the specific source
+instructions and transcript. The new family tree is redrawn from WB 4 ex.3.
+
+Existing ids and numeric units 1–55 are retained for saved work; book lessons
+use units 56–59 and are displayed first. Rebuild with the same command below;
+`scripts/build-ege-books.py` is included by the main generator. Later weeks
+have book/unit homework plans, not fully digitised book exercises. Earlier
+original exercises remain supplementary and are labelled accordingly.
+
+Validation for this addition: all 526 steps render, new multi-choice quiz
+state survives reload, incorrect/correct feedback and keyboard operation
+work, 25 weeks/125 homework blocks and 46 inventory entries render, 320/390/
+820/1440px layouts have no horizontal overflow, and original audio metadata
+and playback were checked with browser/player muted. Account isolation and
+homework selection regressions pass. `tests/ege-books-browser.cjs` contains
+the additional browser checks. PDF teacher notes and weekly route have
+editable Markdown copies in `ege-kordik/downloads/`.
+
 55 original practice modules, 475 activities: 4 introductory 60-minute lessons,
 19 thematic directions, 12 syntax modules, 10 morphology modules, 6 lexical
 modules, pronunciation and 3 exam-skills modules. Coverage codes T1–T19,

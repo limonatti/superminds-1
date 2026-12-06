@@ -3,9 +3,1655 @@
   "title": "Английский к ЕГЭ",
   "modules": [
     {
+      "id": "book-lesson-1",
+      "title": "По книгам 01 · Диагностика и be",
+      "group": "По учебникам · первые занятия",
+      "level": "A1–A2",
+      "covers": [
+        "BOOK"
+      ],
+      "intro": "MyGrammarLab U35 + текст U37; Gateway B1 U1, SB ex.8. 60 минут. Диагностика — не прогноз балла ЕГЭ.",
+      "goal": "Увидеть самостоятельный старт и сказать ответ с причиной.",
+      "activities": [
+        {
+          "type": "explain",
+          "title": "60 минут · план для Аси",
+          "text": "0–4 знакомство; 4–10 речь без подсказок; 10–18 грамматика; 18–25 чтение; 25–33 аудио; 33–39 письмо; 39–49 be по MGL; 49–57 speaking с переносом; 57–60 итог и домашка. Ключи открываем после самостоятельного блока. Полный конспект — на странице маршрута.",
+          "id": "book-lesson-1-1"
+        },
+        {
+          "type": "speak",
+          "title": "Диагностика · без модели",
+          "instructions": "Ответь сама, без образца и ключевых слов. Если не понимаешь вопрос, скажи Асе; подсказки отметим отдельно.",
+          "prompts": [
+            "Where do you live?",
+            "Who do you live with?",
+            "What do you like doing after school? Why?",
+            "What did you do yesterday?"
+          ],
+          "models": [],
+          "checklist": [
+            "Я ответила сама",
+            "Понадобилась подсказка или перевод"
+          ],
+          "id": "book-lesson-1-2"
+        },
+        {
+          "type": "quiz",
+          "title": "Диагностика · формы слов",
+          "text": "",
+          "source": "Мини-диагностика преподавателя для выбора Units MGL; не упражнение издателя.",
+          "items": [
+            {
+              "prompt": "1. My sister ___ sixteen. (BE)",
+              "answers": [
+                "is"
+              ],
+              "explanation": "My sister = she."
+            },
+            {
+              "prompt": "2. We ___ in a small town. (LIVE)",
+              "answers": [
+                "live"
+              ],
+              "explanation": "We + начальная форма."
+            },
+            {
+              "prompt": "3. My brother ___ football on Sundays. (PLAY)",
+              "answers": [
+                "plays"
+              ],
+              "explanation": "Привычка; he + -s."
+            },
+            {
+              "prompt": "4. ___ you like music? (DO)",
+              "answers": [
+                "Do"
+              ],
+              "explanation": "Do + you + like."
+            },
+            {
+              "prompt": "5. Yesterday I ___ at home. (BE)",
+              "answers": [
+                "was"
+              ],
+              "explanation": "I + was в прошлом."
+            },
+            {
+              "prompt": "6. Look! They ___ in the park. (RUN)",
+              "answers": [
+                "are running"
+              ],
+              "explanation": "Действие сейчас: are + running."
+            },
+            {
+              "prompt": "7. This bag is ___ than that one. (CHEAP)",
+              "answers": [
+                "cheaper"
+              ],
+              "explanation": "Короткое прилагательное + -er."
+            },
+            {
+              "prompt": "8. I have two ___. (CHILD)",
+              "answers": [
+                "children"
+              ],
+              "explanation": "Неправильное множественное число."
+            }
+          ],
+          "id": "book-lesson-1-3"
+        },
+        {
+          "type": "quiz",
+          "title": "Чтение · Carmen",
+          "text": "My name is Carmen Salandras. I come from Puerto Rico but I don’t live there now. I live in Florida. I work at a big hospital in Miami. It’s a fantastic job and I love it. Like a lot of people in Florida, I speak English and Spanish. I’m married and my husband’s name is Juan Antonio. We don’t live near the beach. We live in an apartment in the centre of the city. In my free time, I enjoy cooking — I try to cook healthy food for my family.",
+          "source": "MyGrammarLab Elementary A1/A2 · Unit 37 · печ.91 · исходный текст ex.3; вопросы преподавателя",
+          "items": [
+            {
+              "prompt": "Where is Carmen from?",
+              "answers": [
+                "Puerto Rico",
+                "She is from Puerto Rico"
+              ],
+              "explanation": "Происхождение, не место жительства."
+            },
+            {
+              "prompt": "Where does she live now?",
+              "answers": [
+                "Florida",
+                "She lives in Florida"
+              ],
+              "explanation": ""
+            },
+            {
+              "prompt": "Where does she work?",
+              "answers": [
+                "at a big hospital in Miami",
+                "at a hospital in Miami",
+                "in a hospital in Miami"
+              ],
+              "explanation": ""
+            },
+            {
+              "prompt": "Which languages does she speak?",
+              "answers": [
+                "English and Spanish"
+              ],
+              "explanation": ""
+            },
+            {
+              "prompt": "Does she live near the beach?",
+              "answers": [
+                "No",
+                "No she does not",
+                "No she doesn’t"
+              ],
+              "explanation": "They live in the centre of the city."
+            }
+          ],
+          "id": "book-lesson-1-4"
+        },
+        {
+          "type": "quiz",
+          "title": "Аудирование · SB ex.8",
+          "text": "",
+          "source": "Gateway B1 · 2nd edition на обложке · Unit 1 · SB 6 · ex.8 · оригинальное SB audio 02",
+          "items": [
+            {
+              "prompt": "1a. Joshua is ___.",
+              "answers": [
+                "a child"
+              ],
+              "explanation": "He is ten.",
+              "options": [
+                "a child",
+                "a teenager"
+              ]
+            },
+            {
+              "prompt": "1b. He has a ___ family.",
+              "answers": [
+                "big"
+              ],
+              "explanation": "Three brothers and three sisters.",
+              "options": [
+                "big",
+                "small"
+              ]
+            },
+            {
+              "prompt": "2a. Olivia is ___.",
+              "answers": [
+                "a teenager"
+              ],
+              "explanation": "She is fifteen.",
+              "options": [
+                "a child",
+                "a teenager"
+              ]
+            },
+            {
+              "prompt": "2b. She has got a ___ family.",
+              "answers": [
+                "small"
+              ],
+              "explanation": "She is an only child.",
+              "options": [
+                "big",
+                "small"
+              ]
+            },
+            {
+              "prompt": "2c. She lives with her ___.",
+              "answers": [
+                "father"
+              ],
+              "explanation": "She says: I live with my father.",
+              "options": [
+                "father",
+                "grandfather"
+              ]
+            },
+            {
+              "prompt": "2d. She spends a lot of time with her ___.",
+              "answers": [
+                "cousin"
+              ],
+              "explanation": "Her cousin is also called Olivia.",
+              "options": [
+                "aunt",
+                "cousin"
+              ]
+            },
+            {
+              "prompt": "3a. Jessica has got ___ grandchildren.",
+              "answers": [
+                "twelve"
+              ],
+              "explanation": "Six grandsons + six granddaughters.",
+              "options": [
+                "four",
+                "twelve"
+              ]
+            },
+            {
+              "prompt": "3b. She is ___.",
+              "answers": [
+                "married"
+              ],
+              "explanation": "She talks about her husband and 55 years of marriage.",
+              "options": [
+                "married",
+                "divorced"
+              ]
+            }
+          ],
+          "audio": "assets/gateway-b1-u1-02.mp3",
+          "audioTranscript": "1 Joshua: My name’s Joshua. I’m ten years old. I’ve got three brothers and three sisters. One of my sisters is very special to me. I think that’s because she’s almost the same age as me. She’s 11.\n2 Olivia: Hi, I’m Olivia and I’m 15. I’m an only child. My parents are divorced and I live with my father. I’ve got one cousin. Her name is Olivia, too! We spend a lot of time together.\n3 Jessica: My name’s Jessica and I’m 78 years old. I’ve got four children, six grandsons and six granddaughters. I love being with them all; it’s great having a big family. And even after all this time, my husband is so important to me. We got married 55 years ago. Can you believe it? … 55 years, but it feels like it was yesterday!",
+          "audioCredit": "Живая запись Macmillan, Gateway B1, Unit 1, track 02. Два прослушивания; скрипт после своей попытки.",
+          "id": "book-lesson-1-5"
+        },
+        {
+          "type": "write",
+          "prompt": "Write a short message about yourself: your name and age; your family; one thing you like and why.",
+          "model": "",
+          "minWords": 30,
+          "maxWords": 40,
+          "checklist": [
+            "Ответила на все пункты",
+            "Проверила формы глаголов",
+            "Проверила порядок слов",
+            "Прочитала и исправила текст"
+          ],
+          "source": "Диагностическая задача преподавателя, не экзаменационный норматив",
+          "id": "book-lesson-1-6"
+        },
+        {
+          "type": "explain",
+          "title": "MGL U35 · am / is / are",
+          "text": "I am. He/she/it is. You/we/they are. В английском «я студент» требует am. Not ставим после be: I am not; she is not; they are not.",
+          "id": "book-lesson-1-7"
+        },
+        {
+          "type": "order",
+          "prompt": "Ex.1 №1 · My brother married",
+          "tokens": [
+            "My",
+            "brother",
+            "is",
+            "married"
+          ],
+          "answer": "My brother is married.",
+          "explanation": "Brother = he, поэтому is.",
+          "source": "MyGrammarLab Elementary A1/A2 · Unit 35 · печ.87",
+          "id": "book-lesson-1-8"
+        },
+        {
+          "type": "order",
+          "prompt": "Ex.1 №2 · Our house near the bus stop",
+          "tokens": [
+            "Our",
+            "house",
+            "is",
+            "near",
+            "the",
+            "bus stop"
+          ],
+          "answer": "Our house is near the bus stop.",
+          "explanation": "House — единственное число.",
+          "source": "MyGrammarLab Elementary A1/A2 · Unit 35 · печ.87",
+          "id": "book-lesson-1-9"
+        },
+        {
+          "type": "order",
+          "prompt": "Ex.1 №3 · I very hungry",
+          "tokens": [
+            "I",
+            "am",
+            "very",
+            "hungry"
+          ],
+          "answer": "I am very hungry.",
+          "explanation": "I + am.",
+          "source": "MyGrammarLab Elementary A1/A2 · Unit 35 · печ.87",
+          "id": "book-lesson-1-10"
+        },
+        {
+          "type": "order",
+          "prompt": "Ex.1 №4 · We not Canadian",
+          "tokens": [
+            "We",
+            "are",
+            "not",
+            "Canadian"
+          ],
+          "answer": "We are not Canadian.",
+          "explanation": "We + are; not после are.",
+          "source": "MyGrammarLab Elementary A1/A2 · Unit 35 · печ.87",
+          "id": "book-lesson-1-11"
+        },
+        {
+          "type": "speak",
+          "title": "Ответ → причина → деталь",
+          "prompts": [
+            "What food do you like and why?",
+            "What do you like doing after school and why?"
+          ],
+          "models": [
+            "I like pizza because it tastes good. I usually eat it with my family on Saturdays.",
+            "I like listening to music because it helps me relax. I usually listen to it in my room."
+          ],
+          "checklist": [
+            "Ответила прямо на вопрос",
+            "Добавила свою причину",
+            "Повторила с ключевыми словами, затем без текста"
+          ],
+          "id": "book-lesson-1-12"
+        },
+        {
+          "type": "explain",
+          "title": "Домашка · 25 минут",
+          "text": "MGL 87, ex.1 №5–8. Повторить 6 сочетаний из урока. Сказать 3 предложения о себе. Пять минут повторения + 15 минут книги + 5 минут речи.",
+          "id": "book-lesson-1-13"
+        }
+      ],
+      "unit": "56"
+    },
+    {
+      "id": "book-lesson-2",
+      "title": "По книгам 02 · Семья и вопросы с be",
+      "group": "По учебникам · первые занятия",
+      "level": "A1–A2",
+      "covers": [
+        "BOOK"
+      ],
+      "intro": "MyGrammarLab U35–36; Gateway U1 SB 6 и WB 4. Переходим от выбора формы к своей речи.",
+      "goal": "Составить вопрос с be и объяснить семейную связь.",
+      "activities": [
+        {
+          "type": "explain",
+          "title": "60 минут · план для Аси",
+          "text": "0–7 повтор; 7–17 U35 исправление и свой пример; 17–29 U36 вопросы; 29–39 семья Gateway; 39–49 диалог; 49–56 личная речь; 56–60 новая попытка и домашка.",
+          "id": "book-lesson-2-1"
+        },
+        {
+          "type": "quiz",
+          "title": "MGL U35 · ex.1 №5–8",
+          "text": "",
+          "source": "MyGrammarLab Elementary A1/A2 · Unit 35 · печ.87 · выбор формы вместо записи целого предложения",
+          "items": [
+            {
+              "prompt": "5. The bank ___ close to the station.",
+              "answers": [
+                "is"
+              ],
+              "explanation": "Bank = it.",
+              "options": [
+                "am",
+                "is",
+                "are"
+              ]
+            },
+            {
+              "prompt": "6. I ___ an English teacher.",
+              "answers": [
+                "am not",
+                "I am not"
+              ],
+              "explanation": "I + am not.",
+              "options": [
+                "am not",
+                "is not",
+                "are not"
+              ]
+            },
+            {
+              "prompt": "7. It ___ time for lunch now.",
+              "answers": [
+                "is"
+              ],
+              "explanation": "It + is.",
+              "options": [
+                "am",
+                "is",
+                "are"
+              ]
+            },
+            {
+              "prompt": "8. Those magazines ___ very interesting.",
+              "answers": [
+                "are not"
+              ],
+              "explanation": "Magazines = they.",
+              "options": [
+                "am not",
+                "is not",
+                "are not"
+              ]
+            }
+          ],
+          "id": "book-lesson-2-2"
+        },
+        {
+          "type": "quiz",
+          "title": "MGL U35 · ex.3 · исправь шесть ошибок",
+          "text": "",
+          "source": "MyGrammarLab Elementary A1/A2 · Unit 35 · печ.87",
+          "items": [
+            {
+              "prompt": "1. he am an actor → he ___ an actor",
+              "answers": [
+                "is"
+              ],
+              "explanation": "He + is.",
+              "options": [
+                "am",
+                "is",
+                "are"
+              ]
+            },
+            {
+              "prompt": "2. he not very famous → he ___ very famous",
+              "answers": [
+                "is not"
+              ],
+              "explanation": "Нужен be перед not.",
+              "options": [
+                "not",
+                "is not",
+                "do not"
+              ]
+            },
+            {
+              "prompt": "3. he married → he ___ married",
+              "answers": [
+                "is"
+              ],
+              "explanation": "Характеристика с be.",
+              "options": [
+                "am",
+                "is",
+                "are"
+              ]
+            },
+            {
+              "prompt": "4. Michael and his wife not are very rich → Michael and his wife ___ very rich",
+              "answers": [
+                "are not"
+              ],
+              "explanation": "Not после are.",
+              "options": [
+                "are not",
+                "not are",
+                "is not"
+              ]
+            },
+            {
+              "prompt": "5. they is happy → they ___ happy",
+              "answers": [
+                "are"
+              ],
+              "explanation": "They + are.",
+              "options": [
+                "am",
+                "is",
+                "are"
+              ]
+            }
+          ],
+          "id": "book-lesson-2-3"
+        },
+        {
+          "type": "order",
+          "prompt": "Ex.3 · шестая ошибка: исправь порядок слов",
+          "tokens": [
+            "He",
+            "is",
+            "a",
+            "really",
+            "nice",
+            "person"
+          ],
+          "answer": "He is a really nice person.",
+          "explanation": "Подлежащее → be → характеристика.",
+          "source": "MyGrammarLab Elementary A1/A2 · Unit 35 · печ.87",
+          "id": "book-lesson-2-4"
+        },
+        {
+          "type": "explain",
+          "title": "MGL U36 · вопросы",
+          "text": "Be перед подлежащим: Is Maria…? Are your brothers…? Вопросительное слово в начале: Where is…? Do здесь не добавляем. Yes, she is — без сокращения is в конце.",
+          "id": "book-lesson-2-5"
+        },
+        {
+          "type": "order",
+          "prompt": "Ex.1 №1 · собери вопрос",
+          "tokens": [
+            "Is",
+            "Maria",
+            "a",
+            "student"
+          ],
+          "answer": "Is Maria a student?",
+          "explanation": "Be стоит перед подлежащим.",
+          "source": "MyGrammarLab Elementary A1/A2 · Unit 36 · печ.89",
+          "id": "book-lesson-2-6"
+        },
+        {
+          "type": "order",
+          "prompt": "Ex.1 №2 · собери вопрос",
+          "tokens": [
+            "Are",
+            "your",
+            "brothers",
+            "married"
+          ],
+          "answer": "Are your brothers married?",
+          "explanation": "Be стоит перед подлежащим.",
+          "source": "MyGrammarLab Elementary A1/A2 · Unit 36 · печ.89",
+          "id": "book-lesson-2-7"
+        },
+        {
+          "type": "order",
+          "prompt": "Ex.1 №3 · собери вопрос",
+          "tokens": [
+            "Where",
+            "is",
+            "the",
+            "post office"
+          ],
+          "answer": "Where is the post office?",
+          "explanation": "Be стоит перед подлежащим.",
+          "source": "MyGrammarLab Elementary A1/A2 · Unit 36 · печ.89",
+          "id": "book-lesson-2-8"
+        },
+        {
+          "type": "order",
+          "prompt": "Ex.1 №4 · собери вопрос",
+          "tokens": [
+            "Am",
+            "I",
+            "early"
+          ],
+          "answer": "Am I early?",
+          "explanation": "Be стоит перед подлежащим.",
+          "source": "MyGrammarLab Elementary A1/A2 · Unit 36 · печ.89",
+          "id": "book-lesson-2-9"
+        },
+        {
+          "type": "order",
+          "prompt": "Ex.1 №5 · собери вопрос",
+          "tokens": [
+            "Who",
+            "is",
+            "your",
+            "teacher"
+          ],
+          "answer": "Who is your teacher?",
+          "explanation": "Be стоит перед подлежащим.",
+          "source": "MyGrammarLab Elementary A1/A2 · Unit 36 · печ.89",
+          "id": "book-lesson-2-10"
+        },
+        {
+          "type": "order",
+          "prompt": "Ex.1 №6 · собери вопрос",
+          "tokens": [
+            "Is",
+            "the",
+            "station",
+            "near",
+            "here"
+          ],
+          "answer": "Is the station near here?",
+          "explanation": "Be стоит перед подлежащим.",
+          "source": "MyGrammarLab Elementary A1/A2 · Unit 36 · печ.89",
+          "id": "book-lesson-2-11"
+        },
+        {
+          "type": "match",
+          "title": "Gateway · ex.5 · семейные связи",
+          "prompt": "Найди пары. Husband дан в книге как образец; здесь его тоже можно проверить.",
+          "pairs": [
+            [
+              "husband",
+              "the man that a woman is married to"
+            ],
+            [
+              "uncle",
+              "the brother of one of your parents"
+            ],
+            [
+              "stepfather",
+              "your mother’s new husband in a second or later marriage"
+            ],
+            [
+              "niece",
+              "a daughter of your brother or sister"
+            ],
+            [
+              "grandson",
+              "the son of one of your children"
+            ],
+            [
+              "brother-in-law",
+              "the brother of your husband or wife"
+            ]
+          ],
+          "source": "Gateway B1 · 2nd edition на обложке · Unit 1 · SB 6 · ex.5",
+          "id": "book-lesson-2-12"
+        },
+        {
+          "type": "quiz",
+          "title": "MGL U36 · ex.2 · разговор о фотографии",
+          "text": "",
+          "source": "MyGrammarLab Elementary A1/A2 · Unit 36 · печ.89",
+          "items": [
+            {
+              "prompt": "1. No, they ___.",
+              "answers": [
+                "aren’t"
+              ],
+              "explanation": "Отрицательный ответ на Are they…?",
+              "options": [
+                "aren’t",
+                "isn’t",
+                "are"
+              ]
+            },
+            {
+              "prompt": "2. They ___ my sister’s children.",
+              "answers": [
+                "are"
+              ],
+              "explanation": "They + are.",
+              "options": [
+                "am",
+                "is",
+                "are"
+              ]
+            },
+            {
+              "prompt": "3. The girl ___ pretty.",
+              "answers": [
+                "is"
+              ],
+              "explanation": "Girl = she.",
+              "options": [
+                "am",
+                "is",
+                "are"
+              ]
+            },
+            {
+              "prompt": "4. How old ___ she?",
+              "answers": [
+                "is"
+              ],
+              "explanation": "She + is.",
+              "options": [
+                "am",
+                "is",
+                "are"
+              ]
+            },
+            {
+              "prompt": "5. She ___ four.",
+              "answers": [
+                "is"
+              ],
+              "explanation": "Возраст с be.",
+              "options": [
+                "am",
+                "is",
+                "are"
+              ]
+            },
+            {
+              "prompt": "6. ___ she at school?",
+              "answers": [
+                "Is"
+              ],
+              "explanation": "Be перед she.",
+              "options": [
+                "Am",
+                "Is",
+                "Are"
+              ]
+            },
+            {
+              "prompt": "7. No, she ___.",
+              "answers": [
+                "isn’t"
+              ],
+              "explanation": "No → отрицание.",
+              "options": [
+                "aren’t",
+                "isn’t",
+                "is"
+              ]
+            },
+            {
+              "prompt": "8. She ___ very young!",
+              "answers": [
+                "is"
+              ],
+              "explanation": "She + is.",
+              "options": [
+                "am",
+                "is",
+                "are"
+              ]
+            },
+            {
+              "prompt": "9. Who ___ the two people at the back?",
+              "answers": [
+                "are"
+              ],
+              "explanation": "Two people — множественное.",
+              "options": [
+                "am",
+                "is",
+                "are"
+              ]
+            },
+            {
+              "prompt": "10. They ___ my parents.",
+              "answers": [
+                "are"
+              ],
+              "explanation": "They + are.",
+              "options": [
+                "am",
+                "is",
+                "are"
+              ]
+            }
+          ],
+          "id": "book-lesson-2-13"
+        },
+        {
+          "type": "visual",
+          "title": "Gateway WB · семейная схема",
+          "src": "assets/gateway-family-tree.svg",
+          "alt": "John и Natasha — родители Susan, Sandra и Daniel. Susan замужем за Ian, их сын Simon. Sandra замужем за Luke, их дети James и Sophie.",
+          "text": "По схеме определи отношения. Используем ту же семью, что в Gateway WB 4 ex.3; схема перерисована, чужие ответы убраны.",
+          "source": "Gateway B1 · WB 4 · ex.3",
+          "id": "book-lesson-2-14"
+        },
+        {
+          "type": "quiz",
+          "title": "Gateway WB · ex.3 · семейные связи",
+          "text": "",
+          "source": "Gateway B1 · WB 4 · ex.3; пример №1 grandparents",
+          "items": [
+            {
+              "prompt": "2. Susan is Ian’s ___.",
+              "answers": [
+                "wife"
+              ],
+              "explanation": "Susan замужем за Ian.",
+              "options": [
+                "wife",
+                "cousin",
+                "niece"
+              ]
+            },
+            {
+              "prompt": "3. James is Simon’s ___.",
+              "answers": [
+                "cousin"
+              ],
+              "explanation": "Их мамы — сёстры.",
+              "options": [
+                "brother",
+                "cousin",
+                "nephew"
+              ]
+            },
+            {
+              "prompt": "4. Natasha is Luke’s ___.",
+              "answers": [
+                "mother-in-law"
+              ],
+              "explanation": "Natasha — мама жены Luke.",
+              "options": [
+                "mother",
+                "mother-in-law",
+                "aunt"
+              ]
+            },
+            {
+              "prompt": "5. Luke is Ian’s ___.",
+              "answers": [
+                "brother-in-law"
+              ],
+              "explanation": "Они женаты на сёстрах.",
+              "options": [
+                "uncle",
+                "brother-in-law",
+                "grandfather"
+              ]
+            },
+            {
+              "prompt": "6. Daniel is Simon’s ___.",
+              "answers": [
+                "uncle"
+              ],
+              "explanation": "Брат мамы.",
+              "options": [
+                "uncle",
+                "nephew",
+                "cousin"
+              ]
+            },
+            {
+              "prompt": "7. Sophie is Ian’s ___.",
+              "answers": [
+                "niece"
+              ],
+              "explanation": "Дочь сестры жены; в схеме niece.",
+              "options": [
+                "nephew",
+                "niece",
+                "daughter"
+              ]
+            },
+            {
+              "prompt": "8. James is Daniel’s ___.",
+              "answers": [
+                "nephew"
+              ],
+              "explanation": "Сын сестры.",
+              "options": [
+                "niece",
+                "nephew",
+                "brother"
+              ]
+            },
+            {
+              "prompt": "9. Sophie is John’s ___.",
+              "answers": [
+                "granddaughter"
+              ],
+              "explanation": "Дочь дочери.",
+              "options": [
+                "daughter",
+                "granddaughter",
+                "niece"
+              ]
+            },
+            {
+              "prompt": "10. Luke is Sandra’s ___.",
+              "answers": [
+                "husband"
+              ],
+              "explanation": "Luke женат на Sandra.",
+              "options": [
+                "brother",
+                "husband",
+                "uncle"
+              ]
+            }
+          ],
+          "id": "book-lesson-2-15"
+        },
+        {
+          "type": "speak",
+          "title": "Скажи своими словами",
+          "prompts": [
+            "Who is in your family?",
+            "Tell me about one person in your family."
+          ],
+          "models": [
+            "This is my aunt. Her name is Anna. She is kind. We are very close."
+          ],
+          "checklist": [
+            "Ответила именно на вопрос",
+            "Добавила причину или конкретную деталь",
+            "Сказала без чтения готового текста"
+          ],
+          "source": "Gateway B1 · 2nd edition на обложке · Unit 1 · SB 6 · ex.9, с опорами преподавателя",
+          "id": "book-lesson-2-16"
+        },
+        {
+          "type": "explain",
+          "title": "Домашка · два коротких блока",
+          "text": "День 1: MGL 89 ex.1 и три личных ответа. День 2: Gateway WB 4 ex.3 и рассказ по схеме. Каждый день 25–30 минут вместе с повторением. На фотографиях скана есть ошибочные рукописные ответы — проверяй по схеме.",
+          "id": "book-lesson-2-17"
+        }
+      ],
+      "unit": "57"
+    },
+    {
+      "id": "book-lesson-3",
+      "title": "По книгам 03 · I live → she lives",
+      "group": "По учебникам · первые занятия",
+      "level": "A1–A2",
+      "covers": [
+        "BOOK"
+      ],
+      "intro": "MyGrammarLab U37, печ.90–91. Gateway audio 02 — повтор в новом грамматическом контексте.",
+      "goal": "Сказать о себе и другом человеке, используя нужную форму глагола.",
+      "activities": [
+        {
+          "type": "explain",
+          "title": "60 минут · план для Аси",
+          "text": "0–7 повтор; 7–18 правило U37; 18–28 окончания ex.1; 28–39 Carmen ex.3; 39–47 повтор Gateway audio 02; 47–56 речь; 56–60 новая попытка. Если be ещё не держится, повторить урок 2 вместо новой грамматики.",
+          "id": "book-lesson-3-1"
+        },
+        {
+          "type": "explain",
+          "title": "MGL U37 · I live / she lives",
+          "text": "I/we/you/they live. He/she/it lives. I don’t live. She doesn’t live. После doesn’t глагол без -s. I am a student, но I live in Moscow — am перед live не нужно.",
+          "id": "book-lesson-3-2"
+        },
+        {
+          "type": "quiz",
+          "title": "MGL U37 · ex.1 · напиши he/she/it-формы",
+          "text": "",
+          "source": "MyGrammarLab Elementary A1/A2 · Unit 37 · печ.91 · ex.1, carries — образец; здесь ввод сохраняет тренировку написания",
+          "items": [
+            {
+              "prompt": "enjoy → ___",
+              "answers": [
+                "enjoys"
+              ],
+              "explanation": "Согласная + y → ies; после гласной y сохраняется."
+            },
+            {
+              "prompt": "fly → ___",
+              "answers": [
+                "flies"
+              ],
+              "explanation": "Согласная + y → ies; после гласной y сохраняется."
+            },
+            {
+              "prompt": "go → ___",
+              "answers": [
+                "goes"
+              ],
+              "explanation": "Проверь окончание -s / -es."
+            },
+            {
+              "prompt": "hurry → ___",
+              "answers": [
+                "hurries"
+              ],
+              "explanation": "Согласная + y → ies; после гласной y сохраняется."
+            },
+            {
+              "prompt": "know → ___",
+              "answers": [
+                "knows"
+              ],
+              "explanation": "Проверь окончание -s / -es."
+            },
+            {
+              "prompt": "live → ___",
+              "answers": [
+                "lives"
+              ],
+              "explanation": "Проверь окончание -s / -es."
+            },
+            {
+              "prompt": "relax → ___",
+              "answers": [
+                "relaxes"
+              ],
+              "explanation": "Проверь окончание -s / -es."
+            },
+            {
+              "prompt": "take → ___",
+              "answers": [
+                "takes"
+              ],
+              "explanation": "Проверь окончание -s / -es."
+            },
+            {
+              "prompt": "try → ___",
+              "answers": [
+                "tries"
+              ],
+              "explanation": "Согласная + y → ies; после гласной y сохраняется."
+            },
+            {
+              "prompt": "wash → ___",
+              "answers": [
+                "washes"
+              ],
+              "explanation": "Проверь окончание -s / -es."
+            },
+            {
+              "prompt": "watch → ___",
+              "answers": [
+                "watches"
+              ],
+              "explanation": "Проверь окончание -s / -es."
+            }
+          ],
+          "id": "book-lesson-3-3"
+        },
+        {
+          "type": "quiz",
+          "title": "MGL U37 · ex.3 · Carmen: I → she",
+          "text": "My name is Carmen Salandras. I come from Puerto Rico but I don’t live there now. I live in Florida. I work at a big hospital in Miami. It’s a fantastic job and I love it. Like a lot of people in Florida, I speak English and Spanish. I’m married and my husband’s name is Juan Antonio. We don’t live near the beach. We live in an apartment in the centre of the city. In my free time, I enjoy cooking — I try to cook healthy food for my family.",
+          "source": "MyGrammarLab Elementary A1/A2 · Unit 37 · печ.91",
+          "items": [
+            {
+              "prompt": "1. She ___ there now.",
+              "answers": [
+                "doesn’t live"
+              ],
+              "explanation": "She + doesn’t + live.",
+              "options": [
+                "doesn’t live",
+                "don’t live",
+                "doesn’t lives"
+              ]
+            },
+            {
+              "prompt": "2. She ___ in Florida.",
+              "answers": [
+                "lives"
+              ],
+              "explanation": "She + lives.",
+              "options": [
+                "live",
+                "lives",
+                "is live"
+              ]
+            },
+            {
+              "prompt": "3. She ___ at a big hospital in Miami.",
+              "answers": [
+                "works"
+              ],
+              "explanation": "She + works.",
+              "options": [
+                "work",
+                "works",
+                "is work"
+              ]
+            },
+            {
+              "prompt": "4. She ___ her job.",
+              "answers": [
+                "loves"
+              ],
+              "explanation": "She + loves.",
+              "options": [
+                "love",
+                "loves",
+                "is love"
+              ]
+            },
+            {
+              "prompt": "5. Carmen ___ English and Spanish.",
+              "answers": [
+                "speaks"
+              ],
+              "explanation": "Carmen = she.",
+              "options": [
+                "speak",
+                "speaks",
+                "is speak"
+              ]
+            },
+            {
+              "prompt": "6. They ___ near the beach.",
+              "answers": [
+                "don’t live"
+              ],
+              "explanation": "Подлежащее they, не she.",
+              "options": [
+                "don’t live",
+                "doesn’t live",
+                "doesn’t lives"
+              ]
+            },
+            {
+              "prompt": "7. In her free time, Carmen ___ cooking.",
+              "answers": [
+                "enjoys"
+              ],
+              "explanation": "Enjoy → enjoys: перед y гласная.",
+              "options": [
+                "enjoy",
+                "enjoys",
+                "enjoies"
+              ]
+            },
+            {
+              "prompt": "8. She ___ to cook healthy food for her family.",
+              "answers": [
+                "tries"
+              ],
+              "explanation": "Try → tries.",
+              "options": [
+                "try",
+                "trys",
+                "tries"
+              ]
+            }
+          ],
+          "id": "book-lesson-3-4"
+        },
+        {
+          "type": "quiz",
+          "title": "Повтор аудио · Olivia",
+          "text": "",
+          "source": "Gateway B1 · 2nd edition на обложке · Unit 1 · SB 6 · ex.8, фрагмент Olivia; повтор",
+          "items": [
+            {
+              "prompt": "2a. Olivia is ___.",
+              "answers": [
+                "a teenager"
+              ],
+              "explanation": "She is fifteen.",
+              "options": [
+                "a child",
+                "a teenager"
+              ]
+            },
+            {
+              "prompt": "2b. She has got a ___ family.",
+              "answers": [
+                "small"
+              ],
+              "explanation": "She is an only child.",
+              "options": [
+                "big",
+                "small"
+              ]
+            },
+            {
+              "prompt": "2c. She lives with her ___.",
+              "answers": [
+                "father"
+              ],
+              "explanation": "She says: I live with my father.",
+              "options": [
+                "father",
+                "grandfather"
+              ]
+            },
+            {
+              "prompt": "2d. She spends a lot of time with her ___.",
+              "answers": [
+                "cousin"
+              ],
+              "explanation": "Her cousin is also called Olivia.",
+              "options": [
+                "aunt",
+                "cousin"
+              ]
+            }
+          ],
+          "audio": "assets/gateway-b1-u1-02.mp3",
+          "audioTranscript": "1 Joshua: My name’s Joshua. I’m ten years old. I’ve got three brothers and three sisters. One of my sisters is very special to me. I think that’s because she’s almost the same age as me. She’s 11.\n2 Olivia: Hi, I’m Olivia and I’m 15. I’m an only child. My parents are divorced and I live with my father. I’ve got one cousin. Her name is Olivia, too! We spend a lot of time together.\n3 Jessica: My name’s Jessica and I’m 78 years old. I’ve got four children, six grandsons and six granddaughters. I love being with them all; it’s great having a big family. And even after all this time, my husband is so important to me. We got married 55 years ago. Can you believe it? … 55 years, but it feels like it was yesterday!",
+          "audioCredit": "Оригинальная запись Macmillan. После повторения скажи два факта об Olivia без вариантов ответа.",
+          "id": "book-lesson-3-5"
+        },
+        {
+          "type": "speak",
+          "title": "Скажи своими словами",
+          "prompts": [
+            "Where do you live?",
+            "What do you like and why?",
+            "Tell me the same things about a friend."
+          ],
+          "models": [
+            "I live in a small town. I like music because it helps me relax. My friend lives near me. She likes music too."
+          ],
+          "checklist": [
+            "Ответила именно на вопрос",
+            "Добавила причину или конкретную деталь",
+            "Сказала без чтения готового текста"
+          ],
+          "id": "book-lesson-3-6"
+        },
+        {
+          "type": "quiz",
+          "title": "Новая попытка · без карточек",
+          "text": "",
+          "source": "Проверка переноса преподавателя после MGL U37",
+          "items": [
+            {
+              "prompt": "She ___ here. (LIVE)",
+              "answers": [
+                "lives"
+              ],
+              "explanation": "She + -s."
+            },
+            {
+              "prompt": "She ___ here. (NOT LIVE)",
+              "answers": [
+                "doesn’t live",
+                "does not live"
+              ],
+              "explanation": "Doesn’t + live."
+            },
+            {
+              "prompt": "They ___ English. (SPEAK)",
+              "answers": [
+                "speak"
+              ],
+              "explanation": "They + начальная форма."
+            },
+            {
+              "prompt": "I ___ a student. (BE)",
+              "answers": [
+                "am"
+              ],
+              "explanation": "I + am."
+            }
+          ],
+          "id": "book-lesson-3-7"
+        },
+        {
+          "type": "explain",
+          "title": "Домашка · 25 минут",
+          "text": "Завершить MGL 91 ex.3; 4 правдивые фразы о знакомом; 6 старых сочетаний восстановить без подсказок.",
+          "id": "book-lesson-3-8"
+        }
+      ],
+      "unit": "58"
+    },
+    {
+      "id": "book-lesson-4",
+      "title": "По книгам 04 · Do / does: интервью",
+      "group": "По учебникам · первые занятия",
+      "level": "A1–A2",
+      "covers": [
+        "BOOK"
+      ],
+      "intro": "MyGrammarLab U38, печ.92–93. В конце вопросы задаём без карточек.",
+      "goal": "Самостоятельно задать вопрос о привычках и развернуть ответ.",
+      "activities": [
+        {
+          "type": "explain",
+          "title": "60 минут · план для Аси",
+          "text": "0–7 повтор; 7–18 do/does; 18–30 ex.2; 30–40 ex.3; 40–49 ex.1 №1–7; 49–56 интервью; 56–60 новая попытка и домашка.",
+          "id": "book-lesson-4-1"
+        },
+        {
+          "type": "explain",
+          "title": "MGL U38 · вопросы",
+          "text": "Do you…? Does she…? Where does she live? После does форма live без -s. Сравни Is she a student? и Does she study English? Вопросы с be и смысловым глаголом строятся по-разному.",
+          "id": "book-lesson-4-2"
+        },
+        {
+          "type": "quiz",
+          "title": "MGL U38 · ex.2 · разговор о TV",
+          "text": "",
+          "source": "MyGrammarLab Elementary A1/A2 · Unit 38 · печ.93 · ex.2; банк книги разделён на варианты по строкам",
+          "items": [
+            {
+              "prompt": "1. No, I ___; I work during the day.",
+              "answers": [
+                "don’t"
+              ],
+              "explanation": "Отрицательный короткий ответ.",
+              "options": [
+                "don’t",
+                "doesn’t",
+                "do"
+              ]
+            },
+            {
+              "prompt": "2. Yes, I ___.",
+              "answers": [
+                "do"
+              ],
+              "explanation": "Короткий ответ на Do you…?",
+              "options": [
+                "do",
+                "does",
+                "like"
+              ]
+            },
+            {
+              "prompt": "3. What programmes ___ you like?",
+              "answers": [
+                "do"
+              ],
+              "explanation": "Do + you.",
+              "options": [
+                "do",
+                "does",
+                "likes"
+              ]
+            },
+            {
+              "prompt": "4. I ___ films and comedy shows best.",
+              "answers": [
+                "like"
+              ],
+              "explanation": "I + like.",
+              "options": [
+                "like",
+                "likes",
+                "does"
+              ]
+            },
+            {
+              "prompt": "5. But I ___ watch the news — it’s boring.",
+              "answers": [
+                "never"
+              ],
+              "explanation": "Never соответствует смыслу.",
+              "options": [
+                "never",
+                "doesn’t",
+                "likes"
+              ]
+            },
+            {
+              "prompt": "6. ___ you watch TV on your own or with members of your family?",
+              "answers": [
+                "Do"
+              ],
+              "explanation": "Do + you.",
+              "options": [
+                "Do",
+                "Does",
+                "Likes"
+              ]
+            },
+            {
+              "prompt": "7. I ___ watch TV with my sister, but not very often.",
+              "answers": [
+                "sometimes"
+              ],
+              "explanation": "Иногда; but not very often.",
+              "options": [
+                "sometimes",
+                "never",
+                "does"
+              ]
+            },
+            {
+              "prompt": "8. She ___ dramas and music programmes.",
+              "answers": [
+                "likes"
+              ],
+              "explanation": "She + likes.",
+              "options": [
+                "like",
+                "likes",
+                "do"
+              ]
+            },
+            {
+              "prompt": "9. ___ she watch the news?",
+              "answers": [
+                "Does"
+              ],
+              "explanation": "Does + she + watch.",
+              "options": [
+                "Do",
+                "Does",
+                "Likes"
+              ]
+            },
+            {
+              "prompt": "10. No, she ___.",
+              "answers": [
+                "doesn’t"
+              ],
+              "explanation": "Короткий отрицательный ответ с she.",
+              "options": [
+                "don’t",
+                "doesn’t",
+                "do"
+              ]
+            }
+          ],
+          "id": "book-lesson-4-3"
+        },
+        {
+          "type": "order",
+          "prompt": "Ex.3 №1 · собери вопрос, затем ответь",
+          "tokens": [
+            "What",
+            "do",
+            "you",
+            "have",
+            "for",
+            "breakfast"
+          ],
+          "answer": "What do you have for breakfast?",
+          "explanation": "Do/does + подлежащее + глагол без -s. Личный ответ обсуди с Асей.",
+          "source": "MyGrammarLab Elementary A1/A2 · Unit 38 · печ.93",
+          "id": "book-lesson-4-4"
+        },
+        {
+          "type": "order",
+          "prompt": "Ex.3 №2 · собери вопрос, затем ответь",
+          "tokens": [
+            "How often",
+            "do",
+            "you",
+            "watch",
+            "TV"
+          ],
+          "answer": "How often do you watch TV?",
+          "explanation": "Do/does + подлежащее + глагол без -s. Личный ответ обсуди с Асей.",
+          "source": "MyGrammarLab Elementary A1/A2 · Unit 38 · печ.93",
+          "id": "book-lesson-4-5"
+        },
+        {
+          "type": "order",
+          "prompt": "Ex.3 №3 · собери вопрос, затем ответь",
+          "tokens": [
+            "Do",
+            "you",
+            "visit",
+            "friends",
+            "at the weekend"
+          ],
+          "answer": "Do you visit friends at the weekend?",
+          "explanation": "Do/does + подлежащее + глагол без -s. Личный ответ обсуди с Асей.",
+          "source": "MyGrammarLab Elementary A1/A2 · Unit 38 · печ.93",
+          "id": "book-lesson-4-6"
+        },
+        {
+          "type": "order",
+          "prompt": "Ex.3 №4 · собери вопрос, затем ответь",
+          "tokens": [
+            "Does",
+            "your family",
+            "go",
+            "to the beach",
+            "in summer"
+          ],
+          "answer": "Does your family go to the beach in summer?",
+          "explanation": "Do/does + подлежащее + глагол без -s. Личный ответ обсуди с Асей.",
+          "source": "MyGrammarLab Elementary A1/A2 · Unit 38 · печ.93",
+          "id": "book-lesson-4-7"
+        },
+        {
+          "type": "order",
+          "prompt": "Ex.3 №5 · собери вопрос, затем ответь",
+          "tokens": [
+            "Do",
+            "you",
+            "often",
+            "go",
+            "to bed",
+            "late"
+          ],
+          "answer": "Do you often go to bed late?",
+          "explanation": "Do/does + подлежащее + глагол без -s. Личный ответ обсуди с Асей.",
+          "source": "MyGrammarLab Elementary A1/A2 · Unit 38 · печ.93",
+          "id": "book-lesson-4-8"
+        },
+        {
+          "type": "order",
+          "prompt": "Ex.3 №6 · собери вопрос, затем ответь",
+          "tokens": [
+            "How often",
+            "does",
+            "your best friend",
+            "phone",
+            "you"
+          ],
+          "answer": "How often does your best friend phone you?",
+          "explanation": "Do/does + подлежащее + глагол без -s. Личный ответ обсуди с Асей.",
+          "source": "MyGrammarLab Elementary A1/A2 · Unit 38 · печ.93",
+          "id": "book-lesson-4-9"
+        },
+        {
+          "type": "quiz",
+          "title": "MGL U38 · ex.1 №1–7",
+          "text": "",
+          "source": "MyGrammarLab Elementary A1/A2 · Unit 38 · печ.93 · ex.1, выбранные пункты текста Alexandra Wilson",
+          "items": [
+            {
+              "prompt": "1. My husband ___ in a restaurant.",
+              "answers": [
+                "works"
+              ],
+              "explanation": "He + works.",
+              "options": [
+                "work",
+                "works"
+              ]
+            },
+            {
+              "prompt": "2. He ___ much later.",
+              "answers": [
+                "gets up"
+              ],
+              "explanation": "He + gets.",
+              "options": [
+                "get up",
+                "gets up"
+              ]
+            },
+            {
+              "prompt": "3. I ___ breakfast.",
+              "answers": [
+                "don’t eat"
+              ],
+              "explanation": "I + don’t.",
+              "options": [
+                "don’t eat",
+                "doesn’t eat"
+              ]
+            },
+            {
+              "prompt": "4. I ___ at my desk by nine o’clock.",
+              "answers": [
+                "am usually"
+              ],
+              "explanation": "Usually после be.",
+              "options": [
+                "usually am",
+                "am usually"
+              ]
+            },
+            {
+              "prompt": "5. When I arrive, I ___ my email messages.",
+              "answers": [
+                "check"
+              ],
+              "explanation": "I + check.",
+              "options": [
+                "check",
+                "checks"
+              ]
+            },
+            {
+              "prompt": "6. My assistant and I ___ one of our buildings.",
+              "answers": [
+                "visit"
+              ],
+              "explanation": "My assistant and I = we.",
+              "options": [
+                "visit",
+                "visits"
+              ]
+            },
+            {
+              "prompt": "7. We ___ to the builders.",
+              "answers": [
+                "talk"
+              ],
+              "explanation": "We + talk.",
+              "options": [
+                "talks",
+                "talk"
+              ]
+            }
+          ],
+          "id": "book-lesson-4-10"
+        },
+        {
+          "type": "speak",
+          "title": "Скажи своими словами",
+          "prompts": [
+            "What do you have for breakfast?",
+            "How often do you watch TV?",
+            "Do you visit friends at the weekend?"
+          ],
+          "models": [
+            "I usually have eggs and tea for breakfast. It is quick, and I like it."
+          ],
+          "checklist": [
+            "Ответила именно на вопрос",
+            "Добавила причину или конкретную деталь",
+            "Сказала без чтения готового текста"
+          ],
+          "source": "MyGrammarLab Elementary A1/A2 · Unit 38 · печ.93 · ex.3: свои ответы; вариант преподавателя",
+          "id": "book-lesson-4-11"
+        },
+        {
+          "type": "quiz",
+          "title": "Новая попытка · три вопроса без банка",
+          "text": "",
+          "source": "Проверка переноса преподавателя; другие корректные формулировки проверяет Ася",
+          "items": [
+            {
+              "prompt": "Спроси, где подруга живёт.",
+              "answers": [
+                "Where does she live",
+                "Where does your friend live"
+              ],
+              "explanation": "Does + subject + live."
+            },
+            {
+              "prompt": "Спроси, что она любит.",
+              "answers": [
+                "What does she like",
+                "What does your friend like"
+              ],
+              "explanation": "What + does + she + like."
+            },
+            {
+              "prompt": "Спроси, как часто она смотрит TV.",
+              "answers": [
+                "How often does she watch TV",
+                "How often does your friend watch TV"
+              ],
+              "explanation": "How often + does + she + watch."
+            }
+          ],
+          "id": "book-lesson-4-12"
+        },
+        {
+          "type": "explain",
+          "title": "Домашка · 25 минут",
+          "text": "MGL 93 ex.1 №8–14. Ключ после своей попытки: go; don’t eat; call; finish; never work; doesn’t finish; don’t see. Затем три вопроса и три своих ответа устно; повтор шести сочетаний.",
+          "id": "book-lesson-4-13"
+        }
+      ],
+      "unit": "59"
+    },
+    {
       "id": "lesson-1",
       "title": "01 · Диагностика и первый развёрнутый ответ",
-      "group": "Первые уроки",
+      "group": "Дополнительный старт",
       "level": "A1-A2",
       "covers": [
         "START1"
@@ -402,7 +2048,7 @@
     {
       "id": "lesson-2",
       "title": "02 · Me and people around me",
-      "group": "Первые уроки",
+      "group": "Дополнительный старт",
       "level": "A1-A2",
       "covers": [
         "START2",
@@ -741,7 +2387,7 @@
     {
       "id": "lesson-3",
       "title": "03 · My week and my free time",
-      "group": "Первые уроки",
+      "group": "Дополнительный старт",
       "level": "A1-A2",
       "covers": [
         "START3",
@@ -1101,7 +2747,7 @@
     {
       "id": "lesson-4",
       "title": "04 · Last weekend",
-      "group": "Первые уроки",
+      "group": "Дополнительный старт",
       "level": "A1-A2",
       "covers": [
         "START4",
@@ -8379,6 +10025,6 @@
   "source": {
     "title": "Тематические направления программы Полины Кордик, 2021",
     "url": "https://polinaenglish.ru/ege_free",
-    "note": "Авторские практикумы English with Asya по тематическим направлениям программы. Не официальный курс Полины Кордик и не цифровые копии перечисленных учебников."
+    "note": "Маршрут и выбранные упражнения из присланных книг плюс авторские практикумы по тематическим направлениям. Не официальный курс Полины Кордик; не полные цифровые копии учебников."
   }
 }

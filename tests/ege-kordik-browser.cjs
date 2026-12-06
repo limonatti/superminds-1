@@ -26,7 +26,7 @@ await page.locator('#materialsButton').click();assert.equal(await page.locator('
 await go('sounds','sounds-6');assert.equal(await page.locator('audio').getAttribute('src'),'assets/fipi-speaking.mp3');assert.equal(await page.locator('audio').getAttribute('autoplay'),null);
 let walked=0;
 for(const m of data.modules){await go(m.id);for(let i=0;i<m.activities.length;i++){await page.locator('#activitySelect').selectOption(String(i));assert(await page.locator('#activity').innerText(),m.id+' '+i);walked++} }
-assert.equal(walked,475);
+assert.equal(walked,526);
 for(const width of [320,390,820,1440]){await page.setViewportSize({width,height:1000});await go('topic-home','topic-home-2');assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+width);await page.screenshot({path:'/private/tmp/kordik-build/course-'+width+'.png',fullPage:true});await page.locator('#materialsButton').click();assert(await page.locator('#materials').evaluate(e=>e.scrollWidth<=e.clientWidth+1),'dialog overflow '+width);await page.locator('#closeMaterials').click()}
 assert.deepEqual(errors,[]);console.log(JSON.stringify({activities:walked,mobileWidths:[320,390,820,1440],typesTested:10,errors},null,2));
 }finally{await browser.close()}
