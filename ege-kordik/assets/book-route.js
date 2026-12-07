@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=s=>new Date(s+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
 try{
- const responses=await Promise.all([fetch('assets/book-route.json?v=20261206-batch2-grammar'),fetch('assets/book-audit.json?v=20261206-batch2-grammar')]);
+ const responses=await Promise.all([fetch('assets/book-route.json?v=20261207-intensive-received'),fetch('assets/book-audit.json?v=20261207-intensive-received')]);
  if(responses.some(r=>!r.ok))throw Error('Материалы временно недоступны. Попробуй обновить страницу.');
  const [route,books]=await Promise.all(responses.map(r=>r.json()));
  let wi=Math.min(24,Math.max(0,(Number(new URLSearchParams(location.search).get('week'))||1)-1));
