@@ -1,0 +1,61 @@
+.topics .skip{top:12px;left:-9999px}
+.topics .skip:focus{left:12px}
+.topics .site-head nav{flex-wrap:wrap}
+.topics .site-head [aria-current="page"]{font-weight:700;text-decoration-thickness:2px}
+.topics #main{padding-top:48px}
+.topics-intro{max-width:760px;margin-bottom:34px}
+.topics h1{font-size:clamp(42px,6vw,68px);letter-spacing:-.045em;line-height:1.08;margin:14px 0}
+.topics .lede{font-size:23px;color:var(--wine);margin:0 0 16px}
+.topics p,.topics li{line-height:1.65}
+.topics .primary{background:var(--wine);color:#fffdf9;border-color:var(--wine)}
+.topics .actions{margin-top:22px}
+.topics .small-note,.topics .source{font-size:13px;color:var(--muted)}
+.practice-note{padding:24px 28px;background:#efe6dd;border-left:3px solid var(--wine);border-radius:0 8px 8px 0;max-width:900px}
+.practice-note h2{font-size:18px;margin:0 0 10px}
+.practice-note p{margin:8px 0}
+.topic-section{margin-top:48px}
+.section-heading{margin-bottom:22px}
+.section-heading h2{font-size:27px;letter-spacing:-.025em;margin:0 0 8px}
+.section-heading p{font-size:14px;color:var(--muted);margin:0}
+.topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.topic-card{padding:25px 22px;background:#fffdf9;border:1px solid var(--line);border-radius:10px;scroll-margin-top:22px}
+.topic-card:first-child{border-color:var(--wine)}
+.topics h3{font-size:23px;line-height:1.25;letter-spacing:-.025em;margin:14px 0 5px}
+.topics .topic-label{font-size:10px;font-weight:700;letter-spacing:.09em;color:var(--wine);margin:0}
+.topics .translation{font-size:14px;color:var(--muted);margin:5px 0 20px}
+.topics .button{display:inline-flex;align-items:center;justify-content:center}
+.topics details{margin-top:24px;padding-top:14px;border-top:1px solid var(--line)}
+.topics summary{cursor:pointer;color:var(--wine);font-size:14px;font-weight:600;line-height:1.6;padding:8px 0}
+.practice-content{font-size:14px}
+.practice-content ol{padding-left:20px}
+.practice-content li{margin:12px 0}
+.extra-topic{display:flex;align-items:center;gap:32px;padding:25px 28px;border:1px solid var(--line);border-radius:10px}
+.extra-topic>div{max-width:720px;flex:1}
+.extra-topic .button{flex-shrink:0}
+.extra-topic p:last-child{margin-bottom:0}
+.library-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.library-card{border-top:1px solid var(--line);padding-top:12px}
+.library-card .source-link{display:inline-block;padding-block:10px;line-height:1.6}
+.topics footer a{display:inline-block;margin-top:8px}
+.topics .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:950px){.topic-grid{grid-template-columns:1fr}.topic-card{padding:24px}.topics .site-head{flex-wrap:wrap}.topics .site-head nav{margin-left:0}}
+@media(max-width:600px){.topics #main{padding-top:30px}.topics .lede{font-size:20px}.practice-note{padding:20px}.topic-section{margin-top:36px}.section-heading h2{font-size:24px}.extra-topic{align-items:flex-start;flex-direction:column;gap:22px;padding:24px}.library-grid{grid-template-columns:1fr;gap:24px}.topics .site-head nav{gap:14px}.topics h3{font-size:22px}}
+@media print{
+  @page{margin:15mm}
+  .topics{background:white;color:#222;font-size:11pt}
+  .topics .site-head,.topics .skip,.topics .actions,.topics footer{display:none}
+  .topics #main{max-width:none;padding:0}
+  .topics-intro{margin-bottom:20px;max-width:none}
+  .topics h1{font-size:30pt}
+  .topics .lede{font-size:16pt}
+  .topic-grid,.library-grid{display:block}
+  .topic-card,.extra-topic,.library-card,.practice-note{break-inside:avoid;margin:16px 0;background:white}
+  .topic-section{margin-top:24px}
+  .topic-card{padding:16px}
+  .topics details .practice-content{display:block!important}
+  .topics details>summary{list-style:none}
+  .topics .source-link{display:block;border:0;padding:0;text-decoration:none;color:inherit}
+  .topics .source-link::after{content:"\A" attr(href);white-space:pre-wrap;overflow-wrap:anywhere;font-size:9pt;font-weight:400}
+  .extra-topic{display:block}
+  .extra-topic .source-link{margin-top:12px}
+}
