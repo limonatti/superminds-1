@@ -4,3 +4,32 @@
 @media print{.teacher-panel,#teacherKeys,.teacher-key{display:none!important}}
 
 .week1 dialog[data-reviewing="true"] .coursework-savebar{display:none!important}
+
+/* Visible lesson/homework cards keep the print choice next to its material. */
+.session-library{max-width:1100px;margin:0 auto;padding:32px 4px 12px}
+.session-library h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.035em;line-height:1.15;margin:12px 0 24px}
+.session-library h2{font-size:23px;letter-spacing:-.02em;margin:26px 0 8px}
+.session-kinds{display:flex;gap:12px}
+.session-kinds button{flex:1;text-align:left;font-size:19px;font-weight:700;padding:16px 20px}
+.session-kinds small{display:block;font-size:13px;font-weight:400;margin-top:6px}
+.session-hint,.session-meta,.session-choice-note{font-size:13px;color:var(--muted);line-height:1.6}
+.session-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:16px;margin:18px 0 22px}
+.session-card{border:1px solid var(--line);border-radius:10px;background:#fffdf9;padding:20px;min-width:0}
+.session-card h3{font-size:20px;margin:0 0 6px}
+.session-card .session-meta{margin:0 0 14px}
+.session-card h4{font-size:15px;font-weight:600;line-height:1.5;margin:0 0 15px}
+.session-option+.session-option{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.session-card-actions{display:flex;flex-direction:column;gap:8px}
+.session-card-actions button{text-align:left;line-height:1.5}
+.session-card-actions [data-session-open]{background:var(--wine);border-color:var(--wine);color:#fffdf9}
+.session-open-marker{display:block;margin-top:12px;color:var(--wine);font-size:12px;font-weight:600}
+.session-card:has(.is-current){border-color:var(--wine)}
+.week-pdf{border-block:1px solid var(--line);padding:14px 0;margin-top:22px;font-size:14px;line-height:1.65}
+.week-pdf summary{cursor:pointer;padding:8px 0;color:var(--wine);font-weight:600}
+.week-pdf .button{display:inline-flex;align-items:center}
+.selected-session-label{font-size:15px;font-weight:600;line-height:1.6;color:var(--wine);margin:0 0 12px}
+.week1 #main:focus{outline:none}
+@media(max-width:1150px){.session-library{padding-inline:22px}}
+@media(max-width:850px){.session-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.session-library{padding:24px 18px 8px}.session-cards{grid-template-columns:1fr}.session-kinds{gap:8px}.session-kinds button{font-size:17px;padding:14px 12px}.session-kinds small{font-size:11px}.session-card-actions{flex-direction:row;flex-wrap:wrap}.session-card-actions button{flex:1 1 150px}.session-card{padding:18px}}
+@media print{.session-library,.course-tools{display:none!important}}

@@ -45,7 +45,7 @@ function promptStrings(b){
  async function get(relative){const r=await context.request.get(new URL(relative,course).href);assert.equal(r.status(),200,relative);return r;}
  async function close(){await page.locator('#exercise .cf-head>button').click();await page.locator('#exercise').waitFor({state:'hidden'});}
  async function open(session,block){
-  await page.locator('[data-cf-unit]').selectOption(session.id);
+  await page.locator('[data-session-kind="'+session.kind+'"]').click();await page.locator('[data-session-open="'+session.id+'"]').click();
   await page.locator('[data-focus-open="'+block.id+'"]').click();
   await page.locator('#exercise[open]').waitFor();
  }
@@ -72,14 +72,14 @@ function promptStrings(b){
   }
   const pdf=await get('downloads/week1-student.pdf');assert.equal((await pdf.body()).subarray(0,5).toString(),'%PDF-');
   const response=await page.goto(course+'week1.html');assert.equal(response.status(),200);
-  await page.locator('[data-cf-unit]').waitFor();await page.locator('#saveStatus').filter({hasText:'Гость'}).waitFor();
+  await page.locator('#sessionLibrary').waitFor();await page.locator('#saveStatus').filter({hasText:'Гость'}).waitFor();
   assert.equal(await page.evaluate(()=>SM.presentationSession()),null,'Test must remain an unauthenticated guest');
   assert.equal(await page.evaluate(()=>typeof supabase.createClient),'function','Real auth SDK not loaded');
-  assert.equal(await page.locator('[data-cf-unit] option').count(),10);
+  assert.equal(await page.locator('[data-session-open]').count(),10);
   for(const id of ['teacherToggle','teacherDownload','teacherPanel'])assert(await page.locator('#'+id).isHidden(),id);
   // Open every real block, without submitting any answer or starting a recording.
   for(const s of data.sessions){
-   await page.locator('[data-cf-unit]').selectOption(s.id);assert.equal(await page.locator('[data-focus-open]').count(),s.blocks.length);
+   await page.locator('[data-session-kind="'+s.kind+'"]').click();await page.locator('[data-session-open="'+s.id+'"]').click();assert.equal(await page.locator('[data-focus-open]').count(),s.blocks.length);
    for(const b of s.blocks){
     await page.locator('[data-focus-open="'+b.id+'"]').click();await page.locator('#exercise[open]').waitFor();
     assert((await page.locator('#exercise').innerText()).includes(b.title),'Block not rendered: '+b.id);

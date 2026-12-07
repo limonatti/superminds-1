@@ -35,10 +35,10 @@ async function context(role){
 }
 try{
  const c=await context('student'),page=await c.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto(base+'ege-kordik/week1.html');await page.locator('[data-cf-unit]').waitFor();
- assert.equal(await page.locator('[data-cf-unit] option').count(),10);assert.equal(await page.locator('#teacherToggle').isVisible(),false);assert.equal(await page.evaluate(()=>window.__privateCalls),0);
+ await page.goto(base+'ege-kordik/week1.html');await page.locator('#sessionLibrary').waitFor();
+ assert.equal(await page.locator('[data-session-open]').count(),10);assert.equal(await page.locator('#teacherToggle').isVisible(),false);assert.equal(await page.evaluate(()=>window.__privateCalls),0);
  assert(await page.locator('body').evaluate(e=>e.classList.contains('cf-course')));
- for(const s of data.sessions){await page.locator('[data-cf-unit]').selectOption(s.id);assert.equal(await page.locator('[data-focus-open]').count(),s.blocks.length)}
+ for(const s of data.sessions){await page.locator('[data-session-kind="'+s.kind+'"]').click();await page.locator('[data-session-open="'+s.id+'"]').click();assert.equal(await page.locator('[data-focus-open]').count(),s.blocks.length)}
  await page.goto(base+'ege-kordik/week1.html?'+pick(form));await page.locator('dialog[open].cf-dialog').waitFor();
  const first=page.locator('[data-answer]').first();await first.fill('wrong');await page.locator('#check').click();await page.waitForFunction(()=>window.__gradeCalls.length>0);await page.locator('.field-result.incorrect').waitFor();
  assert.equal(await page.locator('#teacherKeys').isVisible(),false);assert.equal(await page.locator('.answer-row:not(.cf-away)').count(),1);

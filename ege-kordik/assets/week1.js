@@ -5,6 +5,9 @@ const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g
 const COURSE='ege-kordik', RESOURCE='ege-kordik-week1', dialog=$('exercise');
 let data,store,si=0,bi=0,privateData=null,teacherMode=false,students=[],selectedStudent=null,recording=null,epoch=0,renderEpoch=0;
 const session=()=>data.sessions[si], block=()=>session().blocks[bi];
+const lastSessionByKind={lesson:'lesson1',homework:'hw1'};
+const sessionNumber=s=>s.id.replace(/^(lesson|hw)/,'').toUpperCase();
+const sessionName=s=>(s.kind==='lesson'?'урок ':'домашку ')+sessionNumber(s);
 const records=()=>selectedStudent?(selectedStudent.data?.__coursework?.[COURSE]||{}):store.records;
 const record=()=>records()[block().id]||{}, state=()=>record().state||{};
 const readOnly=()=>!!selectedStudent;
@@ -17,12 +20,41 @@ function put(s,extra={}){
 }
 function edit(s){put(s,{done:false,results:[],score:null,grades:{}});clearFeedback();}
 function clearFeedback(){ $('feedback').textContent='';document.querySelectorAll('.field-result').forEach(e=>{e.textContent='';e.className='field-result'}); }
-function url(){const u=new URL(location);u.searchParams.set('session',session().id);if(dialog.open)u.searchParams.set('task',block().id);else u.searchParams.delete('task');history.replaceState(null,'',u);}
+function url(){const u=new URL(location);u.searchParams.set('session',session().id);u.searchParams.delete('section');if(dialog.open)u.searchParams.set('task',block().id);else u.searchParams.delete('task');history.replaceState(null,'',u);}
+function selectSession(id,scroll=false){
+ const next=data.sessions.findIndex(s=>s.id===id);if(next<0||!mayLeave())return;
+ si=next;bi=0;lastSessionByKind[session().kind]=id;$('main').classList.remove('cf-book-mode');url();home();
+ if(scroll){$('main').scrollIntoView({block:'start'});$('main').focus({preventScroll:true});}
+}
+function buildSessionLibrary(){
+ for(const kind of ['lesson','homework']){
+  const groups=new Map();for(const s of data.sessions.filter(s=>s.kind===kind)){const key=s.id.replace(/[ab]$/,'');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(s);}
+  $(kind==='lesson'?'lessonCards':'homeworkCards').innerHTML=[...groups.values()].map(group=>{
+   const first=group[0],number=sessionNumber(first).replace(/[AB]$/,''),label=kind==='lesson'?'Урок':'Домашка';
+   return `<article class="session-card"><h3>${label} ${number}</h3><p class="session-meta">${esc(first.day)} · ${first.duration} минут</p>${group.length>1?'<p class="session-choice-note">Выполни один вариант, который выбрала Ася: A или B.</p>':''}${group.map(s=>`<div class="session-option" data-session-id="${esc(s.id)}"><h4>${group.length>1?'Вариант '+sessionNumber(s).slice(-1)+' · ':''}${esc(s.title.replace(/^[^.]+\.\s*/,''))}</h4><div class="session-card-actions"><button type="button" data-session-open="${esc(s.id)}">Открыть ${sessionName(s)}</button><button type="button" data-session-print="${esc(s.id)}">Распечатать ${sessionName(s)}</button></div><span class="session-open-marker" hidden>Сейчас открыто ↓</span></div>`).join('')}</article>`;
+  }).join('');
+ }
+ for(const button of document.querySelectorAll('[data-session-open]'))button.onclick=()=>selectSession(button.dataset.sessionOpen,true);
+ for(const button of document.querySelectorAll('[data-session-print]'))button.onclick=()=>{const s=data.sessions.find(x=>x.id===button.dataset.sessionPrint);printBlocks(s.blocks,s.title,s.intro)};
+ for(const button of document.querySelectorAll('[data-session-kind]'))button.onclick=()=>selectSession(lastSessionByKind[button.dataset.sessionKind]);
+ $('sessionLibrary').hidden=false;
+}
+function updateSessionLibrary(){
+ const s=session(),isLesson=s.kind==='lesson';lastSessionByKind[s.kind]=s.id;
+ $('lessonSessions').hidden=!isLesson;$('homeworkSessions').hidden=isLesson;
+ for(const button of document.querySelectorAll('[data-session-kind]'))button.setAttribute('aria-pressed',String(button.dataset.sessionKind===s.kind));
+ for(const option of document.querySelectorAll('[data-session-id]')){
+  const current=option.dataset.sessionId===s.id;option.classList.toggle('is-current',current);option.querySelector('.session-open-marker').hidden=!current;option.querySelector('[data-session-open]').setAttribute('aria-current',String(current));
+ }
+ $('selectedSessionLabel').textContent=(isLesson?'Для урока · ':'Домашка · ')+s.title;
+ $('printSession').textContent='Распечатать '+sessionName(s);$('printSession').disabled=false;
+ $('copySessionLink').textContent=isLesson?'Скопировать ссылку на урок':'Скопировать ссылку на домашку';$('copySessionLink').disabled=false;
+}
 function home(){
  const s=session();
- CourseFocus.home({host:$('main'),course:'Английский к ЕГЭ',location:'Неделя 1 · '+s.day+' · '+s.duration+' минут',title:s.title,ready:!!store,
- units:data.sessions.map(x=>({value:x.id,label:x.title+' · '+x.duration+' мин',selected:x.id===s.id})),
- selectUnit:id=>{if(!mayLeave())return;si=data.sessions.findIndex(x=>x.id===id);bi=0;url();home()},
+ updateSessionLibrary();
+ CourseFocus.home({host:$('main'),course:'Английский к ЕГЭ',location:'Неделя 1 · '+s.day+' · '+s.duration+' минут',title:s.title,ready:!!store&&store.user!==undefined,
+ units:[],
  items:s.blocks.map((b,i)=>({id:b.id,label:b.time||String(i+1),title:b.title,kind:[b.source,b.minutes?b.minutes+' мин':''].filter(Boolean).join(' · '),page:'',done:!!records()[b.id]?.done,hasAnswer:!!records()[b.id]?.values?.some(v=>String(v).trim())})),
  surfaces:[$('materials')],open:id=>openBlock(id)});
  const desc=document.querySelector('.cf-home-description');if(desc)desc.textContent=s.intro||'Выберите задание и занимайтесь в своём темпе.';
@@ -121,10 +153,11 @@ async function uploadRecording(){
 }
 function printBlocks(blocks,title,intro){
  // Print only the public prompts. Never include typed values or private material.
+ const owner=data.sessions.find(s=>s.blocks.some(b=>b.id===blocks[0]?.id));const printLink=new URL('week1.html',location.href);if(owner)printLink.searchParams.set('session',owner.id);
  const win=window.open('','_blank');if(!win){$('pageMessage').textContent='Разреши всплывающее окно, чтобы открыть печатную версию.';return}
  win.opener=null;
- const body=blocks.map(b=>`<section><p class="source">${esc(b.source||'Дополнение преподавателя')} · ${esc(b.time||'')} · ${esc(b.minutes||'')} мин</p><h2>${esc(b.title)}</h2><p>${esc(b.instructions)}</p>${b.text?'<div class="text">'+esc(b.text)+'</div>':''}${b.audio?'<p>Аудио: Gateway B1, Unit 1 track 02. Плеер находится в этом задании на платформе.</p>':''}${b.glossary?.length?'<p>'+b.glossary.map(g=>esc(g.en)+' — '+esc(g.ru)).join('; ')+'</p>':''}${b.prompts?.length?'<ol>'+b.prompts.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ol>':''}${(b.fields||[]).map(f=>'<div class="item"><strong>'+esc(f.label)+'</strong>'+(f.options?'<p>'+f.options.map(esc).join(' / ')+'</p>':'<div class="line"></div>')+'</div>').join('')}${['write','speak'].includes(b.type)?'<div class="line"></div>'.repeat(b.type==='write'?6:3):''}${b.checklist?.length?'<ul>'+b.checklist.map(x=>'<li>□ '+esc(x)+'</li>').join('')+'</ul>':''}</section>`).join('');
- win.document.write(`<!doctype html><html lang="ru"><meta charset="utf-8"><title>${esc(title)} · Листы ученицы</title><style>@page{size:A4;margin:16mm}body{max-width:180mm;margin:20px auto;font:12pt/1.55 Arial,sans-serif;color:#262126}h1,h2{color:#772e43}h1{font-size:22pt}h2{font-size:16pt;break-after:avoid}section{margin:25px 0 40px}.source{font-size:10pt;color:#63575b}.text{white-space:pre-wrap}.item{break-inside:avoid;margin:18px 0}.line{height:30px;border-bottom:1px solid #aaa;margin:8px 0}button{padding:12px 18px}footer{font-size:10pt;color:#63575b}@media print{button{display:none}body{margin:0}section{break-before:auto}h2{break-after:avoid}}</style><button onclick="window.print()">Распечатать / сохранить PDF</button><h1>${esc(title)}</h1><p>English with Asya · Первая неделя · Листы ученицы</p>${intro?'<p class="text">'+esc(intro)+'</p>':''}${body}<footer>Чистая версия задания. Ответы и преподавательские пояснения в печать не включены.</footer></html>`);win.document.close();
+ const body=blocks.map(b=>`<section><p class="source">${esc(b.source||'Дополнение преподавателя')} · ${esc(b.time||'')} · ${esc(b.minutes||'')} мин</p><h2>${esc(b.title)}</h2><p>${esc(b.instructions)}</p>${b.text?'<div class="text">'+esc(b.text)+'</div>':''}${b.audio?'<p>Аудио: Gateway B1, Unit 1 track 02. Открой запись на платформе: <a href="'+esc(printLink.href)+'">'+esc(printLink.href)+'</a></p>':''}${b.glossary?.length?'<p>'+b.glossary.map(g=>esc(g.en)+' — '+esc(g.ru)).join('; ')+'</p>':''}${b.prompts?.length?'<ol>'+b.prompts.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ol>':''}${(b.fields||[]).map(f=>'<div class="item"><strong>'+esc(f.label)+'</strong>'+(f.options?'<p>'+f.options.map(esc).join(' / ')+'</p>':'<div class="line"></div>')+'</div>').join('')}${['write','speak'].includes(b.type)?'<div class="line"></div>'.repeat(b.type==='write'?6:3):''}${b.checklist?.length?'<ul>'+b.checklist.map(x=>'<li>□ '+esc(x)+'</li>').join('')+'</ul>':''}</section>`).join('');
+ win.document.write(`<!doctype html><html lang="ru"><meta charset="utf-8"><title>${esc(title)} · Листы ученицы</title><style>@page{size:A4;margin:16mm}body{max-width:180mm;margin:20px auto;font:12pt/1.55 Arial,sans-serif;color:#262126}h1,h2{color:#772e43}h1{font-size:22pt}h2{font-size:16pt;break-after:avoid}section{margin:25px 0 40px}.source{font-size:10pt;color:#63575b}.text{white-space:pre-wrap}.item{break-inside:avoid;margin:18px 0}.line{height:30px;border-bottom:1px solid #aaa;margin:8px 0}button{padding:12px 18px}footer{font-size:10pt;color:#63575b}@media print{button{display:none}body{margin:0}section{break-before:auto}h2{break-after:avoid}}</style><button onclick="window.print()">Распечатать / сохранить PDF</button><p class="source">${owner?.kind==='homework'?'ДОМАШКА · Самостоятельная работа':'ДЛЯ УРОКА · Работа с Асей'}</p><h1>${esc(title)}</h1><p>English with Asya · Первая неделя · Листы ученицы</p>${intro?'<p class="text">'+esc(intro)+'</p>':''}${body}<footer>Чистая версия задания. Ответы и преподавательские пояснения в печать не включены.</footer></html>`);win.document.close();
 }
 async function loadStudents(){
  if(!privateData)return;const e=epoch;$('refreshStudents').disabled=true;
@@ -136,15 +169,16 @@ async function teacherAccess(){
 function changeAccount(){epoch++;privateData=null;teacherMode=false;selectedStudent=null;students=[];revokeRecording();$('teacherKeys').replaceChildren();$('teacherGuide').replaceChildren();$('teacherPanel').hidden=true;$('teacherDownload').hidden=true;$('teacherToggle').hidden=true;if(dialog.open)dialog.close();CourseWorkUI.accountChanged();}
 try{
  const response=await fetch('assets/week1.json?v=20261207');if(!response.ok)throw Error('Не удалось загрузить задания. Обнови страницу.');data=await response.json();
- const query=new URLSearchParams(location.search);si=Math.max(0,data.sessions.findIndex(s=>s.id===query.get('session')));
- store=new CourseWorkStore({course:COURSE,onStatus:s=>$('saveStatus').textContent=s,onChange:()=>{if(store&&data)home()},onAccountChange:changeAccount});CourseWorkUI.bind(store);await store.start();$('loading').remove();
- $('bookIndex').innerHTML=(data.books||[]).map(b=>'<p><strong>'+esc(b.title)+'</strong><br>'+esc(typeof b.pages==='object'?JSON.stringify(b.pages):b.pages)+'</p>').join('');home();await teacherAccess();
+ const query=new URLSearchParams(location.search);si=Math.max(0,data.sessions.findIndex(s=>s.id===(query.get('session')||(query.get('section')==='homework'?'hw1':'lesson1'))));
+ store=new CourseWorkStore({course:COURSE,onStatus:s=>$('saveStatus').textContent=s,onChange:()=>{if(store&&data)home()},onAccountChange:changeAccount});CourseWorkUI.bind(store);await store.start();buildSessionLibrary();$('loading').remove();
+ $('bookIndex').innerHTML=(data.books||[]).map(b=>'<p><strong>'+esc(b.title)+'</strong><br>'+esc(typeof b.pages==='object'?JSON.stringify(b.pages):b.pages)+'</p>').join('');home();
  $('teacherToggle').onclick=async()=>{if(!privateData||!mayLeave())return;const e=epoch;teacherMode=!teacherMode;$('teacherToggle').setAttribute('aria-pressed',String(teacherMode));$('teacherToggle').textContent=teacherMode?'Вид ученицы':'Режим преподавателя';$('teacherPanel').hidden=!teacherMode;$('teacherDownload').hidden=!teacherMode;$('teacherGuide').textContent=teacherMode?privateData.guideMarkdown||'':'';if(!teacherMode){selectedStudent=null;home()}else await loadStudents();if(e===epoch&&dialog.open)render()};
  $('teacherDownload').onclick=()=>{if(!teacherMode||!privateData)return;const file=privateData.downloads?.['teacher-week1.pdf'];if(!file){$('pageMessage').textContent='Конспект доступен в панели преподавателя.';return}const bytes=Uint8Array.from(atob(file.base64),c=>c.charCodeAt(0));download(new Blob([bytes],{type:file.mime}),'teacher-week1.pdf')};
  $('studentSelect').onchange=()=>{if(!mayLeave())return;selectedStudent=students.find(s=>s.student_id===$('studentSelect').value)||null;home();if(dialog.open)render()};$('refreshStudents').onclick=loadStudents;
  $('close').onclick=()=>{if(mayLeave())dialog.close()};dialog.addEventListener('cancel',e=>{if(!mayLeave())e.preventDefault()});
  $('saveAll').onclick=()=>store.flush();$('exportAnswers').onclick=()=>download(new Blob([JSON.stringify(Object.fromEntries(Object.entries(records()).filter(([id])=>id.startsWith('w1-'))),null,2)],{type:'application/json'}),'ege-week1-answers.json');
  $('printSession').onclick=()=>printBlocks(session().blocks,session().title,session().intro);$('copySessionLink').onclick=async()=>{const link=new URL(location);link.searchParams.set('session',session().id);link.searchParams.delete('task');try{await navigator.clipboard.writeText(link.href);$('pageMessage').textContent='Ссылка скопирована.'}catch{$('pageMessage').textContent=link.href}};
+ await teacherAccess();
  const task=query.get('task');if(session().blocks.some(b=>b.id===task))openBlock(task);
  window.addEventListener('beforeunload',e=>{if(recording&&!recording.saved){e.preventDefault();e.returnValue=''}});window.addEventListener('pagehide',()=>{revokeRecording();privateData=null});
 }catch(e){$('loading')&&($('loading').textContent=e.message);$('pageMessage').textContent=e.message}
