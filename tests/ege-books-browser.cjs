@@ -22,7 +22,7 @@ const data=JSON.parse(fs.readFileSync('ege-kordik/assets/content.json'));
   await page.waitForFunction(()=>Number.isFinite(document.querySelector('#bookAudio').duration));
   const duration=await page.locator('#bookAudio').evaluate(a=>a.duration);assert(duration>20);
   assert.equal(await page.locator('[data-quiz-index][aria-pressed="true"]').count(),0);
-  await page.locator('[data-quiz-index="0"][data-quiz-value="a teenager"]').click();await page.locator('#check').click();assert.match(await page.locator('.quiz-row').first().textContent(),/a child/);
+  await page.locator('[data-quiz-index="0"][data-quiz-value="a teenager"]').click();await page.locator('#check').click();assert.match(await page.locator('#feedback').textContent(),/сохранены/);assert.equal(await page.locator('.teacher-script,.quiz-row .feedback').count(),0);
   await page.locator('[data-quiz-index="0"][data-quiz-value="a child"]').click();await page.locator('#check').click();await page.reload();await page.locator('#bookAudio').waitFor();
   assert.equal(await page.locator('[data-quiz-index="0"][data-quiz-value="a child"]').getAttribute('aria-pressed'),'true');
   await page.locator('#bookAudio').evaluate(a=>{a.muted=true;a.volume=0;});
@@ -31,9 +31,10 @@ const data=JSON.parse(fs.readFileSync('ege-kordik/assets/content.json'));
   await page.goto(base+'ege-kordik/index.html?module=book-lesson-2&ex=book-lesson-2-14');await page.locator('.visual').waitFor();assert(await page.locator('.visual').evaluate(i=>i.complete&&i.naturalWidth>0));
   await page.screenshot({path:'/private/tmp/kordik-book-audit/book-family-desktop.png',fullPage:false});
   await page.goto(base+'ege-kordik/index.html?module=book-lesson-2&ex=book-lesson-2-15');await page.locator('[data-quiz-index="2"]').first().waitFor();
-  await page.locator('[data-quiz-index="2"][data-quiz-value="mother-in-law"]').focus();await page.keyboard.press('Enter');await page.locator('#check').click();assert.match(await page.locator('.quiz-row').nth(2).textContent(),/Совпало с ключом/);
+  await page.locator('[data-quiz-index="2"][data-quiz-value="mother-in-law"]').focus();await page.keyboard.press('Enter');await page.locator('#check').click();assert.match(await page.locator('#feedback').textContent(),/сохранены/);assert.equal(await page.locator('.quiz-row .feedback').count(),0);
   for(const width of [320,390,820,1440]){await page.setViewportSize({width,height:1000});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'book overflow '+width);}
-  for(const n of ['route-by-books-to-may','first-four-lessons-by-books']){const r=await context.request.get(base+'ege-kordik/downloads/'+n+'.pdf');assert(r.ok());assert.equal((await r.body()).subarray(0,4).toString(),'%PDF');}
+  for(const n of ['route-by-books-to-may']){const r=await context.request.get(base+'ege-kordik/downloads/'+n+'.pdf');assert(r.ok());assert.equal((await r.body()).subarray(0,4).toString(),'%PDF');}
+  for(const n of ['teacher.pdf','first-four-lessons-by-books.pdf','first-four-lessons-by-books.md'])assert.equal((await context.request.get(base+'ege-kordik/downloads/'+n)).status(),404);
   assert.deepEqual(errors,[]);console.log(JSON.stringify({weeks:25,homework:125,books:46,audioSeconds:duration,audioCheck:'muted',savedChoice:true,keyboard:true,errors}));
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

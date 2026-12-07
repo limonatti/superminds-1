@@ -1,5 +1,7 @@
 # Английский к ЕГЭ
 
+Current access behaviour is documented in [ege-kordik-teacher-access.md](ege-kordik-teacher-access.md). The historical build and public-answer descriptions below are superseded: generators are retired, answer keys and teacher downloads are private, and learner attempts are saved for teacher review. Start the prepared week at `ege-kordik/week1.html`.
+
 Entry: `ege-kordik/index.html`. Course id: `ege-kordik`.
 
 Book-based entry: `ege-kordik/route.html` (added 2026-12-06 after the user

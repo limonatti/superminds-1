@@ -1,0 +1,151 @@
+/* Week 1 uses the shared CourseFocus player. All teacher material comes from RLS. */
+(async function(){
+'use strict';
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COURSE='ege-kordik', RESOURCE='ege-kordik-week1', dialog=$('exercise');
+let data,store,si=0,bi=0,privateData=null,teacherMode=false,students=[],selectedStudent=null,recording=null,epoch=0,renderEpoch=0;
+const session=()=>data.sessions[si], block=()=>session().blocks[bi];
+const records=()=>selectedStudent?(selectedStudent.data?.__coursework?.[COURSE]||{}):store.records;
+const record=()=>records()[block().id]||{}, state=()=>record().state||{};
+const readOnly=()=>!!selectedStudent;
+const count=s=>(String(s||'').match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu)||[]).length;
+const valueList=s=>[...(block().fields||[]).map(f=>(s.answers||{})[f.id]||''),...(s.text?[s.text]:[])];
+function put(s,extra={}){
+ if(readOnly())return;
+ const b=block(),old=record();
+ store.set(b.id,{...old,unit:'week1-'+session().id,book:'sb',section:session().title,exercise:b.id,label:b.title,source:b.source||'',fieldLabels:(b.fields||[]).map(f=>f.label),state:s,values:valueList(s),...extra});
+}
+function edit(s){put(s,{done:false,results:[],score:null,grades:{}});clearFeedback();}
+function clearFeedback(){ $('feedback').textContent='';document.querySelectorAll('.field-result').forEach(e=>{e.textContent='';e.className='field-result'}); }
+function url(){const u=new URL(location);u.searchParams.set('session',session().id);if(dialog.open)u.searchParams.set('task',block().id);else u.searchParams.delete('task');history.replaceState(null,'',u);}
+function home(){
+ const s=session();
+ CourseFocus.home({host:$('main'),course:'Английский к ЕГЭ',location:'Неделя 1 · '+s.day+' · '+s.duration+' минут',title:s.title,ready:!!store,
+ units:data.sessions.map(x=>({value:x.id,label:x.title+' · '+x.duration+' мин',selected:x.id===s.id})),
+ selectUnit:id=>{if(!mayLeave())return;si=data.sessions.findIndex(x=>x.id===id);bi=0;url();home()},
+ items:s.blocks.map((b,i)=>({id:b.id,label:b.time||String(i+1),title:b.title,kind:[b.source,b.minutes?b.minutes+' мин':''].filter(Boolean).join(' · '),page:'',done:!!records()[b.id]?.done,hasAnswer:!!records()[b.id]?.values?.some(v=>String(v).trim())})),
+ surfaces:[$('materials')],open:id=>openBlock(id)});
+ const desc=document.querySelector('.cf-home-description');if(desc)desc.textContent=s.intro||'Выберите задание и занимайтесь в своём темпе.';
+}
+function revokeRecording(){
+ const r=recording;recording=null;if(!r)return;
+ clearTimeout(r.timeout);if(r.recorder){r.recorder.onstop=null;r.recorder.ondataavailable=null;if(r.recorder.state!=='inactive')r.recorder.stop()}
+ r.stream?.getTracks().forEach(t=>t.stop());if(r.url)URL.revokeObjectURL(r.url);
+}
+function mayLeave(){if(recording&&!recording.saved&&!confirm('Несохранённая голосовая запись останется только на этой странице. Перейти и удалить её?'))return false;revokeRecording();return true;}
+function stopMedia(){dialog.querySelectorAll('audio').forEach(a=>a.pause());}
+function openBlock(id){
+ if(!mayLeave())return;const found=session().blocks.findIndex(b=>b.id===id);if(found<0)return;bi=found;stopMedia();render();if(!dialog.open)dialog.showModal();url();
+}
+function fieldHtml(f,s){
+ const value=(s.answers||{})[f.id]||'',multiline=block().type==='write';
+ return `<div class="answer-row" data-field="${esc(f.id)}"><label for="${esc(f.id)}">${esc(f.label)}</label>${multiline?`<textarea id="${esc(f.id)}" data-answer="${esc(f.id)}" spellcheck="false" ${readOnly()?'disabled':''}>${esc(value)}</textarea>`:`<input id="${esc(f.id)}" data-answer="${esc(f.id)}" type="${f.options?'hidden':'text'}" value="${esc(value)}" autocomplete="off" spellcheck="false" ${readOnly()?'disabled':''}>`}${f.options?`<div class="choice-buttons" role="group" aria-label="${esc(f.label)}">${f.options.map(v=>`<button type="button" data-choice="${esc(v)}" aria-pressed="${value===v}" ${readOnly()?'disabled':''}>${esc(v)}</button>`).join('')}</div>`:''}<div class="field-result" role="status"></div></div>`;
+}
+function teacherKeys(){
+ const host=$('teacherKeys');host.hidden=!teacherMode||!privateData;if(host.hidden){host.replaceChildren();return}
+ const b=block(),key=privateData.blocks?.[b.id];if(!key){host.innerHTML='<p class="teacher-key">Открытая работа: обсудите результат с ученицей.</p>';return}
+ host.innerHTML='<section class="teacher-key"><h3>Только преподавателю · ключ и пояснения</h3>'+Object.entries(key.answers||{}).map(([id,answers])=>`<p><strong>${esc((b.fields||[]).find(f=>f.id===id)?.label||id)}</strong><br>${esc(answers[0]||'')}${answers.length>1?'<details><summary>Допустимые варианты</summary><p>'+answers.slice(1).map(esc).join('<br>')+'</p></details>':''}${key.explanations?.[id]?'<br>'+esc(key.explanations[id]):''}</p>`).join('')+(key.notes?'<p class="source-text">'+esc(key.notes)+'</p>':'')+(key.models||[]).map(x=>'<p><strong>Вариант:</strong> '+esc(x)+'</p>').join('')+'</section>';
+ if(b.audio&&privateData.audioTranscript)host.insertAdjacentHTML('beforeend','<details class="teacher-key"><summary>Аудиоскрипт · Gateway B1, Unit 1 track 02</summary><p class="source-text">'+esc(privateData.audioTranscript)+'</p></details>');
+ if(record().firstAttempt)host.insertAdjacentHTML('beforeend','<details><summary>Первая сохранённая попытка</summary><p class="source-text">'+esc((record().firstAttempt.values||[]).join('\n'))+'</p></details>');
+}
+function render(){
+ renderEpoch++;CourseFocus.reset(dialog);const b=block(),s=state();$('exerciseTitle').textContent=b.title;$('check').disabled=false;dialog.dataset.reviewing=String(readOnly());
+ $('sourcePanel').innerHTML=`<p class="source-ref">${esc(b.source||'Дополнение преподавателя')}</p><p class="timing">${esc(b.time||'')} · ${esc(b.minutes||'')} минут</p>${b.text?'<div class="source-text">'+esc(b.text)+'</div>':''}${b.glossary?.length?'<dl class="glossary">'+b.glossary.map(g=>'<dt>'+esc(g.en)+'</dt><dd> — '+esc(g.ru)+'</dd>').join('')+'</dl>':''}`;
+ $('exerciseAudio').innerHTML=b.audio?`<audio controls preload="metadata" src="${esc(b.audio)}"></audio><p class="source-ref">Gateway B1 · Unit 1, track 02 · оригинальная запись</p>`:'';
+ $('fields').innerHTML=(b.fields||[]).map(f=>fieldHtml(f,s)).join('')+(b.type==='write'&&b.fields?.length?'<p id="wordCount" class="word-count"></p>':'');
+ $('freeResponse').innerHTML=(b.prompts?.length?'<ol class="question-list">'+b.prompts.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ol>':'')+((b.type==='speak'||b.type==='write'&&!b.fields?.length)?`<label for="freeText">${b.type==='write'?'Твой текст':'Ключевые слова и заметки после ответа'}</label><textarea class="response" id="freeText" ${readOnly()?'disabled':''}>${esc(s.text||'')}</textarea>${b.type==='write'?'<p id="wordCount" class="word-count"></p>':''}`:'');
+ $('checklist').innerHTML=(b.checklist||[]).length?'<div class="checklist">'+b.checklist.map((text,i)=>`<label><input type="checkbox" data-self="${i}" ${(s.self||[]).includes(i)?'checked':''} ${readOnly()?'disabled':''}>${esc(text)}</label>`).join('')+'</div>':'';
+ $('recordingPanel').innerHTML=b.type==='speak'?`<section class="recording"><h4>Мой устный ответ</h4><div class="record-actions"><button type="button" id="recordStart" ${readOnly()?'hidden':''}>● Записать голос</button><button type="button" id="recordStop" hidden>■ Остановить</button><button type="button" id="recordUpload" hidden>Сохранить запись в аккаунт</button><button type="button" id="recordDownload" hidden>Скачать запись</button></div><p id="recordStatus" class="record-status">До 90 секунд. Запись начинается только после нажатия кнопки.</p><audio id="voicePlayer" controls hidden></audio></section>`:'';
+ $('feedback').textContent=readOnly()?'Просмотр работы ученицы. Её ответы здесь не изменяются.':record().done?'Попытка сохранена. Можно повторить или обсудить её с Асей.':'';
+ $('finish').hidden=readOnly();$('finish').textContent=['info','audio'].includes(b.type)&&!b.fields?.length?'Отметить выполненным':'Сохранить для разбора';
+ $('check').hidden=b.type==='write'||!b.fields?.length||b.diagnostic&&!teacherMode;$('check').textContent='Проверить пункт';
+ for(const el of dialog.querySelectorAll('[data-answer]'))el.oninput=()=>{const answers={...(state().answers||{}),[el.dataset.answer]:el.value};edit({...state(),answers});words();};
+ for(const row of dialog.querySelectorAll('.answer-row'))for(const button of row.querySelectorAll('[data-choice]'))button.onclick=()=>{const input=row.querySelector('[data-answer]');input.value=button.dataset.choice;input.dispatchEvent(new Event('input',{bubbles:true}));row.querySelectorAll('[data-choice]').forEach(v=>v.setAttribute('aria-pressed',String(v===button)));};
+ if($('freeText'))$('freeText').oninput=()=>{edit({...state(),text:$('freeText').value});words()};
+ for(const el of dialog.querySelectorAll('[data-self]'))el.onchange=()=>edit({...state(),self:[...dialog.querySelectorAll('[data-self]:checked')].map(x=>Number(x.dataset.self))});
+ $('answerForm').onsubmit=e=>{e.preventDefault();grade()};$('finish').onclick=finish;$('printBlock').onclick=()=>printBlocks([b],session().title,session().intro);
+ if($('recordStart')){$('recordStart').onclick=startRecording;$('recordStop').onclick=()=>recording?.recorder.stop();$('recordUpload').onclick=uploadRecording;$('recordDownload').onclick=()=>{if(recording?.blob)download(recording.blob,'my-speaking.'+(recording.blob.type.includes('mp4')?'m4a':'webm'))};loadVoice();}
+ teacherKeys();words();
+ CourseFocus.mount({dialog,id:b.id,course:'Английский к ЕГЭ · неделя 1',location:b.source||session().title,title:b.title,instruction:b.instructions||'',source:$('sourcePanel'),responses:$('responses'),completePrompt:true,singleChoice:true,
+ tasks:session().blocks.map((x,i)=>({id:x.id,label:i+1,title:x.title})),navigate:id=>openBlock(id),onClose:()=>{stopMedia();revokeRecording();url();home()}});
+ const close=dialog.querySelector(".cf-head>button");if(close)close.onclick=()=>{if(mayLeave())dialog.close()};
+}
+function words(){if($('wordCount'))$('wordCount').textContent=count($('freeText')?.value||(block().fields||[]).map(f=>(state().answers||{})[f.id]||'').join(' '))+' слов'+(block().minWords?' · ориентир '+block().minWords+'–'+block().maxWords:'');}
+async function grade(){
+ const b=block(),owner=store.user?.id,currentEpoch=epoch,currentRender=renderEpoch,currentId=b.id,selected=selectedStudent?.student_id||'',snapshot=JSON.stringify(state().answers||{});
+ const position=CourseFocus.current(dialog),fields=b.fields||[],target=position&&!position.all?[fields[position.index]]:fields;
+ const answers=Object.fromEntries(target.filter(Boolean).map(f=>[f.id,(state().answers||{})[f.id]||'']));
+ if(!Object.values(answers).some(v=>String(v).trim())){$('feedback').textContent='Сначала впиши или выбери ответ.';return}
+ $('check').disabled=true;$('feedback').textContent='Проверяем…';
+ try{
+  const result=await SM.gradePrivateCourse(RESOURCE,b.id,answers,owner);
+  if(epoch!==currentEpoch||renderEpoch!==currentRender||block().id!==currentId||selected!==(selectedStudent?.student_id||'')||snapshot!==JSON.stringify(state().answers||{}))return;
+  if(!result.ok)throw Error(result.error||'Не удалось проверить. Ответы можно сохранить для Аси.');
+  const statuses=Object.fromEntries(Object.entries(result.results||{}).filter(([id])=>Object.hasOwn(answers,id)));
+  for(const [id,status]of Object.entries(statuses)){const row=[...dialog.querySelectorAll('[data-field]')].find(r=>r.dataset.field===id),out=row?.querySelector('.field-result');if(out){out.className='field-result '+status;out.textContent={correct:'Верно.',incorrect:'Попробуй ещё раз или обсуди с Асей.',blank:'Ответ пока пустой.',review:'Нужна проверка преподавателя.'}[status]||'Сохранено для обсуждения.'}}
+  if(!readOnly())put(state(),{grades:{...(record().grades||{}),...statuses}});
+  $('feedback').textContent='Проверка не открывает ключи. Можно изменить ответ и попробовать ещё раз.';
+ }catch(e){if(epoch===currentEpoch&&renderEpoch===currentRender&&block().id===currentId)$('feedback').textContent=e.message}finally{if(epoch===currentEpoch&&renderEpoch===currentRender&&block().id===currentId&&$('check'))$('check').disabled=false}
+}
+async function finish(){
+ const s=state(),b=block(),vals=valueList(s),e=epoch;if((b.fields?.length||b.type==='write')&&!vals.some(v=>String(v).trim())){$('feedback').textContent='Сначала запиши хотя бы один ответ. Неизвестные пункты можно оставить пустыми.';return}
+ const grades=record().grades||{};put(s,{done:true,firstAttempt:record().firstAttempt||{values:vals,at:Date.now()},results:(b.fields||[]).map(f=>grades[f.id]||'review')});
+ $('feedback').textContent=store.user?'Попытка сохранена на устройстве, синхронизируем с аккаунтом…':'Попытка сохранена в этом браузере. Для доступа Аси войди в аккаунт.';
+ const id=b.id;await store.flush();if(e!==epoch)return;if(block().id===id&&store.user&&$('feedback'))$('feedback').textContent=store.message;home();
+}
+function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);}
+async function loadVoice(){
+ const voice=record().recording;if(!voice)return;const id=block().id,e=epoch,view=renderEpoch,selected=selectedStudent?.student_id||'';
+ try{const u=await SM.recordingUrl(voice.url);if(e!==epoch||view!==renderEpoch||selected!==(selectedStudent?.student_id||'')||record().recording?.url!==voice.url||id!==block().id||!$('voicePlayer'))return;$('voicePlayer').src=u;$('voicePlayer').hidden=false;$('recordStatus').textContent='Сохранённая запись · '+Math.round(voice.seconds||0)+' сек.'}catch{if(e===epoch&&view===renderEpoch&&$('recordStatus'))$('recordStatus').textContent='Не удалось открыть сохранённую запись. Попробуй обновить страницу.'}
+}
+async function startRecording(){
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){$('recordStatus').textContent='Браузер не поддерживает запись. Используй диктофон на устройстве и обсуди ответ с Асей.';return}
+ if(!mayLeave())return;const id=block().id,e=epoch;const start=$('recordStart');start.disabled=true;
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true});if(e!==epoch||id!==block().id||!dialog.open){stream.getTracks().forEach(t=>t.stop());return}
+  const mime=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+  const recorder=new MediaRecorder(stream,mime?{mimeType:mime}:{}),r={recorder,stream,parts:[],blockId:id,userId:store.user?.id,started:Date.now(),saved:false};recording=r;
+  recorder.ondataavailable=ev=>{if(ev.data.size)r.parts.push(ev.data)};
+  recorder.onstop=()=>{clearTimeout(r.timeout);stream.getTracks().forEach(t=>t.stop());if(recording!==r)return;r.seconds=(Date.now()-r.started)/1000;r.blob=new Blob(r.parts,{type:recorder.mimeType||mime||'audio/webm'});r.url=URL.createObjectURL(r.blob);$('voicePlayer').src=r.url;$('voicePlayer').hidden=false;$('recordStop').hidden=true;$('recordStart').disabled=false;$('recordDownload').hidden=false;$('recordUpload').hidden=!store.user;$('recordStatus').textContent='Записано '+Math.round(r.seconds)+' сек. Послушай и сохрани в аккаунт'+(!store.user?' после входа или скачай файл.':'.');};
+  recorder.start();r.timeout=setTimeout(()=>{if(recorder.state==='recording')recorder.stop()},90000);$('recordStop').hidden=false;$('recordStatus').textContent='Идёт запись. Нажми «Остановить», когда закончишь.';
+ }catch(error){if(e!==epoch||id!==block().id||!$('recordStatus'))return;$('recordStatus').textContent=error.name==='NotAllowedError'?'Доступ к микрофону не разрешён. Его можно включить в настройках браузера.':'Не удалось включить микрофон.';start.disabled=false}
+}
+async function uploadRecording(){
+ const r=recording;if(!r?.blob||!r.userId)return;const e=epoch;$('recordUpload').disabled=true;$('recordStatus').textContent='Сохраняем запись…';
+ try{
+  const teacher=await SM.myTeacher();const tid=teacher?.teacher_id;if(!tid)throw Error('Сначала привяжи аккаунт к Асе. Пока можно скачать запись.');
+  const response=await SM.recordingUpload(r.blob,tid,r.userId,r.userId,crypto.randomUUID(),{recording:'audio',course:COURSE,exercise:r.blockId,duration:r.seconds});if(!response.ok)throw Error(response.error);
+  if(e!==epoch||recording!==r||block().id!==r.blockId)return;
+  put(state(),{recording:{url:response.url,seconds:r.seconds,mime:r.blob.type},done:record().done||false});r.saved=true;await store.flush();if(e!==epoch||recording!==r||!$('recordStatus'))return;$('recordStatus').textContent=store.message;$('recordUpload').hidden=true;
+ }catch(err){if(recording===r)$('recordStatus').textContent=err.message}finally{if(recording===r)$('recordUpload').disabled=false}
+}
+function printBlocks(blocks,title,intro){
+ // Print only the public prompts. Never include typed values or private material.
+ const win=window.open('','_blank');if(!win){$('pageMessage').textContent='Разреши всплывающее окно, чтобы открыть печатную версию.';return}
+ win.opener=null;
+ const body=blocks.map(b=>`<section><p class="source">${esc(b.source||'Дополнение преподавателя')} · ${esc(b.time||'')} · ${esc(b.minutes||'')} мин</p><h2>${esc(b.title)}</h2><p>${esc(b.instructions)}</p>${b.text?'<div class="text">'+esc(b.text)+'</div>':''}${b.audio?'<p>Аудио: Gateway B1, Unit 1 track 02. Плеер находится в этом задании на платформе.</p>':''}${b.glossary?.length?'<p>'+b.glossary.map(g=>esc(g.en)+' — '+esc(g.ru)).join('; ')+'</p>':''}${b.prompts?.length?'<ol>'+b.prompts.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ol>':''}${(b.fields||[]).map(f=>'<div class="item"><strong>'+esc(f.label)+'</strong>'+(f.options?'<p>'+f.options.map(esc).join(' / ')+'</p>':'<div class="line"></div>')+'</div>').join('')}${['write','speak'].includes(b.type)?'<div class="line"></div>'.repeat(b.type==='write'?6:3):''}${b.checklist?.length?'<ul>'+b.checklist.map(x=>'<li>□ '+esc(x)+'</li>').join('')+'</ul>':''}</section>`).join('');
+ win.document.write(`<!doctype html><html lang="ru"><meta charset="utf-8"><title>${esc(title)} · Листы ученицы</title><style>@page{size:A4;margin:16mm}body{max-width:180mm;margin:20px auto;font:12pt/1.55 Arial,sans-serif;color:#262126}h1,h2{color:#772e43}h1{font-size:22pt}h2{font-size:16pt;break-after:avoid}section{margin:25px 0 40px}.source{font-size:10pt;color:#63575b}.text{white-space:pre-wrap}.item{break-inside:avoid;margin:18px 0}.line{height:30px;border-bottom:1px solid #aaa;margin:8px 0}button{padding:12px 18px}footer{font-size:10pt;color:#63575b}@media print{button{display:none}body{margin:0}section{break-before:auto}h2{break-after:avoid}}</style><button onclick="window.print()">Распечатать / сохранить PDF</button><h1>${esc(title)}</h1><p>English with Asya · Первая неделя · Листы ученицы</p>${intro?'<p class="text">'+esc(intro)+'</p>':''}${body}<footer>Чистая версия задания. Ответы и преподавательские пояснения в печать не включены.</footer></html>`);win.document.close();
+}
+async function loadStudents(){
+ if(!privateData)return;const e=epoch;$('refreshStudents').disabled=true;
+ try{const loaded=await SM.myStudents();if(e!==epoch||!teacherMode)return;students=loaded;$('studentSelect').innerHTML='<option value="">Моя пробная работа</option>'+students.map(s=>'<option value="'+esc(s.student_id)+'">'+esc(s.name||'Ученица')+'</option>').join('');if(selectedStudent){selectedStudent=students.find(s=>s.student_id===selectedStudent.student_id)||null;$('studentSelect').value=selectedStudent?.student_id||''} $('studentStatus').textContent='Выбери ученицу, чтобы открыть её сохранённые ответы и голосовые записи.';home();if(dialog.open)render();}catch{if(e===epoch&&$('studentStatus'))$('studentStatus').textContent='Не удалось загрузить работы. Попробуй ещё раз.'}finally{if(e===epoch&&$('refreshStudents'))$('refreshStudents').disabled=false}
+}
+async function teacherAccess(){
+ const e=epoch;try{const profile=await SM.myProfile();if(!['teacher','admin'].includes(profile?.role))return;const result=await SM.teacherCourseMaterial(RESOURCE);if(e!==epoch)return;if(result.ok&&result.data){privateData=result.data;$('teacherToggle').hidden=false}}catch{}
+}
+function changeAccount(){epoch++;privateData=null;teacherMode=false;selectedStudent=null;students=[];revokeRecording();$('teacherKeys').replaceChildren();$('teacherGuide').replaceChildren();$('teacherPanel').hidden=true;$('teacherDownload').hidden=true;$('teacherToggle').hidden=true;if(dialog.open)dialog.close();CourseWorkUI.accountChanged();}
+try{
+ const response=await fetch('assets/week1.json?v=20261207');if(!response.ok)throw Error('Не удалось загрузить задания. Обнови страницу.');data=await response.json();
+ const query=new URLSearchParams(location.search);si=Math.max(0,data.sessions.findIndex(s=>s.id===query.get('session')));
+ store=new CourseWorkStore({course:COURSE,onStatus:s=>$('saveStatus').textContent=s,onChange:()=>{if(store&&data)home()},onAccountChange:changeAccount});CourseWorkUI.bind(store);await store.start();$('loading').remove();
+ $('bookIndex').innerHTML=(data.books||[]).map(b=>'<p><strong>'+esc(b.title)+'</strong><br>'+esc(typeof b.pages==='object'?JSON.stringify(b.pages):b.pages)+'</p>').join('');home();await teacherAccess();
+ $('teacherToggle').onclick=async()=>{if(!privateData||!mayLeave())return;const e=epoch;teacherMode=!teacherMode;$('teacherToggle').setAttribute('aria-pressed',String(teacherMode));$('teacherToggle').textContent=teacherMode?'Вид ученицы':'Режим преподавателя';$('teacherPanel').hidden=!teacherMode;$('teacherDownload').hidden=!teacherMode;$('teacherGuide').textContent=teacherMode?privateData.guideMarkdown||'':'';if(!teacherMode){selectedStudent=null;home()}else await loadStudents();if(e===epoch&&dialog.open)render()};
+ $('teacherDownload').onclick=()=>{if(!teacherMode||!privateData)return;const file=privateData.downloads?.['teacher-week1.pdf'];if(!file){$('pageMessage').textContent='Конспект доступен в панели преподавателя.';return}const bytes=Uint8Array.from(atob(file.base64),c=>c.charCodeAt(0));download(new Blob([bytes],{type:file.mime}),'teacher-week1.pdf')};
+ $('studentSelect').onchange=()=>{if(!mayLeave())return;selectedStudent=students.find(s=>s.student_id===$('studentSelect').value)||null;home();if(dialog.open)render()};$('refreshStudents').onclick=loadStudents;
+ $('close').onclick=()=>{if(mayLeave())dialog.close()};dialog.addEventListener('cancel',e=>{if(!mayLeave())e.preventDefault()});
+ $('saveAll').onclick=()=>store.flush();$('exportAnswers').onclick=()=>download(new Blob([JSON.stringify(Object.fromEntries(Object.entries(records()).filter(([id])=>id.startsWith('w1-'))),null,2)],{type:'application/json'}),'ege-week1-answers.json');
+ $('printSession').onclick=()=>printBlocks(session().blocks,session().title,session().intro);$('copySessionLink').onclick=async()=>{const link=new URL(location);link.searchParams.set('session',session().id);link.searchParams.delete('task');try{await navigator.clipboard.writeText(link.href);$('pageMessage').textContent='Ссылка скопирована.'}catch{$('pageMessage').textContent=link.href}};
+ const task=query.get('task');if(session().blocks.some(b=>b.id===task))openBlock(task);
+ window.addEventListener('beforeunload',e=>{if(recording&&!recording.saved){e.preventDefault();e.returnValue=''}});window.addEventListener('pagehide',()=>{revokeRecording();privateData=null});
+}catch(e){$('loading')&&($('loading').textContent=e.message);$('pageMessage').textContent=e.message}
+})();

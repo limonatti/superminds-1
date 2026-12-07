@@ -1,0 +1,1993 @@
+{
+  "version": 1,
+  "title": "Первая неделя: простое предложение и рассказ о себе",
+  "books": [
+    {
+      "title": "MyGrammarLab Elementary A1/A2",
+      "pages": "Units 35–37: печатные с. 86–91; PDF 97–102"
+    },
+    {
+      "title": "Gateway B1 Second Edition — Student’s Book",
+      "pages": "Печатная с. 6 / PDF 6: ex4, ex5, ex8"
+    },
+    {
+      "title": "Gateway B1 Second Edition — Workbook",
+      "pages": "Печатная с. 4 / PDF 4: ex3, выбранные пункты"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "lesson1",
+      "title": "Урок 1. Диагностика и be",
+      "kind": "lesson",
+      "day": "Понедельник",
+      "duration": 60,
+      "intro": "Проверим стартовые навыки и построим простое предложение. Если не знаешь, так и скажи. Это не полный вариант ЕГЭ; результаты не переводятся в экзаменационные баллы.",
+      "blocks": [
+        {
+          "id": "w1-lesson1-welcome",
+          "title": "Знакомство с планом",
+          "time": "0–4 мин",
+          "minutes": 4,
+          "source": "Дополнение преподавателя",
+          "instructions": "Обсуди с Асей, что уже получается и что пока трудно. Можно отвечать спокойно и просить повторить вопрос.",
+          "type": "info",
+          "checklist": [
+            "Я понимаю цель занятия.",
+            "У меня открыта тетрадь."
+          ]
+        },
+        {
+          "id": "w1-lesson1-baseline-speaking",
+          "title": "Пять вопросов о тебе",
+          "time": "4–10 мин",
+          "minutes": 6,
+          "source": "Дополнение преподавателя",
+          "instructions": "Ответь самостоятельно. На обдумывание каждого вопроса есть около 10 секунд. Если не поняла, попроси повторить. Ася поможет после первой попытки.",
+          "type": "speak",
+          "prompts": [
+            "Where do you live?",
+            "Who do you live with?",
+            "What do you like doing after school?",
+            "Why do you like it?",
+            "What did you do yesterday?"
+          ],
+          "diagnostic": true
+        },
+        {
+          "id": "w1-lesson1-d1",
+          "title": "D1. Начальная проверка",
+          "time": "10–18 мин",
+          "minutes": 8,
+          "source": "Дополнение преподавателя",
+          "instructions": "Без словаря впиши форму слова в скобках. Если не знаешь, поставь вопрос. 6 минут на работу, 2 минуты на обсуждение выбора с Асей.",
+          "type": "form",
+          "diagnostic": true,
+          "fields": [
+            {
+              "id": "w1-lesson1-d1-d1-1",
+              "label": "1. My sister ____ sixteen. (BE)"
+            },
+            {
+              "id": "w1-lesson1-d1-d1-2",
+              "label": "2. We ____ in a small town. (LIVE)"
+            },
+            {
+              "id": "w1-lesson1-d1-d1-3",
+              "label": "3. My brother ____ football on Sundays. (PLAY)"
+            },
+            {
+              "id": "w1-lesson1-d1-d1-4",
+              "label": "4. ____ you like music? (DO)"
+            },
+            {
+              "id": "w1-lesson1-d1-d1-5",
+              "label": "5. Yesterday I ____ at home. (BE)"
+            },
+            {
+              "id": "w1-lesson1-d1-d1-6",
+              "label": "6. Look! They ____ in the park. (RUN)"
+            },
+            {
+              "id": "w1-lesson1-d1-d1-7",
+              "label": "7. This bag is ____ than that one. (CHEAP)"
+            },
+            {
+              "id": "w1-lesson1-d1-d1-8",
+              "label": "8. I have two ____. (CHILD)"
+            }
+          ]
+        },
+        {
+          "id": "w1-lesson1-d2",
+          "title": "D2. Прочитай о Carmen",
+          "time": "18–25 мин",
+          "minutes": 7,
+          "source": "MyGrammarLab Elementary A1/A2, Unit 37, с. 91 / PDF 102, ex3",
+          "instructions": "Прочитай исходный рассказ. Найди ответы на пять вопросов. Можно отвечать коротко, по-русски или показать нужную строку Асе. Пересказ с пропусками пока не заполняем.",
+          "type": "form",
+          "text": "My name is Carmen Salandras. I come from Puerto Rico but I don't live there now. I live in Florida. I work at a big hospital in Miami. It's a fantastic job and I love it. Like a lot of people in Florida, I speak English and Spanish. I'm married and my husband's name is Juan Antonio. We don't live near the beach. We live in an apartment in the centre of the city. In my free time, I enjoy cooking - I try to cook healthy food for my family.",
+          "diagnostic": true,
+          "fields": [
+            {
+              "id": "w1-lesson1-d2-d2-1",
+              "label": "1. Where is Carmen from?"
+            },
+            {
+              "id": "w1-lesson1-d2-d2-2",
+              "label": "2. Where does she live now?"
+            },
+            {
+              "id": "w1-lesson1-d2-d2-3",
+              "label": "3. Where does she work?"
+            },
+            {
+              "id": "w1-lesson1-d2-d2-4",
+              "label": "4. Which languages does she speak?"
+            },
+            {
+              "id": "w1-lesson1-d2-d2-5",
+              "label": "5. Does her family live near the beach?"
+            }
+          ]
+        },
+        {
+          "id": "w1-lesson1-l1",
+          "title": "L1. Три человека рассказывают о семье",
+          "time": "25–33 мин",
+          "minutes": 8,
+          "source": "Gateway B1 Second Edition, SB, с. 6 / PDF 6, ex8; Unit 1, track 02",
+          "instructions": "1 минуту прочитай варианты. Послушай запись два раза с паузой 30–40 секунд. Сделай 8 выборов; затем 2 минуты на окончательный ответ. После каждого выбора отметь для себя: уверена или хочу проверить.",
+          "type": "audio",
+          "checklist": [
+            "Я прослушала запись два раза.",
+            "Я сделала восемь выборов."
+          ],
+          "diagnostic": true,
+          "audio": "assets/gateway-b1-u1-02.mp3",
+          "fields": [
+            {
+              "id": "w1-lesson1-l1-ex8-1-age",
+              "label": "1. Joshua is…",
+              "options": [
+                "a child",
+                "a teenager"
+              ]
+            },
+            {
+              "id": "w1-lesson1-l1-ex8-1-family",
+              "label": "1. He has a … family.",
+              "options": [
+                "big",
+                "small"
+              ]
+            },
+            {
+              "id": "w1-lesson1-l1-ex8-2-age",
+              "label": "2. Olivia is…",
+              "options": [
+                "a child",
+                "a teenager"
+              ]
+            },
+            {
+              "id": "w1-lesson1-l1-ex8-2-family",
+              "label": "2. She has got a … family.",
+              "options": [
+                "big",
+                "small"
+              ]
+            },
+            {
+              "id": "w1-lesson1-l1-ex8-2-parent",
+              "label": "2. She lives with her…",
+              "options": [
+                "father",
+                "grandfather"
+              ]
+            },
+            {
+              "id": "w1-lesson1-l1-ex8-2-relative",
+              "label": "2. She spends a lot of time with her…",
+              "options": [
+                "aunt",
+                "cousin"
+              ]
+            },
+            {
+              "id": "w1-lesson1-l1-ex8-3-number",
+              "label": "3. Jessica has got … grandchildren.",
+              "options": [
+                "four",
+                "twelve"
+              ]
+            },
+            {
+              "id": "w1-lesson1-l1-ex8-3-status",
+              "label": "3. She is…",
+              "options": [
+                "married",
+                "divorced"
+              ]
+            }
+          ],
+          "text": "1. Joshua is a child / a teenager. He has a big / small family.\n2. Olivia is a child / a teenager. She has got a big / small family. She lives with her father / grandfather. She spends a lot of time with her aunt / cousin.\n3. Jessica is a senior citizen. She’s got four / twelve grandchildren. She is married / divorced."
+        },
+        {
+          "id": "w1-lesson1-d3",
+          "title": "D3. Сообщение новому учителю",
+          "time": "33–39 мин",
+          "minutes": 6,
+          "source": "Дополнение преподавателя",
+          "instructions": "Write a short message to a new English teacher. Say your name and age, who you live with, and what you like doing and why. Ориентир 30–40 слов; незаконченный текст тоже полезен для диагностики.",
+          "type": "write",
+          "diagnostic": true,
+          "minWords": 30,
+          "maxWords": 40,
+          "fields": [
+            {
+              "id": "w1-lesson1-d3-d3-text",
+              "label": "Моё сообщение"
+            }
+          ]
+        },
+        {
+          "id": "w1-lesson1-mgl35-ex1",
+          "title": "Be: первые четыре предложения",
+          "time": "39–49 мин",
+          "minutes": 10,
+          "source": "MyGrammarLab Elementary A1/A2, Unit 35, с. 87 / PDF 98, ex1",
+          "instructions": "3 минуты — правило; 4 минуты — самостоятельно составь предложения №1–4 из данных слов; 3 минуты — найди подлежащее, объясни форму и прочитай. №5–8 останутся на дом.",
+          "type": "form",
+          "text": "Правило: I am; he/she/it is; we/you/they are. В отрицании not стоит после be. В вопросе be ставится перед подлежащим. Короткий утвердительный ответ заканчивается полной формой: Yes, she is.\nПечатный образец 0: Angela not a student → Angela isn’t a student.",
+          "fields": [
+            {
+              "id": "w1-lesson1-mgl35-ex1-u35-ex1-1",
+              "label": "Ex1 · №1. My brother married."
+            },
+            {
+              "id": "w1-lesson1-mgl35-ex1-u35-ex1-2",
+              "label": "Ex1 · №2. Our house near the bus stop."
+            },
+            {
+              "id": "w1-lesson1-mgl35-ex1-u35-ex1-3",
+              "label": "Ex1 · №3. I very hungry."
+            },
+            {
+              "id": "w1-lesson1-mgl35-ex1-u35-ex1-4",
+              "label": "Ex1 · №4. We not Canadian."
+            }
+          ]
+        },
+        {
+          "id": "w1-lesson1-supported-speaking",
+          "title": "Ответ, причина и деталь",
+          "time": "49–57 мин",
+          "minutes": 8,
+          "source": "Дополнение преподавателя",
+          "instructions": "2 минуты — повтори речевую опору после Аси со своим смыслом. 3 минуты — измени еду или причину. 3 минуты — ответь на новый вопрос о занятии после школы. Затем оставь только три ключевых слова; двух понятных фраз достаточно.",
+          "type": "speak",
+          "text": "Опоры: I like … because … . My favourite … is … .\nПричины на выбор: tasty; interesting; fun; it helps me relax.",
+          "prompts": [
+            "What food do you like? Why?",
+            "What do you like doing after school? Why?"
+          ]
+        },
+        {
+          "id": "w1-lesson1-exit",
+          "title": "Что получилось сегодня",
+          "time": "57–60 мин",
+          "minutes": 3,
+          "source": "Дополнение преподавателя",
+          "instructions": "Устно назови формы, затем впиши их. Скажи Асе, что проверишь дома. ДЗ №1 — сегодня, ДЗ №2 — во вторник до следующего урока.",
+          "type": "form",
+          "fields": [
+            {
+              "id": "w1-lesson1-exit-exit-1",
+              "label": "I ____ a student."
+            },
+            {
+              "id": "w1-lesson1-exit-exit-2",
+              "label": "My friend ____ kind."
+            },
+            {
+              "id": "w1-lesson1-exit-exit-3",
+              "label": "We ____ not tired."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lesson2",
+      "title": "Урок 2. Вопросы с be и моя семья",
+      "kind": "lesson",
+      "day": "Среда",
+      "duration": 60,
+      "intro": "Возвращаемся к be, строим вопросы и рассказываем о семье. Словарик родственников можно использовать; учить весь список наизусть не требуется.",
+      "blocks": [
+        {
+          "id": "w1-lesson2-recall",
+          "title": "Вспомни без книги",
+          "time": "0–8 мин",
+          "minutes": 8,
+          "source": "Дополнение преподавателя",
+          "instructions": "2 минуты — формы be с I, she, they. 3 минуты — восстанови два исправления из ДЗ №2 и объясни подлежащее. 3 минуты — скажи две свои фразы.",
+          "type": "speak",
+          "prompts": [
+            "I / she / they + be",
+            "Два исправления из текста Michael.",
+            "Две собственные фразы."
+          ]
+        },
+        {
+          "id": "w1-lesson2-question-rule",
+          "title": "Как построить вопрос с be",
+          "time": "8–18 мин",
+          "minutes": 10,
+          "source": "MyGrammarLab Elementary A1/A2, Unit 36, с. 88 / PDF 99",
+          "instructions": "3 минуты — разберите правило с Асей. 4 минуты — перестройте предложения вместе. 3 минуты — задай четыре устных вопроса с be.",
+          "type": "info",
+          "text": "Правило: be ставится перед подлежащим. She is sixteen → Is she sixteen? В специальном вопросе сначала вопросительное слово: Where is she?\nКороткие ответы: Yes, she is / No, she isn’t. В утвердительном кратком ответе is не сокращается. Do/does здесь не нужны.",
+          "prompts": [
+            "Вопрос о возрасте.",
+            "Вопрос о месте.",
+            "Вопрос о самочувствии.",
+            "Вопрос об учителе."
+          ]
+        },
+        {
+          "id": "w1-lesson2-mgl36-ex1",
+          "title": "Составь три вопроса",
+          "time": "18–28 мин",
+          "minutes": 10,
+          "source": "MyGrammarLab Elementary A1/A2, Unit 36, с. 89 / PDF 100, ex1",
+          "instructions": "4 минуты — составь вопросы №1–3; 3 минуты — проверь с Асей и найди подлежащее; 3 минуты — замени Maria на your friend, brothers на brother и произнеси новые вопросы.",
+          "type": "form",
+          "text": "Печатные образцы: 0 Are you English or Scottish? 00 Where is your house?",
+          "fields": [
+            {
+              "id": "w1-lesson2-mgl36-ex1-u36-ex1-1",
+              "label": "Ex1 · №1. Maria / a / student"
+            },
+            {
+              "id": "w1-lesson2-mgl36-ex1-u36-ex1-2",
+              "label": "Ex1 · №2. your / brothers / married"
+            },
+            {
+              "id": "w1-lesson2-mgl36-ex1-u36-ex1-3",
+              "label": "Ex1 · №3. where / the / post office"
+            }
+          ]
+        },
+        {
+          "id": "w1-lesson2-gateway-ex4",
+          "title": "Родственники: три группы",
+          "time": "28–33 мин",
+          "minutes": 5,
+          "source": "Gateway B1 Second Edition, SB, с. 6 / PDF 6, ex4",
+          "instructions": "Распредели 10 оставшихся слов. Словарик разрешён. Husband и daughter уже даны как примеры; их заново не заполняй.",
+          "type": "form",
+          "text": "Печатные примеры: Male — husband; Female — daughter. Третья группа: Male or Female.",
+          "glossary": [
+            {
+              "en": "aunt",
+              "ru": "тётя"
+            },
+            {
+              "en": "brother-in-law",
+              "ru": "брат мужа/жены или муж сестры"
+            },
+            {
+              "en": "cousin",
+              "ru": "двоюродный брат или сестра"
+            },
+            {
+              "en": "daughter",
+              "ru": "дочь"
+            },
+            {
+              "en": "grandfather",
+              "ru": "дедушка"
+            },
+            {
+              "en": "grandson",
+              "ru": "внук"
+            },
+            {
+              "en": "husband",
+              "ru": "муж"
+            },
+            {
+              "en": "nephew",
+              "ru": "племянник"
+            },
+            {
+              "en": "niece",
+              "ru": "племянница"
+            },
+            {
+              "en": "stepfather",
+              "ru": "отчим"
+            },
+            {
+              "en": "uncle",
+              "ru": "дядя"
+            },
+            {
+              "en": "wife",
+              "ru": "жена"
+            },
+            {
+              "en": "granddaughter",
+              "ru": "внучка"
+            },
+            {
+              "en": "grandparents",
+              "ru": "бабушка и дедушка"
+            }
+          ],
+          "fields": [
+            {
+              "id": "w1-lesson2-gateway-ex4-ex4-aunt",
+              "label": "aunt",
+              "options": [
+                "Male",
+                "Female",
+                "Male or Female"
+              ]
+            },
+            {
+              "id": "w1-lesson2-gateway-ex4-ex4-brother-in-law",
+              "label": "brother-in-law",
+              "options": [
+                "Male",
+                "Female",
+                "Male or Female"
+              ]
+            },
+            {
+              "id": "w1-lesson2-gateway-ex4-ex4-cousin",
+              "label": "cousin",
+              "options": [
+                "Male",
+                "Female",
+                "Male or Female"
+              ]
+            },
+            {
+              "id": "w1-lesson2-gateway-ex4-ex4-grandfather",
+              "label": "grandfather",
+              "options": [
+                "Male",
+                "Female",
+                "Male or Female"
+              ]
+            },
+            {
+              "id": "w1-lesson2-gateway-ex4-ex4-grandson",
+              "label": "grandson",
+              "options": [
+                "Male",
+                "Female",
+                "Male or Female"
+              ]
+            },
+            {
+              "id": "w1-lesson2-gateway-ex4-ex4-nephew",
+              "label": "nephew",
+              "options": [
+                "Male",
+                "Female",
+                "Male or Female"
+              ]
+            },
+            {
+              "id": "w1-lesson2-gateway-ex4-ex4-niece",
+              "label": "niece",
+              "options": [
+                "Male",
+                "Female",
+                "Male or Female"
+              ]
+            },
+            {
+              "id": "w1-lesson2-gateway-ex4-ex4-stepfather",
+              "label": "stepfather",
+              "options": [
+                "Male",
+                "Female",
+                "Male or Female"
+              ]
+            },
+            {
+              "id": "w1-lesson2-gateway-ex4-ex4-uncle",
+              "label": "uncle",
+              "options": [
+                "Male",
+                "Female",
+                "Male or Female"
+              ]
+            },
+            {
+              "id": "w1-lesson2-gateway-ex4-ex4-wife",
+              "label": "wife",
+              "options": [
+                "Male",
+                "Female",
+                "Male or Female"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w1-lesson2-gateway-ex5",
+          "title": "Узнай родственника по определению",
+          "time": "33–36 мин",
+          "minutes": 3,
+          "source": "Gateway B1 Second Edition, SB, с. 6 / PDF 6, ex5",
+          "instructions": "Выбери слово из предыдущего упражнения. Выполни только книжные №2, 4, 5.",
+          "type": "form",
+          "text": "Печатный пример №1: the man that a woman is married to — husband.",
+          "glossary": [
+            {
+              "en": "aunt",
+              "ru": "тётя"
+            },
+            {
+              "en": "brother-in-law",
+              "ru": "брат мужа/жены или муж сестры"
+            },
+            {
+              "en": "cousin",
+              "ru": "двоюродный брат или сестра"
+            },
+            {
+              "en": "daughter",
+              "ru": "дочь"
+            },
+            {
+              "en": "grandfather",
+              "ru": "дедушка"
+            },
+            {
+              "en": "grandson",
+              "ru": "внук"
+            },
+            {
+              "en": "husband",
+              "ru": "муж"
+            },
+            {
+              "en": "nephew",
+              "ru": "племянник"
+            },
+            {
+              "en": "niece",
+              "ru": "племянница"
+            },
+            {
+              "en": "stepfather",
+              "ru": "отчим"
+            },
+            {
+              "en": "uncle",
+              "ru": "дядя"
+            },
+            {
+              "en": "wife",
+              "ru": "жена"
+            },
+            {
+              "en": "granddaughter",
+              "ru": "внучка"
+            },
+            {
+              "en": "grandparents",
+              "ru": "бабушка и дедушка"
+            }
+          ],
+          "fields": [
+            {
+              "id": "w1-lesson2-gateway-ex5-ex5-2",
+              "label": "2. the brother of one of your parents"
+            },
+            {
+              "id": "w1-lesson2-gateway-ex5-ex5-4",
+              "label": "4. a daughter of your brother or sister"
+            },
+            {
+              "id": "w1-lesson2-gateway-ex5-ex5-5",
+              "label": "5. the son of one of your children"
+            }
+          ]
+        },
+        {
+          "id": "w1-lesson2-possessive",
+          "title": "Два значения апострофа",
+          "time": "36–38 мин",
+          "minutes": 2,
+          "source": "Gateway B1 Second Edition, SB, с. 6 / PDF 6, перенос к Workbook",
+          "instructions": "Сравни две конструкции с Асей. Найди в словаре granddaughter — это слово понадобится дома.",
+          "type": "info",
+          "text": "Ian’s sister — сестра Иэна: ’s показывает принадлежность. She’s young = She is young: ’s заменяет is. John’s granddaughter — внучка Джона.",
+          "glossary": [
+            {
+              "en": "granddaughter",
+              "ru": "внучка"
+            }
+          ]
+        },
+        {
+          "id": "w1-lesson2-mgl36-ex2",
+          "title": "Разговор о семейной фотографии",
+          "time": "38–48 мин",
+          "minutes": 10,
+          "source": "MyGrammarLab Elementary A1/A2, Unit 36, с. 89 / PDF 100, ex2",
+          "instructions": "4 минуты — заполни только №1–5; 3 минуты — объясни выбор форм; 3 минуты — прочитайте начало разговора с Асей по ролям. №6–10 остаются на ДЗ №3.",
+          "type": "form",
+          "text": "A: What a lovely family photo. (0) Are they your children?\nB: No, they (1) ____. They (2) ____ my sister’s children.\nA: The girl (3) ____ pretty. How old (4) ____ she?\nB: She (5) ____ four.\nA: (6) ____ she at school?\nB: No, she (7) ____. She (8) ____ very young!\nA: Who (9) ____ the two people at the back?\nB: They (10) ____ my parents.",
+          "fields": [
+            {
+              "id": "w1-lesson2-mgl36-ex2-u36-ex2-1",
+              "label": "Ex2 · №1. No, they ____."
+            },
+            {
+              "id": "w1-lesson2-mgl36-ex2-u36-ex2-2",
+              "label": "Ex2 · №2. They ____ my sister’s children."
+            },
+            {
+              "id": "w1-lesson2-mgl36-ex2-u36-ex2-3",
+              "label": "Ex2 · №3. The girl ____ pretty."
+            },
+            {
+              "id": "w1-lesson2-mgl36-ex2-u36-ex2-4",
+              "label": "Ex2 · №4. How old ____ she?"
+            },
+            {
+              "id": "w1-lesson2-mgl36-ex2-u36-ex2-5",
+              "label": "Ex2 · №5. She ____ four."
+            }
+          ]
+        },
+        {
+          "id": "w1-lesson2-family-speaking",
+          "title": "Расскажи о семье и друге",
+          "time": "48–57 мин",
+          "minutes": 9,
+          "source": "Дополнение преподавателя",
+          "instructions": "3 минуты — выбери смысл и подготовь опоры; 3 минуты — ответь; 3 минуты — повтори только по ключевым словам. Можно говорить о вымышленной семье. В последнем вопросе нужны качества человека.",
+          "type": "speak",
+          "text": "Опоры: My … and my … are in my family. My family is … . My best friend is … . He/She is … and … .",
+          "prompts": [
+            "Who is in your family?",
+            "Is your family big or small?",
+            "Who is your best friend?",
+            "What is your best friend like?"
+          ],
+          "glossary": [
+            {
+              "en": "kind",
+              "ru": "добрый"
+            },
+            {
+              "en": "funny",
+              "ru": "забавный"
+            },
+            {
+              "en": "friendly",
+              "ru": "дружелюбный"
+            }
+          ]
+        },
+        {
+          "id": "w1-lesson2-exit",
+          "title": "Вопрос и краткий ответ",
+          "time": "57–60 мин",
+          "minutes": 3,
+          "source": "Дополнение преподавателя",
+          "instructions": "Сделай вопросы из двух предложений. Дай устно краткие ответы. ДЗ №3 — сегодня, ДЗ №4 — в четверг.",
+          "type": "form",
+          "prompts": [
+            "Краткий ответ о себе.",
+            "Краткий ответ о ней."
+          ],
+          "fields": [
+            {
+              "id": "w1-lesson2-exit-exit-1",
+              "label": "You are tired. → вопрос"
+            },
+            {
+              "id": "w1-lesson2-exit-exit-2",
+              "label": "She is a student. → вопрос"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lesson3a",
+      "title": "Урок 3A. Начинаем Present Simple",
+      "kind": "lesson",
+      "day": "Пятница",
+      "duration": 60,
+      "intro": "В пятницу выполняется только одна ветка, выбранная Асей. Первые 8 минут обеих веток — одинаковая проверка. Не нужно проходить её дважды.",
+      "blocks": [
+        {
+          "id": "w1-lesson3a-be-check",
+          "title": "Проверка be и выбор нагрузки",
+          "time": "0–8 мин",
+          "minutes": 8,
+          "source": "Дополнение преподавателя",
+          "instructions": "Закрой правила. 5 минут на 10 пунктов: в №1–4 вставь форму be, в №5–6 сделай отрицание, в №7–10 составь вопрос. Затем 3 минуты на проверку с Асей и четыре устные реплики.",
+          "type": "form",
+          "prompts": [
+            "Два утверждения о себе или семье.",
+            "Одно отрицание с be.",
+            "Один вопрос с be."
+          ],
+          "fields": [
+            {
+              "id": "w1-lesson3a-be-check-check-1",
+              "label": "1. I ____ a student."
+            },
+            {
+              "id": "w1-lesson3a-be-check-check-2",
+              "label": "2. My sister ____ fourteen."
+            },
+            {
+              "id": "w1-lesson3a-be-check-check-3",
+              "label": "3. They ____ at home."
+            },
+            {
+              "id": "w1-lesson3a-be-check-check-4",
+              "label": "4. We ____ tired."
+            },
+            {
+              "id": "w1-lesson3a-be-check-check-5",
+              "label": "5. He is busy. Сделай отрицание."
+            },
+            {
+              "id": "w1-lesson3a-be-check-check-6",
+              "label": "6. I am late. Сделай отрицание."
+            },
+            {
+              "id": "w1-lesson3a-be-check-check-7",
+              "label": "7. You are tired. Сделай вопрос."
+            },
+            {
+              "id": "w1-lesson3a-be-check-check-8",
+              "label": "8. She is from Spain. Сделай вопрос."
+            },
+            {
+              "id": "w1-lesson3a-be-check-check-9",
+              "label": "9. They are at home. Сделай вопрос."
+            },
+            {
+              "id": "w1-lesson3a-be-check-check-10",
+              "label": "10. Your brother is fifteen. Сделай вопрос."
+            }
+          ]
+        },
+        {
+          "id": "w1-lesson3a-ps-rule",
+          "title": "Be и обычный глагол",
+          "time": "8–18 мин",
+          "minutes": 10,
+          "source": "MyGrammarLab Elementary A1/A2, Unit 37, с. 90 / PDF 101",
+          "instructions": "4 минуты — сравни be и обычные глаголы; 6 минут — составь четыре устные пары с I и she. Сегодня только утверждения и отрицания. Вопросы do/does — следующая тема.",
+          "type": "info",
+          "text": "Правило: I/we/you/they + глагол; he/she/it + глагол с -s/-es. Отрицание: don’t/doesn’t + начальная форма глагола без -s. Не ставь am/is/are перед live.\nПримеры правила: I am a student / I live in a city. I live / she lives. I don’t live / she doesn’t live.",
+          "prompts": [
+            "Утверждение с I → she.",
+            "Отрицание с I → she."
+          ]
+        },
+        {
+          "id": "w1-lesson3a-mgl37-ex1",
+          "title": "Формы he/she/it: три колонки",
+          "time": "18–28 мин",
+          "minutes": 10,
+          "source": "MyGrammarLab Elementary A1/A2, Unit 37, с. 91 / PDF 102, ex1",
+          "instructions": "6 минут — образуй формы и распредели 11 новых форм по колонкам. Впиши слова через запятую. Carry → carries уже напечатано в третьей колонке. 4 минуты — проверка с Асей. Порядок внутри колонки не важен.",
+          "type": "form",
+          "text": "Список книги: carry • enjoy • fly • go • hurry • know • live • relax • take • try • wash • watch.\nПечатный пример: carry → carries.",
+          "glossary": [
+            {
+              "en": "carry",
+              "ru": "нести"
+            },
+            {
+              "en": "enjoy",
+              "ru": "получать удовольствие"
+            },
+            {
+              "en": "fly",
+              "ru": "летать"
+            },
+            {
+              "en": "go",
+              "ru": "идти"
+            },
+            {
+              "en": "hurry",
+              "ru": "спешить"
+            },
+            {
+              "en": "know",
+              "ru": "знать"
+            },
+            {
+              "en": "live",
+              "ru": "жить"
+            },
+            {
+              "en": "relax",
+              "ru": "расслабляться"
+            },
+            {
+              "en": "take",
+              "ru": "брать"
+            },
+            {
+              "en": "try",
+              "ru": "пытаться"
+            },
+            {
+              "en": "wash",
+              "ru": "мыть"
+            },
+            {
+              "en": "watch",
+              "ru": "смотреть"
+            }
+          ],
+          "fields": [
+            {
+              "id": "w1-lesson3a-mgl37-ex1-ex1-plus-s",
+              "label": "Ex1 · Колонка +s: четыре новые формы"
+            },
+            {
+              "id": "w1-lesson3a-mgl37-ex1-ex1-plus-es",
+              "label": "Ex1 · Колонка +es: четыре новые формы"
+            },
+            {
+              "id": "w1-lesson3a-mgl37-ex1-ex1-ies",
+              "label": "Ex1 · Колонка -y → -ies: три новые формы; carries уже дано"
+            }
+          ]
+        },
+        {
+          "id": "w1-lesson3a-mgl37-ex3",
+          "title": "Carmen: от I к she",
+          "time": "28–40 мин",
+          "minutes": 12,
+          "source": "MyGrammarLab Elementary A1/A2, Unit 37, с. 91 / PDF 102, ex3",
+          "instructions": "3 минуты — найди в исходном рассказе I и слово now; 5 минут — заполни №1–4 в пересказе о Carmen; 4 минуты — объясни формы и прочитай. №5–8 будут в субботу.",
+          "type": "form",
+          "text": "My name is Carmen Salandras. I come from Puerto Rico but I don't live there now. I live in Florida. I work at a big hospital in Miami. It's a fantastic job and I love it. Like a lot of people in Florida, I speak English and Spanish. I'm married and my husband's name is Juan Antonio. We don't live near the beach. We live in an apartment in the centre of the city. In my free time, I enjoy cooking - I try to cook healthy food for my family.\n\nПересказ из книги. Carmen Salandras (0) comes from Puerto Rico but she (1) ____ there now. She (2) ____ in Florida. She (3) ____ at a big hospital in Miami. She (4) ____ her job. Carmen (5) ____ English and Spanish. She is married and her husband’s name is Juan Antonio. They (6) ____ near the beach, they live in an apartment in the centre of the city. In her free time, Carmen (7) ____ cooking and she (8) ____ to cook healthy food for her family.",
+          "fields": [
+            {
+              "id": "w1-lesson3a-mgl37-ex3-u37-ex3-1",
+              "label": "Ex3 · №1. …but she ____ there now."
+            },
+            {
+              "id": "w1-lesson3a-mgl37-ex3-u37-ex3-2",
+              "label": "Ex3 · №2. She ____ in Florida."
+            },
+            {
+              "id": "w1-lesson3a-mgl37-ex3-u37-ex3-3",
+              "label": "Ex3 · №3. She ____ at a big hospital in Miami."
+            },
+            {
+              "id": "w1-lesson3a-mgl37-ex3-u37-ex3-4",
+              "label": "Ex3 · №4. She ____ her job."
+            }
+          ]
+        },
+        {
+          "id": "w1-lesson3a-audio-transfer",
+          "title": "Три факта об Olivia",
+          "time": "40–47 мин",
+          "minutes": 7,
+          "source": "Gateway B1 Second Edition, SB, с. 6 / PDF 6, ex8; перенос преподавателя",
+          "instructions": "Послушай знакомую запись один раз. Найди три факта об Olivia: возраст, размер семьи и с кем она живёт. Запиши короткие ответы, затем соедини их в три английские фразы с is или lives.",
+          "type": "audio",
+          "audio": "assets/gateway-b1-u1-02.mp3",
+          "fields": [
+            {
+              "id": "w1-lesson3a-audio-transfer-olivia-age",
+              "label": "Возраст Olivia"
+            },
+            {
+              "id": "w1-lesson3a-audio-transfer-olivia-family",
+              "label": "Размер её семьи"
+            },
+            {
+              "id": "w1-lesson3a-audio-transfer-olivia-lives",
+              "label": "С кем она живёт"
+            }
+          ]
+        },
+        {
+          "id": "w1-lesson3a-ps-speaking",
+          "title": "О себе, затем о подруге",
+          "time": "47–56 мин",
+          "minutes": 9,
+          "source": "Дополнение преподавателя",
+          "instructions": "3 минуты — четыре предложения о себе с be, live, like. 3 минуты — переделай два из них о подруге: I → she. 3 минуты — повтори только по ключевым словам.",
+          "type": "speak",
+          "prompts": [
+            "Кто ты / сколько тебе лет.",
+            "Где ты живёшь.",
+            "Что тебе нравится и почему.",
+            "Ещё один факт или интерес."
+          ]
+        },
+        {
+          "id": "w1-lesson3a-exit",
+          "title": "Проверка новой формы",
+          "time": "56–60 мин",
+          "minutes": 4,
+          "source": "Дополнение преподавателя",
+          "instructions": "Заполни четыре пропуска самостоятельно. Ася выберет ДЗ №5A или №5B; выполняй только назначенный вариант.",
+          "type": "form",
+          "fields": [
+            {
+              "id": "w1-lesson3a-exit-exit-1",
+              "label": "1. She ____ in Moscow. (LIVE)"
+            },
+            {
+              "id": "w1-lesson3a-exit-exit-2",
+              "label": "2. She ____ in London. (NOT LIVE)"
+            },
+            {
+              "id": "w1-lesson3a-exit-exit-3",
+              "label": "3. They ____ English. (SPEAK)"
+            },
+            {
+              "id": "w1-lesson3a-exit-exit-4",
+              "label": "4. I ____ a student. (BE)"
+            }
+          ]
+        }
+      ],
+      "branch": "A"
+    },
+    {
+      "id": "lesson3b",
+      "title": "Урок 3B. Закрепляем be",
+      "kind": "lesson",
+      "day": "Пятница",
+      "duration": 60,
+      "intro": "Выполняй только назначенную Асей ветку. Здесь закрепляем be без нового блока Present Simple. Общую начальную проверку второй раз проходить не нужно.",
+      "blocks": [
+        {
+          "id": "w1-lesson3b-be-check",
+          "title": "Проверка be и выбор нагрузки",
+          "time": "0–8 мин",
+          "minutes": 8,
+          "source": "Дополнение преподавателя",
+          "instructions": "Закрой правила. 5 минут на 10 пунктов: в №1–4 вставь форму be, в №5–6 сделай отрицание, в №7–10 составь вопрос. Затем 3 минуты на проверку с Асей и четыре устные реплики.",
+          "type": "form",
+          "prompts": [
+            "Два утверждения о себе или семье.",
+            "Одно отрицание с be.",
+            "Один вопрос с be."
+          ],
+          "fields": [
+            {
+              "id": "w1-lesson3b-be-check-check-1",
+              "label": "1. I ____ a student."
+            },
+            {
+              "id": "w1-lesson3b-be-check-check-2",
+              "label": "2. My sister ____ fourteen."
+            },
+            {
+              "id": "w1-lesson3b-be-check-check-3",
+              "label": "3. They ____ at home."
+            },
+            {
+              "id": "w1-lesson3b-be-check-check-4",
+              "label": "4. We ____ tired."
+            },
+            {
+              "id": "w1-lesson3b-be-check-check-5",
+              "label": "5. He is busy. Сделай отрицание."
+            },
+            {
+              "id": "w1-lesson3b-be-check-check-6",
+              "label": "6. I am late. Сделай отрицание."
+            },
+            {
+              "id": "w1-lesson3b-be-check-check-7",
+              "label": "7. You are tired. Сделай вопрос."
+            },
+            {
+              "id": "w1-lesson3b-be-check-check-8",
+              "label": "8. She is from Spain. Сделай вопрос."
+            },
+            {
+              "id": "w1-lesson3b-be-check-check-9",
+              "label": "9. They are at home. Сделай вопрос."
+            },
+            {
+              "id": "w1-lesson3b-be-check-check-10",
+              "label": "10. Your brother is fifteen. Сделай вопрос."
+            }
+          ]
+        },
+        {
+          "id": "w1-lesson3b-mgl35-repeat",
+          "title": "Be: повторение и перенос",
+          "time": "8–20 мин",
+          "minutes": 12,
+          "source": "MyGrammarLab Elementary A1/A2, Unit 35, с. 87 / PDF 98, ex1",
+          "instructions": "4 минуты — восстанови предложения №5–8 без старых ответов; 4 минуты — найди подлежащее; 4 минуты — выполни устные преобразования по просьбе Аси.",
+          "type": "form",
+          "prompts": [
+            "Твоё предложение №5: сделай отрицание.",
+            "Твоё предложение №8: сделай утверждение.",
+            "По смыслу предложения №6 задай вопрос собеседнику. Замени I на you."
+          ],
+          "fields": [
+            {
+              "id": "w1-lesson3b-mgl35-repeat-u35-ex1-5",
+              "label": "Ex1 · №5. The bank close to the station."
+            },
+            {
+              "id": "w1-lesson3b-mgl35-repeat-u35-ex1-6",
+              "label": "Ex1 · №6. I not an English teacher."
+            },
+            {
+              "id": "w1-lesson3b-mgl35-repeat-u35-ex1-7",
+              "label": "Ex1 · №7. It time for lunch now."
+            },
+            {
+              "id": "w1-lesson3b-mgl35-repeat-u35-ex1-8",
+              "label": "Ex1 · №8. Those magazines not very interesting."
+            }
+          ]
+        },
+        {
+          "id": "w1-lesson3b-mgl36-repeat",
+          "title": "Продолжаем разговор о фотографии",
+          "time": "20–32 мин",
+          "minutes": 12,
+          "source": "MyGrammarLab Elementary A1/A2, Unit 36, с. 89 / PDF 100, ex2",
+          "instructions": "4 минуты — заново заполни №6–10 без старых ответов. 4 минуты — прочитайте диалог по ролям. 4 минуты — замените she на he и four на five в первой части разговора.",
+          "type": "form",
+          "text": "A: What a lovely family photo. (0) Are they your children?\nB: No, they (1) ____. They (2) ____ my sister’s children.\nA: The girl (3) ____ pretty. How old (4) ____ she?\nB: She (5) ____ four.\nA: (6) ____ she at school?\nB: No, she (7) ____. She (8) ____ very young!\nA: Who (9) ____ the two people at the back?\nB: They (10) ____ my parents.",
+          "fields": [
+            {
+              "id": "w1-lesson3b-mgl36-repeat-u36-ex2-6",
+              "label": "Ex2 · №6. ____ she at school?"
+            },
+            {
+              "id": "w1-lesson3b-mgl36-repeat-u36-ex2-7",
+              "label": "Ex2 · №7. No, she ____."
+            },
+            {
+              "id": "w1-lesson3b-mgl36-repeat-u36-ex2-8",
+              "label": "Ex2 · №8. She ____ very young!"
+            },
+            {
+              "id": "w1-lesson3b-mgl36-repeat-u36-ex2-9",
+              "label": "Ex2 · №9. Who ____ the two people at the back?"
+            },
+            {
+              "id": "w1-lesson3b-mgl36-repeat-u36-ex2-10",
+              "label": "Ex2 · №10. They ____ my parents."
+            }
+          ]
+        },
+        {
+          "id": "w1-lesson3b-audio-repeat",
+          "title": "Слушаем знакомые факты",
+          "time": "32–42 мин",
+          "minutes": 10,
+          "source": "Gateway B1 Second Edition, SB, с. 6 / PDF 6, ex8; Unit 1, track 02",
+          "instructions": "2 минуты — вспомни слова из словарика; послушай запись один раз; 3 минуты — восстанови восемь знакомых выборов. В оставшееся время скажи две фразы с be о Joshua и Olivia.",
+          "type": "audio",
+          "prompts": [
+            "Фраза с be про Joshua.",
+            "Фраза с be про Olivia."
+          ],
+          "audio": "assets/gateway-b1-u1-02.mp3",
+          "glossary": [
+            {
+              "en": "child",
+              "ru": "ребёнок"
+            },
+            {
+              "en": "teenager",
+              "ru": "подросток"
+            },
+            {
+              "en": "father",
+              "ru": "отец"
+            },
+            {
+              "en": "cousin",
+              "ru": "двоюродный брат или сестра"
+            }
+          ],
+          "fields": [
+            {
+              "id": "w1-lesson3b-audio-repeat-ex8-1-age",
+              "label": "1. Joshua is…",
+              "options": [
+                "a child",
+                "a teenager"
+              ]
+            },
+            {
+              "id": "w1-lesson3b-audio-repeat-ex8-1-family",
+              "label": "1. He has a … family.",
+              "options": [
+                "big",
+                "small"
+              ]
+            },
+            {
+              "id": "w1-lesson3b-audio-repeat-ex8-2-age",
+              "label": "2. Olivia is…",
+              "options": [
+                "a child",
+                "a teenager"
+              ]
+            },
+            {
+              "id": "w1-lesson3b-audio-repeat-ex8-2-family",
+              "label": "2. She has got a … family.",
+              "options": [
+                "big",
+                "small"
+              ]
+            },
+            {
+              "id": "w1-lesson3b-audio-repeat-ex8-2-parent",
+              "label": "2. She lives with her…",
+              "options": [
+                "father",
+                "grandfather"
+              ]
+            },
+            {
+              "id": "w1-lesson3b-audio-repeat-ex8-2-relative",
+              "label": "2. She spends a lot of time with her…",
+              "options": [
+                "aunt",
+                "cousin"
+              ]
+            },
+            {
+              "id": "w1-lesson3b-audio-repeat-ex8-3-number",
+              "label": "3. Jessica has got … grandchildren.",
+              "options": [
+                "four",
+                "twelve"
+              ]
+            },
+            {
+              "id": "w1-lesson3b-audio-repeat-ex8-3-status",
+              "label": "3. She is…",
+              "options": [
+                "married",
+                "divorced"
+              ]
+            }
+          ],
+          "text": "1. Joshua is a child / a teenager. He has a big / small family.\n2. Olivia is a child / a teenager. She has got a big / small family. She lives with her father / grandfather. She spends a lot of time with her aunt / cousin.\n3. Jessica is a senior citizen. She’s got four / twelve grandchildren. She is married / divorced."
+        },
+        {
+          "id": "w1-lesson3b-mgl35-ex4",
+          "title": "3–4 предложения о друге",
+          "time": "42–54 мин",
+          "minutes": 12,
+          "source": "MyGrammarLab Elementary A1/A2, Unit 35, с. 87 / PDF 98, ex4",
+          "instructions": "3 минуты — выбери имя и качества друга; 5 минут — напиши 3–4 предложения; 4 минуты — прочитай, найди be и повтори по ключевым словам. Можно придумать персонажа.",
+          "type": "write",
+          "checklist": [
+            "Есть подлежащее и нужная форма be.",
+            "Написано 3–4 предложения.",
+            "Можно рассказать о вымышленном человеке."
+          ],
+          "fields": [
+            {
+              "id": "w1-lesson3b-mgl35-ex4-ex4-text",
+              "label": "Мой текст: 3–4 предложения"
+            }
+          ]
+        },
+        {
+          "id": "w1-lesson3b-exit",
+          "title": "Что уже получается без помощи",
+          "time": "54–60 мин",
+          "minutes": 6,
+          "source": "Дополнение преподавателя",
+          "instructions": "Впиши четыре формы. Расскажи Асе, что теперь делаешь сама. В субботу выполни только ДЗ №5B.",
+          "type": "form",
+          "fields": [
+            {
+              "id": "w1-lesson3b-exit-exit-1",
+              "label": "I ____ ready."
+            },
+            {
+              "id": "w1-lesson3b-exit-exit-2",
+              "label": "She ____ not tired."
+            },
+            {
+              "id": "w1-lesson3b-exit-exit-3",
+              "label": "____ they at school?"
+            },
+            {
+              "id": "w1-lesson3b-exit-exit-4",
+              "label": "Where ____ your brother?"
+            }
+          ]
+        }
+      ],
+      "branch": "B"
+    },
+    {
+      "id": "hw1",
+      "title": "ДЗ 1. Be после первого урока",
+      "kind": "homework",
+      "day": "Понедельник",
+      "duration": 25,
+      "intro": "Поставь таймер на 25 минут. Сначала собственная попытка, потом проверка. При затруднении отметь вопрос, не увеличивай работу до часа.",
+      "blocks": [
+        {
+          "id": "w1-hw1-recall",
+          "title": "Вспомни формы be",
+          "time": "0–5 мин",
+          "minutes": 5,
+          "source": "MyGrammarLab Elementary A1/A2, Unit 35, с. 86 / PDF 97",
+          "instructions": "Без книги напиши формы с I, he/she/it, we/you/they. Затем открой правило на с. 86 и проверь; исправления отметь отдельно.",
+          "type": "form",
+          "fields": [
+            {
+              "id": "w1-hw1-recall-be-i",
+              "label": "I ____"
+            },
+            {
+              "id": "w1-hw1-recall-be-he",
+              "label": "he/she/it ____"
+            },
+            {
+              "id": "w1-hw1-recall-be-we",
+              "label": "we/you/they ____"
+            }
+          ]
+        },
+        {
+          "id": "w1-hw1-mgl35-ex1",
+          "title": "Четыре предложения из книги",
+          "time": "5–15 мин",
+          "minutes": 10,
+          "source": "MyGrammarLab Elementary A1/A2, Unit 35, с. 87 / PDF 98, ex1",
+          "instructions": "Составь полные предложения №5–8. Подчеркни в тетради подлежащее и be. Перевод незнакомого слова можно посмотреть; готовые ответы до попытки не открывай.",
+          "type": "form",
+          "fields": [
+            {
+              "id": "w1-hw1-mgl35-ex1-u35-ex1-5",
+              "label": "Ex1 · №5. The bank close to the station."
+            },
+            {
+              "id": "w1-hw1-mgl35-ex1-u35-ex1-6",
+              "label": "Ex1 · №6. I not an English teacher."
+            },
+            {
+              "id": "w1-hw1-mgl35-ex1-u35-ex1-7",
+              "label": "Ex1 · №7. It time for lunch now."
+            },
+            {
+              "id": "w1-hw1-mgl35-ex1-u35-ex1-8",
+              "label": "Ex1 · №8. Those magazines not very interesting."
+            }
+          ]
+        },
+        {
+          "id": "w1-hw1-own-sentences",
+          "title": "Три собственных предложения",
+          "time": "15–20 мин",
+          "minutes": 5,
+          "source": "Дополнение преподавателя",
+          "instructions": "Напиши два утверждения и одно отрицание с be о себе или друге. Данные могут быть вымышленными.",
+          "type": "write",
+          "fields": [
+            {
+              "id": "w1-hw1-own-sentences-own-1",
+              "label": "1. Утверждение с be"
+            },
+            {
+              "id": "w1-hw1-own-sentences-own-2",
+              "label": "2. Ещё одно утверждение с be"
+            },
+            {
+              "id": "w1-hw1-own-sentences-own-3",
+              "label": "3. Отрицание с be"
+            }
+          ]
+        },
+        {
+          "id": "w1-hw1-voice",
+          "title": "Прочитай и повтори",
+          "time": "20–25 мин",
+          "minutes": 5,
+          "source": "Дополнение преподавателя",
+          "instructions": "Запиши три собственные фразы, прослушай, исправь одну замеченную ошибку и запиши ещё раз. Отправь только последнюю запись до 40 секунд. Если сомневаешься, отметь это для Аси.",
+          "type": "speak",
+          "prompts": [
+            "Мои три фразы с be."
+          ],
+          "checklist": [
+            "Четыре книжных предложения готовы.",
+            "Три собственные фразы готовы.",
+            "Одна голосовая запись до 40 секунд."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hw2",
+      "title": "ДЗ 2. Найди шесть ошибок",
+      "kind": "homework",
+      "day": "Вторник",
+      "duration": 25,
+      "intro": "Выполни до урока в среду. Можно пользоваться таблицей be и словариком.",
+      "blocks": [
+        {
+          "id": "w1-hw2-recall",
+          "title": "Вчерашние фразы без книги",
+          "time": "0–5 мин",
+          "minutes": 5,
+          "source": "Дополнение преподавателя",
+          "instructions": "Вспомни вслух три собственные фразы из понедельника. Затем открой текст и проверь. Переписывать их заново не нужно.",
+          "type": "speak",
+          "prompts": [
+            "Два утверждения и одно отрицание."
+          ]
+        },
+        {
+          "id": "w1-hw2-mgl35-ex3",
+          "title": "Исправь шесть фрагментов",
+          "time": "5–15 мин",
+          "minutes": 10,
+          "source": "MyGrammarLab Elementary A1/A2, Unit 35, с. 87 / PDF 98, ex3",
+          "instructions": "Первая ошибка Michael Mason are → is уже исправлена. Исправь ещё шесть фрагментов в полях; весь текст переписывать не нужно. Номера полей — порядок исправлений, в книге сами ошибки не пронумерованы.",
+          "type": "form",
+          "text": "Michael Mason is my best friend. He’s Australian and he am an actor. He’s a very good actor — but he not very famous. He’s twenty-six and he married. Michael and his wife not are very rich, but they is happy. Michael’s very friendly and funny. He a really nice person is!",
+          "glossary": [
+            {
+              "en": "Australian",
+              "ru": "австралиец / австралийский"
+            },
+            {
+              "en": "actor",
+              "ru": "актёр"
+            },
+            {
+              "en": "famous",
+              "ru": "известный"
+            },
+            {
+              "en": "married",
+              "ru": "женат / замужем"
+            },
+            {
+              "en": "wife",
+              "ru": "жена"
+            },
+            {
+              "en": "rich",
+              "ru": "богатый"
+            },
+            {
+              "en": "happy",
+              "ru": "счастливый"
+            },
+            {
+              "en": "friendly",
+              "ru": "дружелюбный"
+            },
+            {
+              "en": "funny",
+              "ru": "забавный"
+            },
+            {
+              "en": "a nice person",
+              "ru": "приятный человек"
+            }
+          ],
+          "fields": [
+            {
+              "id": "w1-hw2-mgl35-ex3-ex3-fix-1",
+              "label": "he am an actor"
+            },
+            {
+              "id": "w1-hw2-mgl35-ex3-ex3-fix-2",
+              "label": "he not very famous"
+            },
+            {
+              "id": "w1-hw2-mgl35-ex3-ex3-fix-3",
+              "label": "he married"
+            },
+            {
+              "id": "w1-hw2-mgl35-ex3-ex3-fix-4",
+              "label": "Michael and his wife not are very rich"
+            },
+            {
+              "id": "w1-hw2-mgl35-ex3-ex3-fix-5",
+              "label": "they is happy"
+            },
+            {
+              "id": "w1-hw2-mgl35-ex3-ex3-fix-6",
+              "label": "He a really nice person is!"
+            }
+          ]
+        },
+        {
+          "id": "w1-hw2-explain",
+          "title": "Как ты выбрала форму",
+          "time": "15–20 мин",
+          "minutes": 5,
+          "source": "Дополнение преподавателя",
+          "instructions": "В исправлениях подчеркни подлежащее и be. По-русски объясни выбор формы после Michael and his wife и после they.",
+          "type": "write",
+          "fields": [
+            {
+              "id": "w1-hw2-explain-why-plural",
+              "label": "Моё объяснение"
+            }
+          ]
+        },
+        {
+          "id": "w1-hw2-voice",
+          "title": "От текста к своей фразе",
+          "time": "20–25 мин",
+          "minutes": 5,
+          "source": "Дополнение преподавателя",
+          "instructions": "Прочитай три исправленные фразы. Закрой текст и скажи две собственные фразы о друге. Отправь одну запись до 40 секунд.",
+          "type": "speak",
+          "prompts": [
+            "Три исправленные фразы.",
+            "Две свои фразы о друге."
+          ],
+          "checklist": [
+            "Шесть исправлений готовы.",
+            "Одна короткая голосовая запись готова."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hw3",
+      "title": "ДЗ 3. Вопросы и краткие ответы",
+      "kind": "homework",
+      "day": "Среда",
+      "duration": 27,
+      "intro": "Продолжаем только оставшиеся части упражнений после урока. Всего 27 минут.",
+      "blocks": [
+        {
+          "id": "w1-hw3-recall",
+          "title": "Два вопроса без книги",
+          "time": "0–5 мин",
+          "minutes": 5,
+          "source": "MyGrammarLab Elementary A1/A2, Unit 36, правило с. 88 / PDF 99; свои примеры",
+          "instructions": "Преврати предложения в вопросы, затем проверь правило на с. 88.",
+          "type": "form",
+          "fields": [
+            {
+              "id": "w1-hw3-recall-recall-1",
+              "label": "She is kind. → вопрос"
+            },
+            {
+              "id": "w1-hw3-recall-recall-2",
+              "label": "They are at home. → вопрос"
+            }
+          ]
+        },
+        {
+          "id": "w1-hw3-mgl36-finish",
+          "title": "Закончи упражнения 1 и 2",
+          "time": "5–17 мин",
+          "minutes": 12,
+          "source": "MyGrammarLab Elementary A1/A2, Unit 36, с. 89 / PDF 100",
+          "instructions": "Ex1: составь полные вопросы №4–6. Ex2: вставь только формы №6–10 в диалоге. Первые части уже были на уроке; их повторно вводить не нужно.",
+          "type": "form",
+          "text": "A: What a lovely family photo. (0) Are they your children?\nB: No, they (1) ____. They (2) ____ my sister’s children.\nA: The girl (3) ____ pretty. How old (4) ____ she?\nB: She (5) ____ four.\nA: (6) ____ she at school?\nB: No, she (7) ____. She (8) ____ very young!\nA: Who (9) ____ the two people at the back?\nB: They (10) ____ my parents.",
+          "fields": [
+            {
+              "id": "w1-hw3-mgl36-finish-u36-ex1-4",
+              "label": "Ex1 · №4. I / early"
+            },
+            {
+              "id": "w1-hw3-mgl36-finish-u36-ex1-5",
+              "label": "Ex1 · №5. who / your / teacher"
+            },
+            {
+              "id": "w1-hw3-mgl36-finish-u36-ex1-6",
+              "label": "Ex1 · №6. the / station / near / here"
+            },
+            {
+              "id": "w1-hw3-mgl36-finish-u36-ex2-6",
+              "label": "Ex2 · №6. ____ she at school?"
+            },
+            {
+              "id": "w1-hw3-mgl36-finish-u36-ex2-7",
+              "label": "Ex2 · №7. No, she ____."
+            },
+            {
+              "id": "w1-hw3-mgl36-finish-u36-ex2-8",
+              "label": "Ex2 · №8. She ____ very young!"
+            },
+            {
+              "id": "w1-hw3-mgl36-finish-u36-ex2-9",
+              "label": "Ex2 · №9. Who ____ the two people at the back?"
+            },
+            {
+              "id": "w1-hw3-mgl36-finish-u36-ex2-10",
+              "label": "Ex2 · №10. They ____ my parents."
+            }
+          ]
+        },
+        {
+          "id": "w1-hw3-personal",
+          "title": "Три личных кратких ответа",
+          "time": "17–22 мин",
+          "minutes": 5,
+          "source": "Дополнение преподавателя",
+          "instructions": "Ответь кратко и правдиво. Смысл ответа может быть любым; проверь местоимение и форму be. В утвердительном кратком ответе последняя форма be полная.",
+          "type": "form",
+          "fields": [
+            {
+              "id": "w1-hw3-personal-personal-1",
+              "label": "Are you a student?"
+            },
+            {
+              "id": "w1-hw3-personal-personal-2",
+              "label": "Are you tired now?"
+            },
+            {
+              "id": "w1-hw3-personal-personal-3",
+              "label": "Is your best friend kind?"
+            }
+          ]
+        },
+        {
+          "id": "w1-hw3-voice",
+          "title": "Вопросы вслух",
+          "time": "22–27 мин",
+          "minutes": 5,
+          "source": "Дополнение преподавателя",
+          "instructions": "Прочитай три составленных вопроса из ex1 и два личных вопроса вместе с краткими ответами. Отправь одну запись до 45 секунд.",
+          "type": "speak",
+          "prompts": [
+            "Три вопроса: ex1 №4–6.",
+            "Два личных вопроса и ответа."
+          ],
+          "checklist": [
+            "Формы и вопросы заполнены.",
+            "Be стоит перед подлежащим в вопросах.",
+            "Одна запись до 45 секунд."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hw4",
+      "title": "ДЗ 4. Семейные связи и знакомое аудио",
+      "kind": "homework",
+      "day": "Четверг",
+      "duration": 25,
+      "intro": "Работа со словариком разрешена. В Workbook только семь выбранных пунктов; №4–5 пропускаем.",
+      "blocks": [
+        {
+          "id": "w1-hw4-vocabulary",
+          "title": "Найди людей на схеме",
+          "time": "0–5 мин",
+          "minutes": 5,
+          "source": "Gateway B1 Second Edition, WB, с. 4 / PDF 4, подготовка к ex3",
+          "instructions": "Посмотри значения wife, husband, cousin, uncle, niece, nephew, granddaughter. Найди для каждого слова связь на схеме. Словарик можно оставить открытым.",
+          "type": "info",
+          "text": "Семья из Workbook\nJohn + Natasha — их дети: Ian, Sandra, Daniel.\nIan + Susan — их сын: Simon.\nSandra + Luke — их дети: James, Sophie.\nSusan — жена Ian, Luke — муж Sandra. Susan и Luke не являются детьми John и Natasha.",
+          "glossary": [
+            {
+              "en": "aunt",
+              "ru": "тётя"
+            },
+            {
+              "en": "brother-in-law",
+              "ru": "брат мужа/жены или муж сестры"
+            },
+            {
+              "en": "cousin",
+              "ru": "двоюродный брат или сестра"
+            },
+            {
+              "en": "daughter",
+              "ru": "дочь"
+            },
+            {
+              "en": "grandfather",
+              "ru": "дедушка"
+            },
+            {
+              "en": "grandson",
+              "ru": "внук"
+            },
+            {
+              "en": "husband",
+              "ru": "муж"
+            },
+            {
+              "en": "nephew",
+              "ru": "племянник"
+            },
+            {
+              "en": "niece",
+              "ru": "племянница"
+            },
+            {
+              "en": "stepfather",
+              "ru": "отчим"
+            },
+            {
+              "en": "uncle",
+              "ru": "дядя"
+            },
+            {
+              "en": "wife",
+              "ru": "жена"
+            },
+            {
+              "en": "granddaughter",
+              "ru": "внучка"
+            },
+            {
+              "en": "grandparents",
+              "ru": "бабушка и дедушка"
+            }
+          ]
+        },
+        {
+          "id": "w1-hw4-gateway-wb-ex3",
+          "title": "Семь связей из Workbook",
+          "time": "5–15 мин",
+          "minutes": 10,
+          "source": "Gateway B1 Second Edition, WB, с. 4 / PDF 4, ex3",
+          "instructions": "Заполни только №2, 3, 6, 7, 8, 9, 10. Сначала найди двух людей, затем их связь. №1 — готовый пример; №4–5 не входят в работу.",
+          "type": "form",
+          "text": "Семья из Workbook\nJohn + Natasha — их дети: Ian, Sandra, Daniel.\nIan + Susan — их сын: Simon.\nSandra + Luke — их дети: James, Sophie.\nSusan — жена Ian, Luke — муж Sandra. Susan и Luke не являются детьми John и Natasha.\nПечатный пример №1: John and Natasha are Simon’s grandparents.",
+          "glossary": [
+            {
+              "en": "aunt",
+              "ru": "тётя"
+            },
+            {
+              "en": "brother-in-law",
+              "ru": "брат мужа/жены или муж сестры"
+            },
+            {
+              "en": "cousin",
+              "ru": "двоюродный брат или сестра"
+            },
+            {
+              "en": "daughter",
+              "ru": "дочь"
+            },
+            {
+              "en": "grandfather",
+              "ru": "дедушка"
+            },
+            {
+              "en": "grandson",
+              "ru": "внук"
+            },
+            {
+              "en": "husband",
+              "ru": "муж"
+            },
+            {
+              "en": "nephew",
+              "ru": "племянник"
+            },
+            {
+              "en": "niece",
+              "ru": "племянница"
+            },
+            {
+              "en": "stepfather",
+              "ru": "отчим"
+            },
+            {
+              "en": "uncle",
+              "ru": "дядя"
+            },
+            {
+              "en": "wife",
+              "ru": "жена"
+            },
+            {
+              "en": "granddaughter",
+              "ru": "внучка"
+            },
+            {
+              "en": "grandparents",
+              "ru": "бабушка и дедушка"
+            }
+          ],
+          "fields": [
+            {
+              "id": "w1-hw4-gateway-wb-ex3-ex3-2",
+              "label": "2. Susan is Ian’s ____."
+            },
+            {
+              "id": "w1-hw4-gateway-wb-ex3-ex3-3",
+              "label": "3. James is Simon’s ____."
+            },
+            {
+              "id": "w1-hw4-gateway-wb-ex3-ex3-6",
+              "label": "6. Daniel is Simon’s ____."
+            },
+            {
+              "id": "w1-hw4-gateway-wb-ex3-ex3-7",
+              "label": "7. Sophie is Ian’s ____."
+            },
+            {
+              "id": "w1-hw4-gateway-wb-ex3-ex3-8",
+              "label": "8. James is Daniel’s ____."
+            },
+            {
+              "id": "w1-hw4-gateway-wb-ex3-ex3-9",
+              "label": "9. Sophie is John’s ____."
+            },
+            {
+              "id": "w1-hw4-gateway-wb-ex3-ex3-10",
+              "label": "10. Luke is Sandra’s ____."
+            }
+          ]
+        },
+        {
+          "id": "w1-hw4-audio-facts",
+          "title": "По одному факту о каждом человеке",
+          "time": "15–20 мин",
+          "minutes": 5,
+          "source": "Gateway B1 Second Edition, SB, с. 6 / PDF 6, ex8, повторение",
+          "instructions": "Послушай Unit 1 track 02 один раз. Вспомни SB 6 ex8 и запиши по одному верному факту о Joshua, Olivia и Jessica. Затем сравни со своими исправленными ответами понедельника.",
+          "type": "audio",
+          "audio": "assets/gateway-b1-u1-02.mp3",
+          "fields": [
+            {
+              "id": "w1-hw4-audio-facts-fact-joshua",
+              "label": "Один факт о Joshua"
+            },
+            {
+              "id": "w1-hw4-audio-facts-fact-olivia",
+              "label": "Один факт об Olivia"
+            },
+            {
+              "id": "w1-hw4-audio-facts-fact-jessica",
+              "label": "Один факт о Jessica"
+            }
+          ]
+        },
+        {
+          "id": "w1-hw4-voice",
+          "title": "О своей или вымышленной семье",
+          "time": "20–25 мин",
+          "minutes": 5,
+          "source": "Дополнение преподавателя",
+          "instructions": "По опорам скажи 2–3 понятные фразы. Отправь одну запись до 40 секунд. Можно придумать персонажей.",
+          "type": "speak",
+          "text": "Опоры: My … is … . He/She is … . We are … .",
+          "checklist": [
+            "Семь ответов Workbook готовы.",
+            "Одна запись до 40 секунд."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hw5a",
+      "title": "ДЗ 5A. Present Simple в своём рассказе",
+      "kind": "homework",
+      "day": "Суббота",
+      "duration": 25,
+      "intro": "Выполняй только если Ася назначила вариант A. Вариант B одновременно не нужен. В пятницу отдельной домашней сессии нет, воскресенье свободно.",
+      "blocks": [
+        {
+          "id": "w1-hw5a-recall",
+          "title": "Вспомни утверждение и отрицание",
+          "time": "0–5 мин",
+          "minutes": 5,
+          "source": "MyGrammarLab Elementary A1/A2, Unit 37, с. 90 / PDF 101",
+          "instructions": "Без книги произнеси пары: я живу / она живёт; я не живу / она не живёт. Затем сверь с правилом MyGrammarLab на с. 90.",
+          "type": "speak",
+          "prompts": [
+            "Утверждение: I → she.",
+            "Отрицание: I → she."
+          ]
+        },
+        {
+          "id": "w1-hw5a-mgl37-ex3",
+          "title": "Закончи пересказ о Carmen",
+          "time": "5–13 мин",
+          "minutes": 8,
+          "source": "MyGrammarLab Elementary A1/A2, Unit 37, с. 91 / PDF 102, ex3",
+          "instructions": "Прочитай исходный рассказ и заполни только №5–8. Подчеркни подлежащее в каждой фразе пересказа. №1–4 были на уроке.",
+          "type": "form",
+          "text": "My name is Carmen Salandras. I come from Puerto Rico but I don't live there now. I live in Florida. I work at a big hospital in Miami. It's a fantastic job and I love it. Like a lot of people in Florida, I speak English and Spanish. I'm married and my husband's name is Juan Antonio. We don't live near the beach. We live in an apartment in the centre of the city. In my free time, I enjoy cooking - I try to cook healthy food for my family.\n\nПересказ из книги. Carmen Salandras (0) comes from Puerto Rico but she (1) ____ there now. She (2) ____ in Florida. She (3) ____ at a big hospital in Miami. She (4) ____ her job. Carmen (5) ____ English and Spanish. She is married and her husband’s name is Juan Antonio. They (6) ____ near the beach, they live in an apartment in the centre of the city. In her free time, Carmen (7) ____ cooking and she (8) ____ to cook healthy food for her family.",
+          "fields": [
+            {
+              "id": "w1-hw5a-mgl37-ex3-u37-ex3-5",
+              "label": "Ex3 · №5. Carmen ____ English and Spanish."
+            },
+            {
+              "id": "w1-hw5a-mgl37-ex3-u37-ex3-6",
+              "label": "Ex3 · №6. They ____ near the beach."
+            },
+            {
+              "id": "w1-hw5a-mgl37-ex3-u37-ex3-7",
+              "label": "Ex3 · №7. Carmen ____ cooking."
+            },
+            {
+              "id": "w1-hw5a-mgl37-ex3-u37-ex3-8",
+              "label": "Ex3 · №8. She ____ to cook healthy food for her family."
+            }
+          ]
+        },
+        {
+          "id": "w1-hw5a-own-text",
+          "title": "Четыре фразы о друге",
+          "time": "13–20 мин",
+          "minutes": 7,
+          "source": "Дополнение преподавателя",
+          "instructions": "Напиши четыре предложения о друге или вымышленном человеке: одно с be, два утвердительных с обычными глаголами и одно отрицательное с doesn’t + обычный глагол. Имя, интересы и место выбирай сама.",
+          "type": "write",
+          "checklist": [
+            "Всего четыре предложения.",
+            "После he/she в утверждении есть нужное окончание.",
+            "После doesn’t глагол без -s."
+          ],
+          "fields": [
+            {
+              "id": "w1-hw5a-own-text-own-1",
+              "label": "1. Предложение с be"
+            },
+            {
+              "id": "w1-hw5a-own-text-own-2",
+              "label": "2. Утверждение с обычным глаголом"
+            },
+            {
+              "id": "w1-hw5a-own-text-own-3",
+              "label": "3. Ещё одно утверждение с обычным глаголом"
+            },
+            {
+              "id": "w1-hw5a-own-text-own-4",
+              "label": "4. Отрицание с doesn’t + глагол"
+            }
+          ]
+        },
+        {
+          "id": "w1-hw5a-voice",
+          "title": "Рассказ по четырём ключевым словам",
+          "time": "20–25 мин",
+          "minutes": 5,
+          "source": "Дополнение преподавателя",
+          "instructions": "Прочитай текст. Закрой его, оставь четыре ключевых слова и запиши рассказ до 45 секунд. Исправь максимум одну-две ошибки и отправь одну запись.",
+          "type": "speak",
+          "prompts": [
+            "Мои четыре фразы о друге."
+          ],
+          "checklist": [
+            "Четыре формы ex3 готовы.",
+            "Свой текст готов.",
+            "Одна запись до 45 секунд."
+          ]
+        }
+      ],
+      "branch": "A"
+    },
+    {
+      "id": "hw5b",
+      "title": "ДЗ 5B. Уверенные предложения с be",
+      "kind": "homework",
+      "day": "Суббота",
+      "duration": 25,
+      "intro": "Выполняй только если Ася назначила вариант B: закрепление be или возврат к нему после пробного Present Simple. Вариант A одновременно не выполняй.",
+      "blocks": [
+        {
+          "id": "w1-hw5b-recall",
+          "title": "Формы и один свой вопрос",
+          "time": "0–5 мин",
+          "minutes": 5,
+          "source": "Дополнение преподавателя",
+          "instructions": "Без книги вспомни таблицу be с I, he/she/it, we/you/they. Составь один собственный вопрос с be.",
+          "type": "speak",
+          "prompts": [
+            "Три группы местоимений и формы be.",
+            "Один свой вопрос с be."
+          ]
+        },
+        {
+          "id": "w1-hw5b-mgl36-ex1",
+          "title": "Шесть вопросов без старых ответов",
+          "time": "5–13 мин",
+          "minutes": 8,
+          "source": "MyGrammarLab Elementary A1/A2, Unit 36, с. 89 / PDF 100, ex1",
+          "instructions": "Составь вопросы №1–6 заново, не подглядывая в прежние ответы. После самостоятельной попытки проверь правило на с. 88. Это отсроченное повторение.",
+          "type": "form",
+          "text": "Образцы книги: 0 Are you English or Scottish? 00 Where is your house?",
+          "fields": [
+            {
+              "id": "w1-hw5b-mgl36-ex1-u36-ex1-1",
+              "label": "Ex1 · №1. Maria / a / student"
+            },
+            {
+              "id": "w1-hw5b-mgl36-ex1-u36-ex1-2",
+              "label": "Ex1 · №2. your / brothers / married"
+            },
+            {
+              "id": "w1-hw5b-mgl36-ex1-u36-ex1-3",
+              "label": "Ex1 · №3. where / the / post office"
+            },
+            {
+              "id": "w1-hw5b-mgl36-ex1-u36-ex1-4",
+              "label": "Ex1 · №4. I / early"
+            },
+            {
+              "id": "w1-hw5b-mgl36-ex1-u36-ex1-5",
+              "label": "Ex1 · №5. who / your / teacher"
+            },
+            {
+              "id": "w1-hw5b-mgl36-ex1-u36-ex1-6",
+              "label": "Ex1 · №6. the / station / near / here"
+            }
+          ]
+        },
+        {
+          "id": "w1-hw5b-mgl35-ex4",
+          "title": "3–4 предложения о друге",
+          "time": "13–20 мин",
+          "minutes": 7,
+          "source": "MyGrammarLab Elementary A1/A2, Unit 35, с. 87 / PDF 98, ex4",
+          "instructions": "Напиши 3–4 предложения о друге или подруге. Если уже писала такой текст в пятницу, выбери другого персонажа и новые фразы. Можно придумать персонажа; не переписывай прежний текст слово в слово.",
+          "type": "write",
+          "checklist": [
+            "Есть подлежащее и нужная форма be.",
+            "Написано 3–4 предложения.",
+            "Можно рассказать о вымышленном человеке."
+          ],
+          "fields": [
+            {
+              "id": "w1-hw5b-mgl35-ex4-ex4-text",
+              "label": "Мой текст: 3–4 предложения"
+            }
+          ]
+        },
+        {
+          "id": "w1-hw5b-voice",
+          "title": "Скажи без полного текста",
+          "time": "20–25 мин",
+          "minutes": 5,
+          "source": "Дополнение преподавателя",
+          "instructions": "Оставь ключевые слова и скажи свои 3–4 фразы. Проверь наличие be. Отправь одну запись до 45 секунд.",
+          "type": "speak",
+          "prompts": [
+            "Мой рассказ о друге."
+          ],
+          "checklist": [
+            "Шесть вопросов готовы.",
+            "Новый текст из 3–4 предложений готов.",
+            "Одна запись до 45 секунд."
+          ]
+        }
+      ],
+      "branch": "B"
+    }
+  ]
+}

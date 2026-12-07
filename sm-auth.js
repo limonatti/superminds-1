@@ -343,6 +343,22 @@ async saveCourseWork(course, answers, expectedUserId) {
   return error?{ok:false,error:error.message}:{ok:true,answers:data||{}};
 },
 
+/* Keys never live in public course files. Database RLS authorizes this read. */
+async teacherCourseMaterial(resourceId) {
+  const c=ensureClient(),u=await this.presentationSession();
+  if(!c||!u)return {ok:false,data:null,error:'Войдите в аккаунт преподавателя'};
+  const {data,error}=await c.from('course_teacher_materials').select('data').eq('resource_id',resourceId).maybeSingle();
+  if(error)return {ok:false,data:null,error:error.message};
+  return data?{ok:true,data:data.data}:{ok:false,data:null,error:'Материал доступен преподавателю'};
+},
+async gradePrivateCourse(resourceId,activityId,answers,expectedUserId) {
+  const c=ensureClient(),u=await this.presentationSession();
+  if(!c||!u)return {ok:false,error:'Для проверки войдите в аккаунт'};
+  if(expectedUserId&&u.id!==expectedUserId)return {ok:false,error:'Аккаунт изменился'};
+  const {data,error}=await c.rpc('coursework_grade_private',{p_resource_id:resourceId,p_activity_id:activityId,p_answers:answers});
+  return error?{ok:false,error:error.message}:{ok:true,...data};
+},
+
 /* ---------- Умное повторение (ящики Лейтнера) ---------- */
 /* Presentation tools use private rows, independent of vocabulary progress. */
 async presentationSession() {

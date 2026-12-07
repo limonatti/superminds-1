@@ -5,11 +5,11 @@ const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,
 const norm=s=>String(s||'').toLowerCase().replace(/[‘’]/g,"'").replace(/[.,!?;:]/g,'').replace(/\s+/g,' ').trim();
 const count=s=>(String(s||'').match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu)||[]).length;
 function shuffled(xs,key){let n=[...key].reduce((a,c)=>(Math.imul(a,31)+c.charCodeAt(0))>>>0,17);return xs.map(v=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return {v,n}}).sort((a,b)=>a.n-b.n).map(x=>x.v)}
-let data,resources,mi=0,ai=0,store,ready=false,viewState='';
+let data,resources,mi=0,ai=0,store,ready=false,viewState='',teacherData=null,teacherMode=false,teacherEpoch=0;
 const query=new URLSearchParams(location.search),hw=query.get('hw');
 if(hw)$('homeworkLink').href='../homework.html?hw='+encodeURIComponent(hw);
 function current(){return data.modules[mi]}
-function activity(){return current().activities[ai]}
+function activity(){const a=current().activities[ai];return teacherMode&&teacherData?.modules?.[current().id]?.activities?.[a.id]||a}
 function record(){return store.records[activity().id]||{}}
 function state(){return record().state||{}}
 function put(patch){const a=activity(),m=current(),old=record();store.set(a.id,{...old,unit:m.unit,book:'sb',section:m.title,exercise:a.id,...patch});viewState=JSON.stringify(state());progress();}
@@ -21,12 +21,13 @@ function navigate(m,i,focus=true){document.querySelectorAll('audio').forEach(a=>
 function heading(a){return `<p class="eyebrow">${esc(current().group)} · ${ai+1} / ${current().activities.length}</p><h3>${esc(a.title||({choice:'Выбери по смыслу',order:'Собери предложение',match:'Найди пары',write:'Твоя письменная практика',speak:'Скажи своими словами'}[a.type]||'Практика'))}</h3>`}
 const button=(label,id='check',kind='primary')=>`<div class="check-row"><button id="${id}" class="${kind}">${label}</button><span id="actionHint" class="hint"></span></div>`;
 const feedback=(txt='')=>`<div id="feedback" class="feedback" role="status">${esc(txt)}</div>`;
-function models(a){const arr=a.models||[a.model];return arr.filter(Boolean).length?`<details class="model"><summary>Посмотреть вариант после своей попытки</summary>${arr.filter(Boolean).map(x=>'<p>'+esc(x)+'</p>').join('')}<p class="hint">Это один из возможных ответов. Используй свои идеи.</p></details>`:''}
+function models(a){if(!teacherMode)return '';const arr=a.models||[a.model];return arr.filter(Boolean).length?`<details class="model"><summary>Посмотреть вариант после своей попытки</summary>${arr.filter(Boolean).map(x=>'<p>'+esc(x)+'</p>').join('')}<p class="hint">Это один из возможных ответов. Используй свои идеи.</p></details>`:''}
 function checkboxes(a,s){return `<div class="checklist">${(a.checklist||[]).map((c,i)=>`<label><input type="checkbox" data-self="${i}" ${(s.self||[]).includes(i)?'checked':''}>${esc(c)}</label>`).join('')}</div>`}
 function reflectControls(a,s){document.querySelectorAll('[data-self]').forEach(el=>el.onchange=()=>{const v=state();edit({...v,self:[...document.querySelectorAll('[data-self]:checked')].map(c=>Number(c.dataset.self))},record().values||[])});}
 function render(){if(!data||!store)return;const m=current(),a=activity(),s=state();viewState=JSON.stringify(s);$('moduleMeta').textContent=m.group+(m.id.startsWith('book-lesson-')?' · занятие '+m.id.split('-').pop():'');$('moduleTitle').textContent=m.title;$('moduleIntro').textContent=m.intro;$('moduleGoal').textContent='Цель: '+m.goal;$('moduleLevel').textContent=m.level;$('activitySelect').innerHTML=m.activities.map((x,i)=>`<option value="${i}">${i+1}. ${esc((x.title||x.prompt||'Устная практика').slice(0,110))}</option>`).join('');$('activitySelect').value=ai;$('stepCount').textContent='Шаг '+(ai+1)+' из '+m.activities.length;$('prev').disabled=mi===0&&ai===0;$('next').disabled=mi===data.modules.length-1&&ai===m.activities.length-1;
  const host=$('activity');host.innerHTML=heading(a)+(a.source?'<p class="source-reference">'+esc(a.source)+'</p>':'');let html='',init=()=>{};
- if(a.type==='explain'||a.type==='visual'||a.type==='audio'){
+ if(!teacherMode&&['choice','order','quiz','match'].includes(a.type)){({html,init}=studentExercise(a,s,host));
+ }else if(a.type==='explain'||a.type==='visual'||a.type==='audio'){
   if(a.type==='visual')html+=`<img class="visual" src="${esc(a.src)}" alt="${esc(a.alt)}">`;
   html+=`<div class="prose">${esc(a.text)}</div>`;
   if(a.type==='audio')html+=`<audio id="humanAudio" class="audio" controls preload="metadata" src="${esc(a.src)}">Ваш браузер не поддерживает аудио.</audio><div class="audio-actions"><button id="repeatAudio">Повторить сначала</button><a href="${esc(a.transcript)}" target="_blank" rel="noopener">Текст и условия в PDF ↗</a></div><p class="audio-note">Живая запись ФИПИ. Нажми воспроизведение, когда будешь готова. Ответы в паузах запись не сохраняет.</p>`;
@@ -63,13 +64,55 @@ function render(){if(!data||!store)return;const m=current(),a=activity(),s=state
  }else{html='<p>Этот формат пока недоступен. Открой PDF или выбери другой шаг.</p>'}
  host.insertAdjacentHTML('beforeend',html);init();progress();
 }
+
+function studentExercise(a,s,host){
+ const saved='Ответы сохранены для разбора с Асей. Ключи и пояснения доступны преподавателю.';
+ let html='',init=()=>{};
+ if(a.type==='choice'){
+  html=`<p class="lead">${esc(a.prompt)}</p><div class="option-list">${shuffled(a.options,a.id).map(v=>`<button class="option" aria-pressed="${s.selected===v}" data-choice="${esc(v)}">${esc(v)}</button>`).join('')}</div>`+button('Сохранить для разбора с Асей')+feedback(s.checked?saved:'');
+  init=()=>{document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{edit({selected:b.dataset.choice},[b.dataset.choice]);render()});$('check').onclick=()=>{const v=state();if(!v.selected){$('feedback').textContent='Сначала выбери вариант.';return}finish(v,[v.selected],['review']);render()}};
+ }else if(a.type==='order'){
+  const value=s.orderText??record().values?.[0]??'';
+  html=`<p>${esc(a.prompt)}</p><p class="hint">Нажимай слова по порядку или напечатай своё предложение.</p><div class="token-bank" aria-label="Банк слов">${a.tokens.map((v,i)=>`<button data-token="${i}">${esc(v)}</button>`).join('')}</div><label for="orderAnswer">Твоё предложение</label><input id="orderAnswer" type="text" value="${esc(value)}" autocomplete="off" spellcheck="false"><button id="clearOrder">Очистить предложение</button>`+button('Сохранить для разбора с Асей')+feedback(s.checked?saved:'');
+  init=()=>{const change=value=>{edit({orderText:value},[value]);$('orderAnswer').value=value;$('feedback').textContent=''};document.querySelectorAll('[data-token]').forEach(b=>b.onclick=()=>change(($('orderAnswer').value+' '+a.tokens[Number(b.dataset.token)]).trim()));$('orderAnswer').oninput=()=>change($('orderAnswer').value);$('clearOrder').onclick=()=>change('');$('check').onclick=()=>{const value=$('orderAnswer').value;if(!value.trim()){$('feedback').textContent='Составь предложение.';return}finish({orderText:value},[value],['review']);$('feedback').textContent=saved}};
+ }else{
+  if(a.audio)html+=`<audio id="bookAudio" controls preload="metadata" src="${esc(a.audio)}"></audio><p class="hint">${esc(a.audioCredit||'Оригинальная запись учебника.')}</p><button id="repeatBookAudio">Повторить запись</button>`;
+  if(a.text)html+=`<div class="reading">${esc(a.text)}</div>`;
+  if(a.prompt)html+=`<p>${esc(a.prompt)}</p>`;
+  html+=a.items.map((it,i)=>`<div class="quiz-row"><label for="answer-${i}">${esc(it.prompt)}</label><input id="answer-${i}" type="${it.options?'hidden':'text'}" data-answer="${i}" value="${esc((s.answers||[])[i]||'')}" autocomplete="off" spellcheck="false">${it.options?`<div class="quiz-options" role="group" aria-label="${esc(it.prompt)}">${shuffled(it.options,a.id+i).map(v=>`<button data-quiz-index="${i}" data-quiz-value="${esc(v)}" aria-pressed="${(s.answers||[])[i]===v}">${esc(v)}</button>`).join('')}</div>`:''}</div>`).join('')+button('Сохранить для разбора с Асей')+feedback(s.checked?saved:'');
+  init=()=>{const fields=[...document.querySelectorAll('[data-answer]')];const change=()=>{edit({answers:fields.map(x=>x.value)},fields.map(x=>x.value));$('feedback').textContent=''};
+   fields.forEach(el=>el.oninput=change);
+   document.querySelectorAll('[data-quiz-index]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.quizIndex);fields[i].value=b.dataset.quizValue;change();document.querySelectorAll(`[data-quiz-index="${i}"]`).forEach(el=>el.setAttribute('aria-pressed',el===b))});
+   if($('repeatBookAudio'))$('repeatBookAudio').onclick=async()=>{const player=$('bookAudio');player.currentTime=0;try{await player.play()}catch{$('feedback').textContent='Нажми воспроизведение в плеере.'}};
+   $('check').onclick=()=>{const vals=fields.map(x=>x.value);if(vals.every(v=>!v.trim())){$('feedback').textContent='Запиши хотя бы один ответ. Если не знаешь, оставь пропуск.';return}finish({answers:vals},vals,vals.map(v=>v.trim()?'review':'blank'),null,a.items.map(it=>it.prompt));$('feedback').textContent=saved};
+  };
+ }
+ return {html,init};
+}
+function clearTeacher(){teacherEpoch++;teacherData=null;teacherMode=false;syncTeacherControls();if(ready&&$('activity')&&$('moduleMeta'))render()}
+function syncTeacherControls(){
+ const control=$('teacherMode');if(control){control.hidden=!teacherData;control.textContent=teacherMode?'Вернуться к виду ученицы':'Режим преподавателя';control.setAttribute('aria-pressed',String(teacherMode));}
+ const panel=$('teacherDownloads');if(panel)panel.hidden=!(teacherData&&teacherMode);
+}
+async function loadTeacher(){
+ const epoch=++teacherEpoch,userId=store.user?.id;
+ if(!userId||!SM.teacherCourseMaterial)return;
+ try{const result=await SM.teacherCourseMaterial('ege-kordik-legacy');if(epoch!==teacherEpoch||store.user?.id!==userId)return;teacherData=result?.ok?result.data:null;syncTeacherControls()}catch{if(epoch===teacherEpoch){teacherData=null;syncTeacherControls()}}
+}
+function downloadTeacher(name){
+ if(!teacherMode||!teacherData)return;
+ const file=teacherData.downloads?.[name];if(!file)return;
+ const bytes=Uint8Array.from(atob(file.base64),c=>c.charCodeAt(0)),url=URL.createObjectURL(new Blob([bytes],{type:file.mime})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 function renderResources(){if(!resources)return;const q=$('resourceSearch').value.toLowerCase(),filter=$('resourceStatus').value;const list=resources.filter(r=>`${r.title} ${r.edition} ${r.access}`.toLowerCase().includes(q)&&(!filter||(filter==='digital'?!r.status.startsWith('Полная'):r.status.startsWith('Полная'))));$('resourceCount').textContent=list.length+' из '+resources.length+' пособий';$('resourceList').innerHTML=list.map(r=>`<article class="resource-card"><div><span class="resource-state">${esc(r.status)}</span><h3>${r.n}. ${esc(r.title)}</h3><p>${esc(r.edition)}</p></div><div><p>${esc(r.access)}</p>${r.note?'<p class="hint">'+esc(r.note)+'</p>':''}${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">Источник и условия доступа ↗</a>`:'<p class="hint">Подтверждённая ссылка не найдена.</p>'}</div></article>`).join('')||'<p>Пособий с такими параметрами нет.</p>'}
 try{
- const responses=await Promise.all([fetch('assets/content.json?v=books-20261206'),fetch('assets/resources.json?v=1')]);for(const r of responses)if(!r.ok)throw Error('Не удалось загрузить материалы');[data,resources]=await Promise.all(responses.map(r=>r.json()));
+ const responses=await Promise.all([fetch('assets/content.json?v=private-20261207'),fetch('assets/resources.json?v=1')]);for(const r of responses)if(!r.ok)throw Error('Не удалось загрузить материалы');[data,resources]=await Promise.all(responses.map(r=>r.json()));
  mi=Math.max(0,data.modules.findIndex(m=>m.id===(query.get('module')||'book-lesson-1')));ai=Math.max(0,current().activities.findIndex(a=>a.id===query.get('ex')));
  [...new Set(data.modules.map(m=>m.group))].forEach(g=>$('group').add(new Option(g,g)));$('courseCount').textContent='4 занятия по книгам · 55 разделов дополнительной практики';
- store=new CourseWorkStore({course:'ege-kordik',onStatus:t=>{document.querySelectorAll('.coursework-status').forEach(e=>e.textContent=t)},onChange:(_,change)=>{if(!ready)return;progress();if(change.account||change.remote&&viewState!==JSON.stringify(state())&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName))render()},onAccountChange:()=>CourseWorkUI.accountChanged()});
+ store=new CourseWorkStore({course:'ege-kordik',onStatus:t=>{document.querySelectorAll('.coursework-status').forEach(e=>e.textContent=t)},onChange:(_,change)=>{if(!ready)return;progress();if(change.account||change.remote&&viewState!==JSON.stringify(state())&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName))render()},onAccountChange:()=>{clearTeacher();CourseWorkUI.accountChanged()}});
  CourseWorkUI.bind(store);await store.start();ready=true;
+ SM.watchPresentationAuth?.(u=>{if((u?.id||null)!==(store.user?.id||null)||!u)clearTeacher()});
+ $('teacherMode').onclick=()=>{if(!teacherData)return;teacherMode=!teacherMode;syncTeacherControls();render()};document.querySelectorAll('[data-teacher-download]').forEach(b=>b.onclick=()=>downloadTeacher(b.dataset.teacherDownload));loadTeacher();
  $('search').oninput=outline;$('group').onchange=outline;$('activitySelect').onchange=()=>navigate(mi,Number($('activitySelect').value));$('prev').onclick=()=>ai>0?navigate(mi,ai-1):mi>0&&navigate(mi-1,data.modules[mi-1].activities.length-1);$('next').onclick=()=>ai<current().activities.length-1?navigate(mi,ai+1):mi<data.modules.length-1&&navigate(mi+1,0);
  $('saveButton').onclick=async()=>{const b=$('saveButton');b.disabled=true;try{await store.flush()}finally{b.disabled=false}};
  $('exportButton').onclick=()=>{const file=new Blob([JSON.stringify({course:'ege-kordik',exportedAt:new Date().toISOString(),answers:store.records},null,2)],{type:'application/json'}),url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download='ege-my-answers.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
