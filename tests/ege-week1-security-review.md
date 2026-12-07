@@ -7,7 +7,7 @@
 - Approved additive DDL applied using Supabase `apply_migration`: `ege_week1_private_materials`, version `20261207052914`.
 - Reproducible SQL: `sql/ege-week1-private-materials.sql`. Approved external copy: `/private/tmp/ege-week1-security.sql`.
 - Supabase CLI and psql are unavailable on this host; the descriptive SQL file is deliberately not represented as a CLI-generated migration.
-- NO actual lesson answer keys, explanations, guides or PDF payloads were uploaded by this task. The table contained zero rows after testing. Root reported automatic review rejected the proposed real-payload upload; that restriction remains in place.
+- After the platform owner's explicit approval to upload the real private materials to this project, root seeded two resources through the approved SQL path: `ege-kordik-week1` (271,948 UTF-8 JSON bytes) and `ege-kordik-legacy` (665,047 UTF-8 JSON bytes). Their private contents were not copied into this review, the test scripts, or Git.
 
 ## Private materials
 
@@ -65,7 +65,23 @@ Normalization lowercases, collapses whitespace, converts NBSP to a space, normal
 - Manual review, student diagnostic suppression, teacher/admin diagnostic scoring, blank/open/extra fields, legacy content, invalid JSON and oversized input.
 - Anonymous Auth and missing JWT subject denied.
 
-Post-test counts: material rows 0, synthetic resources 0, synthetic QA profiles 0. No permanent test accounts were created.
+The initial pre-seed suite left material rows 0, synthetic resources 0, and synthetic QA profiles 0. No permanent test accounts were created.
+
+## Post-seed verification of the real resources
+
+`tests/ege-week1-postseed-access.sql` passed after the approved upload of the two real resources. It creates only synthetic accounts within BEGIN/ROLLBACK; real material rows are only read, never changed. It probes every real block with a synthetic response and validates the response shape without printing or copying accepted answers, explanations, models, guides or PDF contents.
+
+Observed results:
+
+- Database-authorized teacher and admin each see exactly **2** material rows.
+- An authenticated student sees **0** material rows, including with forged teacher/owner values in user metadata.
+- Anon material SELECT and grader EXECUTE are denied.
+- Every probed real block returns only per-field `correct`/`incorrect`/`blank`/`review` statuses and numeric `score.correct`/`score.total`; no private content is returned by the RPC.
+- Student diagnostic responses contain only review/blank and score 0/0.
+- Student role/is_owner UPDATE and the set_role escalation attempt are denied.
+- After ROLLBACK: **2** real resource rows remain; **0** temporary post-seed profiles remain. No real users or persistent data were modified by this verification.
+
+A read-only post-pause snapshot at **2026-12-07 06:34 UTC** reconfirmed both resource IDs and byte lengths above, resource count 2, temporary-profile count 0, ENABLE+FORCE RLS, no anon SELECT/RPC, no authenticated material writes, and no client role/is_owner UPDATE. The previously passed role suite was not repeated; this documentation update required only that aggregate snapshot.
 
 The security advisor returned no findings naming the new table or functions. It still reports unrelated existing objects: `public.leaderboard` security-definer view, old public definer RPC grants, board_members without policies, and disabled leaked-password protection. These were not changed; this is not a whole-platform security clearance.
 

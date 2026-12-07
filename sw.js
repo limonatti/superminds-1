@@ -7,7 +7,7 @@
  *  • Supabase, видео, аудио, чужие домены — не трогаем вообще.
  * Чтобы сбросить кэш у всех — поменять VERSION.
  */
-const VERSION = "asya-v1";
+const VERSION = "asya-ege-private-20261207";
 const CORE = ["/", "/offline.html", "/manifest.webmanifest",
   "/img/app/icon-192.png", "/img/app/icon-512.png", "/favicon.svg"];
 

@@ -5,9 +5,9 @@ contain answer keys, feedback explanations, response models or teacher-read
 listening scripts. The public `content.json` preserves activity/module IDs,
 prompts, source references, independent answer options and learning rules.
 
-The full legacy activities and three teacher downloads are prepared for the
-protected `ege-kordik-legacy` backend resource. Seed it before publishing
-(see the current release status in `ege-week1.md`). `SM.teacherCourseMaterial(resourceId)`
+The full legacy activities and three teacher downloads are stored in the
+protected `ege-kordik-legacy` backend resource, with explicit owner approval
+on 7 December 2026 (see `ege-week1.md`). `SM.teacherCourseMaterial(resourceId)`
 performs authenticated access; the backend must allow only teachers/admins.
 The browser starts in learner view, even for a teacher. A mode switch becomes
 available only after a successful private-resource response. Leaving that
