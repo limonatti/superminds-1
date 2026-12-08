@@ -12,3 +12,10 @@
 .reading-reference{margin:20px 0 28px}.reading-reference>summary{cursor:pointer;padding:14px 0;color:var(--wine);font-weight:600}
 @media(max-width:600px){.hero h1{font-size:clamp(2.5rem,11vw,3.8rem)}}
 .sequence-builder{margin:12px 0}.sequence-answer,.sequence-bank{display:flex;flex-wrap:wrap;gap:8px;padding:14px;min-height:58px}.sequence-answer{background:var(--rose);border:1px dashed var(--wine);border-radius:8px;align-items:center;margin-bottom:10px}.sequence-answer>span{color:var(--muted)}.sequence-answer button{background:var(--surface);font-weight:500;gap:10px}.sequence-bank{padding:0}.sequence-bank button{font-weight:500}.sequence-bank button:disabled{opacity:.45}
+/* Authored practice: cards fill the sentence itself; video stays in the task. */
+.inline-sentence{line-height:2.4;max-width:100%;overflow-wrap:anywhere}
+.inline-slot{display:inline-block!important;width:auto!important;min-width:9rem;max-width:100%;margin:0 .25rem;vertical-align:middle}
+.quest-video video{display:block;width:100%;max-height:540px;background:#231b1e;border-radius:14px;margin:12px 0}
+.bank [draggable=true]{cursor:grab}
+.bank [draggable=true]:active{cursor:grabbing}
+@media(max-width:480px){.inline-slot{min-width:7rem}.inline-sentence{line-height:2}}

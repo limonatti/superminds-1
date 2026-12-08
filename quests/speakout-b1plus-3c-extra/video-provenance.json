@@ -1,0 +1,32 @@
+{
+  "kind": "authored-silent-visual-briefing",
+  "voice": "none",
+  "illustration": "built-in imagegen; unit3 board",
+  "renderer": "Pillow composition + ffmpeg H.264",
+  "segments": [
+    {
+      "seconds": 7,
+      "panel": 3,
+      "heading": "Show the evidence",
+      "text": "Nadia spotted a guest-list error, told the team and corrected it before opening."
+    },
+    {
+      "seconds": 7,
+      "panel": 2,
+      "heading": "Keep it honest",
+      "text": "She has worked with volunteers. She has not managed paid staff yet."
+    },
+    {
+      "seconds": 7,
+      "panel": 3,
+      "heading": "Ask what it means",
+      "text": "Does \u201cflexible\u201d mean working hours, or taking on different tasks?"
+    },
+    {
+      "seconds": 7,
+      "panel": 3,
+      "heading": "Your turn",
+      "text": "Which example demonstrates a strength? What would you clarify before answering?"
+    }
+  ]
+}

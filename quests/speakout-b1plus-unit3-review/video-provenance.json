@@ -1,0 +1,32 @@
+{
+  "kind": "authored-silent-visual-briefing",
+  "voice": "none",
+  "illustration": "built-in imagegen; unit3 board",
+  "renderer": "Pillow composition + ffmpeg H.264",
+  "segments": [
+    {
+      "seconds": 7,
+      "panel": 2,
+      "heading": "Rain plan",
+      "text": "In case of rain, move the outdoor display inside."
+    },
+    {
+      "seconds": 7,
+      "panel": 0,
+      "heading": "Keep the quiet area",
+      "text": "Keep it even if only one visitor needs it."
+    },
+    {
+      "seconds": 7,
+      "panel": 3,
+      "heading": "One job at a time",
+      "text": "Do not accept another delivery job unless the organiser confirms this delivery\u2019s time."
+    },
+    {
+      "seconds": 7,
+      "panel": 1,
+      "heading": "Prepare the backup",
+      "text": "Charge the spare tablet in case the main one runs low. Open at ten after the safety check."
+    }
+  ]
+}

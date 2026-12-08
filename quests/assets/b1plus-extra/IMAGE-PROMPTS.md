@@ -1,0 +1,9 @@
+# Working life illustration
+
+Generated 2026-12-08 using the built-in imagegen tool. Original output was visually inspected before use. No external image search or paid asset purchase. Project file: unit3.png, 1536×1024.
+
+Prompt:
+
+Use case: illustration-story. Create a high-quality adult English learning illustration for English with Asya, Speakout B1+ Working life. Four equal panels in a precise 2 by 2 grid, thin warm cream gutters, painterly editorial realism, burgundy and beige palette, no words, no letters, no labels, no numbers, no logos. Each panel must convey a distinct work situation used as evidence in learning tasks. Top-left: a woman working at a tidy home desk, visibly placing her smartphone in a closed drawer away from the laptop; morning light and a wall clock, clear action of removing a distraction. Top-right: a man at a kitchen table has an open laptop with a simple blank document, a glass of water beside him and a paper notebook with checkboxes; he plugs his laptop into a power socket, taking precautions before work. Bottom-left: a freelance event organiser at a small desk comparing a paper calendar with two clearly different coloured shift blocks; an event hall is visible through a window; she is choosing her working hours. Bottom-right: two adults in a respectful job interview, applicant with a folder across the table from interviewer, modest office, engaged neutral expressions. All actions and objects must be clear, plausible anatomy, realistic hands, rich texture, useful clues rather than decorative objects. Landscape 1536x1024, polished warm illustration for adult learners.
+
+Use: visual evidence in the original 3A–3D activities and source scenes for authored silent video briefings. Text outside the illustration supplies facts that cannot be inferred visually (deadlines, permissions, experience). The illustration is fictional, not a photograph of real people.

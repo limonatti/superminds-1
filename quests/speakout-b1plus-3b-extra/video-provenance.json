@@ -1,0 +1,32 @@
+{
+  "kind": "authored-silent-visual-briefing",
+  "voice": "none",
+  "illustration": "built-in imagegen; unit3 board",
+  "renderer": "Pillow composition + ffmpeg H.264",
+  "segments": [
+    {
+      "seconds": 7,
+      "panel": 2,
+      "heading": "Saturday \u00b7 One event",
+      "text": "The shift is from 10 a.m. to 6 p.m. Further work is not guaranteed."
+    },
+    {
+      "seconds": 7,
+      "panel": 3,
+      "heading": "Agree the terms",
+      "text": "A fixed fee is agreed before work begins. The card says nothing about travel costs."
+    },
+    {
+      "seconds": 7,
+      "panel": 2,
+      "heading": "Before 11 a.m.",
+      "text": "Collect your badge at reception and check the guest list."
+    },
+    {
+      "seconds": 7,
+      "panel": 0,
+      "heading": "Your break",
+      "text": "Staff may use the break room. Lunch is provided: bringing your own is not required."
+    }
+  ]
+}

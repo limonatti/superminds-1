@@ -1,0 +1,78 @@
+const {choice,cards,sequence,dialogue,writing}=require('./b1plus-extra-helpers.cjs');
+const image='../assets/b1plus-extra/unit3.png',imageAlt='A: a worker puts her phone away. B: a worker connects his laptop to a socket. C: an organiser checks a calendar. D: an applicant and interviewer discuss a role.';
+module.exports={code:'3A–3D',slug:'speakout-b1plus-unit3-review',scope:'unit',title:'One-Day Studio',pages:[32,33,34,35,36,37,38,39,40,41,42],gb:'111–114',story:'Your team is opening a one-day creative studio. There are deadlines, two applicants, different working preferences and a last-minute change. Build a plan that people can actually follow, then explain the decisions fairly.',outcomes:['I can build a routine and discuss work challenges.','I can distinguish unless, even if, in case and in case of.','I can clarify obligations, permissions and unnecessary actions.','I can support descriptions of personal qualities with evidence.','I can understand a spoken account of remote work.','I can ask and clarify interview questions.','I can compare working preferences respectfully.','I can write a covering email and a separate informal work update.'],stations:['Prepare the studio','Protect the plan','Choose the team','Listen and clarify','Handle the change','Open the doors'],tasks:[
+choice('Read the visual evidence','Look at scenes A–D. Choose what is visible, keeping an observation separate from a guess.',[
+['Which action could directly remove a phone distraction?','A: putting the phone in a drawer','The phone is being put away. We do not know how long it will stay there.',['A: putting the phone in a drawer','C: checking a calendar','D: holding a folder']],
+['Which action addresses the laptop’s power supply?','B: connecting it to a socket','The visible cable and socket support this observation.',['A: closing a drawer','D: discussing a folder','B: connecting it to a socket']],
+['Which claim cannot be established from scene D alone?','The applicant has five years of experience.','Experience requires information; it cannot be inferred from appearance.',['Two people are talking across a desk.','The applicant has five years of experience.','One person is holding a folder.']]
+],{image,imageAlt,hint:'Useful evidence describes what you can actually see or what a speaker explicitly tells you.'}),
+cards('A realistic work plan','Complete the team notes. Each phrase is used once; one phrase is extra.',['get it out of the way','meet the deadline','keep to a routine','avoid distractions','fall behind schedule','deal with a challenge','lose concentration'],[
+['The safety check is difficult but urgent. Do it first and ____.','get it out of the way','Finish an unwelcome task early so it no longer remains to be done.'],
+['The studio opens at ten. Finish the signs by nine to ____.','meet the deadline','The agreed completion time is nine, not the opening time.'],
+['Check the guest list at the same time every morning to ____.','keep to a routine','A routine is a regular pattern of actions.'],
+['Mute unnecessary notifications to ____.','avoid distractions','Notifications can interrupt concentration.'],
+['If the delivery takes an extra hour, we could ____.','fall behind schedule','The extra delay can put work later than planned.'],
+['A broken printer is a problem, but using a local print shop helps us ____.','deal with a challenge','The team finds a response to a practical difficulty.']
+]),
+choice('Conditions are not all the same','Choose the phrase that expresses the precise planning purpose in brackets.',[
+['The doors stay closed ____ the safety check is complete. (A necessary condition for opening.)','unless','Unless means if not: without the completed check, the doors stay closed.',['even if','unless','in case']],
+['We will keep the quiet area ____ only one person uses it. (The number does not change our decision.)','even if','Even if emphasises that the decision stays the same.',['in case of','unless','even if']],
+['Print two copies now ____ the tablet stops working. (Prepare before a possible problem.)','in case','Printing now is a precaution for a possible later problem.',['in case','even if','unless']],
+['____ heavy rain, move the outdoor display inside. (Formal instruction + noun phrase.)','In case of','In case of is followed by the noun phrase heavy rain.',['Unless','In case of','In case']],
+['Do not change the price unless the organiser ____ it.','approves','A present form expresses the future condition after unless.',['will approve','approving','approves']],
+['We will rehearse indoors even if the weather ____ fine.','is','Even if + present expresses the possible future situation.',['is','will be','be']]
+]),
+choice('Two offers, two sets of evidence','Read both offers. Choose only what the written conditions support.',[
+['Which offer guarantees further work?','Neither offer does.','Offer A explicitly excludes a promise; offer B says possible, not guaranteed.',['Offer A','Neither offer does.','Offer B']],
+['Which offer has a confirmed finish time?','Offer A','A gives 5 p.m.; B asks applicants to confirm the end time.',['Offer A','Both offers','Offer B']],
+['Can “lunch included” tell you whether travel is repaid?','No, travel is a separate condition.','A benefit concerning food says nothing about travel expenses.',['Yes, all expenses are included.','Yes, no expenses are included.','No, travel is a separate condition.']],
+['What is a useful next step for Offer B?','Ask for the finish time and total fee in writing.','Those details are not yet clear.',['Assume it pays more.','Ask for the finish time and total fee in writing.','Reject it because every gig is bad.']]
+],{passage:'Offer A: One Saturday studio shift, 9 a.m.–5 p.m., fixed fee £90. Lunch included. No further shifts promised.\nOffer B: Help with several events this month. More work may follow. Hours and total fee depend on the event; contact the organiser to agree them before accepting.',hint:'These are fictional practice offers, not recommendations about real employment. Compare the stated conditions and identify missing information.'}),
+cards('Make the rules usable','Use each phrase once. Distinguish a rule, a permission, a prohibition and something optional.',['are allowed to','are not permitted to','are supposed to','does not need to be','needs to be','have got to'],[
+['Staff may use the kitchen: they ____ make tea there.','are allowed to','Allowed to describes permission.'],
+['Visitors must stay out of the store room: they ____ enter it.','are not permitted to','Not permitted means prohibited.'],
+['Our agreed rule says staff should wear badges: staff ____ wear them.','are supposed to','Supposed to expresses an expected obligation.'],
+['The online list is enough: a paper list ____ printed.','does not need to be','The action is unnecessary; it is not prohibited.'],
+['The broken sign must be repaired: it ____ fixed before opening.','needs to be','Needs to be + past participle focuses on the required action.'],
+['The delivery is here and no one else can sign: we ____ go to reception now.','have got to','Have got to expresses immediate necessity.']
+]),
+cards('Give fair, specific feedback','Complete each description. One card is extra. Describe the behaviour, not someone’s whole personality.',['unprofessional','inflexible','irresponsible','insensitive','unwilling'],[
+['The opposite of professional: sharing a visitor’s private details in a public post is ____ behaviour.','unprofessional','The action does not meet appropriate professional standards.'],
+['Refusing every possible change, even a practical one, can seem ____.','inflexible','Inflexible means unwilling to adapt.'],
+['Not taking responsibility: leaving the doors unlocked without telling anyone is ____ behaviour.','irresponsible','The person has failed to take a relevant duty seriously.'],
+['Laughing at a colleague who is upset is ____.','insensitive','The action ignores the other person’s feelings.']
+],{hint:'Do not treat a single mistake as proof that a person can never improve. Make the action and its consequence clear.'}),
+choice('Listen: the trade-off in remote work','Listen to the original Unit 3 review recording. These new questions separate benefits, requirements and possible drawbacks.',[
+['What must remote employees be ready for in the account?','a colleague needing to contact them','The recording says that staying connected is essential in case a colleague wants to reach them.',['constant trips to the office','a colleague needing to contact them','working without any contact']],
+['Which cost can the company reduce?','office rent','The company saves the cost of renting office space.',['every employee’s food bill','all training costs','office rent']],
+['Which cost can the employee reduce?','commuting','The employee saves the cost of travelling to work.',['commuting','all housing costs','all internet costs']],
+['Which difficulty is mentioned?','feeling isolated','Isolation is one potential downside, especially without regular contact.',['never meeting a deadline','feeling isolated','being forbidden to take breaks']],
+['Is remote work presented as ideal for every person?','No, independence and flexibility matter.','The conclusion is conditional on the person’s qualities and circumstances.',['Yes, without exceptions.','Only if they dislike all colleagues.','No, independence and flexibility matter.']]
+],{audio:'R3.01'}),
+sequence('Interview questions that help',[
+['Ask for a relevant work example.',['a time','Tell me about','when you handled a problem.'],'Tell me about a time when you handled a problem.','The prompt invites evidence, not a list of adjectives.'],
+['Check an unclear question.',['what I would change?','Are you asking'],'Are you asking what I would change?','The embedded question uses statement order.'],
+['Introduce a supported strength.',['is that I can','One of my main strengths','stay calm.'],'One of my main strengths is that I can stay calm.','One of my main strengths is that introduces the quality.'],
+['Ask your own question.',['about the training?','Could you tell me','more'],'Could you tell me more about the training?','A relevant follow-up helps the applicant understand the role.']
+]),
+choice('The last-minute change','Watch the new studio briefing or read it below. Decide what follows from the instructions.',[
+['The rain begins. What changes?','The outdoor display moves inside.','The written contingency concerns the location of the display.',['The whole event is automatically cancelled.','The outdoor display moves inside.','The quiet area closes.']],
+['Only one visitor asks for the quiet area. What should the team do?','Keep it open.','The plan says to keep it even if only one visitor needs it.',['Keep it open.','Turn it into a store room.','Demand at least five visitors.']],
+['No one has confirmed the delivery time. What must happen before accepting another job?','Confirm the delivery arrangement.','The unless condition makes confirmation necessary before another commitment.',['Accept first and check later.','Ignore the delivery.','Confirm the delivery arrangement.']],
+['Why charge the spare tablet now?','as a precaution before a possible battery problem','In case describes preparation, not certainty that the main tablet will fail.',['because the main tablet is definitely broken','as a precaution before a possible battery problem','because charging is prohibited later']]
+],{video:true,passage:'Studio update: In case of rain, move the outdoor display inside. Keep the quiet area even if only one visitor needs it. Do not accept another delivery job unless the organiser confirms this delivery’s time. Charge the spare tablet in case the main one runs low. The event can still open at ten after the safety check.'}),
+choice('Respect different preferences','Choose the wording that fits the meaning and structure.',[
+['A general comparison: I prefer preparing materials ____ leading a group.','to','Prefer -ing to -ing compares general preferences.',['than','to','as']],
+['A choice for this event: I would rather ____ reception.','help at','Would rather takes a bare infinitive.',['helping at','to help at','help at']],
+['A negative preference: I would prefer ____ outdoors today.','not to work','Would prefer not to + infinitive is the negative pattern.',['not to work','not work','not working']],
+['A respectful response to a different choice.','That makes sense. I would choose differently because I enjoy quieter tasks.','It acknowledges the other person’s reason without treating it as wrong.',['Your preference is incorrect.','That makes sense. I would choose differently because I enjoy quieter tasks.','Everyone must enjoy leading groups.']],
+['A strong preference: I would ____ rather work with a partner.','far','Far rather and much rather express a strong preference.',['very','more','far']]
+]),
+dialogue('The final team conversation','One person is the organiser; the other is an applicant. Negotiate a suitable role. Use the offers, rules and preferences from the mission, or sensible invented details.',[
+'A: explain a role and ask for a relevant strength with evidence.',
+'B: give an example, clarify one duty and state a working preference.',
+'A: answer, explain one permission and one necessary condition, and introduce a possible change.',
+'B: suggest a precaution, confirm what you have agreed and ask one final practical question. Swap roles.'
+],['We use evidence in the interview answer.','We distinguish permission from obligation and optional actions.','We use a preference and a meaningful conditional structure.','We confirm a practical arrangement and respond to each other.'], 'A: We need someone at reception. What would you bring to the role? B: I stay organised. At college I kept the exhibition guest list accurate. Are we supposed to check every ticket? A: Yes. You are allowed to use the tablet, but do not open the doors unless the safety check is complete. B: I would prefer to work with a partner. I will print a backup list in case the connection fails. So I arrive at nine and we check the room first. When is the break?'),
+{...writing('Two messages, two readers','Write two separate messages. Keep the purpose and reader clear; do not copy the same text twice.','', ['I adapt the greeting, tone and information to the reader.','I support the application with relevant evidence.','I explain the plan using a clear condition and precaution.'],'', [70,100]),wordRanges:[[70,100],[50,75]],printLinesByRow:[11,10],rows:[{prompt:'Covering email to the studio: apply for reception, explain two relevant strengths using college-event experience, confirm Saturday availability and ask about training. Write 70–100 words.'},{prompt:'Informal update to a friend: explain your agreed work plan, one thing you would rather do and a backup plan using in case. Include a condition with unless. Write 50–75 words.'}],modelAnswer:'Dear Studio Team, I am writing to apply for the reception role at your Saturday event. At two college exhibitions I welcomed visitors and kept the guest list accurate. These experiences helped me become more organised and confident when speaking to unfamiliar people. I am available this Saturday and would enjoy supporting a friendly creative event. Could you tell me what training is provided before the doors open? Thank you for considering my application. Kind regards, Alex\n\nHi Jo, I am helping at the studio on Saturday. I would rather work at reception than lead a workshop this time. We will not open the doors unless the safety check is complete. I am taking a printed guest list in case the internet connection fails. After the event, I would love to hear how your exhibition went. See you soon!'}
+]};

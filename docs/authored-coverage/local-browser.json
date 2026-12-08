@@ -1,0 +1,127 @@
+[
+  {
+    "id": "speakout-b1plus-3a-extra",
+    "closed": 20,
+    "layouts": 24,
+    "media": [
+      {
+        "src": "http://127.0.0.1:8778/quests/speakout-b1plus-3a-extra/briefing.mp4",
+        "duration": 28,
+        "muted": true,
+        "volume": 0
+      },
+      {
+        "src": "http://127.0.0.1:8778/speakout-b1plus-active-teach/media/so3-b1-sb-3a-audio-3-01.mp3",
+        "duration": 113.38898,
+        "muted": true,
+        "volume": 0
+      }
+    ],
+    "blankWrongCorrect": true,
+    "keyboard": true,
+    "reload": true,
+    "fromCourse": true,
+    "pdf": true,
+    "errors": []
+  },
+  {
+    "id": "speakout-b1plus-3b-extra",
+    "closed": 20,
+    "layouts": 24,
+    "media": [
+      {
+        "src": "http://127.0.0.1:8778/quests/speakout-b1plus-3b-extra/briefing.mp4",
+        "duration": 28,
+        "muted": true,
+        "volume": 0
+      },
+      {
+        "src": "http://127.0.0.1:8778/speakout-b1plus-active-teach/media/so3-b1-sb-3b-audio-3-03.mp3",
+        "duration": 338.460975,
+        "muted": true,
+        "volume": 0
+      }
+    ],
+    "blankWrongCorrect": true,
+    "keyboard": true,
+    "reload": true,
+    "fromCourse": true,
+    "pdf": true,
+    "errors": []
+  },
+  {
+    "id": "speakout-b1plus-3c-extra",
+    "closed": 19,
+    "layouts": 24,
+    "media": [
+      {
+        "src": "http://127.0.0.1:8778/quests/speakout-b1plus-3c-extra/briefing.mp4",
+        "duration": 28,
+        "muted": true,
+        "volume": 0
+      },
+      {
+        "src": "http://127.0.0.1:8778/speakout-b1plus-active-teach/media/so3-b1-sb-3c-audio-3-06.mp3",
+        "duration": 45.372971,
+        "muted": true,
+        "volume": 0
+      }
+    ],
+    "blankWrongCorrect": true,
+    "keyboard": true,
+    "reload": true,
+    "fromCourse": true,
+    "pdf": true,
+    "errors": []
+  },
+  {
+    "id": "speakout-b1plus-3d-extra",
+    "closed": 19,
+    "layouts": 24,
+    "media": [
+      {
+        "src": "http://127.0.0.1:8778/speakout-b1plus-active-teach/media/so3-b1-u3-bbc-streetint.mp4",
+        "duration": 190.960998,
+        "muted": true,
+        "volume": 0
+      },
+      {
+        "src": "http://127.0.0.1:8778/quests/speakout-b1plus-3d-extra/briefing.mp4",
+        "duration": 28,
+        "muted": true,
+        "volume": 0
+      }
+    ],
+    "blankWrongCorrect": true,
+    "keyboard": true,
+    "reload": true,
+    "fromCourse": true,
+    "pdf": true,
+    "errors": []
+  },
+  {
+    "id": "speakout-b1plus-unit3-review",
+    "closed": 47,
+    "layouts": 48,
+    "media": [
+      {
+        "src": "http://127.0.0.1:8778/speakout-b1plus-active-teach/media/so3-b1-sb-3r-audio-r3-01.mp3",
+        "duration": 82.500975,
+        "muted": true,
+        "volume": 0
+      },
+      {
+        "src": "http://127.0.0.1:8778/quests/speakout-b1plus-unit3-review/briefing.mp4",
+        "duration": 28,
+        "muted": true,
+        "volume": 0
+      }
+    ],
+    "blankWrongCorrect": true,
+    "keyboard": true,
+    "reload": true,
+    "fromCourse": true,
+    "pdf": true,
+    "errors": []
+  }
+]

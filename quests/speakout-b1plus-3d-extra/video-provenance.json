@@ -1,0 +1,32 @@
+{
+  "kind": "authored-silent-visual-briefing",
+  "voice": "none",
+  "illustration": "built-in imagegen; unit3 board",
+  "renderer": "Pillow composition + ffmpeg H.264",
+  "segments": [
+    {
+      "seconds": 7,
+      "panel": 3,
+      "heading": "Mina\u2019s priority",
+      "text": "Mina would rather help people learn than spend the whole day on her own."
+    },
+    {
+      "seconds": 7,
+      "panel": 0,
+      "heading": "Tom\u2019s priority",
+      "text": "Tom prefers predictable tasks and independent work."
+    },
+    {
+      "seconds": 7,
+      "panel": 2,
+      "heading": "Two roles",
+      "text": "A library workshop assistant explains activities. A solo archive scanner follows a regular routine."
+    },
+    {
+      "seconds": 7,
+      "panel": 1,
+      "heading": "Before deciding",
+      "text": "The overnight stock job involves night work. Ask about the hours and training for the other two roles."
+    }
+  ]
+}

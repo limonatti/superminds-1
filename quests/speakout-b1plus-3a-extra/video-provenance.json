@@ -1,0 +1,32 @@
+{
+  "kind": "authored-silent-visual-briefing",
+  "voice": "none",
+  "illustration": "built-in imagegen; unit3 board",
+  "renderer": "Pillow composition + ffmpeg H.264",
+  "segments": [
+    {
+      "seconds": 7,
+      "panel": 1,
+      "heading": "2.00 \u00b7 Prepare a backup",
+      "text": "Save a copy now in case the computer stops working."
+    },
+    {
+      "seconds": 7,
+      "panel": 2,
+      "heading": "Before sending",
+      "text": "Do not send the proposal unless Jo approves the figures."
+    },
+    {
+      "seconds": 7,
+      "panel": 0,
+      "heading": "3.00 \u00b7 Keep the break",
+      "text": "Take a short break even if the proposal is unfinished."
+    },
+    {
+      "seconds": 7,
+      "panel": 2,
+      "heading": "Emergency plan",
+      "text": "In case of a power cut, use the printed contact list."
+    }
+  ]
+}

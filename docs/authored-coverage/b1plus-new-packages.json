@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-08",
+  "expectedSubsections": 32,
+  "expectedUnitReviews": 8,
+  "packages": [
+    {
+      "id": "speakout-b1plus-3a-extra",
+      "code": "3A",
+      "scope": "subsection",
+      "unit": 3,
+      "created": true,
+      "published": false,
+      "linkedInBuild": true,
+      "liveVerified": false,
+      "audio": {
+        "kind": "original-human-course",
+        "tracks": [
+          "3.01"
+        ]
+      },
+      "video": {
+        "kind": "new-silent-visual-briefing",
+        "created": true
+      },
+      "closedResponses": 20,
+      "requiredTypedClosedResponses": 0,
+      "web": "https://english-with-asya.com/quests/speakout-b1plus-3a-extra/",
+      "localVerified": true
+    },
+    {
+      "id": "speakout-b1plus-3b-extra",
+      "code": "3B",
+      "scope": "subsection",
+      "unit": 3,
+      "created": true,
+      "published": false,
+      "linkedInBuild": true,
+      "liveVerified": false,
+      "audio": {
+        "kind": "original-human-course",
+        "tracks": [
+          "3.03"
+        ]
+      },
+      "video": {
+        "kind": "new-silent-visual-briefing",
+        "created": true
+      },
+      "closedResponses": 20,
+      "requiredTypedClosedResponses": 0,
+      "web": "https://english-with-asya.com/quests/speakout-b1plus-3b-extra/",
+      "localVerified": true
+    },
+    {
+      "id": "speakout-b1plus-3c-extra",
+      "code": "3C",
+      "scope": "subsection",
+      "unit": 3,
+      "created": true,
+      "published": false,
+      "linkedInBuild": true,
+      "liveVerified": false,
+      "audio": {
+        "kind": "original-human-course",
+        "tracks": [
+          "3.06"
+        ]
+      },
+      "video": {
+        "kind": "new-silent-visual-briefing",
+        "created": true
+      },
+      "closedResponses": 19,
+      "requiredTypedClosedResponses": 0,
+      "web": "https://english-with-asya.com/quests/speakout-b1plus-3c-extra/",
+      "localVerified": true
+    },
+    {
+      "id": "speakout-b1plus-3d-extra",
+      "code": "3D",
+      "scope": "subsection",
+      "unit": 3,
+      "created": true,
+      "published": false,
+      "linkedInBuild": true,
+      "liveVerified": false,
+      "audio": {
+        "kind": "original-human-course",
+        "tracks": [
+          "3D"
+        ]
+      },
+      "video": {
+        "kind": "new-silent-visual-briefing",
+        "created": true
+      },
+      "closedResponses": 19,
+      "requiredTypedClosedResponses": 0,
+      "web": "https://english-with-asya.com/quests/speakout-b1plus-3d-extra/",
+      "localVerified": true
+    },
+    {
+      "id": "speakout-b1plus-unit3-review",
+      "code": "3A\u20133D",
+      "scope": "unit",
+      "unit": 3,
+      "created": true,
+      "published": false,
+      "linkedInBuild": true,
+      "liveVerified": false,
+      "audio": {
+        "kind": "original-human-course",
+        "tracks": [
+          "R3.01"
+        ]
+      },
+      "video": {
+        "kind": "new-silent-visual-briefing",
+        "created": true
+      },
+      "closedResponses": 47,
+      "requiredTypedClosedResponses": 0,
+      "web": "https://english-with-asya.com/quests/speakout-b1plus-unit3-review/",
+      "localVerified": true
+    }
+  ]
+}
