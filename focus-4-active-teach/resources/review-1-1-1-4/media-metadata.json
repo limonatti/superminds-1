@@ -1,0 +1,67 @@
+{
+  "audio-a.mp3": {
+    "duration": 135.587896,
+    "voice": [
+      "Daniel",
+      "Samantha",
+      "Karen",
+      "Moira"
+    ],
+    "segments": [
+      33.830159,
+      30.534603,
+      32.869569,
+      32.75356
+    ]
+  },
+  "audio-b.mp3": {
+    "duration": 43.191479,
+    "voice": [
+      "Daniel",
+      "Daniel"
+    ],
+    "segments": [
+      21.233152,
+      19.158322
+    ]
+  },
+  "room-of-ideas.mp4": {
+    "duration": 90.0,
+    "size": [
+      1280,
+      720
+    ],
+    "scenes": [
+      {
+        "duration": 10,
+        "scene": "intro",
+        "text": "The room of ideas. Watch carefully. Some answers are in the pictures, not in my words. You can pause or watch again."
+      },
+      {
+        "duration": 18,
+        "scene": "then",
+        "text": "This was Alex's desk two years ago. Alex used to study here every evening. Notice the objects, the weekly calendar and the result card. What habit does the calendar show? What does the result tell you?"
+      },
+      {
+        "duration": 18,
+        "scene": "now",
+        "text": "This is Alex's desk now. Compare the same three clues. Alex has changed the routine. Look for a new study habit, a different result and the reminder that helps Alex settle down."
+      },
+      {
+        "duration": 22,
+        "scene": "route",
+        "text": "Now try Alex's memory route. Start at the door, move to the desk, then the window, and finish at the shelf. There are two objects at each stop. Use their positions to remember all eight. I won't name the objects. You can pause here to study the room."
+      },
+      {
+        "duration": 12,
+        "scene": "recall",
+        "text": "The objects have disappeared. Pause the video. Write the eight objects beside the four places in your magazine. Then explain which method helped you remember them."
+      },
+      {
+        "duration": 10,
+        "scene": "end",
+        "text": "Watch the room again to check your memory. There is no time limit. Finally, describe Alex's old and new habits using the evidence on the desks."
+      }
+    ]
+  }
+}

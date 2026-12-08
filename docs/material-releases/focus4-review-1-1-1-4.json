@@ -1,0 +1,153 @@
+{
+  "release": "The Learning Edit",
+  "date": "2026-12-08",
+  "scope": "Focus 4 Second Edition 1.1–1.4",
+  "baseUrl": "https://english-with-asya.com/focus-4-active-teach/resources/review-1-1-1-4/",
+  "activities": 14,
+  "studentPages": 12,
+  "teacherPages": 8,
+  "files": [
+    {
+      "path": "focus-4-active-teach/resources/review-1-1-1-4/audio-a.mp3",
+      "bytes": 2170413,
+      "sha256": "33e545c9e3f70c8ac52e90ea51a15656d571b71942786be8c3036746e4c06bb8"
+    },
+    {
+      "path": "focus-4-active-teach/resources/review-1-1-1-4/audio-b.mp3",
+      "bytes": 692013,
+      "sha256": "40c13d0ea3eefe59e1b5d6b835bcaeccac2f3cded72ae761a7e4f50f087d6ac7"
+    },
+    {
+      "path": "focus-4-active-teach/resources/review-1-1-1-4/coverage.md",
+      "bytes": 4246,
+      "sha256": "0507a27e50a2176664c61e1404f70a45de8417f17a3adcc27461c3f5659a8fe0"
+    },
+    {
+      "path": "focus-4-active-teach/resources/review-1-1-1-4/index.html",
+      "bytes": 15780,
+      "sha256": "6f18e7fe93cbe8c79a969e79f8bc188488d8a3cd2ff24fb5ebb6fbfc13503fdc"
+    },
+    {
+      "path": "focus-4-active-teach/resources/review-1-1-1-4/media-metadata.json",
+      "bytes": 2068,
+      "sha256": "99309ac8e8227940f8cf7feb488b81c1bef6c1483da212d57b73387d23c2b8e1"
+    },
+    {
+      "path": "focus-4-active-teach/resources/review-1-1-1-4/room-of-ideas.mp4",
+      "bytes": 1724902,
+      "sha256": "5d3b983b86b4ceeed1060adac488eb5e623ee0de261df41ce9a5044e0fc84d5e"
+    },
+    {
+      "path": "focus-4-active-teach/resources/review-1-1-1-4/student-magazine.pdf",
+      "bytes": 182455,
+      "sha256": "6540c36f1774d901a695cb914d37b13e49a72b2f9c02dd92cf920d018c81b2f5"
+    },
+    {
+      "path": "focus-4-active-teach/resources/review-1-1-1-4/teacher-key.pdf",
+      "bytes": 181553,
+      "sha256": "79f237f86a9ad8935830b4f1866ccf81906c68cfdb37276f7cefa04de21e1f0c"
+    },
+    {
+      "path": "focus-4-active-teach/resources/review-1-1-1-4/video-captions.vtt",
+      "bytes": 1213,
+      "sha256": "79f88e2aedde7b5db453f00b45d985896c9650f8c4a4bd7e0ccb210cbc950bb8"
+    },
+    {
+      "path": "focus-4-active-teach/resources/review-1-1-1-4/video-poster.jpg",
+      "bytes": 77241,
+      "sha256": "a4619196a3cccb66022ebc9cc1999c4820045ffbe37d5f4d56f017a589002c72"
+    }
+  ],
+  "sourceBooks": [
+    {
+      "path": "focus-4-active-teach/resources/books/focus-4-workbook-units-1-4.pdf",
+      "sha256": "8241393d929bb0739c13ff4592f0e127a6886bf8625ff0b247ead6bd6637b16c"
+    },
+    {
+      "path": "focus-4-active-teach/resources/books/focus-second-edition-4-word-store.pdf",
+      "sha256": "8f4700a003cacd0bc66646ef67604427d48cbb12290255ce3ffbb29a59681f7f"
+    },
+    {
+      "path": "focus-4-active-teach/resources/books/focus-second-edition-4-students-book.pdf",
+      "sha256": "d04f9a1d7528e58095f5eed0fb7eb57ae24d341ec1f9ce027ef93929858fb367"
+    },
+    {
+      "path": "focus-4-active-teach/resources/books/focus-second-edition-4-teachers-book.pdf",
+      "sha256": "e1cbcef0169d63c4c6a4b266f61df07e1e3ab6f74f3f4428bfd81b69ce3a6630"
+    }
+  ],
+  "checks": {
+    "contentReview": "All topics mapped to SB/WB/WS; all keys reviewed with context-sensitive variants. No 1.5/1.6 tasks.",
+    "pdfVisual": "All 20 final pages visually inspected; no overlap or clipping. Fonts embedded; A4.",
+    "qr": "Three QR codes decoded from rendered PDF and match the three page anchors.",
+    "pdfBounds": "Every text box within printable bounds.",
+    "audio": "Local base.en ASR verified task-critical phrases; homophone wear/where in isolated-word recognition is expected. No audible QA playback.",
+    "mediaDecoding": "All MP3/MP4 streams decoded to completion with ffmpeg, no errors.",
+    "browser": {
+      "meta": [
+        {
+          "id": "player-a",
+          "duration": 135.587896,
+          "muted": true,
+          "volume": 0,
+          "tracks": 0
+        },
+        {
+          "id": "player-b",
+          "duration": 43.191479,
+          "muted": true,
+          "volume": 0,
+          "tracks": 0
+        },
+        {
+          "id": "player-v",
+          "duration": 90,
+          "width": 1280,
+          "height": 720,
+          "muted": true,
+          "volume": 0,
+          "tracks": 1
+        }
+      ],
+      "seek": 15,
+      "mutedPlayback": "PASS",
+      "pauseOtherPlayer": "PASS",
+      "mobileOverflow": false,
+      "errors": [],
+      "responses": [
+        {
+          "file": "student-magazine.pdf",
+          "status": 200,
+          "type": "application/pdf"
+        },
+        {
+          "file": "teacher-key.pdf",
+          "status": 200,
+          "type": "application/pdf"
+        },
+        {
+          "file": "audio-a.mp3",
+          "status": 200,
+          "type": "audio/mpeg"
+        },
+        {
+          "file": "audio-b.mp3",
+          "status": 200,
+          "type": "audio/mpeg"
+        },
+        {
+          "file": "room-of-ideas.mp4",
+          "status": 200,
+          "type": "video/mp4"
+        },
+        {
+          "file": "video-captions.vtt",
+          "status": 200,
+          "type": "text/vtt"
+        }
+      ]
+    },
+    "platform": "python3 check.py: 97 passed; focus-4.cjs passed; assign passed; presentation passed; player 1527 checked, 0 failures.",
+    "preservation": "All existing course pages/exercises and resource records unchanged. Existing 1.4–1.6 PDFs untouched."
+  }
+}
