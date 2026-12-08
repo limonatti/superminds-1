@@ -38,3 +38,75 @@
 .lesson-studio{padding:8px 0 28px}.studio-heading{max-width:820px;margin-bottom:24px}.studio-heading h2{font-size:clamp(29px,4vw,42px);letter-spacing:-.035em;line-height:1.12;margin:10px 0 18px}.studio-heading>p:not(.eyebrow){line-height:1.65;white-space:pre-line}.studio-progress{font-size:13px;color:var(--muted)}.studio-map{border-top:1px solid var(--line)}.studio-task{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:18px;align-items:start;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:22px 12px;background:transparent}.studio-task:hover{background:#f0e9df}.studio-number{font-size:24px;color:var(--wine);font-variant-numeric:tabular-nums}.studio-task small{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.studio-task strong{display:block;font-size:21px;letter-spacing:-.02em}.studio-task-note{display:block;line-height:1.6;font-size:14px;margin-top:8px;max-width:760px}.studio-state{font-size:12px;color:var(--wine);padding-top:8px}.week1 #exercise.intensive-dialog{width:min(1120px,96vw);max-width:none;max-height:94dvh;background:var(--paper);color:var(--ink);padding:28px;overflow:auto}.intensive-dialog .dialog-head{gap:16px;align-items:flex-start;position:sticky;top:-28px;padding:16px 0;background:var(--paper);z-index:2;border-bottom:1px solid var(--line)}.intensive-dialog .dialog-head h2{font-size:clamp(25px,3vw,35px);letter-spacing:-.03em;line-height:1.15;margin:0}.intensive-dialog .dialog-head button{flex-shrink:0;font-size:24px}.intensive-instruction{font-size:17px;line-height:1.65;max-width:900px;margin:20px 0}.intensive-dialog .focus-columns{display:block}.intensive-dialog #sourcePanel{border-left:3px solid var(--line);padding-left:16px;margin:18px 0 26px}.intensive-dialog .source-text{font-size:16px;line-height:1.75}.intensive-dialog #responses{min-width:0}.intensive-dialog #check{background:var(--wine);color:var(--paper);border-color:var(--wine)}.intensive-dialog #answerForm>.actions{padding-top:20px;border-top:1px solid var(--line);margin-top:22px}.intensive-dialog::backdrop{background:rgba(36,28,29,.45)}
 @media(max-width:600px){.studio-task{grid-template-columns:30px minmax(0,1fr);gap:10px;padding:18px 0}.studio-state{grid-column:2;padding:0}.studio-task strong{font-size:20px}.studio-number{font-size:20px}.week1 #exercise.intensive-dialog{padding:16px;width:calc(100vw - 12px);max-height:96dvh}.intensive-dialog .dialog-head{top:-16px}.intensive-instruction{font-size:16px}.intensive-dialog #sourcePanel{padding-left:12px}}
 .intensive-dialog .source-details{font-size:13px;line-height:1.6}.intensive-dialog .source-details summary{cursor:pointer;color:var(--muted);padding:7px 0}.intensive-dialog #sourcePanel{border:0;padding-left:0;margin:10px 0 20px}.intensive-dialog .source-details[open]{padding:10px 16px;background:#eee6dc;border-radius:7px}
+
+/* The original textbook page is the lesson surface; crops retain printed numbering. */
+.source-reader{min-width:0;margin:8px 0 28px;background:var(--paper)}
+.source-reader-heading h2{font-size:clamp(27px,3.2vw,38px);letter-spacing:-.03em;line-height:1.15;margin:10px 0 16px}
+.source-reader-heading>p:not(.eyebrow){max-width:900px;font-size:15px;line-height:1.65;white-space:pre-line}
+.source-back-to-lessons{padding:6px 0;border:0;background:transparent;color:var(--wine);font-size:13px;text-decoration:underline;text-underline-offset:4px;margin-bottom:8px}
+.source-reader-toolbar{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px;padding:18px 0;border-block:1px solid var(--line);margin:22px 0 18px}
+.source-page-label{display:flex;flex:1 1 270px;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}
+.source-page-label select{width:100%;min-width:0;max-width:100%;min-height:44px;border:1px solid var(--line);border-radius:7px;padding:10px;background:#fffdf9;color:var(--ink);font:inherit;font-size:14px}
+.source-reader-toolbar button{flex:0 0 auto;min-height:44px}
+.source-reader-workspace{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.source-page-stage{position:relative;height:min(78dvh,960px);min-height:400px;overflow:auto;overscroll-behavior:contain;background:#e9e3da;border:1px solid var(--line);border-radius:10px;padding:16px;scrollbar-width:thin}
+.source-page-paper{position:relative;margin:0 auto;background:white;box-shadow:0 3px 18px #302b2a24;flex:none}
+.source-page-paper>img{display:block;width:100%;height:auto}
+.source-page-hotspots{position:absolute;inset:0;pointer-events:none}
+.source-reader .exercise-region{border-color:transparent!important}
+.source-reader .exercise-region:hover,.source-reader .exercise-region:focus-visible{background:#772e430b!important;border-color:#772e4380!important;outline-color:var(--wine)!important}
+.source-reader .exercise-region-label{background:var(--wine);max-width:100%;overflow-wrap:anywhere}
+.source-reader .exercise-region.done .exercise-region-label{background:#386344}
+.source-page-curtain{position:absolute;inset:0;background:#eee5d9;display:flex;align-items:center;justify-content:center;z-index:2}
+.source-page-curtain button{background:var(--wine);color:white;box-shadow:0 3px 14px #302b2a20;max-width:90%}
+.source-page-error{position:relative;background:var(--paper);padding:16px;line-height:1.6;font-size:14px}
+.source-page-exercises{min-width:0}
+.source-page-exercises h3{font-size:21px;letter-spacing:-.02em;line-height:1.3;margin:0 0 8px}
+.source-page-meta,.source-reader-hint{font-size:13px;line-height:1.6;color:var(--muted);margin:8px 0 14px}
+.source-exercise-list{display:grid;gap:10px}
+.source-exercise-entry{display:grid;gap:5px;width:100%;text-align:left;background:#fffdf9;padding:14px;min-width:0}
+.source-exercise-entry strong{font-size:16px;color:var(--wine)}
+.source-exercise-entry>span:not(.source-exercise-status){font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.source-exercise-entry small{font-size:12px;color:var(--muted)}
+.source-exercise-status{font-size:12px;font-weight:600;color:var(--wine);margin-top:5px}
+.source-exercise-entry.done{border-color:#386344}
+.source-page-audio label{display:block;margin:22px 0 14px;font-size:13px;line-height:1.5;color:var(--wine)}
+.source-page-audio audio{display:block;width:100%;min-width:0;height:44px;margin-top:10px}
+.source-page-links{font-size:13px;line-height:1.6;margin-top:20px}
+.source-reader-extras{margin-top:22px;padding:16px;border:1px solid var(--line);border-radius:8px}
+.source-reader-extras summary{cursor:pointer;min-height:32px;font-size:14px;color:var(--wine)}
+.source-extra-button{display:block;width:100%;text-align:left;margin-top:10px}
+.source-reader.is-presenting{position:fixed;inset:0;z-index:80;overflow:auto;padding:16px 24px;margin:0;background:var(--paper)}
+.source-reader.is-presenting .source-reader-heading{display:none}
+.source-reader.is-presenting .source-reader-toolbar{margin:0 0 16px;padding:0 0 12px}
+.source-reader.is-presenting .source-page-stage{height:calc(100dvh - 118px);max-height:none}
+.ege-source-presenting{overflow:hidden}
+.week1 #exercise.source-dialog{background:var(--paper);color:var(--ink);width:min(1160px,calc(100vw - 24px));max-height:calc(100dvh - 24px);height:auto;border-radius:12px}
+.source-dialog .dialog-head{align-items:flex-start;gap:16px}
+.source-dialog .dialog-head h2{font-size:clamp(22px,3vw,30px);line-height:1.25;letter-spacing:-.025em;margin:0}
+.source-dialog .dialog-head button{min-width:44px;min-height:44px;font-size:24px;flex:none}
+.source-dialog .focus-columns{overflow:auto!important}
+.source-dialog #sourcePanel{height:auto!important;padding:0!important;overflow:visible!important}
+.source-dialog #sourceOriginal{min-width:0;width:100%;overflow:auto;overscroll-behavior:contain}
+.source-dialog .focus-document{max-width:none!important}
+.source-dialog .focus-source-controls{position:sticky;top:0;z-index:1;background:var(--paper);padding-bottom:8px;margin-bottom:10px}
+.source-dialog .focus-source-controls button{min-height:44px;font-size:13px;padding:8px 12px}
+.source-dialog .focus-sheet{margin-bottom:20px!important}
+.source-dialog .focus-sheet figcaption{font-size:13px!important;line-height:1.5!important;margin-bottom:8px!important}
+.source-dialog .focus-sheet svg{border-radius:3px!important}
+.source-dialog #responses{padding:16px 0 8px!important;border-top:1px solid var(--line)!important}
+.source-answer-instruction{font-size:14px;line-height:1.6;color:var(--muted);margin:0 0 20px}
+.source-dialog #fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+.source-dialog .answer-row{padding:0;min-width:0}
+.source-dialog .answer-row label{font-weight:600;font-size:14px;margin:0 0 8px}
+.source-dialog .answer-row input,.source-dialog .answer-row textarea{width:100%;min-width:0;font:inherit;font-size:17px;border:1px solid var(--line);border-radius:7px;background:#fffdf9;padding:12px;color:var(--ink)}
+.source-dialog .answer-row textarea{min-height:110px!important;resize:vertical}
+.source-dialog #wordCount{grid-column:1/-1}
+.source-dialog #check{background:var(--wine);color:#fffdf9;border-color:var(--wine)}
+.source-dialog #answerForm>.actions button{min-height:44px;font-size:14px;padding:10px 14px}
+.source-dialog #exerciseAudio{margin-bottom:14px;flex:none}
+.source-dialog #exerciseAudio .source-ref{font-size:12px;margin:5px 0}
+.source-dialog::backdrop{background:#241c1d80}
+@media(min-width:960px){.week1 #main:has(.source-reader){max-width:1380px;padding-inline:24px}}
+@media(max-width:900px){.source-reader-workspace{grid-template-columns:1fr}.source-page-stage{height:66dvh;min-height:340px}.source-exercise-list{grid-template-columns:repeat(2,minmax(0,1fr))}.source-page-exercises{padding-top:2px}.source-reader.is-presenting{padding:12px}.source-reader.is-presenting .source-page-stage{height:65dvh}}
+@media(max-width:500px){.source-reader-toolbar{gap:6px}.source-page-label{flex-basis:100%}.source-reader-toolbar button{font-size:12px;padding:9px}.source-exercise-list{grid-template-columns:1fr}.source-page-stage{padding:12px;height:58dvh;min-height:320px}.source-reader-heading h2{font-size:27px}.source-dialog #fields{grid-template-columns:1fr}.week1 #exercise.source-dialog{width:calc(100vw - 12px);padding:12px}.source-dialog .focus-source-controls{gap:6px}.source-dialog .focus-source-controls button{font-size:12px;padding:8px}.source-reader.is-presenting .source-page-stage{height:56dvh}}
