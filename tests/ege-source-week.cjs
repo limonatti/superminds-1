@@ -65,6 +65,7 @@ async function run() {
   const errors=[],failed=[];
   async function context(role) {
     const ctx=await browser.newContext({viewport:{width:1360,height:1000}});
+    ctx.restoreRoutes = async () => {
     await ctx.route('https://cdn.jsdelivr.net/**',r=>r.fulfill({body:''}));
     await ctx.route('**/sm-auth.js*',r=>r.fulfill({contentType:'application/javascript',body:`
       window.__privateCalls=0;window.__gradeCalls=[];window.__role=${JSON.stringify(role)};
@@ -75,6 +76,8 @@ async function run() {
       teacherCourseMaterial:async()=>{window.__privateCalls++;return window.__role==='teacher'?{ok:true,data:{guideMarkdown:'PRIVATE TEACHER SENTINEL',blocks:${JSON.stringify(Object.fromEntries(sourced.map(b=>[b.id,{notes:'PRIVATE BLOCK NOTE',models:['PRIVATE MODEL SENTINEL']}])) )}}}:{ok:false}},
       gradePrivateCourse:async(resource,id,answers)=>{window.__gradeCalls.push({resource,id,answers});return window.__role==='guest'?{ok:false,error:'Войдите для проверки'}:{ok:true,results:Object.fromEntries(Object.entries(answers).map(([k,v])=>[k,v?'incorrect':'blank']))}},
       myStudents:async()=>[],myTeacher:async()=>null};` }));
+    };
+    await ctx.restoreRoutes();
     ctx.on('page',p=>{p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)failed.push(r.url());});});
     return ctx;
   }
@@ -120,15 +123,20 @@ async function run() {
     const sample=selected.find(b=>b.session.includes('lesson2'))||selected[1];
     await open(page,sample);
     await page.screenshot({path:path.join(output,'exercise-desktop.png')});
+    // Chromium stalls about:blank popup assets when Playwright routes are installed (#43496).
+    await student.unrouteAll();
     const printedEvent=student.waitForEvent('page');
     await page.locator('#printBlock').click();
     const printed=await printedEvent;
     await printed.waitForLoadState('domcontentloaded');
     assert.equal(await printed.locator('.original-task svg image').count(),sample.sourceView.sources.length,'Print retains original crops');
+    await printed.evaluate(async()=>Promise.all([...document.querySelectorAll('svg image')].map(el=>new Promise((resolve,reject)=>{const image=new Image();image.onload=resolve;image.onerror=reject;image.src=el.getAttribute('href');}))));
+    assert.equal(await printed.locator('.item').count(),0,'Original worksheet fields are not duplicated');
     const printedText=await printed.locator('body').textContent();
     assert(!printedText.includes('QA preserved answer')&&!printedText.includes('PRIVATE TEACHER SENTINEL'),'Print excludes answers and keys');
     await printed.pdf({path:path.join(output,'original-exercise.pdf'),format:'A4',printBackground:true});
     await printed.close();
+    await student.restoreRoutes();
     await page.locator('#close').click();
     await page.locator('.source-reader').waitFor();
     const selector=page.getByRole('combobox',{name:'Страница или упражнение'});
