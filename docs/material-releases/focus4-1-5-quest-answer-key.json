@@ -1,0 +1,22 @@
+{
+  "id": "focus4-1-5-quest-answer-key",
+  "edition": "Focus 4 Second Edition",
+  "section": "1.5",
+  "quest": "quests/focus4-pattern-workshop/",
+  "pdf": "focus-4-active-teach/resources/quest-answer-keys/focus4-1-5-quest-answer-key.pdf",
+  "pages": 5,
+  "closedAnswers": 28,
+  "openTaskModels": 1,
+  "teacherResourceCards": 2,
+  "checks": [
+    "All 28 source accepted answers appear in PDF",
+    "Five A4 pages rendered and visually checked",
+    "No content outside page margins",
+    "Mobile page: no horizontal overflow at 390px",
+    "389 course pages and all 326 existing resources preserved",
+    "check.py: 97 checks",
+    "Focus 4 course and Pattern Workshop tests passed"
+  ],
+  "source": "Existing published quest.js; original teacher explanations and sample dialogue.",
+  "scope": "Urgent 1.5 key only; other quest keys remain a separate request."
+}
