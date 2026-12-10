@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3A Working from home · English with Asya</title>
+<style>
+  :root { font: 100%/1.55 Nunito, "Trebuchet MS", Arial, sans-serif; color: #2e2427; background: #f5efe6; }
+  body { width: min(100% - 2rem, 42rem); margin: 2rem auto; }
+  a { color: #7c2340; }
+  h1 { color: #7c2340; line-height: 1.15; margin-bottom: .4rem; }
+  h2 { font-size: 1.2rem; }
+  button, label { font: inherit; }
+  button { min-height: 44px; padding: .45rem .85rem; background: #fffdf9; border: 1px solid #bdaeb1; border-radius: .5rem; color: inherit; cursor: pointer; }
+  button[type=submit] { background: #7c2340; color: #fff; }
+  button:disabled { opacity: .55; cursor: default; }
+  fieldset { border: 0; padding: 0; margin: 0 0 1rem; display: grid; gap: .5rem; min-width: 0; }
+  fieldset label { display: flex; align-items: center; gap: .65rem; min-height: 44px; padding: .3rem .75rem; border: 1px solid #bdaeb1; border-radius: .5rem; background: #fffdf9; }
+  input[type=radio] { accent-color: #7c2340; flex: none; }
+  :focus-visible { outline: 3px solid #9e570d; outline-offset: 3px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  summary { cursor: pointer; }
+  details { margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<nav aria-label="Course"><a href="speakout-b1plus-u3.html">← Speakout B1+ · Unit 3</a></nav>
+<main>
+<section id="working-from-home" lang="en">
+  <h1>Working from home</h1>
+  <p>Choose the answer that matches the meaning.</p>
+  <form>
+    <p class="text-muted" id="wfh-progress">Question 1 of 12</p>
+    <h2 id="wfh-question"></h2>
+    <fieldset id="wfh-answer" aria-labelledby="wfh-question"><legend class="sr-only">Answer choices</legend></fieldset>
+    <div class="viz-row">
+      <button class="btn btn-primary" type="submit">Check answer</button>
+      <button class="btn" type="button" id="wfh-next" hidden>Next question</button>
+    </div>
+    <p id="wfh-feedback" aria-live="polite"></p>
+  </form>
+  <div id="wfh-finish" hidden>
+    <p id="wfh-score" role="status"></p>
+    <h3>Speaking challenge</h3>
+    <p>Tell a new colleague how you work from home. Give three tips. Use <em>unless</em>, <em>even if</em> and <em>in case</em> once each.</p>
+    <details>
+      <summary>Show a model answer</summary>
+      <p>I leave my phone in another room unless I’m expecting an urgent call. I take a lunch break even if I’m busy. I save a local copy of my work in case the internet goes down.</p>
+    </details>
+    <button type="button" id="wfh-retry">Try again</button>
+  </div>
+</section>
+
+<script>
+(() => {
+  const root = document.getElementById('working-from-home');
+  const items = [
+    ['You won’t be able to edit the file ___ you sign in.', ['even if', 'unless', 'in case'], 1, 'Signing in is required. Unless you sign in means if you don’t sign in.'],
+    ['Take a notebook to the meeting ___ you need to write something down.', ['in case', 'unless', 'even if'], 0, 'Take the notebook now because you might need it later.'],
+    ['I’ll finish this task today ___ it takes all evening.', ['in case', 'in case of', 'even if'], 2, 'The decision stays the same, however long the task takes.'],
+    ['___ a power cut, switch to a fully charged laptop.', ['In case', 'In case of', 'Unless'], 1, 'A power cut is a noun phrase. Use in case of before it.'],
+    ['I’ll call the IT team ___ the printer stops working. There’s no reason to call while it’s working.', ['unless', 'even if', 'if'], 2, 'The call happens only if the printer stops working.'],
+    ['I’ll write down the IT number now ___ the internet stops working later.', ['in case', 'if', 'unless'], 0, 'Writing down the number now is a precaution.'],
+    ['The office will be closed tomorrow ___ the weather improves. The decision is final.', ['unless', 'even if', 'in case of'], 1, 'Better weather won’t change the decision.'],
+    ['Which sentence means “You can join the video call only if you have the link”?', ['You can join in case you have the link.', 'You can join even if you don’t have the link.', 'You can’t join unless you have the link.'], 2, 'Unless introduces the one condition that makes joining possible.'],
+    ['I’ve downloaded the slides ___ my connection drops during the presentation.', ['in case of', 'in case', 'unless'], 1, 'My connection drops has a subject and a verb. Use in case before a clause.'],
+    ['Which version makes the backup a precaution?', ['I’ll save a copy in case the file gets deleted.', 'I’ll save a copy if the file gets deleted.', 'I’ll save a copy unless the file gets deleted.'], 0, 'In case means you save it now because something might happen later.'],
+    ['Choose the equivalent of “If there’s a fire, use the stairs.”', ['In case a fire, use the stairs.', 'Unless there’s a fire, use the stairs.', 'In case of fire, use the stairs.'], 2, 'Fire is a noun here. In case of is common in emergency instructions.'],
+    ['Which sentence means “I’ll take a break whether or not I finish the report”?', ['I’ll take a break unless I finish the report.', 'I’ll take a break even if I haven’t finished the report.', 'I’ll take a break in case I finish the report.'], 1, 'Finishing the report makes no difference to the decision to take a break.']
+  ];
+  const form = root.querySelector('form');
+  const progress = root.querySelector('#wfh-progress');
+  const question = root.querySelector('#wfh-question');
+  const answer = root.querySelector('#wfh-answer');
+  const feedback = root.querySelector('#wfh-feedback');
+  const check = root.querySelector('[type=submit]');
+  const next = root.querySelector('#wfh-next');
+  let index = 0;
+  let score = 0;
+  function render() {
+    const [prompt, choices] = items[index];
+    progress.textContent = `Question ${index + 1} of ${items.length}`;
+    question.textContent = prompt;
+    answer.querySelectorAll('label').forEach(label => label.remove());
+    choices.forEach((choice, i) => {
+      const label = document.createElement('label');
+      const option = document.createElement('input');
+      option.type = 'radio';
+      option.name = 'answer';
+      option.value = i;
+      option.required = true;
+      label.append(option, document.createTextNode(choice));
+      answer.append(label);
+    });
+    answer.disabled = false;
+    check.disabled = false;
+    next.hidden = true;
+    feedback.textContent = '';
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const selected = answer.querySelector('input:checked');
+    if (!selected || answer.disabled) return;
+    const [, choices, correctIndex, explanation] = items[index];
+    const isCorrect = Number(selected.value) === correctIndex;
+    score += Number(isCorrect);
+    next.hidden = false;
+    next.textContent = index === items.length - 1 ? 'See results' : 'Next question';
+    next.focus();
+    answer.disabled = true;
+    check.disabled = true;
+    feedback.textContent = (isCorrect ? 'Correct. ' : `Answer: ${choices[correctIndex]} — `) + explanation;
+  });
+  next.addEventListener('click', () => {
+    index += 1;
+    if (index === items.length) {
+      form.hidden = true;
+      root.querySelector('#wfh-finish').hidden = false;
+      root.querySelector('#wfh-score').textContent = `Score: ${score} / ${items.length}`;
+      return;
+    }
+    render();
+    answer.querySelector('input').focus();
+  });
+  root.querySelector('#wfh-retry').addEventListener('click', () => {
+    index = 0;
+    score = 0;
+    root.querySelector('#wfh-finish').hidden = true;
+    form.hidden = false;
+    render();
+    answer.querySelector('input').focus();
+  });
+  render();
+})();
+</script>
+
+</main>
+</body>
+</html>
