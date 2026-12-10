@@ -1,0 +1,147 @@
+{
+  "release": "Meaning Studio + Focus 4 1.6–1.7",
+  "scope": "Second Edition; 1.5 meaning-focused reinforcement and complete 1.6–1.7 teacher analysis",
+  "baseUrl": "https://english-with-asya.com/focus-4-active-teach/resources/meaning-studio/",
+  "activities": 14,
+  "prompts": 79,
+  "closedItems": 75,
+  "openItems": 4,
+  "glossarySupplementEntries": 287,
+  "pdf": {
+    "student-practice.pdf": {
+      "pages": 17,
+      "boundsIssues": [],
+      "links": [
+        "https://english-with-asya.com/focus-4-active-teach/resources/meaning-studio/trainer.html",
+        "https://english-with-asya.com/focus-4-active-teach/resources/meaning-studio/trainer.html#task-11",
+        "https://english-with-asya.com/focus-4-active-teach/resources/meaning-studio/trainer.html#task-11"
+      ],
+      "qr": [
+        {
+          "page": 1,
+          "url": "https://english-with-asya.com/focus-4-active-teach/resources/meaning-studio/trainer.html"
+        },
+        {
+          "page": 13,
+          "url": "https://english-with-asya.com/focus-4-active-teach/resources/meaning-studio/trainer.html#task-11"
+        },
+        {
+          "page": 17,
+          "url": "https://english-with-asya.com/focus-4-active-teach/resources/meaning-studio/trainer.html#task-11"
+        }
+      ],
+      "a4": true
+    },
+    "teacher-guide.pdf": {
+      "pages": 30,
+      "boundsIssues": [],
+      "links": [],
+      "qr": [],
+      "a4": true
+    },
+    "teacher-key.pdf": {
+      "pages": 8,
+      "boundsIssues": [],
+      "links": [],
+      "qr": [],
+      "a4": true
+    }
+  },
+  "browser": {
+    "logicItems": 75,
+    "allActivitiesCorrect": true,
+    "unansweredFeedback": true,
+    "wrongFeedback": true,
+    "guestPersistence": true,
+    "clearUndo": true,
+    "keyboardWordAssembly": true,
+    "mobileOverflow": false,
+    "audios": [
+      {
+        "id": "1.17",
+        "duration": 71.359125
+      },
+      {
+        "id": "a1.18",
+        "duration": 60.77775,
+        "played": true
+      },
+      {
+        "id": "a1.19",
+        "duration": 31.457438,
+        "played": true
+      }
+    ],
+    "errors": []
+  },
+  "checks": {
+    "visual": "All 55 final PDF pages inspected; 9 changed pages re-inspected after final copy/diagram edits. No clipping or overlap.",
+    "platform": "97 check.py checks; Focus 4 source/resources, assignment and presentation tests passed.",
+    "preservation": "389 existing course pages and 321 prior resource records preserved exactly; old 1.1–1.4 and 1.4–1.6 packs unchanged.",
+    "source": "SB 10–13, 149–150; WB printed 10–13; TB PDF 33–35,172; WB keys PDF197.",
+    "audio": "Existing original course recordings 1.17/1.18/1.19; browser playback tested with mute=true and volume=0.",
+    "storage": "Actual guest persistence and undo tested. Existing account CourseWorkStore reused unchanged; no authenticated learner records written during QA."
+  },
+  "files": [
+    {
+      "path": "focus-4-active-teach/resources/meaning-studio/audio.js",
+      "bytes": 180,
+      "sha256": "99e697f088fd26a4e80e926a2f8becaf6ee731347096f17653a6bcb677445b0c"
+    },
+    {
+      "path": "focus-4-active-teach/resources/meaning-studio/content.js",
+      "bytes": 31077,
+      "sha256": "9194ae27d2ab9db5148f586b1eac4108b54bb9bb93a9be8a4670217facf40653"
+    },
+    {
+      "path": "focus-4-active-teach/resources/meaning-studio/coverage.md",
+      "bytes": 4209,
+      "sha256": "455bb6de72dfbe63a5670b689cc16fe72d5e11e3b94514e9a672c4d444901cbf"
+    },
+    {
+      "path": "focus-4-active-teach/resources/meaning-studio/index.html",
+      "bytes": 2443,
+      "sha256": "e8e5c967fdaf21d276a0c297e15cd0566354e69d40d927910e6d0424f7a9704a"
+    },
+    {
+      "path": "focus-4-active-teach/resources/meaning-studio/student-practice.pdf",
+      "bytes": 156003,
+      "sha256": "3cfe34462b3369e50773193e1205ad096b26d647d3e665453a4b97e06a257f08"
+    },
+    {
+      "path": "focus-4-active-teach/resources/meaning-studio/style.css",
+      "bytes": 6287,
+      "sha256": "9259d02c94ada82f8d8359e4ba92385e5c1b9235ddcd4f1676691f2e0cec880e"
+    },
+    {
+      "path": "focus-4-active-teach/resources/meaning-studio/teacher-guide.md",
+      "bytes": 78343,
+      "sha256": "49ac71b21573f9099f756af6df0141a36d747a608f0e7a4db6727519a3387aed"
+    },
+    {
+      "path": "focus-4-active-teach/resources/meaning-studio/teacher-guide.pdf",
+      "bytes": 214218,
+      "sha256": "dc1b31703f9b714dd8acfaac9584c9fe168e9ac5bfe0f0fb32f77d9c395ea47f"
+    },
+    {
+      "path": "focus-4-active-teach/resources/meaning-studio/teacher-key.pdf",
+      "bytes": 129940,
+      "sha256": "85b5513d11e8a2641672905f7b39afb5f4a3b18d2f488c092b418d184f41dcbb"
+    },
+    {
+      "path": "focus-4-active-teach/resources/meaning-studio/teacher.html",
+      "bytes": 95482,
+      "sha256": "12217f8c4a01255d8caa8beafe613da695d0a64dff0e78115543b39e80695ccb"
+    },
+    {
+      "path": "focus-4-active-teach/resources/meaning-studio/trainer.html",
+      "bytes": 3615,
+      "sha256": "8da86cacf7c0b887d58601dba8da10a1baa036c3c84b9a25a9f15178ff63a043"
+    },
+    {
+      "path": "focus-4-active-teach/resources/meaning-studio/trainer.js",
+      "bytes": 9548,
+      "sha256": "af24b06e6dc1e0f329f93f9dafe20aeb054ee778a19fb33f5a68404c85f86328"
+    }
+  ]
+}
