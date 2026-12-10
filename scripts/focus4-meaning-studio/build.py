@@ -1,5 +1,5 @@
 from pathlib import Path
-import json,re,html,hashlib,shutil
+import json,re,html,hashlib,shutil,os
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,Table,TableStyle,PageBreak,KeepTogether,Flowable
@@ -84,6 +84,7 @@ class NavigationDoc(SimpleDocTemplate):
    label=f.getPlainText();key="heading-"+str(len(getattr(self,"bookmarks",[])))
    self.bookmarks=getattr(self,"bookmarks",[])+[key];self.canv.bookmarkPage(key);self.canv.addOutlineEntry(label,key,level=0,closed=False)
 def build(name,story,label):
+ if os.environ.get("BUILD_ONLY_GUIDE") and name != "teacher-guide.pdf":return
  doc=NavigationDoc(str(OUT/name),pagesize=(595.28,841.89),leftMargin=45,rightMargin=45,topMargin=60,bottomMargin=50,title=label);doc.label=label;doc.build(story,onFirstPage=header,onLaterPages=header)
 class Diagram(Flowable):
  def __init__(self,kind):super().__init__();self.width=505;self.height=74;self.kind=kind

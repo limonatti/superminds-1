@@ -6,7 +6,7 @@
   "prompts": 79,
   "closedItems": 75,
   "openItems": 4,
-  "glossarySupplementEntries": 287,
+  "glossarySupplementEntries": 379,
   "pdf": {
     "student-practice.pdf": {
       "pages": 17,
@@ -33,7 +33,7 @@
       "a4": true
     },
     "teacher-guide.pdf": {
-      "pages": 30,
+      "pages": 35,
       "boundsIssues": [],
       "links": [],
       "qr": [],
@@ -75,10 +75,10 @@
     "errors": []
   },
   "checks": {
-    "visual": "All 55 final PDF pages inspected; 9 changed pages re-inspected after final copy/diagram edits. No clipping or overlap.",
+    "visual": "All 60 final PDF pages inspected. First 30 teacher-guide pages unchanged pixel-for-pixel; five added pages inspected after final lexical sweep. No clipping or overlap.",
     "platform": "97 check.py checks; Focus 4 source/resources, assignment and presentation tests passed.",
     "preservation": "389 existing course pages and 321 prior resource records preserved exactly; old 1.1–1.4 and 1.4–1.6 packs unchanged.",
-    "source": "SB 10–13, 149–150; WB printed 10–13; TB PDF 33–35,172; WB keys PDF197.",
+    "source": "SB 10–13, 149–150; WB printed 10–13; TB PDF 33–35,172; WB keys PDF197. Final lexical sweep adds sports, distractors and instruction vocabulary.",
     "audio": "Existing original course recordings 1.17/1.18/1.19; browser playback tested with mute=true and volume=0.",
     "storage": "Actual guest persistence and undo tested. Existing account CourseWorkStore reused unchanged; no authenticated learner records written during QA."
   },
@@ -96,7 +96,7 @@
     {
       "path": "focus-4-active-teach/resources/meaning-studio/coverage.md",
       "bytes": 4209,
-      "sha256": "455bb6de72dfbe63a5670b689cc16fe72d5e11e3b94514e9a672c4d444901cbf"
+      "sha256": "ee9dfd4289b1067c0770ae46bf08661b72bf451de4b74d8009493e4209e4c6c1"
     },
     {
       "path": "focus-4-active-teach/resources/meaning-studio/index.html",
@@ -115,13 +115,13 @@
     },
     {
       "path": "focus-4-active-teach/resources/meaning-studio/teacher-guide.md",
-      "bytes": 78343,
-      "sha256": "49ac71b21573f9099f756af6df0141a36d747a608f0e7a4db6727519a3387aed"
+      "bytes": 88594,
+      "sha256": "a50ac4cb87ec550d257d0eb4c84ded6a7a8190567f23bb96e1ba0da36d59260f"
     },
     {
       "path": "focus-4-active-teach/resources/meaning-studio/teacher-guide.pdf",
-      "bytes": 214218,
-      "sha256": "dc1b31703f9b714dd8acfaac9584c9fe168e9ac5bfe0f0fb32f77d9c395ea47f"
+      "bytes": 229543,
+      "sha256": "2b13d8012fe07c59670ad300473c6a30b03c1837509ab92d71dd68017aa798c8"
     },
     {
       "path": "focus-4-active-teach/resources/meaning-studio/teacher-key.pdf",
@@ -130,8 +130,8 @@
     },
     {
       "path": "focus-4-active-teach/resources/meaning-studio/teacher.html",
-      "bytes": 95482,
-      "sha256": "12217f8c4a01255d8caa8beafe613da695d0a64dff0e78115543b39e80695ccb"
+      "bytes": 108261,
+      "sha256": "a22f7bf5c2106ca1adbd12c99da83b0f04944768199622494dc950148b05b0e1"
     },
     {
       "path": "focus-4-active-teach/resources/meaning-studio/trainer.html",

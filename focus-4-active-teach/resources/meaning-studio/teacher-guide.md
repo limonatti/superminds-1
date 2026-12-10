@@ -726,3 +726,115 @@
 | take turns / discuss / make sure | по очереди / обсудить / убедиться |
 | up to / no more than / between two and five | до указанного числа / не больше / от двух до пяти включительно |
 | sometimes more than one answer is possible | иногда верных ответов несколько; ключ не исчерпывает всю грамматику |
+
+## Дополнительная сверка · 1.6, детали описаний и спорта
+
+| Слово / выражение | Значение и употребление |
+|---|---|
+| teenage girl / teenager | девушка-подросток / подросток |
+| experience a feeling | испытать чувство |
+| fortunately / hopefully | к счастью / будем надеяться; hopefully выражает надежду, не факт |
+| just before / just after | непосредственно до / сразу после |
+| in the middle / in front of / behind | в середине / перед / позади |
+| appearance / expression on a face | внешний вид / выражение лица |
+| fit and healthy / upset | в хорошей физической форме и здоровый / расстроенный |
+| related / similar | связанные родством / похожие |
+| uniform / army | форма / армия |
+| leaves / autumn | листья / осень; leaf → leaves |
+| scared / even worse | испуганный / ещё хуже |
+| notice / reaction | заметить / реакция |
+| karate / judo | карате / дзюдо |
+| boxing / motorcycle racing | бокс / мотогонки |
+| football / sport of some sort | футбол / какой-то вид спорта |
+| regularly / get exercise | регулярно / получать физическую нагрузку |
+| risk / dangerous | риск / опасный |
+| have no time / enough time | не иметь времени / достаточно времени |
+| most useful / given the choice | самый полезный / если бы можно было выбирать |
+
+## Дополнительная сверка · 1.7, базовая лексика текстов
+
+| Слово / выражение | Значение и употребление |
+|---|---|
+| business letter / invitation | деловое письмо / приглашение |
+| private conversation / spoken / written | частная беседа / устный / письменный |
+| certain contexts / common | определённые ситуации / распространённый |
+| neutral linker / complex expression | нейтральное связующее слово / сложное выражение |
+| characteristic / feature | характерная черта / особенность |
+| noun / adjective / verb / preposition | существительное / прилагательное / глагол / предлог |
+| phrasal verb / grammatical structure | фразовый глагол / грамматическая конструкция |
+| abstract / simpler / greater use | абстрактный / более простой / более широкое использование |
+| German / language / university | немецкий / язык / университет |
+| family / children / brother / sister | семья / дети / брат / сестра; child → children |
+| house / town / country / abroad | дом / город / страна / за границей |
+| school subject / school uniform | школьный предмет / школьная форма |
+| parent / pupil / teacher | родитель / школьник / учитель |
+| choose / chosen | выбирать / выбранный; choose–chose–chosen |
+| fantastic / amazing / great | потрясающий / удивительный / замечательный; оценка зависит от контекста |
+| be available via | быть доступным через; via the website — через сайт |
+| prepare to | приготовиться сделать |
+| visitor / tourist / group | посетитель / турист / группа |
+| history / story | история как прошлое / отдельная история, рассказ |
+| winter / summer / at the end | зима / лето / в конце |
+| at the beginning / introductory | в начале / вводный |
+| photograph / camera / animal | фотографировать / фотоаппарат / животное |
+| introduce a concept | познакомить с понятием, представить понятие |
+| a number of / some / any | ряд, некоторое количество / несколько, некоторое количество / какой-либо; any fancy gear — какое-либо особое оборудование |
+| Monday to Friday / Saturday and Sunday | с понедельника по пятницу / суббота и воскресенье |
+| standard / current / latest | стандартный / текущий / самый последний, свежий |
+| agree to do / thank somebody for doing | согласиться сделать / поблагодарить за действие |
+| make something clear / directly | объяснить понятно / непосредственно, прямо |
+| clothes / right clothes | одежда / подходящая одежда; clothes во множественном числе |
+
+## Дополнительная сверка · варианты выбора и итоговый текст WB 13
+
+| Слово / выражение | Значение и употребление |
+|---|---|
+| jog your memory | освежить память; jog в другом контексте — бегать трусцой |
+| lose / work / rack | терять / работать / напрягать; в сочетании rack your brains выбирается rack |
+| set off / hand in / catch up / put off | отправиться в путь / сдать работу / наверстать / отложить |
+| vision / consciousness | зрение, видение / сознание |
+| remind / search / familiarise / memorise | напомнить / искать / ознакомить / запомнить; familiarise yourself with — ознакомиться с |
+| skill / mind / brain | умение / ум, сознание / мозг |
+| article / school project | статья / школьный проект |
+| boring / interesting | скучный / интересный |
+| completely / entirely / although | полностью / совершенно / хотя |
+| harder and harder | всё труднее и труднее |
+| worry about / keep trying | беспокоиться о / продолжать пытаться |
+| think of / think about | придумать, вспомнить / думать, размышлять о; значения могут пересекаться |
+| space / move into another room | пространство, место / перейти в другую комнату |
+| go outside / go for a walk | выйти на улицу / пойти прогуляться |
+| doctor / scientist / expert | врач / учёный / специалист |
+| be stressed / chew / bite | испытывать стресс / жевать / кусать, грызть |
+| stand up / stay up late | встать / поздно не ложиться спать |
+| responsible for organising | отвечающий за организацию; for + -ing |
+| poor memory / important | плохая память / важный |
+| struggle / manage to / seem to | испытывать трудности / суметь / по-видимому делать |
+| at least twenty minutes a day | не менее двадцати минут в день |
+| previous teacher / during a lesson | предыдущий учитель / во время урока |
+| break / lunch break / tablet | перерыв / обеденный перерыв / планшет |
+| bought / taught / taken | купил / научил / взятый; buy–bought, teach–taught, take–taken |
+
+## Дополнительная сверка · инструкции и служебные связки
+
+| Слово / выражение | Значение и употребление |
+|---|---|
+| advertisement / announcement / note | рекламное объявление / публичное объявление / записка |
+| answer / option / example | ответ / вариант выбора / пример |
+| beginnings and endings | начала и окончания предложений |
+| words in brackets / words in capitals | слова в скобках / слова заглавными буквами |
+| extra word / each gap / one word | лишнее слово / каждый пропуск / одно слово |
+| purpose / situation / view | цель / ситуация / точка зрения |
+| version / form / tense | вариант / форма / грамматическое время |
+| past participle / infinitive | причастие прошедшего времени, V3 / инфинитив |
+| translate / describe / listen | перевести / описать / слушать |
+| include / follow / express | включать / следовать / выражать |
+| however / although / otherwise | однако / хотя / иначе |
+| because of / due to / for this reason | из-за / вследствие / по этой причине |
+| whether / if | ли в косвенном вопросе; if также «если» в условии |
+| rather than / as … as | а не, вместо / такой же … как |
+| at / by / until | в указанное время / к сроку, не позднее / вплоть до момента |
+| through / around / beside | через / по, вокруг / рядом с |
+| in addition / also / too | кроме того / также / тоже |
+| as soon as possible / immediately | как можно скорее / немедленно |
+| must / mustn’t / may | должен / нельзя / можно либо возможно — по контексту |
+| will / would / could / might | будет / бы, гипотеза / мог бы либо возможно / возможно; точное значение задаёт конструкция |
