@@ -358,6 +358,22 @@ async gradePrivateCourse(resourceId,activityId,answers,expectedUserId) {
   const {data,error}=await c.rpc('coursework_grade_private',{p_resource_id:resourceId,p_activity_id:activityId,p_answers:answers});
   return error?{ok:false,error:error.message}:{ok:true,...data};
 },
+async egeBankTranscript(activityId) {
+  const c=ensureClient();if(!c)return {ok:false,error:'Нет подключения'};
+  const {data,error}=await c.rpc('ege_bank_transcript',{p_activity_id:activityId});
+  return error?{ok:false,error:error.message}:{ok:true,text:data};
+},
+async egeBankReviews(studentId) {
+  const c=ensureClient();if(!c)return {ok:false,error:'Нет подключения'};
+  const {data,error}=await c.from('ege_bank_reviews').select('activity_id,feedback,status,updated_at').eq('student_id',studentId);
+  return error?{ok:false,error:error.message}:{ok:true,rows:data||[]};
+},
+async egeBankReviewSave(studentId,activityId,feedback,status,expectedTeacher) {
+  const c=ensureClient(),u=await this.presentationSession();
+  if(!c||!u||u.id!==expectedTeacher)return {ok:false,error:'Аккаунт изменился'};
+  const {error}=await c.from('ege_bank_reviews').upsert({student_id:studentId,activity_id:activityId,teacher_id:u.id,feedback,status,updated_at:new Date().toISOString()},{onConflict:'student_id,activity_id'});
+  return {ok:!error,error:error?.message};
+},
 
 /* ---------- Умное повторение (ящики Лейтнера) ---------- */
 /* Presentation tools use private rows, independent of vocabulary progress. */
