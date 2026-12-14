@@ -8,11 +8,11 @@
   <title>Complete IELTS Bands 6.5–7.5 · English with Asya</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="course.css">
-  <link rel="stylesheet" href="book.css">
+  <link rel="stylesheet" href="book.css?v=2">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-  <script src="../sm-auth.js?v=ielts-book-v1" defer></script>
+  <script src="../sm-auth.js?v=ielts-book-v2" defer></script>
   <script type="module">
-    import('./book.js').catch(() => {
+    import('./book.js?v=2').catch(() => {
       const status = document.querySelector('#library-status');
       status.textContent = 'Не удалось открыть учебник. Обновите страницу и попробуйте ещё раз.';
     });
@@ -66,6 +66,7 @@
           <output id="zoom-level" for="zoom-out zoom-in">100%</output>
           <button type="button" id="zoom-in" class="book-button" aria-label="Увеличить страницу">+</button>
           <button type="button" id="zoom-fit" class="book-button">По ширине</button>
+          <span class="zoom-hint">Колесо мыши · масштаб</span>
           <button type="button" id="book-pdf" class="book-button" hidden>Оригинал PDF</button>
         </div>
       </nav>

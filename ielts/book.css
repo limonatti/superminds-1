@@ -67,6 +67,8 @@
 .book-tools > .book-actions { min-width: 0; max-width: 100%; }
 .book-tools #unit-select { min-width: 0; width: min(17rem, 100%); }
 .book-tools output { font-variant-numeric: tabular-nums; font-size: .86rem; min-width: 2.9rem; text-align: center; }
+.zoom-hint { color: var(--muted); font-size: .78rem; }
+@media (pointer: coarse) { .zoom-hint { display: none; } }
 .pager .book-button, .zoom-actions .book-button[aria-label] { padding-inline: .55rem; min-width: 2.45rem; }
 .book-workspace {
   display: grid;
@@ -119,6 +121,15 @@
   background: var(--surface);
 }
 .book-dialog::backdrop { background: #25141f99; }
+.standalone-exercise { background: var(--surface); }
+.standalone-exercise .book-dialog {
+  width: min(100%, 1320px);
+  max-width: 100%;
+  max-height: 100dvh;
+  min-height: 100dvh;
+  margin-block: 0;
+  border-radius: 0;
+}
 .dialog-header, .dialog-footer {
   display: flex;
   align-items: center;
@@ -170,6 +181,12 @@
   color: var(--ink);
 }
 .reader-item .input-note { color: var(--muted); font-size: .86rem; display: block; }
+.reader-item-result { color: var(--wine); font-size: .88rem; margin: .25rem 0 0; }
+.reader-item-result:empty { display: none; }
+.reader-item-result.correct { color: var(--green); }
+.exercise-key { background: var(--paper); border-radius: .45rem; margin: .6rem 0; padding: .5rem .65rem; }
+.exercise-key ul { padding-inline-start: 1.25rem; }
+.saved-draft { white-space: pre-wrap; overflow-wrap: anywhere; }
 #exercise-feedback { white-space: pre-line; }
 @media (max-width: 820px) {
   .book-workspace { grid-template-columns: minmax(0, 1fr); }

@@ -1,9 +1,11 @@
-import * as libraryStorage from './book-library.js';
+import * as libraryStorage from './book-library.js?v=2';
 
 const byId = id => document.getElementById(id);
 const positionKey = 'asya-complete-ielts-position-v1';
 const responseKeys = 'asya-complete-ielts-answers-v1';
 const memory = new Map();
+const minZoom = 75;
+const maxZoom = 300;
 const state = {
   library: null,
   book: null,
@@ -37,16 +39,17 @@ function read(key, fallback) {
   try {
     return JSON.parse(localStorage.getItem(key)) ?? fallback;
   } catch {
-    return fallback;
+    return memory.get(key) ?? fallback;
   }
 }
 
 function save(key, value) {
-  memory.set(key, value);
   try {
     localStorage.setItem(key, JSON.stringify(value));
+    memory.delete(key);
     return true;
   } catch {
+    memory.set(key, value);
     return false;
   }
 }
@@ -109,10 +112,10 @@ function openLibrary(library) {
   byId('library-remove').hidden = library.source !== 'local' || !hasLocalRemoval();
   const initialBook = manifest.books.find(book => book.id === (query.get('book') || saved.book)) ?? manifest.books[0];
   const requestedPage = query.has('page') ? Number(query.get('page')) : state.locations[initialBook.id];
-  selectBook(initialBook, requestedPage);
+  selectBook(initialBook, requestedPage, query.get('exercise'));
 }
 
-function selectBook(book, page = state.locations[book.id]) {
+function selectBook(book, page = state.locations[book.id], exerciseKey) {
   state.book = book;
   const tabs = byId('book-tabs');
   tabs.replaceChildren(...state.library.manifest.books.map(candidate => {
@@ -134,17 +137,17 @@ function selectBook(book, page = state.locations[book.id]) {
   byId('unit-select').disabled = sections.length === 0;
   byId('book-pdf').hidden = !book.pdf;
   resetTracks();
-  selectPage(page);
+  selectPage(page, exerciseKey);
 }
 
-function selectPage(index) {
+function selectPage(index, exerciseKey) {
   const book = state.book;
   if (!book?.pages.length) return;
   const request = ++state.pageRequest;
   const pageNumber = Number.isInteger(index) ? Math.max(0, Math.min(book.pages.length - 1, index)) : 0;
   state.page = pageNumber;
   state.locations[book.id] = pageNumber;
-  save(ownerKey(positionKey), { book: book.id, locations: state.locations });
+  if (!exerciseKey) save(ownerKey(positionKey), { book: book.id, locations: state.locations });
   const currentUrl = new URL(location.href);
   currentUrl.searchParams.set('book', book.id);
   currentUrl.searchParams.set('page', pageNumber);
@@ -159,7 +162,17 @@ function selectPage(index) {
   byId('manual-number').value = '';
   updatePageAudio();
   renderExerciseList();
-  showPage(page, request);
+  showPage(page, request).then(() => {
+    if (!exerciseKey || request !== state.pageRequest) return;
+    const exercise = currentExercises().find(entry => entry.key === exerciseKey);
+    if (exercise) {
+      document.body.classList.add('standalone-exercise');
+      document.title = exerciseLabel(exercise) + ' · Complete IELTS';
+      openExercise(exercise);
+    } else {
+      libraryMessage('Задание по этой ссылке не найдено. Выберите его на странице.');
+    }
+  });
 }
 
 async function showPage(page, request) {
@@ -190,12 +203,22 @@ async function showPage(page, request) {
   }
 }
 
-function setZoom(percent) {
-  state.zoom = Math.max(75, Math.min(250, percent));
-  byId('page-frame').style.setProperty('--page-zoom', `${state.zoom}%`);
-  byId('zoom-level').value = `${state.zoom}%`;
-  byId('zoom-out').disabled = state.zoom <= 75;
-  byId('zoom-in').disabled = state.zoom >= 250;
+function setZoom(percent, anchor) {
+  const next = Math.max(minZoom, Math.min(maxZoom, percent));
+  const frame = byId('page-frame');
+  const previous = anchor && frame.getBoundingClientRect();
+  state.zoom = next;
+  frame.style.setProperty('--page-zoom', `${state.zoom}%`);
+  byId('zoom-level').value = `${Math.round(state.zoom)}%`;
+  byId('zoom-out').disabled = state.zoom <= minZoom;
+  byId('zoom-in').disabled = state.zoom >= maxZoom;
+  if (previous?.width && previous.height) {
+    const current = frame.getBoundingClientRect();
+    const x = (anchor.clientX - previous.left) / previous.width;
+    const y = (anchor.clientY - previous.top) / previous.height;
+    byId('page-scroll').scrollBy(current.left + x * current.width - anchor.clientX,
+      current.top + y * current.height - anchor.clientY);
+  }
 }
 
 function bounds(value) {
@@ -246,10 +269,8 @@ function renderExerciseList() {
   for (const exercise of currentExercises()) {
     const label = exerciseLabel(exercise);
     const answer = read(answerKey(exercise), initialAnswer());
-    const isSaved = Object.values(answer.values).some(value =>
-      value === true || (Array.isArray(value) ? value.length > 0 : typeof value === 'string' && value.trim())
-    );
-    const row = button(label, () => openExercise(exercise));
+    const isSaved = Object.values(answer.values).some(value => answerText(value));
+    const row = button(label, () => launchExercise(exercise));
     row.dataset.exercise = exercise.key;
     if (answer.done) {
       row.classList.add('completed');
@@ -263,7 +284,7 @@ function renderExerciseList() {
     const area = bounds(exercise.bounds);
     if (!area) continue;
     const [x, y, w, h] = area;
-    const hotspot = button('', () => openExercise(exercise), 'page-hotspot');
+    const hotspot = button('', () => launchExercise(exercise), 'page-hotspot');
     hotspot.dataset.exercise = exercise.key;
     hotspot.title = label;
     hotspot.setAttribute('aria-label', label + ' · открыть с оригинальной страницы');
@@ -289,8 +310,23 @@ function addManualExercise(event) {
     exercise = currentExercises().at(-1);
     renderExerciseList();
   }
-  openExercise(exercise);
+  launchExercise(exercise);
   input.value = '';
+}
+
+function launchExercise(exercise) {
+  if (!state.library.temporary) {
+    const url = new URL(location.href);
+    url.searchParams.set('exercise', exercise.key);
+    const sheet = window.open('about:blank', '_blank', 'popup,width=1180,height=850');
+    if (sheet) {
+      sheet.opener = null;
+      sheet.location.replace(url.href);
+      byId('track-player').pause();
+      return;
+    }
+  }
+  openExercise(exercise);
 }
 
 function updateCrop() {
@@ -361,8 +397,11 @@ function updateDoneButton() {
     : 'Отметить выполненным';
 }
 
-function saveAnswer() {
-  const { key, response } = state.activeExercise;
+function saveAnswer(changes) {
+  const { key } = state.activeExercise;
+  const latest = read(key, initialAnswer());
+  const response = { ...latest, ...changes, values: { ...latest.values, ...changes.values } };
+  state.activeExercise.response = response;
   const persisted = save(key, response);
   byId('answer-status').textContent = persisted
     ? 'Сохранено в этом браузере.'
@@ -370,9 +409,21 @@ function saveAnswer() {
 }
 
 function setAnswer(id, value) {
-  state.activeExercise.response.values[id] = value;
+  saveAnswer({ values: { [id]: value } });
   byId('exercise-feedback').textContent = '';
-  saveAnswer();
+  for (const result of byId('exercise-form').querySelectorAll('.reader-item-result')) result.textContent = '';
+  const key = byId('exercise-form').querySelector('[data-marking]');
+  if (key) {
+    key.open = false;
+    key.hidden = true;
+  }
+}
+
+function choiceValue(item, saved) {
+  if (typeof saved === 'string' && !item.restoreText && /^(0|[1-9]\d*)$/.test(saved) && Number(saved) < item.options.length) return saved;
+  const label = normaliseAnswer(saved?.option ?? saved);
+  const index = item.options.findIndex(option => normaliseAnswer(option) === label);
+  return index < 0 ? '' : String(index);
 }
 
 function itemField(item, index) {
@@ -415,8 +466,8 @@ function itemField(item, index) {
       control.name = 'choice-' + id;
       control.type = 'radio';
       control.value = String(choice);
-      control.checked = response.values[id] === String(choice);
-      control.addEventListener('change', () => setAnswer(id, control.value));
+      control.checked = choiceValue(item, response.values[id]) === control.value;
+      control.addEventListener('change', () => setAnswer(id, { option }));
       label.append(control, element('span', option));
       field.append(label);
     }
@@ -444,7 +495,9 @@ function itemField(item, index) {
 }
 
 function normaliseAnswer(value) {
-  return String(value ?? '').normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase();
+  return String(value ?? '').normalize('NFKC')
+    .replace(/[‘’ʼ]/g, "'").replace(/[“”]/g, '"').replace(/[‐‑–]/g, '-')
+    .trim().replace(/\s+/g, ' ').toLowerCase();
 }
 
 function expectedAnswers(item) {
@@ -459,6 +512,26 @@ function expectedAnswers(item) {
   return variants;
 }
 
+function answerText(value) {
+  if (value === true) return 'Отмечено';
+  if (Array.isArray(value)) return value.join(', ');
+  if (typeof value?.option === 'string') return value.option;
+  return typeof value === 'string' ? value.trim() : '';
+}
+
+function previousAnswers(items, extra, values) {
+  const known = new Set(items.flatMap((item, index) => {
+    const id = String(item.id ?? `item-${index}`);
+    return item.mode === 'oral' ? [id, id + ':done'] : [id];
+  }));
+  if (known.has('draft')) {
+    for (let index = 0; index < extra; index++) known.add(`extra-${index}`);
+  }
+  return Object.entries(values)
+    .filter(([id, value]) => !known.has(id) && answerText(value))
+    .map(([, value]) => answerText(value));
+}
+
 function renderResponseFields() {
   const { exercise, response } = state.activeExercise;
   const sourceItems = Array.isArray(exercise.items) ? exercise.items : [];
@@ -471,38 +544,68 @@ function renderResponseFields() {
     }
     const controls = element('div', null, 'book-actions');
     controls.append(button('Добавить поле ответа', () => {
-      if (response.extra >= 30) return;
-      response.extra++;
-      saveAnswer();
+      const { extra } = state.activeExercise.response;
+      if (extra >= 30) return;
+      saveAnswer({ extra: extra + 1 });
       renderResponseFields();
       [...form.querySelectorAll('textarea')].at(-1)?.focus();
     }));
     form.append(controls);
   }
+  const previous = previousAnswers(items, response.extra, response.values);
+  if (previous.length) {
+    const saved = element('details', null, 'exercise-key');
+    saved.append(element('summary', 'Прежние ответы'));
+    for (const answer of previous) saved.append(element('p', answer, 'saved-draft'));
+    form.append(saved);
+  }
   const verified = items.map((item, index) => ({
+    item,
+    index,
     id: String(item.id ?? `item-${index}`),
     expected: expectedAnswers(item),
     paired: item.mode === 'multi' && Array.isArray(item.correctOptions) && item.correctOptions.length === item.selectionCount
       ? item.correctOptions
       : []
-  })).filter(item => item.expected.length || item.paired.length);
+  })).filter(part => !['oral', 'mark'].includes(part.item.mode) && (part.expected.length || part.paired.length));
   if (verified.length) {
+    const keyed = element('details', null, 'exercise-key');
+    keyed.hidden = true;
+    keyed.dataset.marking = 'true';
+    keyed.append(element('summary', 'Сверить с ключом'));
+    const keys = element('ul');
+    const fields = [...form.querySelectorAll('.reader-item')];
+    for (const part of verified) {
+      part.result = element('p', null, 'reader-item-result');
+      part.result.id = `result-${part.index}`;
+      fields[part.index].setAttribute('aria-describedby', part.result.id);
+      fields[part.index].append(part.result);
+      const enumerated = [part.item.answers, part.item.options].find(list => Array.isArray(list) && list.length);
+      const key = part.paired.length ? part.paired : part.item.options?.length
+        ? part.expected.map(index => part.item.options[Number(index)]) : enumerated ?? part.expected;
+      const label = part.item.prompt || `Пункт ${part.index + 1}`;
+      keys.append(element('li', label + ' — ' + key.join(' / ')));
+    }
+    keyed.append(keys);
     form.append(button('Проверить ответы', () => {
       let correct = 0;
       let total = 0;
-      for (const item of verified) {
-        const value = response.values[item.id];
-        if (item.paired.length) {
-          const chosen = Array.isArray(value) ? new Set(value) : new Set();
-          correct += item.paired.filter(option => chosen.has(option)).length;
-          total += item.paired.length;
-        } else {
-          correct += Number(item.expected.includes(normaliseAnswer(value)));
-          total++;
-        }
+      const values = state.activeExercise.response.values;
+      for (const part of verified) {
+        const value = values[part.id];
+        const size = part.paired.length || 1;
+        const selected = part.item.options?.length ? choiceValue(part.item, value) : normaliseAnswer(value);
+        const scored = part.paired.length ? part.paired.filter(option => Array.isArray(value) && value.includes(option)).length
+          : Number(part.expected.includes(selected));
+        correct += scored;
+        total += size;
+        part.result.textContent = scored === size ? 'Верно' : scored ? 'Частично верно'
+          : answerText(value) ? 'Проверьте ответ' : 'Нет ответа';
+        part.result.classList.toggle('correct', scored === size);
       }
       byId('exercise-feedback').textContent = `Верных ответов: ${correct} из ${total}.`;
-    }));
+      keyed.hidden = false;
+    }), keyed);
   }
 }
 
@@ -640,6 +743,13 @@ byId('page-next').addEventListener('click', () => selectPage(state.page + 1));
 byId('zoom-in').addEventListener('click', () => setZoom(state.zoom + 25));
 byId('zoom-out').addEventListener('click', () => setZoom(state.zoom - 25));
 byId('zoom-fit').addEventListener('click', () => setZoom(100));
+byId('page-scroll').addEventListener('wheel', event => {
+  if (byId('page-frame').hidden || event.shiftKey || !event.deltaY) return;
+  event.preventDefault();
+  const unit = event.deltaMode === 0 ? 1 : event.deltaMode === 1 ? 16 : 240;
+  const delta = Math.max(-250, Math.min(250, event.deltaY * unit));
+  setZoom(state.zoom * Math.exp(-delta / 550), event);
+}, { passive: false });
 byId('book-pdf').addEventListener('click', downloadOriginal);
 byId('manual-form').addEventListener('submit', addManualExercise);
 byId('track-select').addEventListener('change', event => {
@@ -649,6 +759,13 @@ byId('track-replay').addEventListener('click', () => { byId('track-player').curr
 byId('track-transcript').addEventListener('click', () => {
   const track = state.book?.tracks?.[Number(byId('track-select').value)];
   if (!Number.isInteger(track?.transcriptPage)) return;
+  if (document.body.classList.contains('standalone-exercise')) {
+    const url = new URL(location.href);
+    url.searchParams.delete('exercise');
+    url.searchParams.set('page', track.transcriptPage);
+    window.open(url.href, '_blank', 'noopener');
+    return;
+  }
   const dialog = byId('exercise-dialog');
   if (dialog.open) dialog.close();
   selectPage(track.transcriptPage);
@@ -672,19 +789,31 @@ byId('show-full-page').addEventListener('click', event => {
 byId('exercise-form').addEventListener('submit', event => event.preventDefault());
 byId('exercise-done').addEventListener('click', () => {
   const { response } = state.activeExercise;
-  response.done = !response.done;
-  saveAnswer();
+  saveAnswer({ done: !response.done });
   updateDoneButton();
 });
 byId('close-exercise').addEventListener('click', () => byId('exercise-dialog').close());
 byId('exercise-dialog').addEventListener('close', () => {
   restoreAudioPanel();
+  if (document.body.classList.contains('standalone-exercise')) {
+    document.body.classList.remove('standalone-exercise');
+    document.title = 'Complete IELTS Bands 6.5–7.5 · English with Asya';
+    const url = new URL(location.href);
+    url.searchParams.delete('exercise');
+    history.replaceState(null, '', url);
+    if (state.book) window.close();
+  }
   if (!state.activeExercise) return;
   const { exercise, source } = state.activeExercise;
   state.activeExercise = null;
   renderExerciseList();
   if (source?.isConnected) source.focus();
   else [...byId('exercise-list').children].find(row => row.dataset.exercise === exercise.key)?.focus();
+});
+window.addEventListener('storage', event => {
+  if (!event.key?.startsWith(responseKeys)) return;
+  memory.delete(event.key);
+  if (state.book && !state.activeExercise) renderExerciseList();
 });
 document.addEventListener('keydown', event => {
   if (!state.book || state.activeExercise || event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;

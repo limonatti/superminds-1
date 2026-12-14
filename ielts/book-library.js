@@ -90,7 +90,8 @@ export async function getLibrary() {
   try {
     const owner = (await window.SM?.presentationSession())?.id;
     if (owner) {
-      const manifestFile = await window.SM.readIeltsBookAsset('manifest.json', owner);
+      const manifestFile = await window.SM.readIeltsBookAsset('manifest-v2.json', owner)
+        || await window.SM.readIeltsBookAsset('manifest.json', owner);
       if (manifestFile) {
         return {
           owner,

@@ -385,7 +385,7 @@ async presentationSession() {
 },
 async readIeltsBookAsset(path, expectedOwner) {
   const c = ensureClient();
-  if (!c || !/^(?:(?:sb|wb|tb)\/[0-9]{3}\.webp|audio\/(?:sb|wb|tb)-[0-9]{2,3}\.mp3|manifest\.json)$/.test(path)) return null;
+  if (!c || !/^(?:(?:sb|wb|tb)\/[0-9]{3}\.webp|audio\/(?:sb|wb|tb)-[0-9]{2,3}\.mp3|manifest(?:-v2)?\.json)$/.test(path)) return null;
   const user = await this.presentationSession();
   if (!user || user.id !== expectedOwner) return null;
   const { data, error } = await c.storage.from('asya-ielts-library').download('v1/' + path);
