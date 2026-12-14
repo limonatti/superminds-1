@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5d1930">
+  <meta name="description" content="IELTS Academic 6.5–7.5. Восемь уроков по Listening, Reading, Writing и Speaking с интерактивными заданиями.">
+  <title>IELTS Academic 6.5–7.5 · English with Asya</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="course.css">
+  <script type="module">
+    import('./course.js').catch(error => {
+      console.error(error);
+      document.querySelector('#loading').textContent = 'Курс не загрузился. Обновите страницу и попробуйте ещё раз.';
+    });
+  </script>
+</head>
+<body>
+  <a class="skip" href="#course">К содержанию</a>
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">English with <strong>Asya</strong></a>
+    <a class="catalog" href="../index.html">Все курсы</a>
+  </header>
+  <main id="course" tabindex="-1">
+    <p id="loading">Загрузка курса…</p>
+    <noscript><p>Включите JavaScript, чтобы открыть уроки и задания.</p></noscript>
+  </main>
+  <footer class="site-footer"><span>English with Asya</span><a href="https://ielts.org/take-a-test/test-types/ielts-academic-test">Официальный формат IELTS</a></footer>
+</body>
+</html>
