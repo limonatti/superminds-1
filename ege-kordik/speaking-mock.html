@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6e263e">
+  <title>Устный пробник ЕГЭ 2027 · English with Asya</title>
+  <style>
+    :root{color-scheme:light;--paper:#faf4eb;--card:#fffaf3;--wine:#6e263e;--dark:#472234;--ink:#352a2c;--soft:#6e5a5f;--line:#dfccc4;--accent:#f2e1d9}
+    *,*::before,*::after{box-sizing:border-box}
+    [hidden]{display:none!important}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+    h1,h2,h3,p,figure{margin:0}
+    h1,h2{font:500 clamp(2rem,5vw,3.6rem)/1.07 Georgia,serif;color:var(--dark);text-wrap:balance}
+    h2{font-size:clamp(1.85rem,4vw,2.8rem)}
+    h3{font-size:1.06rem;color:var(--dark)}
+    a{color:var(--wine)}
+    a,button,summary,input,textarea{outline-offset:3px}
+    :focus-visible{outline:3px solid #9c4c62}
+    button,textarea{font:inherit;color:inherit}
+    button,.task-links a{min-height:44px;padding:.55rem .85rem;border:1px solid var(--line);border-radius:.65rem;background:var(--card);font-weight:620}
+    button{cursor:pointer}
+    button:disabled{cursor:default;opacity:.5}
+    button[aria-pressed="true"],.task-links a[aria-current="step"],.primary{background:var(--wine);border-color:var(--wine);color:white}
+    .wrap{max-width:1030px;margin:auto;padding-inline:clamp(.85rem,4vw,2.1rem)}
+    .hero{padding-block:1rem 1.45rem;border-bottom:1px solid var(--line);background:linear-gradient(110deg,#f0dfd5,var(--paper) 78%)}
+    .brand{display:inline-block;margin-bottom:.9rem;font-weight:750;text-decoration:none;letter-spacing:.01em}
+    .hero p,.hint{color:var(--soft)}
+    .hero p{margin-top:.5rem}
+    .mode{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}
+    .sticky{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--line)}
+    .sticky>.wrap{display:flex;justify-content:space-between;gap:.5rem;align-items:center;padding-block:.45rem}
+    .task-links,.paging,.actions,.clock-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+    .task-links a{display:inline-grid;place-items:center;min-width:44px;text-decoration:none}
+    .paging{margin-left:auto;flex-wrap:nowrap}
+    .paging button{padding-inline:.6rem;min-width:44px}
+    #timer-inline{font-variant-numeric:tabular-nums;font-weight:750;color:var(--wine);white-space:nowrap}
+    main{padding-block:1.35rem 2rem}
+    .workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,17.5rem);gap:1rem;align-items:start}
+    .card{background:var(--card);border:1px solid var(--line);padding:clamp(.9rem,3vw,1.55rem);border-radius:1rem}
+    .task-panel>*+*,.card>*+*,.side>*+*,details>*+*,.plan>*+*,.question-box>*+*{margin-top:.7rem}
+    .type{font-size:.92rem;font-weight:700;color:var(--wine)}
+    .english{font-family:Georgia,serif;font-size:1.12rem;line-height:1.55}
+    .reading{max-width:66ch;padding:.9rem 0 0;border-top:1px solid var(--line)}
+    .advert{padding:1.2rem;border-radius:.75rem;background:var(--accent);color:var(--dark);text-align:center;font:650 clamp(1.55rem,4vw,2.35rem)/1.12 Georgia,serif}
+    .photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+    .photos img{display:block;width:100%;height:auto;aspect-ratio:312/207;object-fit:contain;background:#efe2d7;border-radius:.55rem}
+    figcaption{padding-top:.25rem;font-size:.9rem;color:var(--soft)}
+    ul,ol{margin-bottom:0;padding-inline-start:1.3rem}
+    li+li{margin-top:.25rem}
+    .plan,.question-box{padding:.85rem;border:1px solid var(--line);border-radius:.7rem;background:#fcf0e7}
+    .step-buttons{display:flex;flex-wrap:wrap;gap:.35rem}
+    .step-buttons button{min-width:44px}
+    #photo-help{min-height:4rem;padding:.4rem 0 0}
+    .side{grid-column:2;grid-row:1}
+    .workspace>article{grid-column:1;grid-row:1 / span 2}
+    .clock-line{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
+    #timer-display{font-variant-numeric:tabular-nums;font-size:1.75rem;font-weight:700;white-space:nowrap;color:var(--wine)}
+    input[type="checkbox"]{width:1.25rem;height:1.25rem;margin:0;accent-color:var(--wine);vertical-align:middle}
+    textarea{display:block;width:100%;min-height:5rem;border:1px solid var(--line);border-radius:.55rem;padding:.55rem;background:white;resize:vertical}
+    details{border-top:1px solid var(--line);padding-top:.6rem}
+    details summary{cursor:pointer;font-weight:630;color:var(--wine);padding:.45rem 0}
+    audio{display:block;width:100%;min-width:0}
+    footer{border-top:1px solid var(--line);padding-block:1rem 1.35rem;color:var(--soft);font-size:.9rem}
+    footer p+p{margin-top:.4rem}
+    @media(max-width:790px){.workspace{display:flex;flex-direction:column;gap:.75rem}.side{display:contents}.workspace>article,.side>.card{width:100%}.side>*+*{margin-top:0}#timer-card{order:0}.workspace>article{order:1}#progress-card{order:2}}
+    @media(max-width:490px){.hero{padding-bottom:1.1rem}.clock-actions button{flex:1}button{padding-inline:.6rem}}
+    @media(max-width:350px){.photos{grid-template-columns:1fr}.task-links a{padding-inline:.5rem}.sticky>.wrap{gap:.25rem;padding-inline:.55rem}.paging{gap:.25rem}#timer-inline{display:none}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <a class="brand" href="https://english-with-asya.com/ege-kordik/bank.html">English with Asya · Банк ЕГЭ</a>
+      <h1>Устный пробник ЕГЭ</h1>
+      <p>Путешествия и выбор · Четыре задания в формате 2027 года</p>
+      <div class="mode" role="group" aria-label="Режим занятия">
+        <button type="button" id="mode-guided" aria-pressed="true">Тренировка с опорами</button>
+        <button type="button" id="mode-attempt" aria-pressed="false">Пробник без опор</button>
+      </div>
+      <p id="mode-description">Начни в своём темпе. Таймер включается по желанию.</p>
+    </div>
+  </header>
+  <div class="sticky">
+    <div class="wrap">
+      <nav id="task-nav" class="task-links" aria-label="Задания пробника">
+        <a href="#task-1" aria-label="1. Чтение" aria-current="step">1</a>
+        <a href="#task-2" aria-label="2. Четыре вопроса">2</a>
+        <a href="#task-3" aria-label="3. Интервью">3</a>
+        <a href="#task-4" aria-label="4. Две фотографии">4</a>
+      </nav>
+      <div class="paging">
+        <span id="timer-inline" aria-hidden="true" hidden>0:00</span>
+        <button id="previous-task" type="button" aria-label="Предыдущее задание">←</button>
+        <button id="next-task" type="button" aria-label="Следующее задание">→</button>
+      </div>
+    </div>
+  </div>
+  <main class="wrap" id="work">
+    <div class="workspace">
+      <article class="card" aria-label="Условие задания">
+        <section class="task-panel" id="task-1" aria-labelledby="heading-1">
+          <p class="type">Задание 1 · Чтение вслух</p>
+          <h2 id="heading-1" lang="en" tabindex="-1">How maps have changed</h2>
+          <p class="hint">1:30 на подготовку · до 1:30 на чтение</p>
+          <p lang="en">Read the text silently. Then read it aloud.</p>
+          <p class="english reading" lang="en">People have used maps for thousands of years. Early maps often showed the places that were most important to the people who made them. They were not always accurate, but they helped travellers understand their surroundings. Today, a small device can show a detailed map of almost any city. Digital maps can also suggest a route and warn drivers about traffic. However, they are not perfect. A road may be closed before the information on the screen has been updated. Travellers still need to look around and use their own judgement. A paper map can also be useful when a phone battery runs out. Learning to read different kinds of maps helps people become more confident when they visit an unfamiliar place.</p>
+          <details class="guided-only">
+            <summary>Как подготовиться</summary>
+            <p>Быстро просмотри текст. Отметь глазами смысловые группы, трудные слова и окончания. При чтении делай короткую паузу после законченной мысли.</p>
+          </details>
+        </section>
+        <section class="task-panel" id="task-2" aria-labelledby="heading-2" hidden>
+          <p class="type">Задание 2 · Прямые вопросы</p>
+          <h2 id="heading-2" lang="en" tabindex="-1">Discover the city by bicycle</h2>
+          <p class="hint">1:30 на подготовку · 20 секунд на каждый из четырёх вопросов</p>
+          <div class="advert" lang="en">Discover the city by bicycle</div>
+          <p lang="en">Study the advertisement. You are considering this activity and would like more information. Ask four direct questions about these points.</p>
+          <ol id="question-2-list" lang="en">
+            <li>length of the tour</li><li>starting point</li><li>bicycle rental</li><li>booking in advance</li>
+          </ol>
+          <div class="question-box">
+            <p id="question-2-label" class="type" aria-live="polite">Вопрос 1 из 4</p>
+            <p id="question-2-text" class="english" lang="en">length of the tour</p>
+            <div class="actions">
+              <button id="question-2-prev" type="button">Предыдущий</button>
+              <button id="question-2-next" type="button">Следующий</button>
+            </div>
+          </div>
+          <details class="guided-only">
+            <summary>Проверить структуру вопроса</summary>
+            <p lang="en">Question word + auxiliary + subject + verb? Or modal + subject + verb?</p>
+            <p>Вопрос должен запрашивать именно указанную деталь. Произнеси по одному вопросу вслух.</p>
+          </details>
+        </section>
+        <section class="task-panel" id="task-3" aria-labelledby="heading-3" hidden>
+          <p class="type">Задание 3 · Интервью</p>
+          <h2 id="heading-3" lang="en" tabindex="-1">Online shopping</h2>
+          <p class="hint">5 вопросов · до 40 секунд на каждый ответ</p>
+          <p lang="en">Listen to the interviewer. Give a full answer of two or three sentences to each question.</p>
+          <div class="plan">
+            <h3>Запись интервью ФИПИ 2027</h3>
+            <p>Запись идёт подряд с паузами для ответов. Для пробного интервью нажми Play и отвечай после вопросов.</p>
+            <audio id="interview-audio" src="assets/fipi-speaking.mp3" preload="none" controls aria-label="Запись интервью с паузами"></audio>
+            <div class="actions"><button id="audio-repeat" type="button">Повторить с начала</button></div>
+            <p id="audio-status" class="hint" role="status" hidden>Если запись не загружается, преподаватель может прочитать вопросы по сценарию.</p>
+          </div>
+          <div class="question-box guided-only">
+            <p id="question-3-label" class="type" aria-live="polite">Вопрос 1 из 5</p>
+            <p id="question-3-text" class="english" lang="en">Have you ever bought anything online?</p>
+            <div class="actions">
+              <button id="question-3-prev" type="button">Предыдущий</button>
+              <button id="question-3-next" type="button">Следующий</button>
+            </div>
+            <p>Сначала дай прямой ответ. Затем добавь причину или конкретный пример.</p>
+          </div>
+          <details class="guided-only">
+            <summary>Текст интервью</summary>
+            <p lang="en">Hello! It’s Teenagers Round the World Channel. Our guest today is a teenager from Russia and we are going to discuss teenagers’ attitude to online shopping. We’d like to know our guest’s point of view on this issue. Please answer five questions. So, let’s get started.</p>
+            <ol id="interview-questions" lang="en">
+              <li>Have you ever bought anything online?</li>
+              <li>Why do you think some people enjoy shopping online?</li>
+              <li>What are some of the disadvantages of shopping online?</li>
+              <li>Do you think it is a good idea to buy food online? Why or why not?</li>
+              <li>What would you recommend to a teenager who is going to buy some clothes online?</li>
+            </ol>
+            <p lang="en">Thank you very much for your interview.</p>
+          </details>
+        </section>
+        <section class="task-panel" id="task-4" aria-labelledby="heading-4" hidden>
+          <p class="type">Задание 4 · Голосовое сообщение о проекте</p>
+          <h2 id="heading-4" lang="en" tabindex="-1">Travelling alone or with others</h2>
+          <p class="hint">2:30 на подготовку · до 3 минут на ответ · 12–15 фраз</p>
+          <p lang="en">You and your friend are doing a school project “Travelling alone or with others”. You have found these photos to illustrate it, but cannot send them for technical reasons. Leave a voice message to your friend.</p>
+          <div class="photos">
+            <figure><img src="bank/photos-2027-0-0.png" alt="Пассажиры сидят рядами в туристическом автобусе" width="312" height="207"><figcaption>Photo 1</figcaption></figure>
+            <figure><img src="bank/photos-2027-1-0.png" alt="Женщина в очках с камерой на городской площади" width="311" height="207"><figcaption>Photo 2</figcaption></figure>
+          </div>
+          <ul lang="en">
+            <li>Explain your choice by briefly describing both photos, comparing them and linking them to the project.</li>
+            <li>Give one or two advantages of each way of travelling.</li>
+            <li>Give one or two disadvantages of each way of travelling.</li>
+            <li>Say which way of travelling you would prefer and explain why.</li>
+          </ul>
+          <div class="plan guided-only">
+            <h3>Собери ответ по шагам</h3>
+            <div class="step-buttons" id="photo-steps" role="group" aria-label="Шаги ответа о фотографиях">
+              <button type="button" data-step="0" aria-pressed="true">Вступление</button>
+              <button type="button" data-step="1" aria-pressed="false">Оба фото</button>
+              <button type="button" data-step="2" aria-pressed="false">Сравнение</button>
+              <button type="button" data-step="3" aria-pressed="false">Плюсы</button>
+              <button type="button" data-step="4" aria-pressed="false">Минусы</button>
+              <button type="button" data-step="5" aria-pressed="false">Выбор</button>
+              <button type="button" data-step="6" aria-pressed="false">Завершение</button>
+            </div>
+            <div id="photo-help" aria-live="polite"></div>
+          </div>
+          <details class="guided-only">
+            <summary>Слова и связки для разминки</summary>
+            <p lang="en">in the foreground · on the left · a group of travellers · travel on your own · go sightseeing · follow a schedule · choose your own route · at your own pace · whereas · on the other hand</p>
+            <p>Выбери три сочетания, которые пригодятся для этих снимков, и скажи с каждым по одной своей фразе.</p>
+          </details>
+        </section>
+      </article>
+      <aside class="side" aria-label="Таймер и прогресс">
+        <section class="card" id="timer-card" aria-labelledby="timer-heading">
+          <h3 id="timer-heading">Таймер задания</h3>
+          <div class="clock-line"><span id="timer-label">Готов к запуску</span><span id="timer-display" aria-label="Осталось времени">0:00</span></div>
+          <div class="clock-actions">
+            <button id="timer-start-prep" type="button">Подготовка</button>
+            <button id="timer-start-answer" type="button">Ответ</button>
+            <button id="timer-pause" type="button" disabled>Пауза</button>
+          </div>
+          <p id="timer-status" class="hint" aria-live="polite"></p>
+        </section>
+        <section class="card" id="progress-card" aria-labelledby="progress-heading">
+          <h3 id="progress-heading">Мой прогресс</h3>
+          <p id="progress-count" aria-live="polite">Пройдено 0 из 4</p>
+          <button id="complete-task" type="button" aria-pressed="false">Отметить как выполненное</button>
+          <details class="guided-only" id="notes-details">
+            <summary>Заметка для себя</summary>
+            <label for="notes">Ключевые слова или то, что хочется повторить</label>
+            <textarea id="notes" maxlength="1000"></textarea>
+          </details>
+          <p class="hint" id="storage-status">Отметки и заметки сохраняются в этом браузере.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>Учебный вариант English with Asya. Задания 1, 2 и 4 из авторского банка. Вопросы и запись задания 3, фотографии задания 4 из демоверсии ФИПИ 2027.</p>
+      <p>На экзамене устная часть длится 17 минут. Здесь можно включить таймер для отдельных этапов. <a href="https://doc.fipi.ru/ege/demoversii-specifikacii-kodifikatory/2027/aya_11_2027.zip">Демоверсия и критерии ФИПИ</a></p>
+    </div>
+  </footer>
+  <script>
+    const byId = id => document.getElementById(id);
+    const storageKey = 'english-with-asya:ege-speaking-mock-2027-v1';
+    const newProgress = () => ({task: 0, done: {}, notes: {}, questions: {2: 0, 3: 0}, photo: 0, asking: false});
+    const timings = [{prep: 90, answer: 90}, {prep: 90, answer: 20}, {prep: 0, answer: 40}, {prep: 150, answer: 180}];
+    const modes = ['guided', 'attempt'];
+    const state = {mode: 'guided', guided: newProgress(), attempt: newProgress()};
+    const panels = [...document.querySelectorAll('.task-panel')];
+    const taskLinks = [...document.querySelectorAll('#task-nav a')];
+    const photoButtons = [...byId('photo-steps').querySelectorAll('button')];
+    const audio = byId('interview-audio');
+    const questions = {
+      2: [...byId('question-2-list').children].map(item => item.textContent),
+      3: [...byId('interview-questions').children].map(item => item.textContent)
+    };
+    const photoSteps = [
+      ['Поздоровайся с другом и объясни, зачем оставляешь голосовое сообщение.', 'Hi, …! I’ve found two photos for our project about …'],
+      ['Назови по одному видимому действию или объекту на каждом фото. Обе фотографии нужны проекту.', 'In the first photo, I can see … . The second photo shows …'],
+      ['Назови одно различие, важное для проекта. Сравни способы путешествия.', 'The main difference is that …, whereas …'],
+      ['Дай по одному конкретному преимуществу каждого способа.', 'One advantage of travelling in a group is … . Travelling alone can help you …'],
+      ['Дай по одному конкретному недостатку каждого способа.', 'However, group travel can … . A drawback of travelling alone is …'],
+      ['Выбери один из двух способов и назови личную причину.', 'I’d prefer … because …'],
+      ['Закрой голосовое сообщение. Можно спросить друга, что он думает.', 'Let me know what you think. Talk to you later!']
+    ];
+
+    function restore() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(storageKey));
+        if (!stored) return;
+        if (modes.includes(stored.mode)) state.mode = stored.mode;
+        for (const mode of modes) {
+          if (stored[mode] && Number.isInteger(stored[mode].task) && stored[mode].task >= 0 && stored[mode].task < panels.length) {
+            const defaults = newProgress();
+            const saved = stored[mode];
+            state[mode] = {...defaults, ...saved, questions: {...defaults.questions, ...saved.questions}};
+          }
+        }
+      } catch { storageUnavailable(); }
+    }
+
+    function storageUnavailable() {
+      byId('storage-status').textContent = 'В этом браузере отметки и заметки доступны до закрытия страницы.';
+    }
+
+    function save() {
+      try { localStorage.setItem(storageKey, JSON.stringify(state)); }
+      catch { storageUnavailable(); }
+    }
+
+    const progress = () => state[state.mode];
+
+    function renderQuestions(task) {
+      const options = questions[task];
+      const index = Math.min(options.length - 1, Math.max(0, Number(progress().questions[task]) || 0));
+      byId(`question-${task}-label`).textContent = `Вопрос ${index + 1} из ${options.length}`;
+      byId(`question-${task}-text`).textContent = options[index];
+      byId(`question-${task}-prev`).disabled = index === 0;
+      byId(`question-${task}-next`).disabled = index === options.length - 1;
+    }
+
+    function renderPhotoStep() {
+      const step = Math.min(photoSteps.length - 1, Math.max(0, Number(progress().photo) || 0));
+      for (const button of photoButtons) button.setAttribute('aria-pressed', String(Number(button.dataset.step) === step));
+      const description = document.createElement('p');
+      const stem = document.createElement('p');
+      description.textContent = photoSteps[step][0];
+      stem.lang = 'en';
+      stem.textContent = photoSteps[step][1];
+      byId('photo-help').replaceChildren(description, stem);
+    }
+
+    function renderProgress() {
+      const done = Boolean(progress().done[progress().task]);
+      byId('complete-task').setAttribute('aria-pressed', String(done));
+      byId('complete-task').textContent = done ? 'Выполнено · снять отметку' : 'Отметить как выполненное';
+      byId('progress-count').textContent = `Пройдено ${Object.values(progress().done).filter(Boolean).length} из 4`;
+    }
+
+    function render() {
+      const guided = state.mode === 'guided';
+      const current = progress().task;
+      byId('mode-guided').setAttribute('aria-pressed', String(guided));
+      byId('mode-attempt').setAttribute('aria-pressed', String(!guided));
+      byId('mode-description').textContent = guided ? 'Начни в своём темпе. Таймер включается по желанию.' : 'Пройди задания 1–4 по порядку. Для интервью используй запись с паузами.';
+      for (const item of document.querySelectorAll('.guided-only')) {
+        item.hidden = !guided;
+        if (!guided && item.tagName === 'DETAILS') item.open = false;
+      }
+      panels.forEach((panel, i) => { panel.hidden = i !== current; });
+      taskLinks.forEach((link, i) => {
+        if (i === current) link.setAttribute('aria-current', 'step');
+        else link.removeAttribute('aria-current');
+      });
+      byId('previous-task').disabled = current === 0;
+      byId('next-task').disabled = current === panels.length - 1;
+      byId('notes').value = progress().notes[current] || '';
+      byId('question-2-list').hidden = !guided && progress().asking;
+      byId('timer-card').hidden = current === 2 && !guided;
+      byId('timer-start-prep').hidden = !timings[current].prep;
+      renderQuestions(2);
+      renderQuestions(3);
+      renderPhotoStep();
+      renderProgress();
+    }
+
+    function taskInHash() {
+      const index = taskLinks.findIndex(link => link.getAttribute('href') === location.hash);
+      return index < 0 ? null : index;
+    }
+
+    function navigate(index, options = {}) {
+      if (index < 0 || index >= panels.length) return;
+      if (progress().task !== index) {
+        audio.pause();
+        clearTimer();
+      }
+      progress().task = index;
+      const hash = `#task-${index + 1}`;
+      if (options.writeHash && location.hash !== hash) history.pushState(null, '', hash);
+      render();
+      save();
+      if (options.focus) {
+        byId(`heading-${index + 1}`).focus({preventScroll: true});
+        window.scrollTo(0, 0);
+      }
+    }
+
+    let clock;
+    const timerLabel = byId('timer-label');
+    const timerDisplay = byId('timer-display');
+    const timerInline = byId('timer-inline');
+    const timerStatus = byId('timer-status');
+    const pause = byId('timer-pause');
+
+    function showTime(milliseconds) {
+      const seconds = Math.ceil(milliseconds / 1000);
+      const text = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+      timerDisplay.textContent = text;
+      timerInline.textContent = text;
+    }
+
+    function clearTimer() {
+      if (clock) clearInterval(clock.interval);
+      clock = null;
+      timerLabel.textContent = 'Готов к запуску';
+      showTime(0);
+      timerInline.hidden = true;
+      pause.textContent = 'Пауза';
+      pause.disabled = true;
+      timerStatus.textContent = '';
+    }
+
+    function updateTimer() {
+      if (!clock?.deadline) return;
+      clock.left = Math.max(0, clock.deadline - Date.now());
+      showTime(clock.left);
+      if (!clock.left) {
+        clearInterval(clock.interval);
+        clock.deadline = null;
+        pause.disabled = true;
+        timerStatus.textContent = 'Время закончилось. Можно спокойно завершить мысль.';
+      }
+    }
+
+    function startTimer(phase) {
+      const task = progress().task;
+      const duration = timings[task][phase];
+      if (!duration) return;
+      if (task === 1 && state.mode === 'attempt') {
+        progress().asking = phase === 'answer';
+        if (phase === 'prep') progress().questions[2] = 0;
+        render();
+        save();
+      }
+      clearTimer();
+      clock = {left: duration * 1000, deadline: Date.now() + duration * 1000};
+      timerLabel.textContent = phase === 'prep' ? 'Подготовка' : 'Ответ';
+      timerInline.hidden = false;
+      pause.disabled = false;
+      clock.interval = setInterval(updateTimer, 250);
+      updateTimer();
+    }
+
+    function flipPause() {
+      if (!clock?.left) return;
+      if (clock.deadline) {
+        updateTimer();
+        if (!clock.left) return;
+        clearInterval(clock.interval);
+        clock.deadline = null;
+        pause.textContent = 'Продолжить';
+        timerStatus.textContent = 'Таймер на паузе.';
+      } else {
+        clock.deadline = Date.now() + clock.left;
+        clock.interval = setInterval(updateTimer, 250);
+        pause.textContent = 'Пауза';
+        timerStatus.textContent = '';
+        updateTimer();
+      }
+    }
+
+    restore();
+    progress().task = taskInHash() ?? progress().task;
+    taskLinks.forEach((link, i) => link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      navigate(i, {writeHash: true, focus: true});
+    }));
+    window.addEventListener('hashchange', () => navigate(taskInHash() ?? 0));
+    byId('previous-task').addEventListener('click', () => navigate(progress().task - 1, {writeHash: true, focus: true}));
+    byId('next-task').addEventListener('click', () => navigate(progress().task + 1, {writeHash: true, focus: true}));
+    for (const mode of modes) byId(`mode-${mode}`).addEventListener('click', () => {
+      if (state.mode === mode) return;
+      audio.pause();
+      clearTimer();
+      state.mode = mode;
+      navigate(progress().task, {writeHash: true});
+    });
+    for (const task of [2, 3]) for (const [name, delta] of [['prev', -1], ['next', 1]]) {
+      byId(`question-${task}-${name}`).addEventListener('click', () => {
+        progress().questions[task] += delta;
+        clearTimer();
+        renderQuestions(task);
+        save();
+      });
+    }
+    for (const button of photoButtons) button.addEventListener('click', () => {
+      progress().photo = Number(button.dataset.step);
+      renderPhotoStep();
+      save();
+    });
+    byId('notes').addEventListener('input', () => {
+      progress().notes[progress().task] = byId('notes').value;
+      save();
+    });
+    byId('complete-task').addEventListener('click', () => {
+      const index = progress().task;
+      progress().done[index] = !progress().done[index];
+      renderProgress();
+      save();
+    });
+    byId('audio-repeat').addEventListener('click', () => {
+      audio.currentTime = 0;
+      audio.play().catch(() => { byId('audio-status').hidden = false; });
+    });
+    audio.addEventListener('error', () => { byId('audio-status').hidden = false; });
+    audio.addEventListener('playing', () => { byId('audio-status').hidden = true; });
+    byId('timer-start-prep').addEventListener('click', () => startTimer('prep'));
+    byId('timer-start-answer').addEventListener('click', () => startTimer('answer'));
+    pause.addEventListener('click', flipPause);
+    render();
+  </script>
+</body>
+</html>
