@@ -386,6 +386,7 @@ function openExercise(exercise) {
   byId('answer-status').textContent = response.done ? 'Отмечено выполненным.' : '';
   updateDoneButton();
   renderResponseFields();
+  updatePageAudio();
   moveAudioToExercise();
   dialog.showModal();
   updateCrop();
@@ -426,6 +427,23 @@ function choiceValue(item, saved) {
   return index < 0 ? '' : String(index);
 }
 
+function selectedOptions(item, values, id) {
+  const saved = values[id];
+  if (Array.isArray(saved)) return saved.filter(value => item.options.includes(value));
+  const original = item.legacyIds ?? [];
+  const restored = new Set();
+  for (const legacyId of original) {
+    const old = values[legacyId];
+    const raw = old?.option ?? old;
+    const legacyOptions = item.legacyOptions?.[legacyId];
+    const label = typeof raw === 'string' && legacyOptions && /^(0|[1-9]\d*)$/.test(raw)
+      ? legacyOptions[Number(raw)] : raw;
+    const option = item.options.find(candidate => normaliseAnswer(candidate) === normaliseAnswer(label));
+    if (option !== undefined) restored.add(option);
+  }
+  return [...restored].slice(0, item.selectionCount);
+}
+
 function itemField(item, index) {
   const { response } = state.activeExercise;
   const id = String(item.id ?? `item-${index}`);
@@ -435,8 +453,7 @@ function itemField(item, index) {
   const field = element('fieldset', null, 'reader-item');
   field.append(element('legend', prompt));
   if (mode === 'multi' && options.length && Number.isInteger(item.selectionCount) && item.selectionCount > 0) {
-    const values = Array.isArray(response.values[id]) ? response.values[id] : [];
-    const selections = new Set(values.filter(value => options.includes(value)));
+    const selections = new Set(selectedOptions(item, response.values, id));
     const controls = [];
     for (const option of options) {
       const control = element('input');
@@ -488,20 +505,24 @@ function itemField(item, index) {
   answer.setAttribute('aria-label', mode === 'oral' ? prompt + ' · заметки по желанию' : prompt);
   answer.rows = mode === 'oral' ? 2 : 3;
   if (mode === 'oral') answer.placeholder = 'Заметки по желанию';
+  if (mode === 'set') answer.placeholder = 'Введите слова через запятую или с новой строки';
   answer.value = typeof response.values[id] === 'string' ? response.values[id] : '';
   answer.addEventListener('input', () => setAnswer(id, answer.value));
   field.append(answer);
   return field;
 }
 
-function normaliseAnswer(value) {
-  return String(value ?? '').normalize('NFKC')
+function normaliseAnswer(value, caseSensitive = false) {
+  const clean = String(value ?? '').normalize('NFKC')
     .replace(/[‘’ʼ]/g, "'").replace(/[“”]/g, '"').replace(/[‐‑–]/g, '-')
-    .trim().replace(/\s+/g, ' ').toLowerCase();
+    .trim().replace(/\s+/g, ' ');
+  return caseSensitive ? clean : clean.toLowerCase();
 }
 
 function expectedAnswers(item) {
-  const variants = Array.isArray(item.answers) ? item.answers.map(normaliseAnswer).filter(Boolean) : [];
+  const variants = Array.isArray(item.answers)
+    ? item.answers.map(answer => normaliseAnswer(answer, item.caseSensitive === true)).filter(Boolean)
+    : [];
   if (Array.isArray(item.options) && item.options.length) {
     if (Number.isInteger(item.answer)) {
       return item.answer >= 0 && item.answer < item.options.length ? [String(item.answer)] : [];
@@ -510,6 +531,19 @@ function expectedAnswers(item) {
     return item.options.flatMap((option, index) => variants.includes(normaliseAnswer(option)) ? [String(index)] : []);
   }
   return variants;
+}
+
+function scoreSet(value, terms, aliases) {
+  const canonical = new Map();
+  for (const term of terms) {
+    const target = normaliseAnswer(term);
+    canonical.set(target, target);
+    for (const alias of aliases?.[term] ?? []) canonical.set(normaliseAnswer(alias), target);
+  }
+  const chosen = new Set(String(value ?? '').split(/[,;\n]+/)
+    .map(raw => normaliseAnswer(raw)).filter(Boolean).map(term => canonical.get(term) ?? term));
+  const hits = terms.filter(term => chosen.has(normaliseAnswer(term))).length;
+  return Math.max(0, hits - (chosen.size - hits));
 }
 
 function answerText(value) {
@@ -566,8 +600,9 @@ function renderResponseFields() {
     expected: expectedAnswers(item),
     paired: item.mode === 'multi' && Array.isArray(item.correctOptions) && item.correctOptions.length === item.selectionCount
       ? item.correctOptions
-      : []
-  })).filter(part => !['oral', 'mark'].includes(part.item.mode) && (part.expected.length || part.paired.length));
+      : [],
+    terms: item.mode === 'set' && Array.isArray(item.correctTerms) ? item.correctTerms : []
+  })).filter(part => !['oral', 'mark'].includes(part.item.mode) && (part.expected.length || part.paired.length || part.terms.length));
   if (verified.length) {
     const keyed = element('details', null, 'exercise-key');
     keyed.hidden = true;
@@ -581,7 +616,7 @@ function renderResponseFields() {
       fields[part.index].setAttribute('aria-describedby', part.result.id);
       fields[part.index].append(part.result);
       const enumerated = [part.item.answers, part.item.options].find(list => Array.isArray(list) && list.length);
-      const key = part.paired.length ? part.paired : part.item.options?.length
+      const key = part.terms.length ? part.terms : part.paired.length ? part.paired : part.item.options?.length
         ? part.expected.map(index => part.item.options[Number(index)]) : enumerated ?? part.expected;
       const label = part.item.prompt || `Пункт ${part.index + 1}`;
       keys.append(element('li', label + ' — ' + key.join(' / ')));
@@ -593,9 +628,11 @@ function renderResponseFields() {
       const values = state.activeExercise.response.values;
       for (const part of verified) {
         const value = values[part.id];
-        const size = part.paired.length || 1;
-        const selected = part.item.options?.length ? choiceValue(part.item, value) : normaliseAnswer(value);
-        const scored = part.paired.length ? part.paired.filter(option => Array.isArray(value) && value.includes(option)).length
+        const size = part.paired.length || part.terms.length || 1;
+        const selected = part.paired.length ? selectedOptions(part.item, values, part.id)
+          : part.item.options?.length ? choiceValue(part.item, value) : normaliseAnswer(value, part.item.caseSensitive === true);
+        const scored = part.terms.length ? scoreSet(value, part.terms, part.item.termAliases)
+          : part.paired.length ? part.paired.filter(option => selected.includes(option)).length
           : Number(part.expected.includes(selected));
         correct += scored;
         total += size;
@@ -632,9 +669,14 @@ function resetTracks() {
 }
 
 function updatePageAudio() {
-  const trackAtPage = (state.book.tracks ?? []).findIndex(track => track.page === state.page || track.pages?.includes(state.page));
+  const tracks = state.book.tracks ?? [];
+  const linked = state.activeExercise?.exercise.audio;
+  const exerciseTrack = linked ? tracks.findIndex(track => track.asset === linked) : -1;
+  const trackAtPage = exerciseTrack >= 0 ? exerciseTrack
+    : tracks.findIndex(track => track.page === state.page || track.pages?.includes(state.page));
   const shortcut = byId('track-for-page');
   shortcut.hidden = trackAtPage < 0;
+  shortcut.textContent = exerciseTrack >= 0 ? 'Дорожка задания' : 'Дорожка страницы';
   if (trackAtPage >= 0) shortcut.onclick = () => selectTrack(trackAtPage);
 }
 
@@ -744,9 +786,15 @@ byId('zoom-in').addEventListener('click', () => setZoom(state.zoom + 25));
 byId('zoom-out').addEventListener('click', () => setZoom(state.zoom - 25));
 byId('zoom-fit').addEventListener('click', () => setZoom(100));
 byId('page-scroll').addEventListener('wheel', event => {
-  if (byId('page-frame').hidden || event.shiftKey || !event.deltaY) return;
-  event.preventDefault();
+  if (byId('page-frame').hidden) return;
   const unit = event.deltaMode === 0 ? 1 : event.deltaMode === 1 ? 16 : 240;
+  if (event.shiftKey) {
+    event.preventDefault();
+    event.currentTarget.scrollBy(0, (event.deltaY || event.deltaX) * unit);
+    return;
+  }
+  if (!event.deltaY) return;
+  event.preventDefault();
   const delta = Math.max(-250, Math.min(250, event.deltaY * unit));
   setZoom(state.zoom * Math.exp(-delta / 550), event);
 }, { passive: false });
@@ -806,6 +854,7 @@ byId('exercise-dialog').addEventListener('close', () => {
   if (!state.activeExercise) return;
   const { exercise, source } = state.activeExercise;
   state.activeExercise = null;
+  updatePageAudio();
   renderExerciseList();
   if (source?.isConnected) source.focus();
   else [...byId('exercise-list').children].find(row => row.dataset.exercise === exercise.key)?.focus();
