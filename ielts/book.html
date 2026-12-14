@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5d1930">
+  <meta name="description" content="Complete IELTS Bands 6.5–7.5. Оригинальные страницы, интерактивные упражнения и аудиозаписи.">
+  <title>Complete IELTS Bands 6.5–7.5 · English with Asya</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="book.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="../sm-auth.js?v=ielts-book-v1" defer></script>
+  <script type="module">
+    import('./book.js').catch(() => {
+      const status = document.querySelector('#library-status');
+      status.textContent = 'Не удалось открыть учебник. Обновите страницу и попробуйте ещё раз.';
+    });
+  </script>
+</head>
+<body>
+  <a class="skip" href="#reader-main">К содержанию</a>
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">English with <strong>Asya</strong></a>
+    <a class="catalog" href="./">Подготовка к IELTS</a>
+  </header>
+
+  <main id="reader-main" class="book-main" tabindex="-1">
+    <div class="book-head">
+      <div>
+        <p class="eyebrow">Цифровой учебник</p>
+        <h1 id="library-title">Complete IELTS Bands 6.5–7.5</h1>
+      </div>
+      <div class="book-tabs" id="book-tabs" role="group" aria-label="Книги" hidden></div>
+    </div>
+    <p id="library-status" class="book-status" role="status">Открываю материалы учебника…</p>
+    <noscript><p>Включите JavaScript, чтобы открыть страницы, задания и аудио.</p></noscript>
+
+    <section id="library-setup" class="book-card library-setup" aria-labelledby="setup-title" hidden>
+      <h2 id="setup-title">Подключить материалы</h2>
+      <p>Войдите, чтобы проверить доступ к библиотеке. Подготовленный файл можно открыть прямо в этом браузере.</p>
+      <div class="book-actions">
+        <a class="button" href="../index.html">Войти</a>
+        <label class="file-button">
+          <input id="library-import" type="file" accept=".asyabook">
+          <span class="button secondary">Выбрать файл .asyabook</span>
+        </label>
+        <button type="button" id="library-retry" class="button secondary">Проверить доступ</button>
+      </div>
+    </section>
+
+    <div id="book-reader" hidden>
+      <nav class="book-tools" aria-label="Навигация по учебнику">
+        <div class="book-actions pager">
+          <button type="button" id="page-prev" class="book-button" aria-label="Предыдущая страница" title="Предыдущая страница">←</button>
+          <label for="page-select">Страница</label>
+          <select id="page-select"></select>
+          <button type="button" id="page-next" class="book-button" aria-label="Следующая страница" title="Следующая страница">→</button>
+        </div>
+        <div class="book-actions">
+          <label for="unit-select">Раздел</label>
+          <select id="unit-select"></select>
+        </div>
+        <div class="book-actions zoom-actions" aria-label="Масштаб и PDF">
+          <button type="button" id="zoom-out" class="book-button" aria-label="Уменьшить страницу">−</button>
+          <output id="zoom-level" for="zoom-out zoom-in">100%</output>
+          <button type="button" id="zoom-in" class="book-button" aria-label="Увеличить страницу">+</button>
+          <button type="button" id="zoom-fit" class="book-button">По ширине</button>
+          <button type="button" id="book-pdf" class="book-button" hidden>Оригинал PDF</button>
+        </div>
+      </nav>
+
+      <div class="book-workspace">
+        <section class="page-panel book-card" aria-label="Оригинальная страница">
+          <p id="page-status" class="book-status" role="status"></p>
+          <div class="page-scroll" id="page-scroll" role="region" aria-label="Страница учебника" tabindex="0">
+            <div class="page-frame" id="page-frame" hidden>
+              <img id="page-image" alt="">
+              <div id="page-hotspots" class="page-hotspots" aria-label="Задания на странице"></div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="book-sidebar" aria-label="Задания и аудио">
+          <section class="book-card" aria-labelledby="exercise-nav-title">
+            <h2 id="exercise-nav-title">Задания на странице</h2>
+            <div id="exercise-list" class="exercise-list"></div>
+            <details class="manual-exercise">
+              <summary>Открыть задание по номеру</summary>
+              <form id="manual-form" class="manual-form">
+                <label for="manual-number">Номер на странице</label>
+                <div class="book-actions">
+                  <input id="manual-number" type="text" maxlength="20" required>
+                  <button class="book-button" type="submit">Открыть</button>
+                </div>
+              </form>
+            </details>
+          </section>
+
+          <section id="audio-panel" class="book-card audio-panel" aria-labelledby="tracks-title">
+            <h2 id="tracks-title">Аудиозаписи</h2>
+            <p id="audio-empty" class="book-status" hidden>Для этой книги нет подключённых записей.</p>
+            <div id="audio-tools" hidden>
+              <label for="track-select">Дорожка</label>
+              <select id="track-select"></select>
+              <button type="button" id="track-for-page" class="book-button" hidden>Аудио к странице</button>
+              <audio id="track-player" controls preload="none" aria-label="Оригинальная аудиозапись"></audio>
+              <div class="book-actions">
+                <button type="button" id="track-replay" class="book-button" disabled>С начала</button>
+                <button type="button" id="track-transcript" class="book-button" hidden>Транскрипт</button>
+                <button type="button" id="track-repeat" class="book-button" aria-pressed="false">Повтор</button>
+              </div>
+              <p id="track-status" class="book-status" role="status"></p>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <details id="library-settings" class="book-card library-settings">
+        <summary>Материалы учебника</summary>
+        <p>Ответы сохраняются в этом браузере.</p>
+        <div class="book-actions">
+          <label class="file-button">
+            <input id="library-replace" type="file" accept=".asyabook">
+            <span class="book-button">Подключить файл</span>
+          </label>
+          <button type="button" class="book-button" id="library-remove" hidden>Убрать импортированный файл</button>
+        </div>
+      </details>
+    </div>
+  </main>
+
+  <dialog id="exercise-dialog" class="book-dialog" aria-labelledby="exercise-title">
+    <div class="dialog-shell">
+      <header class="dialog-header">
+        <div>
+          <p id="exercise-location" class="eyebrow"></p>
+          <h2 id="exercise-title"></h2>
+        </div>
+        <button type="button" id="close-exercise" class="book-button" aria-label="Закрыть задание" autofocus>Закрыть</button>
+      </header>
+      <div class="dialog-workspace">
+        <section class="original-panel" aria-label="Фрагмент страницы">
+          <div class="book-actions">
+            <button id="show-full-page" type="button" class="book-button" aria-pressed="false">Вся страница</button>
+            <a id="open-original-page" href="#" target="_blank" rel="noopener">Открыть крупно</a>
+          </div>
+          <div id="exercise-crop" class="exercise-crop">
+            <img id="exercise-image" alt="Оригинальная страница учебника">
+          </div>
+        </section>
+        <section class="response-panel" aria-label="Ответы ученика">
+          <p id="exercise-prompt" class="exercise-prompt" lang="en" hidden></p>
+          <details id="exercise-audio" class="exercise-audio" hidden>
+            <summary>Аудиозаписи учебника</summary>
+          </details>
+          <form id="exercise-form"></form>
+          <p id="exercise-feedback" role="status" class="book-status"></p>
+        </section>
+      </div>
+      <footer class="dialog-footer">
+        <p id="answer-status" role="status" class="book-status"></p>
+        <button type="button" id="exercise-done" class="button">Отметить выполненным</button>
+      </footer>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -383,6 +383,14 @@ async presentationSession() {
   if(error) throw error;
   return data.session?.user || null;
 },
+async readIeltsBookAsset(path, expectedOwner) {
+  const c = ensureClient();
+  if (!c || !/^(?:(?:sb|wb|tb)\/[0-9]{3}\.webp|audio\/(?:sb|wb|tb)-[0-9]{2,3}\.mp3|manifest\.json)$/.test(path)) return null;
+  const user = await this.presentationSession();
+  if (!user || user.id !== expectedOwner) return null;
+  const { data, error } = await c.storage.from('asya-ielts-library').download('v1/' + path);
+  return error ? null : data;
+},
 watchPresentationAuth(callback) {
   const c=ensureClient(); if(!c) return ()=>{};
   const {data}=c.auth.onAuthStateChange((event,session)=>{
