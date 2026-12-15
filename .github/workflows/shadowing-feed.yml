@@ -1,0 +1,37 @@
+name: Shadowing RSS
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: shadowing-feed
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Read the importer from this revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -H 'Accept:application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/scripts/shadowing_feed.py?ref=$GITHUB_SHA" > importer.py
+      - name: Read the previous catalogue
+        uses: actions/checkout@v4
+        with:
+          ref: codex/shadowing-feeds
+          path: catalogue
+          persist-credentials: false
+      - name: Update episode metadata only
+        run: python3 importer.py catalogue/voa.json
+      - name: Publish changes without rebuilding the textbook site
+        working-directory: catalogue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- voa.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add voa.json
+          git commit -m 'Refresh VOA Learning English episode links'
+          gh auth setup-git
+          git push origin HEAD:refs/heads/codex/shadowing-feeds

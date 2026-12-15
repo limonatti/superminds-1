@@ -93,13 +93,13 @@
 <script src="words.js?v=9d4a8020"></script>
 <script src="speakout-words.js?v=3094c556"></script>
 <script src="course-words.js?v=39777793"></script>
-<script src="sm-auth.js?v=240cc14a"></script>
+<script src="sm-auth.js?v=46ddfb56"></script>
 <script src="sm-lookup.js?v=f51c8a4a"></script>
 <script>/* Эта страница сама ждёт SM_ready и перерисовывается — перезагрузка не нужна */
 window.SM_HANDLES_COURSE = true;
 </script>
 <script src="focus-4-homework.js?v=7e459853"></script><script src="focus-3-homework.js?v=bca9b981"></script><script src="focus-2-homework.js?v=4dcbc2ca"></script><script src="focus-homework.js?v=5c5b9f3a61"></script><script src="solutions-el-homework.js?v=d20d4749"></script><script src="sm-homework.js?v=a6b12517"></script><script src="solutions-homework.js?v=cd998778"></script>
-<script src="sm-shell.js?v=d0bc2de0"></script>
+<script src="sm-shell.js?v=c94693f9"></script>
 <script>
 const esc = SMUI.esc, icon = SMUI.icon;
 const SPK = [["solutions-el","Solutions Elementary"],["solutions-int","Solutions Intermediate"],["speakout-b1","Speakout B1"],["speakout-b1plus","Speakout B1+"],["speakout-b2plus","Speakout B2+"],["focus-1","Focus 1"],["focus-4","Focus 4"],["focus-3","Focus 3"],["focus-2","Focus 2"],["solutions-pi","Solutions Pre-Int"]];
@@ -295,6 +295,8 @@ async function drawPane(){
       '<div class="res" id="acRes" style="display:none"></div>' +
     '</div>' +
 
+    '<div class="sect"><span>Shadowing</span>' +
+      '<a href="shadowing.html?student='+encodeURIComponent(sid)+'">Выбрать и назначить материал →</a></div>' +
     '<div class="sect"><span>Выдать домашнее задание</span><span>ученик → учебник → раздел → упражнения → срок</span></div>' +
     '<div class="hwform">' +
       whoRow(sid) +
@@ -402,7 +404,7 @@ function hwChips(list, hw){
     const meta = parseNote(a.note);
     const parts = (meta.parts||[]).map(p => PART_L[p]||p).join(", ");
     all.push({k:'spk',id:a.id,done:a.done,detail:meta.selectionSummary||'',
-      txt:(SMHomework.titles[a.course]||SPK_L[a.course]||a.course)+(SMHomework.ids(a).length?' · '+SMHomework.ids(a).length+' упр.':' · Unit '+a.unit)+' · '+SMHomework.status(a)+(meta.due?' · до '+meta.due:'')});
+      txt:(a.course==='shadowing'?'Shadowing · '+meta.selectionSummary:(SMHomework.titles[a.course]||SPK_L[a.course]||a.course)+(SMHomework.ids(a).length?' · '+SMHomework.ids(a).length+' упр.':' · Unit '+a.unit))+' · '+SMHomework.status(a)+(meta.due?' · до '+meta.due:'')});
   });
   if (!all.length) return "";
   return '<div class="chips">' + all.map(x =>

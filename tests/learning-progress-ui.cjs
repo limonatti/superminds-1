@@ -2,6 +2,8 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{JSDOM}=require
 (async()=>{
  for(const page of ['trainer.html','pet.html','cabinet.html']){
   const dom=new JSDOM(fs.readFileSync(page,'utf8'),{url:'https://school.test/'+page,runScripts:'outside-only'}),w=dom.window;
+  // The trainer now resolves the selected unit through words.js before reading progress.
+  if(page==='trainer.html')w.eval(fs.readFileSync('words.js','utf8').match(/window.SM_resolveVocabularyLink = [\s\S]*?\n};/)[0]);
   let reads=0,writes=0;
   w.SM_UNITS=[{id:'u1',title:'Тест',words:[{en:'cat',ru:'кот'}]}];w.SM_ALL_WORDS=[{id:'u1-0',unit:'u1',en:'cat',ru:'кот'}];
   w.SM_COURSE={id:'test',title:'Тест'};w.SM_COURSE_DATA={};

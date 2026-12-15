@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="sm-warm.css?v=33876983">
+<link rel="stylesheet" href="shadowing/studio.css?v=1e1c109f">
 <style>
   /* Звуки слева в списке */
   .snd{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--color-divider);
@@ -171,9 +172,83 @@
 <div class="app">
   <nav class="side" id="side"></nav>
   <div class="main">
-    <div class="cols">
+    <div class="sh-nav" id="shNav" hidden>
+      <h1>Shadowing</h1>
+      <nav aria-label="Произношение">
+        <button data-view="practice" aria-pressed="true">По уровням</button>
+        <button data-view="sounds">Звуки</button>
+        <button data-view="own">Своя фраза</button>
+        <button data-view="history">Мой прогресс</button>
+      </nav>
+    </div>
+    <section id="studio" class="sh" hidden>
+      <details id="library" open>
+        <summary>Библиотека <span id="matchCount"></span></summary>
+        <div class="sh-filters">
+          <label>Уровень<select id="shLevel"></select></label>
+          <small id="levelHint"></small>
+          <label>Цель<select id="shGoal"></select></label>
+          <details id="more"><summary>Ещё фильтры</summary>
+            <label>Тема<select id="shTopic"></select></label>
+            <label>Длительность<select id="shDuration"><option value="">Любая</option><option value="short">До 1 минуты</option><option value="medium">1–3 минуты</option><option value="long">Более 3 минут</option></select></label>
+            <label>Акцент<select id="shAccent"></select></label>
+            <label>Формат<select id="shKind"><option value="">Все материалы</option><option value="speech">С текстом по фразам</option><option value="audio">Аудио VOA</option><option value="video">Видео VOA</option></select></label>
+            <button id="resetFilters">Сбросить фильтры</button>
+          </details>
+          <input type="search" id="shSearch" placeholder="Найти выпуск или фразу" aria-label="Поиск по библиотеке">
+        </div>
+        <div id="shResults"></div>
+        <small id="feedNote"></small>
+      </details>
+      <div class="sh-work">
+        <div id="shHomework" hidden></div>
+        <div id="shTitle"></div>
+        <section id="daily">
+          <div class="sh-row">
+            <label><span>План на сегодня</span><select aria-label="Длительность плана" id="shMinutes"></select></label>
+            <button id="shStart" class="primary">Начать план</button>
+            <button id="shFinish" hidden>Завершить</button>
+            <strong id="shClock"></strong>
+          </div>
+          <div id="shStages"></div>
+          <small id="shStageText" role="status"></small>
+        </section>
+        <div class="sh-row sh-mode">
+          <label><span>Режим</span><select aria-label="Режим тренировки" id="shMode"></select></label>
+          <span id="shHelp"></span>
+        </div>
+        <div id="shPlayer"></div>
+        <div id="shRecord">
+          <div class="sh-row">
+            <button id="shMic" class="primary">Записать себя</button>
+            <button id="shCompare" disabled>Образец → моя запись</button>
+            <select hidden id="shTakes" aria-label="Выбрать попытку"></select>
+            <audio id="shMine" controls hidden aria-label="Моя запись"></audio>
+          </div>
+          <small id="shRecHint" role="status">Запись остаётся в этой вкладке. При смене материала она удаляется.</small>
+          <canvas id="shCurve" hidden aria-label="Высота голоса и громкость записи"></canvas>
+        </div>
+        <details id="shVocab">
+          <summary>Лексика и произношение</summary>
+          <div id="shPairs" class="sh-row"></div>
+          <form id="shWord" class="sh-row">
+            <label>Слово или выражение<input id="shEn" lang="en" required maxlength="130"></label>
+            <label>Перевод<input id="shRu" maxlength="180"></label>
+            <button id="shSayWord" type="button">▶ Произнести</button>
+            <button class="primary">В мой словарь</button>
+            <a id="yg" target="_blank" rel="noopener noreferrer">Примеры в YouGlish ↗</a>
+          </form>
+          <small role="status" id="shWordNote"></small>
+        </details>
+        <div id="shAssign"></div>
+        <details id="shSources"><summary>Подкасты и другие источники</summary><div id="shLinks"></div></details>
+        <small id="shStatus" role="status"></small>
+      </div>
+    </section>
+    <section class="sh" id="shHistory" hidden></section>
+    <div class="cols" id="oldSh">
       <div class="list">
-        <div class="step">Шаг 1 · Выбери звук или свою фразу</div>
+        <div class="step">Выбери звук</div>
         <div id="sndList"></div>
       </div>
       <div class="pane" id="pane"><div class="empty"><div class="p">Загрузка…</div></div></div>
@@ -185,11 +260,16 @@
 <script src="words.js?v=9d4a8020"></script>
 <script src="course-words.js?v=39777793"></script>
 <script src="speakout-words.js?v=3094c556"></script>
-<script src="sm-auth.js?v=240cc14a"></script>
-<script src="sm-shell.js?v=d0bc2de0"></script>
+<script src="sm-auth.js?v=46ddfb56"></script>
+<script src="sm-shell.js?v=c94693f9"></script>
 <script src="sm-voice.js?v=6a1358e3"></script>
 <script src="sm-speech.js?v=e3dba6c4"></script>
 <script src="sm-voice-lab.js?v=ee30ed82"></script>
+<script src="coursework-store.js?v=b780e7a7"></script>
+<script src="sm-chat-recorder.js?v=f6558312"></script>
+<script src="shadowing/library.js?v=18804b68"></script>
+<script src="shadowing/player.js?v=7b092739"></script>
+<script src="shadowing/studio.js?v=af941ee2"></script>
 <script>
 const esc = SMUI.esc, icon = SMUI.icon;
 
@@ -197,7 +277,8 @@ const esc = SMUI.esc, icon = SMUI.icon;
 let SOUNDS = [], PHRASES = [], sndSel = 0, phSel = 0, OWN = false, ownForm = false;
 let refTrack = null, myTrack = null, myUrl = null, refAudio = null, slow = false;
 let lastCompare = null, lastWords = null, wordsState = null, BEST = {};
-let sess = null, sessStop = null, ownAudioUrl = null;
+let refVersion = 0, refDelay, refActive = false, pendingMic = false, phraseRun = 0;
+let sess = null, sessStop = null, ownAudioUrl = null, playback = null;
 
 const store = {
   get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
@@ -220,11 +301,12 @@ function drawSounds(){
           '<span class="d">'+esc(s.examples||"")+'</span></button>').join("")
     : '<div class="step" style="border:0;text-transform:none;letter-spacing:0;font:600 14px \'Nunito\',sans-serif;color:var(--color-neutral-700)">Библиотека звуков пуста.</div>';
   box.innerHTML = own + list;
-  document.getElementById("ownBtn").onclick = () => openOwnForm();
+  document.getElementById("ownBtn").onclick = () => { if (!micBusy()) openOwnForm(); };
   box.querySelectorAll("[data-i]").forEach(b => b.onclick = async () => {
+    if (micBusy()) return;
     stopAll(); OWN = false; ownForm = false;
     sndSel = +b.dataset.i; phSel = 0; resetTake();
-    drawSounds(); await loadPhrases();
+    syncOldNav(); drawSounds(); await loadPhrases();
   });
 }
 
@@ -232,7 +314,11 @@ function drawSounds(){
 async function loadPhrases(){
   const s = SOUNDS[sndSel];
   if (!s) return;
-  try { PHRASES = (await SM.shPhrases(s.id)) || []; } catch(e){ PHRASES = []; }
+  const run = ++phraseRun;
+  let rows=[];
+  try { rows = (await SM.shPhrases(s.id)) || []; } catch(e){}
+  if(run!==phraseRun||OWN)return;
+  PHRASES=rows;
   await loadBest();
   drawPane();
 }
@@ -259,9 +345,24 @@ function resetTake(){
   if (myUrl){ URL.revokeObjectURL(myUrl); myUrl = null; }
 }
 
+function micBusy(){
+  if (!pendingMic && !window.VL?.recording()) return false;
+  setHint("Сначала останови запись.");
+  return true;
+}
+function syncOldNav(){
+  const panel=document.getElementById("oldSh");
+  if(panel.hidden)return;
+  document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===(OWN?"own":"sounds"))));
+}
 function stopAll(){
+  window.ShadowStudio?.oldActivity?.("stop", OWN);
+  refVersion++; clearTimeout(refDelay); refActive=false;
+  const listen=document.getElementById("bListen");
+  if(listen)listen.textContent="▶ Слушать образец";
   try { if (window.SM_stopSpeak) SM_stopSpeak(); else speechSynthesis.cancel(); } catch(e){}
   if (refAudio) { try { refAudio.pause(); } catch(e){} }
+  if (playback) playback.pause();
   document.querySelectorAll(".chunks button.on").forEach(b => b.classList.remove("on"));
 }
 
@@ -278,17 +379,55 @@ function tts(text, rate, onend){
   } catch(e){ if (onend) onend(); }
 }
 
-function speakRef(){
-  const p = PHRASES[phSel]; if (!p) return;
+function speakRef(compare=false){
+  const ph=PHRASES[phSel]; if (!ph || micBusy()) return;
+  if (refActive && !compare){ stopAll(); setHint("Остановлено."); return; }
   stopAll();
-  if (p.audio_url){
-    if (!refAudio) refAudio = new Audio();
-    refAudio.src = p.audio_url;
-    refAudio.playbackRate = slow ? 0.7 : 1;
-    refAudio.play().catch(()=>{});
-    return;
+  const version=refVersion;
+  const count=compare?1:Number(document.getElementById("oldRepeats").value);
+  let index=0;
+  function play(){
+    if(version!==refVersion)return;
+    const start=performance.now();
+    refActive=true; index++;
+    document.getElementById("bListen").textContent="■ Стоп";
+    setHint(compare?"Сначала образец, затем твоя запись.":"Повтор "+index+(count?" из "+count:""));
+    window.ShadowStudio?.oldActivity?.("listen", OWN);
+    function end(e){
+      if(version!==refVersion)return;
+      window.ShadowStudio?.oldActivity?.("stop", OWN);
+      if(e?.type==="error"||performance.now()-start<80){
+        stopAll(); setHint("Не удалось воспроизвести образец. Проверь звук и выбранный голос."); return;
+      }
+      if(compare){playMine();return}
+      if(!count||index<count){
+        setHint("Теперь повтори вслух.");
+        refDelay=setTimeout(play,Math.max(1200,performance.now()-start+400));
+      }else{
+        stopAll(); setHint("Твоя очередь. Запиши фразу и сравни с образцом.");
+      }
+    }
+    if(ph.audio_url){
+      refAudio=new Audio(ph.audio_url);
+      refAudio.playbackRate=slow ? 0.7 : 1;
+      refAudio.onended=end;
+      refAudio.play().catch(()=>end({type:"error"}));
+    }else tts(ph.text,slow ? 0.65 : 0.92,end);
   }
-  tts(p.text, slow ? 0.65 : 0.92);
+  play();
+}
+function playMine(){
+  if (!myUrl || micBusy()) return;
+  stopAll();
+  playback=new Audio(myUrl);
+  setHint("Слушай свою запись. Сравни паузы, ударения и мелодию фразы.");
+  playback.play().catch(()=>setHint("Нажми «Моя запись», чтобы прослушать отдельно."));
+}
+function enableCompare(){
+  const mine=document.getElementById("bMine"), compare=document.getElementById("bCompare");
+  if(!mine||!compare||!myUrl)return;
+  mine.disabled=false; mine.onclick=playMine;
+  compare.disabled=false; compare.onclick=()=>speakRef(true);
 }
 
 /* ---------- разбор связной речи: разметка ---------- */
@@ -379,7 +518,7 @@ function drawPane(){
   const s = SOUNDS[sndSel];
 
   if (!PHRASES.length){
-    p.innerHTML = '<div class="pane-hd"><span>Шаг 2 · '+esc(s?s.title:"")+'</span></div>' +
+    p.innerHTML = '<div class="pane-hd"><span>Звук · '+esc(s?s.title:"")+'</span></div>' +
       '<div class="ink"><div><div class="k">Shadowing</div><h2>Фраз для этого звука пока нет</h2>' +
       '<p>'+esc(s&&s.hint||"Возьми свою фразу — кнопка «Своя фраза» слева.")+'</p></div></div>';
     return;
@@ -392,7 +531,7 @@ function drawPane(){
 
   const head = OWN
     ? '<span>Своя фраза · '+(phSel+1)+' из '+PHRASES.length+' · <button class="backlink" id="bEdit">изменить</button></span>'
-    : '<span>Шаг 2 · /'+esc(s.ipa)+'/ · фраза '+(phSel+1)+' из '+PHRASES.length+'</span>';
+    : '<span>Звук /'+esc(s.ipa)+'/ · фраза '+(phSel+1)+' из '+PHRASES.length+'</span>';
 
   p.innerHTML =
     '<div class="pane-hd">'+head+'<span>'+(best!=null?'лучший результат '+best:'ещё нет попыток')+'</span></div>' +
@@ -402,30 +541,28 @@ function drawPane(){
       (ph.translation ? '<p class="ru">'+esc(ph.translation)+'</p>' : "") + '</div>' +
 
     '<div class="bar">' +
-      '<button class="listen" id="bListen">'+icon("sound",14)+' Слушать образец</button>' +
-      '<button class="slow'+(slow?" on":"")+'" id="bSlow" aria-pressed="'+slow+'">'+(slow?"замедленно":"обычная скорость")+'</button>' +
-      '<button class="mic" id="bMic">🎤 Записать себя</button>' +
-      '<button class="play" id="bMine" disabled>▶ Моя запись</button>' +
-      '<span class="hint" id="hint" aria-live="polite">Послушай, потом запиши свою версию.</span>' +
+      '<div class="practice-step"><strong>1. Послушай и повтори</strong>' +
+        '<button class="listen" id="bListen">▶ Слушать образец</button>' +
+        '<button class="slow'+(slow?' on':'')+'" id="bSlow" aria-pressed="'+slow+'">'+(slow?'Вернуть скорость':'Замедлить')+'</button>' +
+        '<label>Повторы с паузой <select id="oldRepeats"><option value="1">1 раз</option><option value="3">3 раза</option><option value="5">5 раз</option><option value="0">По кругу</option></select></label></div>' +
+      '<div class="practice-step"><strong>2. Запиши себя</strong>' +
+        '<button class="mic" id="bMic">Записать себя</button>' +
+        '<span class="hint" id="hint" aria-live="polite">Произнеси фразу и нажми «Стоп».</span></div>' +
+      '<div class="practice-step"><strong>3. Сравни</strong>' +
+        '<button class="play" id="bCompare" disabled>Образец → моя запись</button>' +
+        '<button class="play" id="bMine" disabled>▶ Моя запись</button></div>' +
+      '<small>'+(canGraph?'Есть аудио для сравнения интонации.':'Образец читает синтезатор. График покажет только твой голос.')+
+        ' Для проверки слов браузер может отправлять речь на распознавание.</small>' +
     '</div>' +
-    voiceBar() +
-
-    '<div class="sect"><span>Как звучит в потоке</span><span>'+(ACCENT==="US"?"американский":"британский")+'</span></div>' +
-    '<div class="flow"><div class="fl-line" aria-label="Разметка связной речи">'+flowHTML(F)+'</div>' +
-      '<div class="say"><span class="k">Звучит примерно как</span><b>'+esc(F.say)+'</b></div>' +
-      patsHTML(F) + '</div>' +
-
-    chunksHTML(F) +
-
-    (canGraph ? "" :
-      '<div class="warn">У этой фразы нет записи носителя — образец читает синтезированный голос. ' +
-      'Его нельзя разобрать по частотам, поэтому график сравнения недоступен: будут твоя кривая и точность слов.' +
-      (OWN ? ' Прикрепи аудио к своей фразе — появится сравнение.' : '') + '</div>') +
-
-    '<div class="chart"><canvas id="cv" hidden></canvas>' +
-      '<div class="cap" id="cap">График появится после записи: пунктир — носитель, сплошная — ты.</div></div>' +
-
     '<div id="res"></div>' +
+    '<div class="chart" id="oldChart" hidden><canvas id="cv" hidden></canvas><div class="cap" id="cap"></div></div>' +
+    (PHRASES.length>1?'<div class="phrase-nav"><button data-p="'+(phSel-1)+'" '+(phSel===0?'disabled':'')+'>← Назад</button><span>Фраза '+(phSel+1)+' из '+PHRASES.length+'</span><button data-p="'+(phSel+1)+'" '+(phSel===PHRASES.length-1?'disabled':'')+'>Дальше →</button></div>':'') +
+    '<details class="old-extra"><summary>Голос и акцент · '+(ACCENT==='US'?'американский':'британский')+'</summary>'+voiceBar()+'</details>' +
+    '<details class="old-extra"><summary>Повторить по частям</summary>'+chunksHTML(F)+'</details>' +
+    '<details class="old-extra"><summary>Как соединяются слова и где ударение</summary>' +
+      '<div class="flow"><div class="fl-line" aria-label="Разметка связной речи">'+flowHTML(F)+'</div>' +
+      '<div class="say"><span class="k">Звучит примерно как</span><b>'+esc(F.say)+'</b></div>' +
+      patsHTML(F) + '</div></details>' +
 
     (ph.yt_id ? '<div class="yt"><div class="sect" style="padding-left:0"><span>Живой пример</span><span>как звучит в речи</span></div>' +
       '<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(ph.yt_id)+
@@ -457,24 +594,28 @@ function setHint(t){ const h = document.getElementById("hint"); if (h) h.textCon
 
 function bind(){
   const $ = id => document.getElementById(id);
-  $("bListen").onclick = speakRef;
-  $("bSlow").onclick = () => { slow = !slow; drawPane(); };
+  $("bListen").onclick = () => speakRef();
+  $("oldRepeats").value=store.get("sh_repeats","1");
+  $("oldRepeats").onchange=e=>{stopAll();store.set("sh_repeats", e.target.value);};
+  $("bSlow").onclick = () => { if(micBusy())return; stopAll(); slow = !slow; drawPane(); };
   $("bMic").onclick = toggleRec;
   if ($("bEdit")) $("bEdit").onclick = () => openOwnForm(true);
-  const mine = $("bMine");
-  if (myUrl){ mine.disabled = false; mine.onclick = () => { stopAll(); const a = new Audio(myUrl); a.play().catch(()=>{}); }; }
+  enableCompare();
   document.querySelectorAll("[data-acc]").forEach(b => b.onclick = () => {
-    if (ACCENT === b.dataset.acc) return;
+    if (micBusy() || ACCENT === b.dataset.acc) return;
     ACCENT = b.dataset.acc; store.set("sh_accent", ACCENT); stopAll(); drawPane();
   });
   const vs = $("voiceSel");
-  if (vs) vs.onchange = () => { store.set(voiceKey(), vs.value); const p = PHRASES[phSel]; if (p) tts(p.text, 0.92); };
+  if (vs) vs.onchange = () => { if(micBusy())return; store.set(voiceKey(), vs.value); const p = PHRASES[phSel]; if (p) tts(p.text, 0.92); };
   document.querySelectorAll(".chunks [data-say]").forEach(b => b.onclick = () => {
+    if(micBusy())return;
     stopAll(); b.classList.add("on");
     tts(b.dataset.say, slow ? 0.62 : 0.88, () => b.classList.remove("on"));
   });
   document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => {
+    if(micBusy())return;
     stopAll(); phSel = +b.dataset.p; resetTake(); drawPane();
+    document.querySelector("#pane .ph")?.scrollIntoView({block:"nearest"});
   });
 }
 
@@ -498,7 +639,8 @@ function parseYt(u){
 }
 
 function openOwnForm(keep){
-  stopAll(); OWN = true; ownForm = true;
+  if(micBusy())return;
+  phraseRun++; stopAll(); OWN = true; ownForm = true; syncOldNav();
   if (!keep) resetTake();
   drawSounds(); drawOwnForm();
 }
@@ -512,17 +654,18 @@ function drawOwnForm(){
   const curYt = cur && cur[0].yt_raw ? cur[0].yt_raw : "";
 
   p.innerHTML =
-    '<div class="pane-hd"><span>Своя фраза · разбор связной речи</span><span>бесплатно, прямо на устройстве</span></div>' +
+    '<div class="pane-hd"><span>Своя фраза</span><span>Шаг 1 из 2</span></div>' +
     '<div class="ownf">' +
-      '<label>Фраза или кусок речи носителя' +
+      '<label>Что хочешь произнести?' +
         '<textarea id="ownText" placeholder="Например: I was gonna tell you about it, but I kind of forgot.">'+esc(curText)+'</textarea>' +
-        '<span class="sm">Скопируй из субтитров сериала, подкаста или видео. Длинный текст разобью на предложения.</span></label>' +
+        '<span class="sm">Введи свой текст или материал с разрешением на использование. Длинный текст разобью на предложения.</span></label>' +
+      '<details class="own-options"><summary>Добавить перевод, видео или свой аудиообразец</summary>' +
       '<label>Перевод (необязательно)<input type="text" id="ownRu" value="'+esc(curRu)+'"></label>' +
       '<label>YouTube с таймкодом (необязательно)<input type="url" id="ownYt" placeholder="https://youtu.be/…?t=83" value="'+esc(curYt)+'">' +
         '<span class="sm">Видео встанет под разбором и начнётся с нужной секунды.</span></label>' +
       '<label>Аудио носителя (необязательно)<input type="file" id="ownAudio" accept="audio/*,video/mp4">' +
-        '<span class="sm">Короткий кусок только с этой фразой — тогда появится график сравнения интонации. Файл никуда не загружается.</span></label>' +
-      '<button class="go" id="ownGo">Разобрать</button>' +
+        '<span class="sm">Короткий кусок только с этой фразой — тогда появится график сравнения интонации. Файл никуда не загружается.</span></label></details>' +
+      '<button class="go" id="ownGo">Начать тренировку</button>' +
       '<span class="sm" id="ownMsg" aria-live="polite"></span>' +
     '</div>' +
     (recent.length ? '<div class="sect"><span>Недавние</span><span>'+recent.length+'</span></div><div class="rows">' +
@@ -579,6 +722,7 @@ async function submitOwn(){
 async function toggleRec(){
   const btn = document.getElementById("bMic");
 
+  if(pendingMic&&!VL.recording()){setHint("Подтверди доступ к микрофону в браузере.");return;}
   if (!VL.supported()){
     setHint("Здесь нельзя записать звук. Открой платформу в свежем Chrome, Safari или в приложении.");
     return;
@@ -596,6 +740,8 @@ async function toggleRec(){
   btn.textContent = "■ Стоп — идёт запись"; btn.classList.add("rec");
   setHint("Говори фразу целиком, потом нажми «Стоп».");
 
+  pendingMic=true;
+  window.ShadowStudio?.oldActivity?.("mic", OWN);
   const recP = VL.record();
   sessStop = null;
   sess = (window.SMS && SMS.supported())
@@ -606,6 +752,8 @@ async function toggleRec(){
   let take;
   try { take = await recP; }
   catch(err){
+    pendingMic=false;
+    window.ShadowStudio?.oldActivity?.("cancel", OWN);
     if (sess){ sess.abort(); sess = null; }
     const b = document.getElementById("bMic");
     if (b){ b.textContent = "🎤 Записать себя"; b.classList.remove("rec"); }
@@ -613,6 +761,7 @@ async function toggleRec(){
     return;
   }
 
+  pendingMic=false;
   if (PHRASES[phSel] !== ph){ if (take && take.url) URL.revokeObjectURL(take.url); return; }
 
   const b2 = document.getElementById("bMic");
@@ -621,26 +770,31 @@ async function toggleRec(){
 
   if (myUrl) URL.revokeObjectURL(myUrl);
   myUrl = take.url;
+  window.ShadowStudio?.oldActivity?.("record", OWN);
+  enableCompare();
 
-  let words = null;
-  try { words = sessStop ? await sessStop : null; } catch(e){ words = null; }
+  const check = sessStop;
   sessStop = null;
+  let words = null;
+  try { words = check ? await check : null; } catch(e){ words = null; }
+  if (PHRASES[phSel]!==ph || take.url!==myUrl) return;
   lastWords = words;
   if (wordsState === "on" && !words) wordsState = "empty";
 
-  try { myTrack = await VL.analyse(take.blob); }
+  let analysed;
+  try { analysed = await VL.analyse(take.blob); }
   catch(e){ setHint("Не удалось разобрать запись: " + (e.message||"")); return; }
 
-  if (ph.audio_url && !refTrack){
-    try { refTrack = await VL.analyse(ph.audio_url); }
-    catch(e){ refTrack = null; }
+  let reference = refTrack;
+  if (ph.audio_url && !reference){
+    try { reference = await VL.analyse(ph.audio_url); } catch(e){}
   }
+  if(PHRASES[phSel]!==ph || take.url!==myUrl)return;
+  myTrack=analysed;refTrack=reference;
 
   lastCompare = VL.compare(refTrack, myTrack, lastWords);
   setHint("Готово. Послушай себя и сравни.");
 
-  const mine = document.getElementById("bMine");
-  if (mine){ mine.disabled = false; mine.onclick = () => { stopAll(); const a = new Audio(myUrl); a.play().catch(()=>{}); }; }
   redraw();
   drawResult();
   saveTake(ph);
@@ -648,6 +802,7 @@ async function toggleRec(){
 
 function redraw(){
   const cv = document.getElementById("cv"); if (!cv) return;
+  document.getElementById("oldChart").hidden=false;
   cv.hidden = !(myTrack || refTrack);
   VL.draw(cv, refTrack, myTrack);
   const cap = document.getElementById("cap");
@@ -720,16 +875,36 @@ async function load(){
   const pane = document.getElementById("pane");
   const u = await SMUI.requireAuth(pane, "student");
   if (!u) return;
+  let profile;
+  try { profile = await SM.myProfile(); } catch(e){}
+  const role = ["teacher","admin"].includes(profile?.role) ? "teacher" : "student";
+  SMUI.mount({ role, active:"shadowing" });
+  const widget=document.getElementById("smVoiceBtn");
+  if(widget)document.getElementById("side").appendChild(widget);
+  if (window.ShadowStudio) {
+    try {
+      ShadowStudio.start(u, role, () => {
+        if (pendingMic||document.getElementById("bMic")?.classList.contains("rec")) {
+          setHint("Сначала останови запись.");
+          return false;
+        }
+        stopAll();
+        document.querySelectorAll("#oldSh iframe").forEach(frame => { frame.src = frame.src; });
+        return true;
+      });
+    } catch(e){ console.error(e); document.getElementById("oldSh").hidden=false; }
+  }
   try { SOUNDS = (await SM.shSounds()) || []; } catch(e){ SOUNDS = []; }
   drawSounds();
-  if (!SOUNDS.length) openOwnForm();
-  else await loadPhrases();
-  SMUI.mount({ role:"student", active:"shadowing" });
+  if (!OWN){ if (!SOUNDS.length) openOwnForm(); else await loadPhrases(); }
   /* голоса браузер отдаёт с задержкой — обновим список, когда придут */
-  if (window.SM_voicesReady) SM_voicesReady().then(() => { if (!ownForm && PHRASES.length && !(window.VL && VL.recording())) drawPane(); });
+  if (window.SM_voicesReady) SM_voicesReady().then(() => { if (!ownForm && PHRASES.length && !pendingMic && !refActive){
+    const bar=document.querySelector("#pane .vbar");
+    if(bar){bar.outerHTML=voiceBar();bind()}
+  } });
 }
 
-SMUI.mount({ role:"student", active:"shadowing" });
+SMUI.mount({ role:new URLSearchParams(location.search).has("student") ? "teacher" : "student", active:"shadowing" });
 load();
 </script>
 </body>

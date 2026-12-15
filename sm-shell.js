@@ -77,6 +77,7 @@ var TEACHER = [
   { id: "chat",     t: "Сообщения",        i: "chat",  href: "chat.html" },
   { id: "tsched",   t: "Расписание",       i: "cal",   href: "teacher-schedule.html" },
   { id: "payments", t: "Оплаты",           i: "card",  href: "teacher-payments.html" },
+  { id: "shadowing",t: "Shadowing", i: "sound", href: "shadowing.html" },
   { id: "british",  t: "Британский акцент", i: "voice", href: "british.html?t=1" },
   { id: "room",     t: "Комната урока",    i: "play",  href: "room.html" },
   { id: "board",    t: "Доска",            i: "board", href: "board.html" }

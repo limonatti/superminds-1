@@ -58,9 +58,9 @@
 <script src="words.js?v=9d4a8020"></script>
 <script src="course-words.js?v=39777793"></script>
 <script src="speakout-words.js?v=3094c556"></script>
-<script src="sm-auth.js?v=240cc14a"></script>
+<script src="sm-auth.js?v=46ddfb56"></script>
 <script src="focus-4-homework.js?v=7e459853"></script><script src="focus-3-homework.js?v=bca9b981"></script><script src="focus-2-homework.js?v=4dcbc2ca"></script><script src="focus-homework.js?v=5c5b9f3a61"></script><script src="solutions-el-homework.js?v=d20d4749"></script><script src="sm-homework.js?v=a6b12517"></script><script src="solutions-homework.js?v=cd998778"></script>
-<script src="sm-shell.js?v=d0bc2de0"></script>
+<script src="sm-shell.js?v=c94693f9"></script>
 <script>
 const esc = SMUI.esc, icon = SMUI.icon;
 const SPK_L = { "outcomes-beginner":"Outcomes Beginner", "solutions-int":"Solutions Intermediate", "speakout-b1":"Speakout B1", "speakout-b1plus":"Speakout B1+", "speakout-b2plus":"Speakout B2+", "focus-1":"Focus 1", "focus-4":"Focus 4", "focus-3":"Focus 3", "focus-2":"Focus 2", "solutions-el":"Solutions Elementary", "solutions-pi":"Solutions Pre-Int", "gateway-a1p":"Gateway A1+", "superminds-1":"Super Minds 1" };
@@ -191,6 +191,11 @@ function drawPane(){
 
   if(it.textbook){const currentId=it.id;SMHomework.load(it.hw.course).then(d=>{if(ITEMS[sel]?.id!==currentId)return;const entries=SMHomework.ids(it.hw).map(id=>d.map.get(id)).filter(Boolean);const box=p.querySelector('[data-textbook]');if(box)box.innerHTML=entries.map(e=>'<a class="row hw-exercise-link" href="'+esc(SMHomework.link(e,it.id))+'"><span>'+esc(SMHomework.label(e))+'</span><span aria-hidden="true">→</span></a>').join('');const start=p.querySelector('.ink .go');if(start&&entries.length)start.href=SMHomework.link(entries[0],it.id);}).catch(e=>{const box=p.querySelector('[data-textbook]');if(box)box.textContent=e.message;});}
   const mk = document.getElementById("mark");
+  if(mk&&it.shadow){
+    mk.textContent='Перейти к тренировке';
+    mk.onclick=()=>{location.href=it.href};
+    return;
+  }
   if(mk&&it.solutions)mk.textContent='Открыть и отправить работу';
   if (mk) mk.onclick = async () => {
     if(it.solutions){location.href=it.href;return;}
@@ -245,6 +250,13 @@ async function load(){
   spk.forEach(x => {
     const meta = parseNote(x.note);
 
+    if(x.course==='shadowing' && meta.shadow){
+      ITEMS.push({type:'spk',shadow:true,id:x.id,done:!!x.done,st:statusOf(x),due:meta.due||null,
+        feedback:x.feedback||'',title:'Shadowing · '+meta.selectionSummary,sub:'Произношение',kicker:'Домашнее задание',
+        desc:meta.msg||'Прослушай образец, потренируйся и отправь комментарий из Shadowing.',
+        href:'shadowing.html?hw='+encodeURIComponent(x.id)});
+      return;
+    }
     if(meta.textbookExercises?.length){
       ITEMS.push({type:'spk',textbook:true,hw:x,id:x.id,done:!!x.done,st:statusOf(x),due:meta.due||null,feedback:x.feedback||'',title:(SMHomework.titles[x.course]||x.course)+' · '+meta.textbookExercises.length+' упр.',sub:'Выбранные упражнения',kicker:'Домашнее задание',desc:meta.msg||'Выполни упражнения, сохрани ответы и вернись сюда, чтобы отправить работу преподавателю.',href:'#',extra:'<div class="rows" data-textbook="'+x.id+'">Загружаю упражнения…</div>'});return;
     }
