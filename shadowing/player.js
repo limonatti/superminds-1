@@ -25,12 +25,15 @@ class Player {
     $('shPlayer').innerHTML=`
       <p id="shQuestion" lang="en" hidden>${esc(item.prompt)}</p>
       <div id="shOriginal">
-        ${this.youtube?`<div id="shScreen"><iframe id="shFrame" title="${esc(item.title)} · YouTube"
+        ${this.youtube?`<div id="shScreen">
+          <button id="shPoster" aria-label="Смотреть видео в Shadowing"><img src="${esc(item.poster)}" alt="">
+            <span aria-hidden="true">▶</span></button>
+          <iframe hidden id="shFrame" title="${esc(item.title)} · YouTube"
           referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
           <div class="sh-cc"><span id="shCC">Субтитры EN · кнопка CC в видео</span>
           <label>Текст<select id="shSize" aria-label="Размер субтитров YouTube"><option value="0">Обычный</option><option value="1" selected>Крупный</option><option value="2">Очень крупный</option></select></label></div>
-          <div id="shUnavailable" hidden role="status"><span>YouTube не запустился. Проверь вход и доступ к видео.</span>
-          <a target="_blank" rel="noopener" href="${esc(item.link)}">Открыть YouTube ↗</a>
+          <small id="shExternalNote">При запуске подключится плеер YouTube. Он может использовать cookie.</small>
+          <div id="shUnavailable" hidden role="status"><span id="shVideoError"></span>
           <button id="shBackup">Видео без YouTube</button></div>`:this.speech?'':`<${tag} id="shMedia" controls playsinline preload="${item.captions?'metadata':'none'}" aria-label="Образец"
           ${item.poster?'poster="'+esc(item.poster)+'"':''} src="${esc(item.url)}"></${tag}>`}
         <button id="shCaption" lang="en" hidden title="Повторить эту фразу"></button>
@@ -66,6 +69,13 @@ class Player {
     this.media=this.youtube?new ShadowYouTube(item,$('shFrame')):$('shMedia');
     if(this.youtube){
       $('shSize').onchange=e=>this.media.captionSize(+e.target.value);
+      $('shPoster').onclick=()=>this.toggle();
+      this.media.onconnect=()=>{
+        $('shPoster').hidden=true;$('shFrame').hidden=false;$('shExternalNote').hidden=true;
+      };
+      if(location.protocol==='file:'){
+        $('shExternalNote').textContent='Для видео откроется этот же урок на сайте English with Asya.';
+      }
       $('shBackup').onclick=()=>this.backup?.();
       this.media.onrate=(rate,options)=>{
         if(options)$('shRate').innerHTML=options.map(r=>`<option value="${r}">${r}×</option>`).join('');
@@ -271,6 +281,14 @@ class Player {
   play(a=this.a,b=this.b,compare=false,repetition=1){
     if(this.busy())return;
     this.stop();
+    if(this.youtube&&location.protocol==='file:'){
+      const site=new URL('https://english-with-asya.com/shadowing.html');
+      site.searchParams.set('item',this.item.id);
+      const hw=new URLSearchParams(location.search).get('hw');
+      if(hw&&/^[a-f0-9-]{36}$/i.test(hw))site.searchParams.set('hw',hw);
+      location.assign(site.href);
+      return;
+    }
     this.compare=compare;this.rep=repetition;
     if(this.speech&&repetition===1&&!compare&&matchMedia('(max-width: 600px)').matches){
       const controls=$('shPlay').getBoundingClientRect();
@@ -455,9 +473,14 @@ class Player {
       }
     };
     m.onended=()=>this.mediaEnd();
-    m.onerror=()=>{
+    m.onerror=code=>{
       this.stop();
-      if(this.youtube)$('shUnavailable').hidden=false;
+      if(this.youtube){
+        $('shVideoError').textContent=code===153?'YouTube не получил адрес платформы. Можно продолжить здесь с другим видео.':
+          code===100?'Это видео больше недоступно. Выбери другой урок.':
+          'YouTube ограничил воспроизведение. Можно продолжить здесь с другим видео без входа.';
+        $('shUnavailable').hidden=false;
+      }
       else this.message(this.item.link?'Запись недоступна. Открой оригинал по ссылке у названия.':'Не удалось открыть видео. Проверь соединение.');
     };
   }

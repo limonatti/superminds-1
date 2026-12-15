@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="sm-warm.css?v=33876983">
-<link rel="stylesheet" href="shadowing/studio.css?v=65cd10e6">
+<link rel="stylesheet" href="shadowing/studio.css?v=cd469aa9">
 <style>
   /* Звуки слева в списке */
   .snd{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--color-divider);
@@ -280,8 +280,8 @@
 <script src="shadowing/library.js?v=18804b68"></script>
 <script src="shadowing/videos.js?v=907e824e"></script>
 <script src="shadowing/coach.js?v=4194c663"></script>
-<script src="shadowing/youtube.js?v=e04239bc"></script>
-<script src="shadowing/player.js?v=adf25d82"></script>
+<script src="shadowing/youtube.js?v=5c4f51f7"></script>
+<script src="shadowing/player.js?v=901f88a7"></script>
 <script src="shadowing/studio.js?v=1ca4827e"></script>
 <script>
 const esc = SMUI.esc, icon = SMUI.icon;
@@ -579,11 +579,12 @@ function drawPane(){
       patsHTML(F) + '</div></details>' +
 
     (ph.yt_id ? '<div class="yt"><div class="sect" style="padding-left:0"><span>Живой пример</span><span>как звучит в речи</span></div>' +
-      '<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(ph.yt_id)+
+      '<button class="listen" id="oldYT" type="button">▶ Показать пример здесь</button>'+
+      '<iframe hidden data-video="https://www.youtube.com/embed/'+encodeURIComponent(ph.yt_id)+
         '?start='+(ph.yt_start||0)+(ph.yt_end?'&end='+ph.yt_end:'')+'&rel=0&cc_load_policy=1&cc_lang_pref=en&playsinline=1" ' +
         'title="Пример произношения" allow="accelerometer; encrypted-media; picture-in-picture" ' +
         'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>' +
-      '<div class="cap">Видео открывается с сервера YouTube — оно не хранится на платформе.</div></div>' : "") +
+      '<div class="cap">При запуске плеер YouTube может использовать cookie.</div></div>' : "") +
 
     (PHRASES.length > 1 ? '<div class="sect"><span>'+(OWN?"Все предложения":"Все фразы звука")+'</span><span>'+PHRASES.length+'</span></div>' +
     '<div class="rows">' + PHRASES.map((x,i) => {
@@ -610,6 +611,11 @@ function setHint(t){ const h = document.getElementById("hint"); if (h) h.textCon
 function bind(){
   const $ = id => document.getElementById(id);
   $("bListen").onclick = () => speakRef();
+  if($("oldYT"))$("oldYT").onclick=e=>{
+    if(location.protocol==='file:'){location.assign('https://english-with-asya.com/shadowing.html');return}
+    const frame=e.currentTarget.nextElementSibling;
+    frame.src=frame.dataset.video;frame.hidden=false;e.currentTarget.hidden=true;
+  };
   $("oldRepeats").value=store.get("sh_repeats","1");
   $("oldRepeats").onchange=e=>{stopAll();store.set("sh_repeats", e.target.value);};
   $("bSlow").onclick = () => { if(micBusy())return; stopAll(); slow = !slow; drawPane(); };

@@ -257,3 +257,10 @@
 .sh-coach button{background:var(--color-accent);color:white}
 .sh-coach p{margin:6px 0;font-size:15px;line-height:1.45}
 #shAnalysis{font-size:14px}
+#shPoster{position:relative;display:block;width:100%;height:100%;min-height:200px;background:#201b1a;border:none;padding:0;overflow:hidden}
+#shPoster img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#shPoster span{display:grid;place-items:center;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:74px;height:52px;border-radius:15px;font-size:24px;background:#851d39;color:white;box-shadow:0 2px 14px #0003}
+#shPoster:hover span{background:#631629}
+#shPoster:focus-visible{outline-offset:-4px}
+#shExternalNote{margin:2px 0 8px;font-size:12px}
+#oldSh .yt [hidden]{display:none!important}

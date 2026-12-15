@@ -22,12 +22,19 @@ function api(){
 }
 class YouTubeMedia{
   constructor(item,frame){
-    this.frame=frame;
+    this.frame=frame;this.item=item;
     this.ended=false;this.paused=true;this.readyState=0;
     this.position=0;this.rate=1;this.size=1;this.duration=item.seconds;
+  }
+  connect(){
+    if(this.connecting||this.dead)return;
+    if(!/^https?:$/.test(location.protocol)){this.fail(153);return}
+    this.connecting=true;
+    this.onconnect?.();
+    const {frame,item}=this;
     const params=new URLSearchParams({enablejsapi:1,origin:location.origin,playsinline:1,
-      cc_load_policy:1,cc_lang_pref:'en',hl:'en',rel:0});
-    frame.src='https://www.youtube-nocookie.com/embed/'+item.yt+'?'+params;
+      cc_load_policy:1,cc_lang_pref:'en',rel:0});
+    frame.src='https://www.youtube.com/embed/'+item.yt+'?'+params;
     this.timeout=setTimeout(()=>this.fail(),20000);
     api().then(YT=>{
       if(this.dead)return;
@@ -37,14 +44,14 @@ class YouTubeMedia{
         onPlaybackRateChange:e=>{if(!this.dead){this.rate=e.data;this.onrate?.(this.rate)}},
         onApiChange:()=>this.captionSize(this.size),
         onAutoplayBlocked:()=>{if(!this.dead){this.paused=true;this.onblocked?.()}},
-        onError:()=>this.fail()
+        onError:e=>this.fail(e.data)
       }});
     }).catch(()=>this.fail());
   }
-  fail(){
+  fail(code){
     if(this.dead)return;
     clearTimeout(this.timeout);
-    this.paused=true;this.onerror?.();
+    this.paused=true;this.requested=false;this.onerror?.(code);
   }
   ready(){
     if(this.dead)return;
@@ -68,7 +75,10 @@ class YouTubeMedia{
     if(s===1){
       this.metadata();
       this.ended=false;this.paused=false;this.requested=false;
-      if(this.pendingSeek!=null){this.player.seekTo(this.pendingSeek,true);this.pendingSeek=null}
+      if(this.pendingSeek!=null){
+      if(this.pendingSeek>0||this.player.getCurrentTime()>0)this.player.seekTo(this.pendingSeek,true);
+      this.pendingSeek=null;
+    }
       this.onplay?.();
       if(!this.paused)this.onplaying?.();
     }else if(s===2&&!this.requested){
@@ -103,6 +113,7 @@ class YouTubeMedia{
   async play(){
     this.requested=true;this.ended=false;
     if(this.readyState)this.start();
+    else this.connect();
   }
   pause(){
     const needsPause=this.requested||!this.paused||this.player?.getPlayerState?.()===3;
