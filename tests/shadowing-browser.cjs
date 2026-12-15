@@ -41,6 +41,25 @@ const base=process.env.BASE_URL||'http://127.0.0.1:8771/';
       window.speechSynthesis.speak=u=>{said.push(u.text);u.onstart?.();t=setTimeout(()=>u.onend?.(),180)};
       window.speechSynthesis.cancel=()=>clearTimeout(t);
     `});
+    if(u.pathname==='/iframe_api')return r.fulfill({contentType:'application/javascript',body:`
+      window.YT={Player:class{
+        constructor(frame,{events}){window.yt=this;this.events=events;this.s=-1;this.t=0;this.plays=0;
+          setTimeout(()=>{events.onReady();events.onApiChange()},20)}
+        getAvailablePlaybackRates(){return [.5,.75,1,1.25,1.5]}
+        getOptions(){return ['fontSize']}
+        setOption(m,k,v){this.font=v}
+        getCurrentTime(){return this.t}
+        getDuration(){return 158}
+        getPlayerState(){return this.s}
+        seekTo(t){this.t=t}
+        setPlaybackRate(r){this.rate=r}
+        pauseVideo(){clearInterval(this.interval);this.s=2;setTimeout(()=>this.events.onStateChange({data:2}),5)}
+        playVideo(){this.s=1;this.plays++;setTimeout(()=>this.events.onStateChange({data:1}),10);
+          clearInterval(this.interval);this.interval=setInterval(()=>this.t+=.4,20)}
+        destroy(){clearInterval(this.interval);this.dead=true}
+      }};
+      window.onYouTubeIframeAPIReady();
+    `});
     if(u.pathname.endsWith('/sm-pwa.js'))return r.fulfill({contentType:'application/javascript',body:''});
     if(u.origin===new URL(base).origin)return r.continue();
     return r.abort();
@@ -48,6 +67,49 @@ const base=process.env.BASE_URL||'http://127.0.0.1:8771/';
   const shot=async name=>{if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/'+name+'.png'})};
   const go=async path=>{await p.goto(base+path);if(path.startsWith('shadowing'))await $('#shNav').waitFor()};
   try{
+    await go('shadowing.html?item=yt-I_tRSrPru94');
+    await p.waitForFunction(()=>window.yt?.font===1);
+    const src=new URL(await $('#shFrame').getAttribute('src'));
+    assert.equal(src.hostname,'www.youtube-nocookie.com');
+    assert.equal(src.searchParams.get('cc_load_policy'),'1');
+    assert.equal(src.searchParams.get('cc_lang_pref'),'en');
+    await $('#shSize').selectOption('2');
+    assert.equal(await p.evaluate(()=>yt.font),2);
+    await $('#shRate').selectOption('0.75');
+    await click('#shPlay');
+    await p.waitForFunction(()=>yt.t>5);
+    assert.equal(await p.evaluate(()=>yt.rate),.75);
+    await click('#shLast');
+    await p.waitForFunction(()=>yt.plays===4&&yt.s===2);
+    assert(Math.abs(await p.evaluate(()=>+shB.value-(+shA.value))-5)<.01);
+    await click('#shStep');
+    await p.waitForFunction(()=>yt.plays>=5);
+    await $('#shMode').selectOption('3');assert.match(await $('#shHelp').innerText(),/CC/);
+    await $('#shMode').selectOption('2');assert.match(await $('#shHelp').innerText(),/субтитр/);
+    await click('[data-collection="stars"]');
+    await $('#shSpeaker').selectOption('Tom Holland');
+    assert.equal(await $('.material').count(),2);
+    await click('.material >> nth=0');
+    assert.match(await $('#shTitle').innerText(),/Tom Holland/);
+    await $('#shSpeaker').selectOption('');
+    await $('#shSearch').fill('Эмма Стоун');
+    assert.equal(await $('.material').count(),1);
+    await p.evaluate(()=>yt.events.onError({data:150}));
+    await click('#shBackup');
+    assert(await $('#shMedia').isVisible());
+    await go('shadowing.html?item=mia-bag');
+    await $('#shCaption').waitFor();
+    await shot('video');
+    assert.match(await $('#shCaption').innerText(),/Mia/);
+    await click('[data-line="1"]');
+    await p.waitForFunction(()=>shMedia.currentTime>3.09&&!shMedia.paused,null,{timeout:15000});
+    assert.match(await $('#shCaption').innerText(),/phone/);
+    await click('#shHide');assert(await $('#shCaption').isHidden());
+    await $('#shMode').selectOption('2');assert(await $('#shCaption').isVisible());
+    await p.setViewportSize({width:360,height:800});
+    await shot('video-mobile');
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),360);
+    await p.setViewportSize({width:1400,height:1000});
     await go('shadowing.html?item=bakery');
     await shot('day');
     assert.match(await $('#shTitle').innerText(),/bakery/);
@@ -69,6 +131,7 @@ const base=process.env.BASE_URL||'http://127.0.0.1:8771/';
     await $('#shMode').selectOption('4');
     await click('#shMic');await p.waitForFunction(()=>document.querySelector('#shMic').textContent.includes('Стоп'));
     await p.waitForTimeout(1100);await click('#shMic');await $('#shMine').waitFor();
+    assert(await $('#shAnalysis button').isVisible());
     await click('#shCompare');await p.waitForFunction(()=>!document.querySelector('#shMine').paused);
     await click('#shMic');await p.waitForFunction(()=>document.querySelector('#shMic').textContent.includes('Стоп'));
     await p.waitForTimeout(750);await click('#shMic');await $('#shTakes').waitFor();
@@ -88,7 +151,8 @@ const base=process.env.BASE_URL||'http://127.0.0.1:8771/';
     assert.match(await $('#hint').innerText(),/2 из 3|повтори/);
     await click('[data-view="practice"]');
     await $('#shLevel').selectOption('C1');await $('#shGoal').selectOption('IELTS');
-    assert.equal(await $('.material').count(),3);
+    assert.equal(await $('.material').count(),6);
+    assert.equal(await $('.material[data-item="urban-heat"]').count(),1);
     await click('#more summary');await click('#resetFilters');
     await $('#shKind').selectOption('video');await $('#shMedia').waitFor();
     await $('#subFile').setInputFiles({name:'captions.vtt',mimeType:'text/vtt',buffer:Buffer.from('WEBVTT\n\n00:00:00.000 --> 00:00:01.100\nHello\n')});
@@ -123,6 +187,14 @@ const base=process.env.BASE_URL||'http://127.0.0.1:8771/';
       if(name==='sounds')await shot('mobile-sounds');
     }
     await p.setViewportSize({width:1400,height:960});
+    await go('shadowing.html?student=s&item=yt-I_tRSrPru94');
+    await $('#shMode').selectOption('1');
+    assert.equal(await $('#shB').inputValue(),'5');
+    await $('#shGive button').click();
+    await $('#giveNote a').waitFor();
+    assert.deepEqual(JSON.parse(state.hw[0].note).clip,[0,5]);
+    await go('shadowing.html?hw=task');
+    assert.equal(await $('#shB').inputValue(),'5');
     await go('shadowing.html?student=s&item=bakery');
     await $('#shNote').fill('Review this.');
     await click('#shGive button');

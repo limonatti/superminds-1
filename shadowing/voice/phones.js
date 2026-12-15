@@ -1,0 +1,94 @@
+/* HuBERT CTC labels in the order of the source model's vocab.json.
+   Keep variant pronunciations and avoid grading reductions or uncertain matches. */
+(function(root){
+'use strict';
+const labels='AA AE AH AO AW AY B CH D DH EH ER EY F G HH IH IY JH K L M N NG OW OY P R S SH T TH UH UW V W Y Z ZH'.split(' ');
+function normalize(samples){
+  const mean=samples.reduce((a,b)=>a+b,0)/samples.length;
+  const sd=Math.sqrt(samples.reduce((a,b)=>a+(b-mean)**2,0)/samples.length);
+  return sd>.003?samples.map(s=>(s-mean)/sd):null;
+}
+function decode(data,width){
+  const heard=[];
+  let prev=-1;
+  for(let offset=0;offset<data.length;offset+=width){
+    const row=data.subarray(offset,offset+width);
+    const max=Math.max(...row),id=row.indexOf(max);
+    if(labels[id]){
+      const p=1/row.reduce((s,v)=>s+Math.exp(v-max),0),t=(offset/width)*.02+.0125;
+      if(prev===id){
+        const last=heard[heard.length-1];
+        last.end=t;last.p=Math.max(p,last.p);
+      }else heard.push({name:labels[id],t,end:t,p});
+    }
+    prev=id;
+  }
+  return heard;
+}
+function reference(text,dict){
+  const tokens=text.toLowerCase().replace(/[’‘]/g,"'").match(/[a-z]+(?:'[a-z]+)*/g);
+  if(!tokens||tokens.length>24||/[^a-zA-Z’‘'\s.,!?:;…"“”()–—-]/.test(text)||tokens.some(w=>!dict.has(w)))return null;
+  return tokens.map(word=>({word,variants:dict.get(word).map(s=>s.split(' '))}));
+}
+// Dynamic programming across the pronunciation variants of one word at a time.
+function align(target,heard){
+  let row=[{cost:0}];
+  for(let i=1;i<=heard.length;i++)row.push({cost:i,prev:row[i-1]});
+  for(const [index,word] of target.entries()){
+    const paths=word.variants.map(variant=>{
+      let last=row;
+      for(const token of variant){
+        const name=token.replace(/\d/,'');
+        const step={index,name,stress:token.match(/\d/)?.[0]};
+        const next=[{...step,cost:last[0].cost+1,prev:last[0]}];
+        for(let j=1;j<=heard.length;j++){
+          const sound=heard[j-1];
+          const best={...step,sound,cost:last[j-1].cost+Number(sound.name!==name),prev:last[j-1]};
+          if(next[j-1].cost+1<best.cost)next.push({cost:next[j-1].cost+1,prev:next[j-1]});
+          else if(last[j].cost+1<best.cost)next.push({...step,cost:last[j].cost+1,prev:last[j]});
+          else next.push(best);
+        }
+        last=next;
+      }
+      return last;
+    });
+    row=paths.reduce((a,b)=>a.map((step,i)=>step.cost<=b[i].cost?step:b[i]));
+  }
+  const path=row[heard.length],steps=[];
+  for(let step=path;step.prev;step=step.prev)if(step.name)steps.unshift(step);
+  return {steps,cost:path.cost};
+}
+function energy(samples,sound){
+  const center=Math.round((sound.t+sound.end)*8000);
+  const part=samples.subarray(Math.max(0,center-480),center+480);
+  return Math.sqrt(part.reduce((n,y)=>n+y*y,0)/part.length);
+}
+function compare(target,heard,samples){
+  const {steps,cost}=align(target,heard);
+  if(!heard.length||cost>steps.length*.32||steps.filter(x=>x.sound?.p>.6).length<steps.length*.65)return null;
+  const sounds=[],stress=[];
+  for(const [i,word] of target.entries()){
+    const parts=steps.filter(x=>x.index===i);
+    const mismatch=parts.filter(x=>x.sound?.name!==x.name);
+    if(mismatch.length===1&&parts.length>=3&&word.variants.length===1){
+      const s=mismatch[0];
+      // Single-frame spikes gave false alerts on /s/ and /θ/ in short takes.
+      if(s.sound?.p>=.95&&s.sound.end-s.sound.t>=.019&&s.stress!=='0'){
+        sounds.push({word:word.word,expected:s.name,heard:s.sound.name,at:s.sound.t});
+      }
+    }
+    const vowels=parts.filter(s=>s.stress!=null);
+    if(mismatch.length||vowels.length<2||word.variants.length!==1||vowels.some(s=>s.sound.p<.75))continue;
+    const primary=vowels.findIndex(s=>s.stress==='1');
+    if(primary<0)continue;
+    const strengths=vowels.map(s=>energy(samples,s.sound));
+    const peak=strengths.indexOf(Math.max(...strengths));
+    const prominent=peak!==primary&&strengths[peak]>strengths[primary]*1.65&&vowels[peak].stress==='0'?peak+1:null;
+    stress.push({word:word.word,primary:primary+1,prominent});
+  }
+  return {sounds,stress};
+}
+const api={normalize,reference,decode,compare};
+if(typeof module!=='undefined')module.exports=api;
+else root.ShadowPhones=api;
+})(globalThis);

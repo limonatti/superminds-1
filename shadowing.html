@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="sm-warm.css?v=33876983">
-<link rel="stylesheet" href="shadowing/studio.css?v=1e1c109f">
+<link rel="stylesheet" href="shadowing/studio.css?v=65cd10e6">
 <style>
   /* Звуки слева в списке */
   .snd{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--color-divider);
@@ -175,7 +175,7 @@
     <div class="sh-nav" id="shNav" hidden>
       <h1>Shadowing</h1>
       <nav aria-label="Произношение">
-        <button data-view="practice" aria-pressed="true">По уровням</button>
+        <button data-view="practice" aria-pressed="true">Тренировка</button>
         <button data-view="sounds">Звуки</button>
         <button data-view="own">Своя фраза</button>
         <button data-view="history">Мой прогресс</button>
@@ -183,8 +183,10 @@
     </div>
     <section id="studio" class="sh" hidden>
       <details id="library" open>
-        <summary>Библиотека <span id="matchCount"></span></summary>
+        <summary>Видео и уроки <span id="matchCount"></span></summary>
         <div class="sh-filters">
+          <input type="search" id="shSearch" placeholder="Имя, тема или фраза" aria-label="Поиск по имени, теме или фразе">
+          <label>Актёры и звёзды<select id="shSpeaker"></select></label>
           <label>Уровень<select id="shLevel"></select></label>
           <small id="levelHint"></small>
           <label>Цель<select id="shGoal"></select></label>
@@ -192,27 +194,24 @@
             <label>Тема<select id="shTopic"></select></label>
             <label>Длительность<select id="shDuration"><option value="">Любая</option><option value="short">До 1 минуты</option><option value="medium">1–3 минуты</option><option value="long">Более 3 минут</option></select></label>
             <label>Акцент<select id="shAccent"></select></label>
-            <label>Формат<select id="shKind"><option value="">Все материалы</option><option value="speech">С текстом по фразам</option><option value="audio">Аудио VOA</option><option value="video">Видео VOA</option></select></label>
+            <label>Формат<select id="shKind"><option value="">Все материалы</option><option value="youtube">YouTube</option><option value="stars">Интервью со звёздами</option><option value="bbc">Видео BBC</option><option value="lesson">Видео по фразам</option><option value="speech">С текстом по фразам</option><option value="podcast">Подкасты с видео и аудио</option><option value="audio">Аудио VOA</option><option value="video">Видео VOA</option></select></label>
             <button id="resetFilters">Сбросить фильтры</button>
           </details>
-          <input type="search" id="shSearch" placeholder="Найти выпуск или фразу" aria-label="Поиск по библиотеке">
         </div>
         <div id="shResults"></div>
         <small id="feedNote"></small>
       </details>
       <div class="sh-work">
         <div id="shHomework" hidden></div>
+        <nav id="shCollections" aria-label="Подборки">
+          <button data-collection="bbc">BBC</button>
+          <button data-collection="stars">Актёры и звёзды</button>
+          <button data-collection="lesson">Видео по фразам</button>
+          <button data-collection="speech">Тексты</button>
+          <button data-collection="podcast">Подкасты</button>
+          <button data-collection="">Все</button>
+        </nav>
         <div id="shTitle"></div>
-        <section id="daily">
-          <div class="sh-row">
-            <label><span>План на сегодня</span><select aria-label="Длительность плана" id="shMinutes"></select></label>
-            <button id="shStart" class="primary">Начать план</button>
-            <button id="shFinish" hidden>Завершить</button>
-            <strong id="shClock"></strong>
-          </div>
-          <div id="shStages"></div>
-          <small id="shStageText" role="status"></small>
-        </section>
         <div class="sh-row sh-mode">
           <label><span>Режим</span><select aria-label="Режим тренировки" id="shMode"></select></label>
           <span id="shHelp"></span>
@@ -227,7 +226,18 @@
           </div>
           <small id="shRecHint" role="status">Запись остаётся в этой вкладке. При смене материала она удаляется.</small>
           <canvas id="shCurve" hidden aria-label="Высота голоса и громкость записи"></canvas>
+          <div id="shAnalysis"></div>
         </div>
+        <section id="daily">
+          <div class="sh-row">
+            <label><span>План на сегодня</span><select aria-label="Длительность плана" id="shMinutes"></select></label>
+            <button id="shStart" class="primary">Начать план</button>
+            <button id="shFinish" hidden>Завершить</button>
+            <strong id="shClock"></strong>
+          </div>
+          <div id="shStages"></div>
+          <small id="shStageText" role="status"></small>
+        </section>
         <details id="shVocab">
           <summary>Лексика и произношение</summary>
           <div id="shPairs" class="sh-row"></div>
@@ -268,14 +278,17 @@
 <script src="coursework-store.js?v=b780e7a7"></script>
 <script src="sm-chat-recorder.js?v=f6558312"></script>
 <script src="shadowing/library.js?v=18804b68"></script>
-<script src="shadowing/player.js?v=7b092739"></script>
-<script src="shadowing/studio.js?v=af941ee2"></script>
+<script src="shadowing/videos.js?v=907e824e"></script>
+<script src="shadowing/coach.js?v=4194c663"></script>
+<script src="shadowing/youtube.js?v=e04239bc"></script>
+<script src="shadowing/player.js?v=adf25d82"></script>
+<script src="shadowing/studio.js?v=1ca4827e"></script>
 <script>
 const esc = SMUI.esc, icon = SMUI.icon;
 
 /* ---------- состояние ---------- */
 let SOUNDS = [], PHRASES = [], sndSel = 0, phSel = 0, OWN = false, ownForm = false;
-let refTrack = null, myTrack = null, myUrl = null, refAudio = null, slow = false;
+let lastBlob=null,refTrack = null, myTrack = null, myUrl = null, refAudio = null, slow = false;
 let lastCompare = null, lastWords = null, wordsState = null, BEST = {};
 let refVersion = 0, refDelay, refActive = false, pendingMic = false, phraseRun = 0;
 let sess = null, sessStop = null, ownAudioUrl = null, playback = null;
@@ -341,6 +354,7 @@ async function loadBest(){
 const bestKey = p => p.own ? p.text : p.id;
 
 function resetTake(){
+  lastBlob=null;
   refTrack = null; myTrack = null; lastCompare = null; lastWords = null; wordsState = null;
   if (myUrl){ URL.revokeObjectURL(myUrl); myUrl = null; }
 }
@@ -554,7 +568,7 @@ function drawPane(){
       '<small>'+(canGraph?'Есть аудио для сравнения интонации.':'Образец читает синтезатор. График покажет только твой голос.')+
         ' Для проверки слов браузер может отправлять речь на распознавание.</small>' +
     '</div>' +
-    '<div id="res"></div>' +
+    '<div class="sh" id="oldAnalysis"></div><div id="res"></div>' +
     '<div class="chart" id="oldChart" hidden><canvas id="cv" hidden></canvas><div class="cap" id="cap"></div></div>' +
     (PHRASES.length>1?'<div class="phrase-nav"><button data-p="'+(phSel-1)+'" '+(phSel===0?'disabled':'')+'>← Назад</button><span>Фраза '+(phSel+1)+' из '+PHRASES.length+'</span><button data-p="'+(phSel+1)+'" '+(phSel===PHRASES.length-1?'disabled':'')+'>Дальше →</button></div>':'') +
     '<details class="old-extra"><summary>Голос и акцент · '+(ACCENT==='US'?'американский':'британский')+'</summary>'+voiceBar()+'</details>' +
@@ -566,7 +580,7 @@ function drawPane(){
 
     (ph.yt_id ? '<div class="yt"><div class="sect" style="padding-left:0"><span>Живой пример</span><span>как звучит в речи</span></div>' +
       '<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(ph.yt_id)+
-        '?start='+(ph.yt_start||0)+(ph.yt_end?'&end='+ph.yt_end:'')+'&rel=0" ' +
+        '?start='+(ph.yt_start||0)+(ph.yt_end?'&end='+ph.yt_end:'')+'&rel=0&cc_load_policy=1&cc_lang_pref=en&playsinline=1" ' +
         'title="Пример произношения" allow="accelerometer; encrypted-media; picture-in-picture" ' +
         'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>' +
       '<div class="cap">Видео открывается с сервера YouTube — оно не хранится на платформе.</div></div>' : "") +
@@ -582,6 +596,7 @@ function drawPane(){
     }).join("") + '</div>' : "");
 
   bind();
+  if(lastBlob)ShadowCoach.attach(document.getElementById('oldAnalysis'),lastBlob,ph.text);
   if (myTrack || refTrack) redraw();
   if (lastCompare) drawResult();
   if (window.VL && VL.recording()){
@@ -770,6 +785,8 @@ async function toggleRec(){
 
   if (myUrl) URL.revokeObjectURL(myUrl);
   myUrl = take.url;
+  lastBlob=take.blob;
+  ShadowCoach.attach(document.getElementById('oldAnalysis'),lastBlob,ph.text);
   window.ShadowStudio?.oldActivity?.("record", OWN);
   enableCompare();
 

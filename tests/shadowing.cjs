@@ -25,3 +25,36 @@ assert.deepEqual(L.subtitles('WEBVTT\n\n00:01.000 --> 00:02.100\nOne\n\n2\n00:00
 ]);
 assert.deepEqual(L.subtitles('00:00:03.000 --> 00:00:02.000\nBad'),[]);
 console.log('Shadowing plans, levels, goals, daily selection, RSS sources and SRT / WebVTT passed.');
+const videos=require('../shadowing/videos');
+const phones=require('../shadowing/voice/phones');
+const fs=require('node:fs');
+assert.equal(new Set(videos.map(v=>v.id)).size,videos.length);
+assert(videos.filter(v=>v.speakers?.length).length>=8);
+for(const v of videos){
+  assert(v.prompt&&v.pairs.length&&L.levels[v.level]&&L.accents[v.accent]);
+  if(v.yt){
+    assert.match(v.yt,/^[a-zA-Z0-9_-]{11}$/);
+    assert.equal(v.link,'https://www.youtube.com/watch?v='+v.yt);
+  }else{
+    const cues=L.subtitles(fs.readFileSync(v.captions,'utf8'));
+    assert(cues.length>=5&&cues.every(c=>c.b<=v.seconds));
+    assert(fs.existsSync(v.url)&&fs.existsSync(v.poster));
+  }
+}
+const dict=new Map([['think',['TH IH1 NG K']],['it',['IH1 T']],['read',['R IY1 D','R EH1 D']]]);
+const sounds=s=>s.split(' ').map((name,i)=>({name,t:i*.1,end:i*.1+.04,p:.96}));
+const samples=new Float32Array(16000).fill(.4);
+const target=phones.reference('Think it.',dict);
+assert.equal(phones.compare(target,sounds('S IH NG K IH T'),samples).sounds[0].expected,'TH');
+assert.equal(phones.compare(target,sounds('S'),samples),null);
+const spike=sounds('S IH NG K IH T');spike[0].end=spike[0].t;
+assert.deepEqual(phones.compare(target,spike,samples).sounds,[]);
+const weak=sounds('S IH NG K IH T');weak[0].p=.3;
+assert.deepEqual(phones.compare(target,weak,samples).sounds,[]);
+assert.deepEqual(phones.compare(phones.reference('Read',dict),sounds('R EH D'),samples).sounds,[]);
+assert.equal(phones.reference('Unknown name',dict),null);
+assert.equal(phones.normalize(new Float32Array(100)),null);
+const frames=new Float32Array(43*5).fill(-10);
+[31,31,40,16,40].forEach((token,i)=>frames[i*43+token]=4);
+assert.deepEqual(phones.decode(frames,43).map(v=>v.name),['TH','IH']);
+console.log('Video catalogue, timed text, CTC decoding, phoneme substitution and uncertainty checks passed.');

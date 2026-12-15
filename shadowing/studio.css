@@ -202,3 +202,58 @@
   #shText{max-height:33vh}
   .sh .transport{position:sticky;z-index:2;top:54px;padding-block:5px;background:var(--color-bg)}
 }
+
+/* Watch the speaker and read captions without covering the native controls. */
+#library{scroll-margin-top:62px}
+#shCollections{display:flex;flex-wrap:wrap;gap:6px;padding:12px clamp(16px,2vw,32px) 0}
+#shCollections button{font-size:13px;min-height:36px;padding:6px 10px;background:var(--color-surface)}
+#shCollections button[aria-pressed=true],#shLast{color:var(--color-accent);background:var(--color-accent-100);border-color:var(--color-accent)}
+#shResults .material{display:flow-root}
+#shResults .material img{float:left;width:clamp(78px,33%,138px);aspect-ratio:16/10;object-fit:cover;margin:3px 12px 4px 0;border-radius:8px}
+#shResults .material small{font-size:12px}
+#shResults .material strong{line-height:1.22}
+.sh-work #shTitle{border:0;padding-block:12px 6px}
+.sh-work h2{font-size:clamp(23px,2vw,30px);line-height:1.14}
+.sh-work .sh-mode{align-items:center;padding-block:6px 10px;border:0}
+.sh-mode label,.sh-cc label{display:flex;align-items:center;gap:8px}
+.sh-film #shPlayer{padding-top:0}
+#shScreen,video#shMedia{width:100%;aspect-ratio:16/9;min-height:200px;max-height:max(210px,47vh);background:#191818;margin:0 auto;border-radius:12px;overflow:hidden}
+#shScreen iframe{display:block;width:100%;height:100%;border:0;min-height:200px}
+.sh-cc,#shUnavailable{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;line-height:1.35;color:var(--quiet);font-weight:750;margin-top:6px}
+#shSize{font-size:13px;min-height:34px;padding:5px}
+#shUnavailable{background:var(--color-surface-warm);padding:12px;border-radius:9px;color:var(--color-text)}
+#shCaption{display:block;margin:6px auto 0;width:100%;padding:10px 18px;line-height:1.32;background:var(--color-text);color:var(--color-bg);font-size:clamp(18px,1.6vw,25px);text-wrap:balance;overflow-wrap:anywhere}
+.sh-film .transport{margin-top:10px}
+.sh-film .transport button{flex:1 1 auto}
+.sh-film .transport #shPlay{min-width:130px}
+#shSelection{font-variant-numeric:tabular-nums;font-size:14px}
+@media(min-width:981px){
+  #studio{grid-template-columns:clamp(278px,28%,385px) minmax(0,1fr)}
+  #shResults{max-height:max(60vh,465px)}
+  .sh-filters{gap:6px;padding-bottom:10px}
+  .sh-filters label{gap:2px}
+  .sh-filters input,.sh-filters select{min-height:36px}
+}
+@media(max-width:600px){
+  #shCollections{display:grid;grid-template-columns:1fr 1.35fr 1.45fr;gap:4px;padding:8px 10px 0}
+  #shCollections button{font-size:12px;padding:5px 2px;min-height:38px;line-height:1.16}
+  .sh-film .sh-mode label{flex:1 1 100%}
+  .sh-film .sh-mode span{font-size:12px}
+  .sh-work #shTitle{padding-top:8px}
+  .sh-film #shPlayer{padding-inline:10px}
+  .sh-film .transport{position:static;gap:6px;margin-top:2px}
+  .sh-film .transport #shPlay{min-width:0}
+  #shLast{grid-column:span 2}
+  .sh-film #shHide{grid-column:1/-1}
+  #shCC{flex:1 1 110px;font-size:12px}
+  .sh-cc label{font-size:0;gap:0}
+  #shCaption{padding:8px}
+}
+#oldAnalysis:not(:empty){padding:0 18px 16px}
+.sh-coach{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin-top:12px;padding:12px 0;border-top:var(--line)}
+.sh-coach label{flex:1 1 240px}
+.sh-coach input{width:100%;min-width:0}
+.sh-coach small,.sh-coach div{flex:1 1 100%;overflow-wrap:anywhere}
+.sh-coach button{background:var(--color-accent);color:white}
+.sh-coach p{margin:6px 0;font-size:15px;line-height:1.45}
+#shAnalysis{font-size:14px}
