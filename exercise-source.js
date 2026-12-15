@@ -17,7 +17,10 @@ function render(doc){
  const s=doc._focus;let sources=s.model.sources;
  if(s.full)sources=sources.filter((source,i)=>sources.findIndex(other=>other.image===source.image)===i).map(source=>({...source,box:[0,0,1,1],context:false}));
  s.renderedSources=sources;
- doc.replaceChildren();doc.style.width=(s.zoom*100)+'%';
+ doc.replaceChildren();
+ // Override the mobile fit-to-width rule only when the learner changes scale.
+ doc.style.setProperty('width',(s.zoom*100)+'%',s.zoom===1?'':'important');
+ doc.style.setProperty('max-width',s.zoom>1?'none':'',s.zoom>1?'important':'');
  for(const source of sources){
   const section=document.createElement('figure');section.className='focus-sheet';
   if(!s.full&&Number.isFinite(source.maxWidth)&&source.maxWidth>0){section.style.maxWidth=source.maxWidth+'px';section.style.marginInline='auto'}
@@ -31,7 +34,7 @@ function render(doc){
 function fit(host){
  const doc=host.querySelector('.focus-document');if(!doc?._focus)return;
  if(host.dataset.sourceFit==='width'){for(const figure of doc.querySelectorAll('.focus-sheet'))figure.style.setProperty('width',host.clientWidth*doc._focus.zoom+'px','important');return}
- const dialog=host.closest('.play-dialog');if(dialog){const available=host.clientWidth,body=host.closest('.focus-columns,.material-study'),bank=dialog.querySelector('.play-workbench'),chrome=(body?body.getBoundingClientRect().top-dialog.getBoundingClientRect().top:160)+(host.querySelector('.focus-source-controls')?.offsetHeight||0)+52,height=Math.max(180,Math.min(820,innerHeight-32)-chrome-(bank?.offsetHeight||180));for(const figure of doc.querySelectorAll('.focus-sheet'))figure.style.setProperty('width',Math.min(available,Math.max(Math.min(300,available),height*Number(figure.dataset.aspect))*doc._focus.zoom)+'px','important');return}
+ const dialog=host.closest('.play-dialog');if(dialog){const available=host.clientWidth,body=host.closest('.focus-columns,.material-study'),bank=dialog.querySelector('.play-workbench'),chrome=(body?body.getBoundingClientRect().top-dialog.getBoundingClientRect().top:160)+(host.querySelector('.focus-source-controls')?.offsetHeight||0)+52,height=Math.max(180,Math.min(820,innerHeight-32)-chrome-(bank?.offsetHeight||180));for(const figure of doc.querySelectorAll('.focus-sheet'))figure.style.setProperty('width',(Math.min(available,Math.max(Math.min(300,available),height*Number(figure.dataset.aspect)))*doc._focus.zoom)+'px','important');return}
  const height=host.clientHeight-(host.querySelector('.focus-source-controls')?.offsetHeight||0)-(doc.querySelector('figcaption')?.offsetHeight||18)-32;for(const figure of doc.querySelectorAll('.focus-sheet')){figure.style.width=innerWidth>760&&height>100&&figure.dataset.context==='false'?Math.min(doc.clientWidth,height*Number(figure.dataset.aspect)*doc._focus.zoom)+'px':'100%'}
 }
 function change(host,changes){const doc=host?.matches('.focus-document')?host:host?.querySelector('.focus-document');if(!doc?._focus)return;Object.assign(doc._focus,changes);render(doc)}

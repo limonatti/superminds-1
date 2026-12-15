@@ -67,6 +67,7 @@
   OutcomesPractice.enhance({exercise:e,record,save:()=>saveDraft(),course:D});window.OutcomesFocus?.mount({exercise:e,record,save:()=>saveDraft(),sequence:taskSequence(),navigate:id=>{const next=taskSequence().find(t=>t.e.id===id);if(!next)return;saveDraft();active=null;if(next.page!==S.id)go(next.page);openTask(next.e)}});if(checked&&auto)renderFeedback(OutcomesGrader.check(e.check,record.values));
   $('#modalTitle').tabIndex=-1;$('#modalTitle').focus({preventScroll:true});
   focusDialog();
+  if($('#modal').classList.contains('cf-dialog'))window.ExerciseSource.controls($('.exerciseSource'));
   if(e.photoPractice){window.OutcomesPhotos.mount(e,record,saveDraft);window.ExerciseSource.controls($('.exerciseSource'));}
  }
  let skipDragClick=false;

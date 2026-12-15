@@ -9,7 +9,9 @@ function tracks(e,course,book,page){
  const text=root.OUTCOMES_INTERACTIONS?.[e.id]?.text||'';
  const explicit=e.audioTracks||e.practice?.tracks;
  if(explicit)return course.media.filter(m=>m.book===book&&explicit.map(String).includes(String(m.track)));
- const heading=text.split('\n').slice(0,3).join(' ');
+ let heading=text.split('\n').slice(0,3).join(' ');
+ // A bare exercise number before “Work in pairs” is not an audio badge.
+ if(book==='sb')heading=heading.replace(/^\s*(\d+)\b(?=\s+Work in pairs)/i, (label,n)=>String(e.n)===n?'':label);
  const sourceTracks=book==='wb'?course.media.filter(m=>m.book===book&&new RegExp(String(m.track).replace('.','\\.')+'\\b').test(heading)).map(m=>String(m.track)):[...heading.matchAll(/\b(\d{1,3})[\]|]?\s+(?:Listen|Read and listen|Learn to say|Work in pairs)/gi)].map(m=>m[1]);
  if(sourceTracks.length)return course.media.filter(m=>m.book===book&&sourceTracks.includes(String(m.track)));
  return course.media.filter(m=>m.book===book&&(sourceTracks.includes(String(m.track))||(/listen|repeat|pronunciation/i.test(e.instruction)&&m.pages.includes(page.page))));
