@@ -25,10 +25,15 @@ function decode(data,width){
   }
   return heard;
 }
+// Small supplement for compounds in the recordings. Multiple variants suppress
+// substitution warnings when the speaker uses a different vowel in "jaw".
+const extra=new Map([['jawlines',['JH AO1 L AY2 N Z','JH AA1 L AY2 N Z']],['seascape',['S IY1 S K EY2 P']]]);
 function reference(text,dict){
+  text=text.replace(/\bcafé(?![a-z])/gi,'cafe');
   const tokens=text.toLowerCase().replace(/[’‘]/g,"'").match(/[a-z]+(?:'[a-z]+)*/g);
-  if(!tokens||tokens.length>24||/[^a-zA-Z’‘'\s.,!?:;…"“”()–—-]/.test(text)||tokens.some(w=>!dict.has(w)))return null;
-  return tokens.map(word=>({word,variants:dict.get(word).map(s=>s.split(' '))}));
+  const pronunciations=word=>dict.get(word)||extra.get(word)||(word==='artefact'?dict.get('artifact'):null);
+  if(!tokens||tokens.length>24||/[^a-zA-Z’‘'\s.,!?:;…"“”()–—-]/.test(text)||tokens.some(w=>!pronunciations(w)))return null;
+  return tokens.map(word=>({word,variants:pronunciations(word).map(s=>s.split(' '))}));
 }
 // Dynamic programming across the pronunciation variants of one word at a time.
 function align(target,heard){

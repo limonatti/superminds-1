@@ -57,6 +57,19 @@ for(const v of videos){
     }
   }
 }
+const known=new Map(fs.readFileSync('shadowing/voice/cmudict.dict','utf8').trim().split('\n')
+  .map(row=>[row.split(' ')[0].split('(')[0],['']]));
+for(const level of Object.keys(L.levels)){
+  assert(videos.find(i=>i.level===level).captions,'captioned start for '+level);
+}
+for(const i of videos.concat(L.scripts)){
+  const lines=i.captions?L.subtitles(fs.readFileSync(i.captions,'utf8')).map(c=>c.line):i.lines;
+  for(const line of lines)assert(phones.reference(line,known),'missing dictionary word in '+i.id+' / '+line);
+}
+const room=videos.find(i=>i.id==='ideas-room');
+const wordsIn=file=>L.subtitles(fs.readFileSync(file,'utf8')).map(c=>c.line).join(' ');
+assert.equal(wordsIn(room.captions),wordsIn('focus-4-active-teach/resources/review-1-1-1-4/video-captions.vtt'));
+assert(L.subtitles(fs.readFileSync(room.captions,'utf8')).every(c=>c.b-c.a<=5));
 const dict=new Map([['think',['TH IH1 NG K']],['it',['IH1 T']],['read',['R IY1 D','R EH1 D']]]);
 const sounds=s=>s.split(' ').map((name,i)=>({name,t:i*.1,end:i*.1+.04,p:.96}));
 const samples=new Float32Array(16000).fill(.4);

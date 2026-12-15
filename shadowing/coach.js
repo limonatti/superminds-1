@@ -67,7 +67,7 @@ function release(){
 function run(samples,text){
   if(job)release();
   clearTimeout(idle);
-  worker??=new Worker('shadowing/voice/worker.js?v=1');
+  worker??=new Worker('shadowing/voice/worker.js?v=2');
   return new Promise(resolve=>{
     const timeout=setTimeout(()=>{job({error:'model'});release()},180000);
     job=value=>{

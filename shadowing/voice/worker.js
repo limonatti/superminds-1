@@ -1,6 +1,6 @@
 /* No recording or reference text leaves this worker. Fetch only static assets. */
 'use strict';
-importScripts('./ort.wasm.min.js','./phones.js');
+importScripts('./ort.wasm.min.js','./phones.js?v=2');
 ort.env.wasm.numThreads=1;
 ort.env.wasm.wasmPaths=new URL('./',self.location.href).href;
 const modelURL='https://huggingface.co/ron-jo/hubert-base-phoneme-en-onnx/resolve/f3bb2cd6e990ec859a9a2f7bb5e29d083893dd41/hubert_phoneme_int8.onnx';

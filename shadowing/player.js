@@ -39,7 +39,7 @@ class Player {
           <${tag} id="shMedia" controls playsinline preload="${item.captions?'metadata':'none'}" aria-label="Образец"
           ${item.poster?'poster="'+esc(item.poster)+'"':''} src="${esc(item.url)}"></${tag}>`}
         <button id="shCaption" lang="en" hidden title="Повторить эту фразу"></button>
-        <strong id="shTurn" hidden>Твоя очередь · повтори вслух</strong>
+        <strong id="shTurn" role="status" hidden>Твоя очередь · повтори вслух</strong>
         <div id="shDrills" hidden>
           <button id="shTriple">Эту фразу × 3</button>
           <button id="shSeries" aria-pressed="false">Все фразы с паузами</button>
@@ -135,7 +135,7 @@ class Player {
     };
     $('shCaption').onclick=()=>this.practiceLine(this.index);
     $('shTriple').onclick=()=>this.practiceLine(this.index<0?0:this.index,3);
-    $('shStepCue').onclick=()=>this.practiceLine(this.index+1);
+    $('shStepCue').onclick=()=>this.practiceLine(this.nextCue());
     $('shSeries').onclick=()=>{
       if(this.busy())return;
       if(this.series){this.stop();this.seriesState(false);return}
@@ -156,6 +156,9 @@ class Player {
     this.series=on;
     $('shSeries').setAttribute('aria-pressed',String(on));
     $('shSeries').textContent=on?'Остановить серию':'Все фразы с паузами';
+  }
+  nextCue(){
+    return this.index>=0?this.index+1:this.cues.findIndex(c=>c.a>this.media.currentTime);
   }
   practiceLine(i,count,series=false){
     const cue=this.cues[i];
@@ -216,8 +219,8 @@ class Player {
     if($('shListeningTip'))$('shListeningTip').hidden=!visible;
     $('shDrills').hidden=!this.cues.length;
     if(this.cues.length){
-      $('shLast').hidden=true;
-      $('shStep').hidden=true;
+      // Keep the time-based shortcut under precise controls for captioned lessons.
+      if($('shLast').parentElement.classList.contains('transport'))$('subFile').closest('details').append($('shLast'));
     }
     $('shSaveLine').hidden=!visible||!has;
     $('shHide').hidden=!has;
@@ -238,7 +241,7 @@ class Player {
   }
   highlight(i){
     this.index=i;
-    $('shStepCue').disabled=i===this.cues.length-1;
+    $('shStepCue').disabled=!this.cues[this.nextCue()];
     $('shTriple').disabled=i<0;
     $('shCaption').hidden=!this.cues[i]||$('shText').hidden;
     $('shCaption').textContent=this.cues[i]?.line||'';
@@ -298,7 +301,7 @@ class Player {
     if(this.speech&&!full)$('shBounds').open=true;
     $('shFull').disabled=full;
     if(this.media){
-      $('shStep').hidden=!!this.cues.length||full||this.b>=this.end()-.1;
+      $('shStep').hidden=number>=0||full||this.b>=this.end()-.1;
       $('shOnce').textContent=full?'↻ С начала':'↻ Повторить';
     }
   }

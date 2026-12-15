@@ -103,6 +103,19 @@ const base=process.env.BASE_URL||'http://127.0.0.1:8771/';
     }
     assert.equal(await $('#shFrame').count(),0,'daily practice starts without a YouTube frame');
     assert.equal(await $('#shMedia').count(),1);
+    for(const level of ['A1','A2','B1','B2','C1','C2']){
+      await $('#shLevel').selectOption(level);
+      assert.equal(await $('#shFrame').count(),0,level);
+      assert.equal(await $('#shMedia').count(),1);
+    }
+    await go('shadowing.html?item=ideas-room');
+    await $('#shCaption').waitFor();
+    assert.equal(await $('#shText button').count(),29);
+    await p.evaluate(()=>{shMedia.currentTime=8.3});
+    await p.waitForFunction(()=>shCaption.hidden);
+    await click('#shStepCue');
+    assert.equal(await $('#shA').inputValue(),'10');
+    assert.match(await $('#shCaption').innerText(),/desk two years ago/);
     await go('shadowing.html?item=yt-I_tRSrPru94');
     assert.match(await $('#shBackup').innerText(),/Anna/);
     await click('#shPoster');await p.waitForFunction(()=>window.yt?.font===1&&shClock.textContent);

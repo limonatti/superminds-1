@@ -248,6 +248,11 @@ function start(user,role,stopSounds){
       return list;
     }
     if(kind==='saved')matches.sort((a,b)=>history.records['pin:'+b.id].at-history.records['pin:'+a.id].at);
+    // Keep direct playback available first even when combining filters.
+    else if(matches[0]?.yt){
+      const local=matches.findIndex(i=>i.captions&&!i.yt);
+      if(local>0)matches.unshift(matches.splice(local,1)[0]);
+    }
     return matches;
   }
   function results(){

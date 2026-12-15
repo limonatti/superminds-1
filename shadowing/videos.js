@@ -122,7 +122,7 @@ add('pjFlVc-EDzc',393,'B2','GB',bbc,six,'What should you eat for a better night�
 
 // These are existing, independently authored English with Asya videos with timed text.
 function local(id,base,poster,level,accent,seconds,title,topic,prompt,pairs){
-  return {id,kind:'lesson',url:base+'.mp4',captions:base.endsWith('/bag')?base+'.vtt':base.replace('room-of-ideas','video-captions.vtt'),
+  return {id,kind:'lesson',url:base+'.mp4',captions:base.endsWith('/bag')?base+'.vtt':'shadowing/clips/ideas-room.vtt',
     poster,level,accent,seconds,title,topic,prompt,pairs,source:'English with Asya',show:'Видео по фразам',
     goals:[0,1,5].map(n=>L.goals[n]),lines:[]};
 }
@@ -134,7 +134,8 @@ videos.splice(7,0,local('ideas-room',room+'room-of-ideas',room+'video-poster.jpg
 const clips=typeof module==='undefined'?(root.ShadowClips||[]):require('./clips');
 // Bring the independent lesson, podcasts and accent samples into the first screen.
 const featured=['introductions','michael-caine','chloe-moretz','yt-I_tRSrPru94','yt-XBjp1oEZcwU',
-  'mia-bag','yt-zY24s2P1RRM','sophie-scott','yt-lrTRNbC3BDQ','benedict-cumberbatch','ideas-room'];
+  'friday-plans','sophie-scott','jk-rowling','chimamanda-adichie','mia-bag','yt-zY24s2P1RRM',
+  'yt-lrTRNbC3BDQ','benedict-cumberbatch','ideas-room'];
 const catalogue=[...clips,...videos].sort((a,b)=>{
   const rank=i=>featured.includes(i.id)?featured.indexOf(i.id):featured.length;
   return rank(a)-rank(b);
