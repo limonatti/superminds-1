@@ -10,7 +10,11 @@ const levels = {
   C2:['Proficiency','Наука, общество и разные акценты']
 };
 const goals = ['General English','Everyday English','Travel English','Academic English','IELTS','ЕГЭ / ОГЭ'];
-const accents = {GB:'Британский',US:'Американский',AU:'Австралийский',mix:'Разные акценты'};
+const accents = {GB:'Британский',Cockney:'Кокни · Лондон',Scotland:'Шотландский',Liverpool:'Ливерпульский',
+  Yorkshire:'Йоркширский',IE:'Ирландский',US:'Американский',AU:'Австралийский',NG:'Нигерийский',mix:'Разные акценты'};
+const british = ['GB','Cockney','Scotland','Liverpool','Yorkshire'];
+const matchesAccent = (item,key)=>!key||item.accent===key||key==='GB'&&british.includes(item.accent);
+const language = key=>'en-'+(british.includes(key)||key==='mix'?'GB':key);
 const modes = [
   ['Listen & Understand','Дослушай до конца. Какую главную мысль ты услышал?'],
   ['Listen & Repeat','После каждой фразы будет пауза. Повтори её вслух, сохраняя ритм.'],
@@ -132,7 +136,7 @@ function choose(items,records,day) {
   const list=fresh.length?fresh:items;
   return list[Math.floor(Date.parse(day)/86400000)%list.length];
 }
-const api={levels,goals,accents,modes,minutes,plan,scripts,sources,episode,subtitles,choose};
+const api={levels,goals,accents,language,matchesAccent,modes,minutes,plan,scripts,sources,episode,subtitles,choose};
 if(typeof module!=='undefined')module.exports=api;
 else root.ShadowLibrary=api;
 })(globalThis);

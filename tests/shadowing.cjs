@@ -29,7 +29,14 @@ const videos=require('../shadowing/videos');
 const phones=require('../shadowing/voice/phones');
 const fs=require('node:fs');
 assert.equal(new Set(videos.map(v=>v.id)).size,videos.length);
-assert(videos.filter(v=>v.speakers?.length).length>=8);
+assert(videos.filter(v=>v.speakers?.length).length>=30);
+assert(videos.filter(v=>v.kind==='youtube').length>=40);
+assert(videos.some(v=>v.kind==='voice'&&v.accent==='Cockney'));
+assert(videos.some(v=>v.kind==='lesson'&&v.speakers?.length));
+assert(videos.some(v=>v.kind==='voice'&&v.show==='The Life Scientific'));
+assert(L.matchesAccent({accent:'Scotland'},'GB')&&L.matchesAccent({accent:'Cockney'},'GB'));
+assert(!L.matchesAccent({accent:'IE'},'GB'));
+assert.equal(L.language('Cockney'),'en-GB');
 for(const v of videos){
   assert(v.prompt&&v.pairs.length&&L.levels[v.level]&&L.accents[v.accent]);
   if(v.yt){
@@ -37,8 +44,17 @@ for(const v of videos){
     assert.equal(v.link,'https://www.youtube.com/watch?v='+v.yt);
   }else{
     const cues=L.subtitles(fs.readFileSync(v.captions,'utf8'));
-    assert(cues.length>=5&&cues.every(c=>c.b<=v.seconds));
-    assert(fs.existsSync(v.url)&&fs.existsSync(v.poster));
+    assert(cues.length>=(v.licence?4:5)&&cues.every(c=>c.b<=v.seconds),v.id);
+    assert(fs.existsSync(v.url));
+    if(v.kind==='lesson')assert(fs.existsSync(v.poster));
+    if(v.kind==='voice')assert.equal(v.wave.length,64);
+    if(v.licence){
+      assert.equal(cues[0].a,0);
+      assert.equal(cues.at(-1).b,v.seconds);
+      assert(cues.every((c,n)=>!n||cues[n-1].b===c.a));
+      assert(v.tip&&v.credit);
+      assert.match(v.link,v.licence==='VOA'?/^https:\/\/learningenglish\.voanews\.com\/a\//:/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    }
   }
 }
 const dict=new Map([['think',['TH IH1 NG K']],['it',['IH1 T']],['read',['R IY1 D','R EH1 D']]]);

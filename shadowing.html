@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="sm-warm.css?v=33876983">
-<link rel="stylesheet" href="shadowing/studio.css?v=cd469aa9">
+<link rel="stylesheet" href="shadowing/studio.css?v=66111ed9">
 <style>
   /* Звуки слева в списке */
   .snd{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--color-divider);
@@ -183,33 +183,37 @@
     </div>
     <section id="studio" class="sh" hidden>
       <details id="library" open>
-        <summary>Видео и уроки <span id="matchCount"></span></summary>
+        <summary>Библиотека <span id="matchCount" aria-live="polite"></span></summary>
         <div class="sh-filters">
-          <input type="search" id="shSearch" placeholder="Имя, тема или фраза" aria-label="Поиск по имени, теме или фразе">
-          <label>Актёры и звёзды<select id="shSpeaker"></select></label>
+          <input type="search" id="shSearch" placeholder="Имя, акцент или тема" aria-label="Поиск по имени, акценту, теме или фразе">
+          <label>Актёры и спикеры<select id="shSpeaker"></select></label>
           <label>Уровень<select id="shLevel"></select></label>
           <small id="levelHint"></small>
+          <label>Акцент<select id="shAccent"></select></label>
           <label>Цель<select id="shGoal"></select></label>
           <details id="more"><summary>Ещё фильтры</summary>
             <label>Тема<select id="shTopic"></select></label>
             <label>Длительность<select id="shDuration"><option value="">Любая</option><option value="short">До 1 минуты</option><option value="medium">1–3 минуты</option><option value="long">Более 3 минут</option></select></label>
-            <label>Акцент<select id="shAccent"></select></label>
-            <label>Формат<select id="shKind"><option value="">Все материалы</option><option value="youtube">YouTube</option><option value="stars">Интервью со звёздами</option><option value="bbc">Видео BBC</option><option value="lesson">Видео по фразам</option><option value="speech">С текстом по фразам</option><option value="podcast">Подкасты с видео и аудио</option><option value="audio">Аудио VOA</option><option value="video">Видео VOA</option></select></label>
+            <label>Формат<select id="shKind"><option value="">Все материалы</option><option value="direct">Без YouTube</option><option value="saved">Избранное</option><option value="accents">Акценты</option><option value="voice">Голоса BBC Radio 4</option><option value="youtube">YouTube</option><option value="stars">Актёры и спикеры</option><option value="bbc">BBC · уроки и интервью</option><option value="bbc-video">BBC Learning English</option><option value="lesson">Видео по фразам</option><option value="speech">С текстом по фразам</option><option value="podcast">Подкасты с видео и аудио</option><option value="audio">Аудио VOA</option><option value="video">Видео VOA</option></select></label>
             <button id="resetFilters">Сбросить фильтры</button>
           </details>
         </div>
+        <div id="shCollectionTools" class="sh-row" hidden></div>
         <div id="shResults"></div>
         <small id="feedNote"></small>
       </details>
       <div class="sh-work">
         <div id="shHomework" hidden></div>
         <nav id="shCollections" aria-label="Подборки">
+          <button data-collection="">Все</button>
+          <button data-collection="lesson">Видео по фразам</button>
+          <button data-collection="podcast">Подкасты</button>
           <button data-collection="bbc">BBC</button>
           <button data-collection="stars">Актёры и звёзды</button>
-          <button data-collection="lesson">Видео по фразам</button>
+          <button data-collection="accents">Акценты</button>
           <button data-collection="speech">Тексты</button>
-          <button data-collection="podcast">Подкасты</button>
-          <button data-collection="">Все</button>
+          <button data-collection="direct">Без YouTube</button>
+          <button data-collection="saved">Избранное</button>
         </nav>
         <div id="shTitle"></div>
         <div class="sh-row sh-mode">
@@ -274,15 +278,16 @@
 <script src="sm-shell.js?v=c94693f9"></script>
 <script src="sm-voice.js?v=6a1358e3"></script>
 <script src="sm-speech.js?v=e3dba6c4"></script>
-<script src="sm-voice-lab.js?v=ee30ed82"></script>
+<script src="sm-voice-lab.js?v=57a0e774"></script>
 <script src="coursework-store.js?v=b780e7a7"></script>
 <script src="sm-chat-recorder.js?v=f6558312"></script>
-<script src="shadowing/library.js?v=18804b68"></script>
-<script src="shadowing/videos.js?v=907e824e"></script>
+<script src="shadowing/library.js?v=d03dc1a4"></script>
+<script src="shadowing/clips.js?v=32e7520a"></script>
+<script src="shadowing/videos.js?v=1690a608"></script>
 <script src="shadowing/coach.js?v=4194c663"></script>
 <script src="shadowing/youtube.js?v=5c4f51f7"></script>
-<script src="shadowing/player.js?v=901f88a7"></script>
-<script src="shadowing/studio.js?v=1ca4827e"></script>
+<script src="shadowing/player.js?v=0341a364"></script>
+<script src="shadowing/studio.js?v=9819dd4e"></script>
 <script>
 const esc = SMUI.esc, icon = SMUI.icon;
 

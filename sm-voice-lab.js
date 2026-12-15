@@ -11,7 +11,7 @@
    API:
      VL.record()                       -> Promise<{blob, url, buffer}>  (стоп — VL.stop())
      VL.stop()
-     VL.analyse(arrayBufferOrBlob)     -> Promise<Track>
+     VL.analyse(arrayBufferOrBlob, clip) -> Promise<Track> · clip = {a, b} в секундах (необязательно)
      VL.compare(refTrack, myTrack, words)
                                        -> {pitch, tempo, stress, words, total, notes[]}
         words — результат SMS.score / SMS.session (необязательно)
@@ -144,9 +144,16 @@
     return sr / lagF;
   }
 
-  function analyse(src) {
+  function analyse(src, clip) {
     return toBuffer(src).then(function (audio) {
       var m = mono(audio), data = m.data, sr = m.sr;
+      if (clip) {
+        if (!Number.isFinite(clip.a) || !Number.isFinite(clip.b) || clip.a < 0 || clip.a >= clip.b) {
+          throw new RangeError("Проверь границы записи");
+        }
+        data = data.subarray(Math.round(clip.a * sr), Math.round(clip.b * sr));
+        if (data.length < WIN) throw new RangeError("Слишком короткая фраза");
+      }
       var pitch = [], rmsArr = [], voiced = 0;
 
       for (var s = 0; s + WIN < data.length; s += HOP) {
@@ -382,7 +389,7 @@
     /* подпись */
     g.font = "800 11px Nunito, sans-serif";
     var lx = padL;
-    if (ref) { g.fillStyle = colRef; g.fillText("— — носитель", lx, h - 8); lx += 96; }
+    if (ref) { g.fillStyle = colRef; g.fillText("— — образец", lx, h - 8); lx += 96; }
     if (my)  { g.fillStyle = colMy;  g.fillText("——— ты", lx, h - 8); }
   }
 

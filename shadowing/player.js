@@ -33,10 +33,18 @@ class Player {
           <div class="sh-cc"><span id="shCC">Субтитры EN · кнопка CC в видео</span>
           <label>Текст<select id="shSize" aria-label="Размер субтитров YouTube"><option value="0">Обычный</option><option value="1" selected>Крупный</option><option value="2">Очень крупный</option></select></label></div>
           <small id="shExternalNote">При запуске подключится плеер YouTube. Он может использовать cookie.</small>
-          <div id="shUnavailable" hidden role="status"><span id="shVideoError"></span>
-          <button id="shBackup">Видео без YouTube</button></div>`:this.speech?'':`<${tag} id="shMedia" controls playsinline preload="${item.captions?'metadata':'none'}" aria-label="Образец"
+          <div id="shAlternative"><div id="shUnavailable" hidden role="status"><span id="shVideoError"></span></div>
+          <button id="shBackup">Видео без YouTube</button></div>`:this.speech?'':`
+          ${item.wave?`<div class="sh-wave" aria-hidden="true"><div id="shBars">${item.wave.map(h=>`<i style="height:${h}%"></i>`).join('')}</div></div>`:''}
+          <${tag} id="shMedia" controls playsinline preload="${item.captions?'metadata':'none'}" aria-label="Образец"
           ${item.poster?'poster="'+esc(item.poster)+'"':''} src="${esc(item.url)}"></${tag}>`}
         <button id="shCaption" lang="en" hidden title="Повторить эту фразу"></button>
+        <strong id="shTurn" hidden>Твоя очередь · повтори вслух</strong>
+        <div id="shDrills" hidden>
+          <button id="shTriple">Эту фразу × 3</button>
+          <button id="shSeries" aria-pressed="false">Все фразы с паузами</button>
+          <button id="shStepCue">Следующая →</button>
+        </div>
         <div class="sh-row transport">
           <button id="shPrev" aria-label="Назад">${this.speech?'← Назад':'−5 с'}</button>
           <button id="shPlay" class="dark">${this.playLabel}</button>
@@ -63,10 +71,16 @@ class Player {
             <label>До, с<input id="shB" type="number" step=".1" min="0.1"></label></div>
           <label class="sh-sub">Свои субтитры VTT или SRT<input type="file" id="subFile" accept=".srt,.vtt"></label></details>`}
         <small id="shMessage" role="status"></small>
+        ${item.tip?`<details id="shListeningTip"><summary>На что обратить внимание</summary><p>${esc(item.tip)}</p></details>`:''}
         <div id="shText" lang="en"></div>
         <div id="shFocus" class="sh-row"><span id="shPosition"></span><button id="shSaveLine">В словарь</button></div>
       </div>`;
     this.media=this.youtube?new ShadowYouTube(item,$('shFrame')):$('shMedia');
+    if(item.kind==='lesson'&&item.licence){
+      this.media.classList.add('sh-extract');
+      if(item.licence==='VOA')this.media.style.setProperty('--clip-ratio','2.59');
+      else this.media.classList.add('sh-portrait');
+    }
     if(this.youtube){
       $('shSize').onchange=e=>this.media.captionSize(+e.target.value);
       $('shPoster').onclick=()=>this.toggle();
@@ -119,7 +133,16 @@ class Player {
       const selected=selection?.anchorNode && $('shText').contains(selection.anchorNode) && selection.toString().trim();
       saveWord(selected||this.lines[this.index]||'','');
     };
-    $('shCaption').onclick=()=>{const c=this.cues[this.index];if(c&&!this.busy()){this.range(c.a,c.b);this.play()}};
+    $('shCaption').onclick=()=>this.practiceLine(this.index);
+    $('shTriple').onclick=()=>this.practiceLine(this.index<0?0:this.index,3);
+    $('shStepCue').onclick=()=>this.practiceLine(this.index+1);
+    $('shSeries').onclick=()=>{
+      if(this.busy())return;
+      if(this.series){this.stop();this.seriesState(false);return}
+      this.switchMode?.(1);
+      $('shCount').value='1';
+      this.practiceLine(0,1,true);
+    };
     this.renderLines();
     this.mine=$('shMine');
     this.mine.onplay=()=>{this.stop(false);this.activity('replay')};
@@ -129,13 +152,36 @@ class Player {
     $('shTakes').onchange=e=>this.useTake(this.takes[+e.target.value]);
     this.clearTake();
   }
-  message(t){$('shMessage').textContent=t}
+  seriesState(on){
+    this.series=on;
+    $('shSeries').setAttribute('aria-pressed',String(on));
+    $('shSeries').textContent=on?'Остановить серию':'Все фразы с паузами';
+  }
+  practiceLine(i,count,series=false){
+    const cue=this.cues[i];
+    if(!cue||this.busy())return;
+    this.range(cue.a,Math.min(this.end(),cue.b));
+    if(count)$('shCount').value=String(count);
+    this.seriesState(series);
+    if(series)$('shGap').checked=true;
+    this.play();
+  }
+  message(t){
+    const turn=!!this.cues.length&&t.includes('Твоя очередь');
+    $('shTurn').hidden=!turn;
+    $('shMessage').textContent=turn?'':t;
+  }
   end(){return this.speech?this.lines.length-1:this.duration||this.item.seconds}
   setMode(mode,autoClip=true){
     this.stop();
+    this.seriesState(false);
     this.mode=mode;
     $('shGap').checked=mode===1;
     // In repeat mode start with one utterance or a short clip instead of a whole interview.
+    if(autoClip&&mode===4&&this.cues.length&&this.a===0&&this.b===this.end()){
+      const c=this.cues[this.index]||this.cues[0];
+      this.range(c.a,c.b);
+    }
     if(autoClip&&mode===1&&this.media&&this.a===0&&this.b===this.end()){
       const at=Math.min(this.media.currentTime||0,Math.max(0,this.end()-5));
       const cue=this.cues.find(c=>c.b>at);
@@ -167,6 +213,12 @@ class Player {
     $('shText').hidden=!visible||!has;
     $('shCaption').hidden=!visible||!this.cues[this.index];
     if(this.track)this.track.mode=visible?'hidden':'disabled';
+    if($('shListeningTip'))$('shListeningTip').hidden=!visible;
+    $('shDrills').hidden=!this.cues.length;
+    if(this.cues.length){
+      $('shLast').hidden=true;
+      $('shStep').hidden=true;
+    }
     $('shSaveLine').hidden=!visible||!has;
     $('shHide').hidden=!has;
     $('shHide').textContent=this.cues.length?(visible?'Скрыть субтитры':'Субтитры'):(visible?'Скрыть текст':'Показать текст');
@@ -181,11 +233,13 @@ class Player {
       this.range(cue?cue.a:i,cue?cue.b:i);
       this.play();
     };
-    this.text(this.mode!==3);
+    this.text(this.mode!==3&&this.mode!==5);
     this.highlight(0);
   }
   highlight(i){
     this.index=i;
+    $('shStepCue').disabled=i===this.cues.length-1;
+    $('shTriple').disabled=i<0;
     $('shCaption').hidden=!this.cues[i]||$('shText').hidden;
     $('shCaption').textContent=this.cues[i]?.line||'';
     const box=$('shText'),line=box.children[i];
@@ -217,7 +271,7 @@ class Player {
   }
   toggle(){
     if(this.playing){
-      const position=this.speech?this.index:this.media.currentTime;
+      const position=this.speech?this.index:this.waiting||this.media.currentTime>=this.b?this.a:this.media.currentTime;
       const count=this.rep;
       this.stop();
       this.resumeAt=position;
@@ -238,12 +292,13 @@ class Player {
   }
   selection(){
     const full=this.a===0&&this.b===this.end();
+    const number=this.cues.findIndex(c=>Math.abs(c.a-this.a)<.01&&Math.abs(c.b-this.b)<.01);
     $('shSelection').textContent=this.speech?(full?'Выбрать отрывок':this.a===this.b?'Только фраза '+(this.a+1):'Фразы '+(this.a+1)+'–'+(this.b+1)):
-      clock(this.a)+' – '+clock(this.b);
+      number>=0?'Фраза '+(number+1)+' из '+this.cues.length:clock(this.a)+' – '+clock(this.b);
     if(this.speech&&!full)$('shBounds').open=true;
     $('shFull').disabled=full;
     if(this.media){
-      $('shStep').hidden=full||this.b>=this.end()-.1;
+      $('shStep').hidden=!!this.cues.length||full||this.b>=this.end()-.1;
       $('shOnce').textContent=full?'↻ С начала':'↻ Повторить';
     }
   }
@@ -254,6 +309,7 @@ class Player {
       this.message('Проверь границы фрагмента. Начало должно быть раньше конца.');
     }else{
       this.stop();
+      this.seriesState(false);
       this.a=a;this.b=b;
       this.selection();
       if(this.speech)this.highlight(a);
@@ -266,7 +322,7 @@ class Player {
   }
   stop(stopMine=true){
     this.generation++;
-    if(this.generation>1&&$('shMessage').textContent.includes('Твоя очередь'))this.message('');
+    if(this.generation>1&&(!$('shTurn').hidden||$('shMessage').textContent.includes('Твоя очередь')))this.message('');
     this.resumeAt=null;this.rep=1;this.startAt=null;
     this.waiting=false;
     clearTimeout(this.delay);
@@ -290,6 +346,8 @@ class Player {
       return;
     }
     this.compare=compare;this.rep=repetition;
+    if(this.media&&this.item.captions&&repetition===1&&!compare&&(!this.series||this.index===0)&&matchMedia('(max-width: 600px)').matches&&
+        ($('shDrills').getBoundingClientRect().bottom>window.innerHeight||$('shPlayer').getBoundingClientRect().top<0))$('shPlayer').scrollIntoView({block:'start'});
     if(this.speech&&repetition===1&&!compare&&matchMedia('(max-width: 600px)').matches){
       const controls=$('shPlay').getBoundingClientRect();
       if(controls.top>210)$('shPlayer').scrollIntoView({block:'start'});
@@ -349,8 +407,17 @@ class Player {
     if(compare)this.mine.play().catch(()=>{if(!this.dead)$('shRecHint').textContent='Нажми ▶ в своей записи, чтобы продолжить сравнение.'});
     else if(this.cycle?.())this.delay=setTimeout(()=>this.play(),1400);
     else if(repeat)this.delay=setTimeout(()=>this.play(this.a,this.b,false,rep+1),240);
+    else if(this.series){
+      const next=this.cues.findIndex(c=>c.a>=this.b-.002&&c.b>this.b);
+      if(next<0){this.seriesState(false);this.message('Все фразы пройдены. Выбери трудную строку или запиши себя.')}
+      else this.practiceLine(next,null,true);
+    }
   }
-  cueAt(t){return this.cues.findIndex(c=>t>=c.a&&t<c.b)}
+  cueAt(t){
+    const last=this.cues.at(-1);
+    if(last&&t>=last.b&&t-last.b<.15)return this.cues.length-1;
+    return this.cues.findIndex(c=>t>=c.a&&t<c.b);
+  }
   async loadCaptions(content,bundled=false){
     const id=this.captionId=(this.captionId||0)+1;
     try{
@@ -358,9 +425,11 @@ class Player {
       if(this.dead||id!==this.captionId)return;
       if(!cues.length||cues.length>2500)throw Error();
       this.cues=cues;this.lines=cues.map(c=>c.line);
+      this.seriesState(false);
       this.renderLines();
+      this.selection();
       this.highlight(this.cueAt(this.media.currentTime));
-      this.message(bundled?'Нажми на субтитр под видео или строку в тексте, чтобы повторить фразу.':'Текст загружен только на этом устройстве.');
+      this.message(bundled?'Нажми на строку для повтора. В серии после каждой фразы будет время на ответ.':'Текст загружен только на этом устройстве.');
       if(!this.youtube&&this.film&&window.VTTCue){
         const m=this.media;
         this.track??=m.addTextTrack('captions','English','en');
@@ -421,7 +490,16 @@ class Player {
       if(f.size>512000){this.message('Выбери файл до 500 КБ.');return}
       this.loadCaptions(f.text());
     };
-    m.onseeked=()=>{if(!this.dead&&this.cues.length)this.highlight(this.cueAt(m.currentTime))};
+    const bars=$('shBars');
+    const progress=()=>{
+      if(!bars)return;
+      const n=Math.round(64*m.currentTime/this.end());
+      if(n!==this.barPosition){
+        this.barPosition=n;
+        Array.from(bars.children).forEach((bar,i)=>bar.classList.toggle('played',i<n));
+      }
+    };
+    m.onseeked=()=>{if(!this.dead){progress();if(this.cues.length)this.highlight(this.cueAt(m.currentTime))}};
     m.onloadedmetadata=()=>{
       if(!Number.isFinite(m.duration))return;
       const full=this.b===this.end();
@@ -439,12 +517,11 @@ class Player {
     const tick=()=>{
       if(m.paused||this.dead)return;
       const t=m.currentTime;
+      progress();
+      if(t>=this.until){this.mediaEnd();return}
       if(this.cues.length){
         const i=this.cueAt(t);
         if(i!==this.index)this.highlight(i);
-      }
-      if(t>=this.until){
-        this.mediaEnd();return;
       }
       this.frame=requestAnimationFrame(tick);
     };
@@ -452,7 +529,9 @@ class Player {
       if(this.busy()||document.hidden||$('shOriginal').closest('[hidden]')){m.pause();return}
       if(this.youtube)$('shUnavailable').hidden=true;
       if(!this.playing||this.waiting){
-        this.stopNativeDelay();
+        if(this.cues.length&&matchMedia('(max-width: 600px)').matches&&$('shDrills').getBoundingClientRect().bottom>window.innerHeight)
+          $('shPlayer').scrollIntoView({block:'start'});
+        this.stopNativeDelay();this.message('');
         this.until=this.b;
         if(m.currentTime<this.a||m.currentTime>=this.b)m.currentTime=this.a;
         this.playing=true;
@@ -478,22 +557,25 @@ class Player {
       if(this.youtube){
         $('shVideoError').textContent=code===153?'YouTube не получил адрес платформы. Можно продолжить здесь с другим видео.':
           code===100?'Это видео больше недоступно. Выбери другой урок.':
-          'YouTube ограничил воспроизведение. Можно продолжить здесь с другим видео без входа.';
+          code===101||code===150?'YouTube остановил показ. Если видишь запрос на вход, выбери другой материал ниже. Повторно входить не нужно.':
+          'YouTube не запустился. Можно выбрать другой материал с субтитрами здесь.';
         $('shUnavailable').hidden=false;
       }
-      else this.message(this.item.link?'Запись недоступна. Открой оригинал по ссылке у названия.':'Не удалось открыть видео. Проверь соединение.');
+      else this.message('Не удалось загрузить запись. Проверь соединение или выбери другой материал в библиотеке.');
     };
   }
   stopNativeDelay(){clearTimeout(this.delay);this.waiting=false}
   mediaEnd(){
     if(!this.playing||this.waiting)return;
+    const cue=this.cues.findIndex(c=>Math.abs(c.a-this.a)<.01&&Math.abs(c.b-this.b)<.01);
+    if(cue>=0&&cue!==this.index)this.highlight(cue);
     if($('shGap').checked&&!this.compare){
       this.waiting=true;
       this.media.pause();
       this.message('Твоя очередь. Повтори отрывок вслух.');
       this.delay=setTimeout(()=>{
         this.waiting=false;this.message('');this.done();
-      },Math.min(15000,(this.b-this.a)*1000/this.rate+500));
+      },Math.max(1600,Math.min(15000,(this.b-this.a)*1000/this.rate+500)));
     }else this.done();
   }
   busy(){return ['requesting','recording','stopping'].includes(this.capture?.state)}
@@ -515,11 +597,12 @@ class Player {
     if(this.capture?.state==='requesting'){this.capture.cancel();this.micState({state:'idle'});return}
     if(this.busy())return;
     this.stop();
+    this.seriesState(false);
     this.capture?.cancel();
     this.capture=new SMChatRecorder.Capture({kind:'audio',onState:s=>this.micState(s)});
     const cue=this.cues.findIndex(c=>Math.abs(c.a-this.a)<.01&&Math.abs(c.b-this.b)<.01);
     const phrase=this.mode===5?'':this.speech?this.lines[this.index]:this.lines[cue]||'';
-    this.requested={a:this.a,b:this.b,phrase};
+    this.requested={a:this.a,b:this.b,phrase,independent:this.mode===5};
     this.capture.start();
   }
   micState(s){
@@ -552,6 +635,7 @@ class Player {
     this.mine.src=this.url;this.mine.hidden=false;
     $('shCompare').disabled=false;
     $('shCurve').hidden=true;
+    $('shCurve').setAttribute('aria-label','Высота голоса и громкость записи');
     $('shRecHint').textContent='Запись '+clock(take.duration)+'. В этой вкладке доступны три последние попытки до смены материала.';
     $('shAnalysis').replaceChildren();
     if(take.duration<=12)ShadowCoach.attach($('shAnalysis'),take.blob,take.phrase);
@@ -567,6 +651,22 @@ class Player {
       canvas.hidden=false;
       VL.draw(canvas,null,track);
       $('shRecHint').textContent='Линия показывает высоту твоего голоса, заливка — громкость. Сравни ритм и ударения на слух.';
+      const take=this.take;
+      if(take.independent||!this.item.licence||take.b-take.a>20)return;
+      // Only the licensed same-origin recordings can be decoded for a comparison.
+      this.referenceBytes??=fetch(this.item.url,{credentials:'omit'}).then(r=>{
+        if(!r.ok)throw Error('source');
+        return r.arrayBuffer();
+      }).catch(()=>{this.referenceBytes=null;return null});
+      const bytes=await this.referenceBytes;
+      if(!bytes||this.dead||this.url!==url)return;
+      const ref=await VL.analyse(bytes,{a:take.a,b:take.b});
+      if(this.dead||this.url!==url||ref.voiced<.15)return;
+      VL.draw(canvas,ref,track);
+      const seconds=d=>d.toFixed(1).replace('.',',')+' с';
+      canvas.setAttribute('aria-label','Сравнение интонации и громкости оригинала и записи');
+      $('shRecHint').textContent='Пунктир — образец ('+seconds(ref.dur)+'), сплошная линия — ты ('+seconds(track.dur)+'). '+
+        'Сравни, где голос поднимается и опускается. Заливка показывает громкость. Длины фраз на графике выровнены.';
     }catch{/* The recording can still be played without AudioContext. */}
   }
   pause(){
@@ -582,7 +682,7 @@ class Player {
     $('shMic').textContent='Записать себя';$('shTakes').disabled=false;
     this.mine.onplay=null;
     if(this.media){
-      for(const name of ['onloadedmetadata','onplay','onplaying','onpause','onended','onerror'])this.media[name]=null;
+      for(const name of ['onloadedmetadata','onplay','onplaying','onpause','onended','onerror','onseeked'])this.media[name]=null;
       this.fullscreen?.abort();
       if(this.youtube)this.media.destroy();
       else{this.media.removeAttribute('src');this.media.load()}
