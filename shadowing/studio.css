@@ -222,7 +222,7 @@
 .sh-cc,#shUnavailable{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;line-height:1.35;color:var(--quiet);font-weight:750;margin-top:6px}
 #shSize{font-size:13px;min-height:34px;padding:5px}
 #shUnavailable{background:var(--color-surface-warm);padding:12px;border-radius:9px;color:var(--color-text)}
-#shCaption{display:block;margin:6px auto 0;width:100%;padding:10px 18px;line-height:1.32;background:var(--color-text);color:var(--color-bg);font-size:clamp(18px,1.6vw,25px);text-wrap:balance;overflow-wrap:anywhere}
+
 .sh-film .transport{margin-top:10px}
 .sh-film .transport button{flex:1 1 auto}
 .sh-film .transport #shPlay{min-width:130px}
@@ -247,7 +247,7 @@
   .sh-film #shHide{grid-column:1/-1}
   #shCC{flex:1 1 110px;font-size:12px}
   .sh-cc label{font-size:0;gap:0}
-  #shCaption{padding:8px}
+
 }
 #oldAnalysis:not(:empty){padding:0 18px 16px}
 .sh-coach{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin-top:12px;padding:12px 0;border-top:var(--line)}
@@ -287,7 +287,7 @@
 #shBars{display:flex;align-items:center;gap:clamp(1px,.25vw,4px);height:62px}
 #shBars i{flex:1;background:var(--color-neutral-500);border-radius:5px}
 #shBars .played{background:var(--color-accent)}
-#shCaption{min-height:3.3em}
+
 .sh #shMedia.sh-extract{aspect-ratio:var(--clip-ratio,16/9);object-fit:contain;width:auto;max-width:100%;height:auto}
 .sh #shMedia.sh-portrait{aspect-ratio:10/9}
 #shCollections button:focus-visible,#shCollectionTools button:focus-visible{outline-offset:1px}
@@ -296,14 +296,13 @@
   #shCollections button{min-height:36px}
   #shDrills{gap:4px}
   #shDrills button{min-width:0;font-size:12px;min-height:44px;padding:5px 2px}
-  #shCaption{font-size:18px}
+
   #shTitle #shPin{padding:4px 7px;min-height:34px;font-size:12px}
   .sh #shMedia.sh-extract{min-height:0}
   #shBars{height:42px}
   #shText{max-height:29vh}
 }
 #shTurn{display:block;text-align:center;color:var(--color-accent);background:var(--color-accent-100);border-radius:8px;padding:7px;font-size:15px}
-.sh #shCaption:has(+ #shTurn:not([hidden])){background:var(--color-accent);color:white}
 @media(max-width:600px){
   #shTitle .sh-credit{margin:0}
   .sh #shTitle .sh-credit summary{font-size:12px}
@@ -350,11 +349,6 @@
   #shLinksInLine .pats li{grid-template-columns:1fr}
   #shLinksInLine .fl-line{font-size:19px}
 }
-#shFindRow{margin-top:12px;align-items:center}
-#shFindRow label{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-weight:800}
-#shFindRow input{min-width:0;flex:1 1 155px}
-#shFindRow small{margin-top:0}
-#shFindRow:not([hidden])+#shText{margin-top:5px}
 
 /* The recorder stays beside the practice target, also on small screens. */
 #shTutor{margin-top:8px;padding:10px 14px;background:var(--color-surface);border:var(--line);border-radius:14px}
@@ -416,4 +410,47 @@
  .sh .sh-mentor strong{font-size:12px}
  .sh .sh-mentor button{min-height:42px;font-size:12px;padding-inline:2px}
  .sh .sh-result .sh-response p{font-size:14px;padding:8px}
+}
+
+/* A single readable transcript, directly below the recording. */
+#shResults .sh-global-note{background:var(--color-accent-100);color:var(--color-accent);font-size:14px;line-height:1.4;font-weight:750;margin:0}
+#shTranscript:has(#shReadBar:not([hidden])){margin:8px 0;border:var(--line);border-radius:13px;overflow:hidden;background:var(--color-surface)}
+#shReadBar,#shFindRow{align-items:center}
+#shReadBar{padding:6px 10px}
+#shReadBar strong{font-size:16px;font-weight:850;letter-spacing:-.02em;margin-right:auto}
+#shReadBar input,#shReadBar button{min-height:35px;padding:6px 10px;font-size:13px}
+#shReadBar #shLarge{font-size:16px;padding:4px 9px}
+#shReadBar #shLarge[aria-pressed=true]{background:var(--color-accent);color:white}
+#shFindRow{min-width:0;flex:0 1 280px}
+#shFindRow input{flex:1 1 120px;min-width:0;width:100%}
+#shFindRow small{font-size:12px;margin:0}
+#shReadBar:not([hidden])+#shText{border-top:var(--line);margin-top:0;max-height:clamp(165px,24vh,255px);overflow-anchor:none}
+#shText em{font-style:normal;min-width:0}
+#shText button{border-radius:0;align-items:center;font-size:clamp(18px,1.45vw,21px);line-height:1.32;gap:12px}
+#shText button+button{border-top:var(--line)}
+#shText button[aria-current]{box-shadow:inset 4px 0 var(--color-accent)}
+#shText button span{display:grid;text-align:left;line-height:1.4;min-width:3em}
+#shText.sh-dialogue button{grid-template-columns:clamp(72px,17%,125px) minmax(0,1fr)}
+.sh-who{font-size:14px;font-weight:900;color:var(--color-accent);overflow-wrap:anywhere}
+.sh-who[data-voice="1"]{color:#20675c}
+.sh-who[data-voice="2"]{color:#58458d}
+#shText.sh-large button{font-size:clamp(22px,2.05vw,30px);padding-block:12px}
+#shScriptBox{background:var(--color-surface);border:var(--line);border-radius:12px;margin-top:8px;padding:10px 14px;font-size:14px;line-height:1.45}
+#shScriptBox>.sh-row{justify-content:space-between;align-items:center;margin-bottom:3px}
+#shScriptBox #shScriptTools summary{padding:7px 0 0}
+#shScriptTools p{margin:8px 0;font-weight:650}
+#shScriptTools textarea{display:block;margin:8px 0;resize:vertical;width:100%;font:650 16px/1.5 var(--font-body);padding:9px;border:var(--line);border-radius:9px;color:inherit;background:var(--color-bg)}
+#shScriptTools small{margin-top:6px}
+#shScriptTools #shTimingLine{font-size:18px;color:var(--color-accent)}
+@media(max-width:700px){
+  #shReadBar{gap:5px;padding:5px 7px}
+  #shReadBar button{padding:6px 8px;font-size:12px}
+  #shReadBar strong{font-size:15px}
+  #shFindRow{flex:1 1 100%;order:1;gap:5px}
+  #shReadBar #shFind{font-size:16px;padding:4px 8px;min-height:34px}
+  #shText button{padding:8px 9px;gap:7px}
+  #shText.sh-dialogue button{grid-template-columns:66px minmax(0,1fr)}
+  .sh-who{font-size:13px}
+  #shText button span{font-size:11px;min-width:2.5em}
+  #shScriptBox{padding:9px 11px}
 }

@@ -125,14 +125,36 @@ function episode(row) {
     source:'VOA Learning English',prompt:'Explain the main idea in your own words. Give an example from your life.',
     pairs:[],lines:[],rss:{id:row.id,zone:row.zone,title:row.title,seconds:row.seconds,url:row.url}};
 }
-function subtitles(text) {
-  const stamp = t=>t.replace(',','.').split(':').reduce((a,b)=>a*60+Number(b),0);
+const stamp=t=>t.replace(',','.').split(':').reduce((a,b)=>a*60+Number(b),0);
+// Keep voice labels outside the words sent to the vocabulary and pronunciation tools.
+function speakerLine(raw){
+  const voice=raw.match(/^\s*<v(?:\.[^\s>]+)?\s+([^>]{1,60})>/i);
+  const text=raw.replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
+  const name=!voice&&text.match(/^(?:\[([\p{L}\d .’'-]{1,50})\]|([\p{L}][\p{L}\d .’'-]{0,48}):)\s+(.+)$/u);
+  const speaker=(voice?.[1]||name?.[1]||name?.[2]||'').trim();
+  return speaker?{speaker,line:name?.[3]||text}:{line:text};
+}
+function subtitles(text,names=false) {
   return text.trim().replace(/\r/g,'').split(/\n\s*\n/).flatMap(block=>{
     const m=block.match(/^(?:\d+\n)?([\d:.,]+)\s+-->\s+([\d:.,]+)[^\n]*\n([\s\S]+)/m);
     if(!m)return [];
-    const a=stamp(m[1]),b=stamp(m[2]),line=m[3].replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
-    return a>=0 && b>a && b<86400 && line ? [{a,b,line}] : [];
+    const a=stamp(m[1]),b=stamp(m[2]);
+    const body=names?speakerLine(m[3]):{line:m[3].replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim()};
+    return a>=0 && b>a && b<86400 && body.line ? [{a,b,...body}] : [];
   }).sort((a,b)=>a.a-b.a);
+}
+// A personal script can be pasted with start times, or timed in the original player.
+function dialogue(text,end){
+  if(text.includes('-->'))return subtitles(text,true);
+  const lines=text.trim().split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  if(!lines.length||lines.length>2500)return [];
+  const rows=lines.map(raw=>{
+    const m=raw.match(/^\[?((?:\d{1,2}:)?\d{1,3}:[0-5]\d(?:[.,]\d{1,3})?)\]?\s+(.+)$/);
+    return m?{a:stamp(m[1]),...speakerLine(m[2])}:speakerLine(raw);
+  });
+  if(rows.some(c=>!c.line||c.line.length>640))return [];
+  if(rows.every(c=>c.a==null))return rows;
+  return rows.map((c,i)=>({...c,b:rows[i+1]?.a??Math.min(end,c.a+5)}));
 }
 function choose(items,records,day) {
   const played=new Set(Object.values(records).filter(r=>r?.day===day).map(r=>r.item));
@@ -140,7 +162,7 @@ function choose(items,records,day) {
   const list=fresh.length?fresh:items;
   return list[Math.floor(Date.parse(day)/86400000)%list.length];
 }
-const api={levels,goals,accents,language,matchesAccent,modes,minutes,plan,scripts,sources,episode,subtitles,choose};
+const api={levels,goals,accents,language,matchesAccent,modes,minutes,plan,scripts,sources,episode,subtitles,dialogue,choose};
 if(typeof module!=='undefined')module.exports=api;
 else root.ShadowLibrary=api;
 })(globalThis);

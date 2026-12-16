@@ -4,6 +4,11 @@
 'use strict';
 const L=typeof module==='undefined'?root.ShadowLibrary:require('./library');
 const videos=[];
+// Publisher-hosted reading versions. These links do not confer reuse rights.
+const transcripts={
+  zY24s2P1RRM:'https://www.wired.com/video/watch/autocomplete-interviews-margot-robbie-saoirse-ronan-answer-the-web-s-most-searched-questions#:~:text=Transcript',
+  asrGCMGSmY0:'https://www.vogue.com/video/watch/73-questions-dua-lipa#:~:text=Transcript'
+};
 const names={
   'Zendaya':'Зендея Зендая Зендайя','Tom Holland':'Том Холланд Том Холанд','Jacob Batalon':'Джейкоб Баталон',
   'Daniel Radcliffe':'Дэниел Рэдклифф Дэниэл Рэдклифф','Emma Stone':'Эмма Стоун',
@@ -15,7 +20,7 @@ const names={
   'Alexander Skarsgård':'Александр Скарсгард','Jessica Chastain':'Джессика Честейн','Erik Singer':'Эрик Сингер'
 };
 function add(yt,seconds,level,accent,source,show,title,topic,goals,prompt,pairs,speakers=[]){
-  videos.push({id:'yt-'+yt,yt,kind:'youtube',link:'https://www.youtube.com/watch?v='+yt,
+  videos.push({id:'yt-'+yt,yt,kind:'youtube',transcript:transcripts[yt],link:'https://www.youtube.com/watch?v='+yt,
     poster:'https://i.ytimg.com/vi/'+yt+'/hqdefault.jpg',seconds,level,accent,source,show,title,topic,
     goals:goals.map(n=>L.goals[n]),prompt,pairs,lines:[],speakers,aliases:speakers.map(n=>names[n]).join(' ')});
 }

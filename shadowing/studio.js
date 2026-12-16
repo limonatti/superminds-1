@@ -10,7 +10,7 @@ const choices=(id,any,pairs)=>$(id).innerHTML=(any?option('',any):'')+pairs.map(
 const format={speech:'По фразам',audio:'Подкаст',video:'Видео',lesson:'Видео · CC',voice:'Аудио · CC',youtube:'YouTube'};
 const videos=window.ShadowVideos;
 const podcasts=i=>['audio','voice'].includes(i.kind)||['6 Minute English','Real Easy English'].includes(i.show);
-const kindMatch=(i,k)=>!k||i.kind===k||k==='timed'&&!!i.captions||
+const kindMatch=(i,k)=>!k||i.kind===k||k==='timed'&&!!i.captions||k==='dialogue'&&!!i.turns||
   k==='lesson'&&i.kind==='video'&&!!i.captions||k==='bbc'&&i.source.startsWith('BBC')||
   k==='bbc-video'&&i.source==='BBC Learning English'||k==='stars'&&i.speakers?.length||k==='podcast'&&podcasts(i)||k==='direct'&&!i.yt||
   k==='accents'&&(i.kind==='voice'||i.topic==='Акценты'||i.id==='chloe-moretz');
@@ -24,7 +24,23 @@ function alternative(i){
     (i.speakers?.length&&byId('chloe-moretz'))||film.find(v=>v.topic===i.topic&&v.level===i.level)||
     film.find(v=>v.level===i.level)||byId(i.level.startsWith('A')?'mia-bag':'ideas-room');
 }
-const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').trim();
+const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'')
+  .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+function searchFor(query){
+  // A speaker's first and last names may be entered in different alphabets.
+  const terms=query.split(' ').filter(t=>t!=='и'&&t!=='and');
+  const compact=terms.join('');
+  const nominative=s=>s.replace(/^([а-я]{3,}?)(?:ои|ою|у|ы|и|е)$/u,'$1а');
+  return i=>{
+    const names=normalize([...(i.speakers||[]),...(i.turns||[]),i.aliases].join(' '));
+    if(names&&compact){
+      const joined=names.replaceAll(' ','');
+      if(joined.includes(compact)||joined.includes(nominative(compact)))return true;
+      if(terms.length>1&&terms.every(t=>names.includes(t)||names.includes(nominative(t))))return true;
+    }
+    return normalize([i.title,i.source,i.show,i.topic,i.accent,L.accents[i.accent],names,...i.lines].join(' ')).includes(query);
+  };
+}
 const feed='https://raw.githubusercontent.com/limonatti/superminds-1/codex/shadowing-feeds/voa.json';
 const external=(url,title)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)} ↗</a>`;
 
@@ -235,19 +251,25 @@ function start(user,role,stopSounds){
   function filters(){
     const level=$('shLevel').value,goal=$('shGoal').value,query=normalize($('shSearch').value);
     $('levelHint').textContent=level?L.levels[level][1]:'';
-    const kind=$('shKind').value;
-    const matches=Array.from(items.values()).filter(i=>
+    const kind=$('shKind').value,speaker=$('shSpeaker').value;
+    const all=Array.from(items.values());
+    const hits=query?all.filter(searchFor(query)):all;
+    const bySpeaker=speaker?hits.filter(i=>i.speakers?.includes(speaker)):hits;
+    const matches=bySpeaker.filter(i=>
       (!level||level===i.level)&&(!goal||i.goals.includes(goal))&&
       (!$('shTopic').value||$('shTopic').value===i.topic)&&(kind==='saved'?pinned(i):kindMatch(i,kind))&&
-      (!$('shSpeaker').value||i.speakers?.includes($('shSpeaker').value))&&
       L.matchesAccent(i,$('shAccent').value)&&
-      (!$('shDuration').value||$('shDuration').value===(i.seconds<60?'short':i.seconds<=180?'medium':'long'))&&
-      (!query||normalize([i.title,i.source,i.show,i.topic,i.accent,L.accents[i.accent],i.aliases,...i.lines].join(' ')).includes(query)));
+      (!$('shDuration').value||$('shDuration').value===(i.seconds<60?'short':i.seconds<=180?'medium':'long')));
+    if(!matches.length&&(query||speaker)){
+      // Keep the filters intact. Out-of-scope results require an explicit choice.
+      const other=query&&!bySpeaker.length?hits:bySpeaker;
+      if(other.length)return {list:other,outside:true};
+    }
     if(kind==='podcast'){
       const groups=['audio','voice','youtube'].map(k=>matches.filter(i=>i.kind===k));
       const list=[];
       for(let n=0;n<Math.max(...groups.map(g=>g.length));n++)for(const group of groups)if(group[n])list.push(group[n]);
-      return list;
+      return {list};
     }
     if(kind==='video')matches.sort((a,b)=>Number(!!b.captions)-Number(!!a.captions));
     if(kind==='saved')matches.sort((a,b)=>history.records['pin:'+b.id].at-history.records['pin:'+a.id].at);
@@ -256,10 +278,11 @@ function start(user,role,stopSounds){
       const local=matches.findIndex(i=>i.captions&&!i.yt);
       if(local>0)matches.unshift(matches.splice(local,1)[0]);
     }
-    return matches;
+    return {list:matches};
   }
   function results(){
-    visible=filters();
+    const {list,outside}=filters();
+    visible=list;
     document.querySelectorAll('[data-collection]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.collection===$('shKind').value)));
     $('matchCount').textContent=visible.length;
     const quick=({podcast:[['audio','Аудио VOA'],['voice','BBC Radio 4'],['bbc-video','Видео BBC']],
@@ -269,7 +292,8 @@ function start(user,role,stopSounds){
     const tools=$('shCollectionTools');
     tools.hidden=!quick.length;
     tools.innerHTML=quick.map(([v,name])=>`<button data-filter="${v}" aria-pressed="${$('shAccent').value===v}">${name}</button>`).join('');
-    $('shResults').innerHTML=visible.slice(0,limit).map(i=>`
+    const notice=outside?'<p class="sh-global-note" role="status">С этими фильтрами совпадений нет. Вот что нашлось во всей библиотеке.</p>':'';
+    $('shResults').innerHTML=notice+visible.slice(0,limit).map(i=>`
       <button class="material" data-item="${i.id}" aria-pressed="${i===item}">
         ${i.poster?`<img src="${esc(i.poster)}" loading="lazy" alt="" referrerpolicy="strict-origin-when-cross-origin">`:''}
         <small>${pinned(i)?'★ ':''}${esc(i.level)} · ${i.rss&&i.captions?'Видео · авто-CC':format[i.kind]} · ${i.kind==='speech'?'≈ ':''}${clock(i.seconds)} · ${esc(accentName(i))}</small>
@@ -281,15 +305,18 @@ function start(user,role,stopSounds){
     $('shResults').querySelectorAll('img').forEach(img=>img.onerror=()=>img.remove());
     if($('shMore'))$('shMore').onclick=()=>{limit+=20;results()};
     if($('clearEmpty'))$('clearEmpty').onclick=reset;
+    return outside;
   }
   function reset(){
     document.querySelectorAll('.sh-filters input,.sh-filters select').forEach(f=>f.value='');
     refresh();
   }
-  function refresh(){
-    limit=15;results();saveSettings();
+  function refresh(e){
+    limit=15;
+    const outside=results();
+    if(e?.target!==$('shSearch'))saveSettings();
     $('shResults').scrollTop=0;
-    if(!session&&!hw&&visible.length&&!visible.includes(item))select(visible[0],null,false);
+    if(!outside&&!session&&!hw&&visible.length&&!visible.includes(item))select(visible[0],null,false);
     if(visible.length&&item&&!visible.includes(item)&&!mobile())$('library').open=true;
     if(mobile()&&!visible.length)$('library').open=true;
   }
@@ -612,23 +639,29 @@ function start(user,role,stopSounds){
     else if(stage===0||stage===2)player.play(player.speech?player.index:player.media.currentTime);
   };
   $('shFinish').onclick=()=>finish();
+  function openResult(next){
+    if(!next||player?.busy())return;
+    select(next);
+    $('shTitle').scrollIntoView({block:'nearest'});
+  }
   $('shResults').onclick=e=>{
     const id=e.target.closest('[data-item]')?.dataset.item;
-    if(id&&items.has(id))select(items.get(id));
+    if(id)openResult(items.get(id));
   };
   $('resetFilters').onclick=reset;
   document.querySelectorAll('.sh-filters select').forEach(s=>s.onchange=refresh);
   $('shSpeaker').onchange=()=>{
-    const speaker=$('shSpeaker').value;
-    if(speaker){
-      const kind=$('shKind').value;
-      for(const el of document.querySelectorAll('.sh-filters input,.sh-filters select'))if(el.id!=='shSpeaker')el.value='';
-      $('shKind').value=['direct','voice','lesson','timed','saved'].includes(kind)?kind:'stars';
-    }
+    if($('shSpeaker').value)$('shSearch').value='';
     refresh();
   };
-  $('shKind').onchange=()=>{$('shSpeaker').value='';refresh()};
   $('shSearch').oninput=refresh;
+  $('shSearch').onkeydown=e=>{
+    if(e.key!=='Enter'||e.isComposing||e.repeat||!normalize(e.target.value))return;
+    e.preventDefault();
+    e.target.blur();
+    if(visible.length===1)openResult(visible[0]);
+    else $('shResults').scrollIntoView({block:'nearest'});
+  };
   if(mobile())$('library').addEventListener('toggle',()=>{
     if($('library').open)$('library').scrollIntoView({block:'start'});
   });
@@ -677,7 +710,7 @@ function start(user,role,stopSounds){
       if(target?.id!==meta.shadow)target=null;
       if(target)items.set(target.id,target);
     }
-    const filtered=filters();
+    const filtered=filters().list;
     const candidates=filtered.filter(i=>i.kind==='speech');
     const preferred=({'solutions-el':'A2','outcomes-beginner':'A1','speakout-a1':'A1','speakout-b1':'B1',
       'speakout-b1plus':'B1','speakout-b2plus':'B2','solutions-int':'B1'})[window.SM_COURSE?.id]||'A1';

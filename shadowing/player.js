@@ -40,7 +40,7 @@ class Player {
           ${item.wave?`<div class="sh-wave" aria-hidden="true"><div id="shBars">${item.wave.map(h=>`<i style="height:${h}%"></i>`).join('')}</div></div>`:''}
           <${tag} id="shMedia" controls playsinline preload="${item.captions?'metadata':'none'}" aria-label="Образец"
           ${item.poster?'poster="'+esc(item.poster)+'"':''} src="${esc(item.url)}"></${tag}>`}
-        <button id="shCaption" lang="en" hidden title="Повторить эту фразу"></button>
+        ${this.speech||item.captions?'':ShadowPhrases.scriptPanel(item)}
         <strong id="shTurn" role="status" hidden>Твоя очередь · повтори вслух</strong>
         ${ShadowTutor.markup()}
         <div id="shDrills" hidden>
@@ -77,12 +77,19 @@ class Player {
         ${this.speech?'':ShadowPhrases.editor()}
         <small id="shMessage" role="status"></small>
         ${item.tip?`<details id="shListeningTip"><summary>На что обратить внимание</summary><p>${esc(item.tip)}</p></details>`:''}
-        <div id="shFindRow" class="sh-row" hidden>
-          <label>Фразы из записи<input id="shFind" type="search" autocomplete="off" maxlength="100" placeholder="Найти в субтитрах"></label>
-          <small id="shMatches" role="status"></small>
-          <button id="shFindReset" hidden>Все фразы</button>
-        </div>
-        <div id="shText" lang="en"></div>
+        <section id="shTranscript" aria-label="Текст записи">
+          <div id="shReadBar" class="sh-row" hidden>
+            <strong id="shTranscriptTitle">Реплики</strong>
+            <div id="shFindRow" class="sh-row" hidden>
+              <input id="shFind" type="search" autocomplete="off" maxlength="100" placeholder="Найти реплику" aria-label="Найти слово, реплику или спикера">
+              <small id="shMatches" role="status"></small>
+              <button id="shFindReset" hidden>Все</button>
+            </div>
+            <button id="shLarge" type="button" aria-pressed="false" title="Увеличить текст" aria-label="Крупный текст">Aa</button>
+          </div>
+          <div id="shText" lang="en" aria-label="Выбери реплику для повтора"></div>
+          <span id="shCaption" hidden></span>
+        </section>
         <div id="shFocus" class="sh-row"><span id="shPosition"></span><button id="shSaveLine">В словарь</button></div>
       </div>`;
     this.media=this.youtube?new ShadowYouTube(item,$('shFrame')):$('shMedia');
@@ -107,7 +114,19 @@ class Player {
       };
       this.media.onblocked=()=>{this.stop();this.message('Нажми ▶ внутри видео, чтобы продолжить.')};
     }
-    if(this.media)this.lab=new ShadowPhrases.Lab(this,userId);
+    if(this.media){
+      const media=this.youtube?$('shScreen'):$('shMedia');
+      media.after($('shTranscript'));
+      if($('shScriptBox'))$('shTranscript').after($('shScriptBox'));
+      $('shReadBar').append($('shHide'));
+      this.lab=new ShadowPhrases.Lab(this,userId);
+    }
+    const large=$('shLarge');
+    large.onclick=()=>{
+      const on=$('shText').classList.toggle('sh-large');
+      large.setAttribute('aria-pressed',String(on));
+      this.highlight(this.index);
+    };
     if(this.speech){
       for(const id of ['shA','shB']) $(id).innerHTML=this.lines.map((_,i)=>`<option value="${i}">${i+1}</option>`).join('');
       this.b=this.lines.length-1;
@@ -144,7 +163,6 @@ class Player {
       const selected=selection?.anchorNode && $('shText').contains(selection.anchorNode) && selection.toString().trim();
       saveWord(selected||this.lines[this.index]||'',selected?'':this.lab?.meaning||'');
     };
-    $('shCaption').onclick=()=>this.practiceLine(this.index);
     $('shTriple').onclick=()=>this.practiceLine(this.index<0?Math.max(0,this.nextCue()):this.index,3);
     $('shStepCue').onclick=()=>this.practiceLine(this.nextCue());
     $('shSeries').onclick=()=>{
@@ -232,7 +250,9 @@ class Player {
     const has=this.lines.length>0;
     $('shText').hidden=!visible||!has;
     $('shFindRow').hidden=!visible||!this.cues.length;
-    $('shCaption').hidden=!visible||!this.cues[this.index];
+    $('shReadBar').hidden=!this.cues.length;
+    $('shLarge').hidden=!visible;
+    if($('shScriptBox'))$('shScriptBox').hidden=!visible||!!this.cues.length;
     if(this.track)this.track.mode=visible?'hidden':'disabled';
     this.lab?.show(visible);
     this.tutor?.update();
@@ -246,6 +266,7 @@ class Player {
     $('shHide').hidden=!has;
     $('shHide').textContent=this.cues.length?(visible?'Скрыть субтитры':'Субтитры'):(visible?'Скрыть текст':'Показать текст');
     $('shHide').setAttribute('aria-expanded',String(visible&&has));
+    if(visible&&this.cues.length)this.followLine();
   }
   renderLines(){
     const find=$('shFind'),box=$('shText');
@@ -257,7 +278,7 @@ class Player {
       let matches=0;
       for(const b of box.children){
         const line=this.lines[+b.dataset.line].toLowerCase().replace(/’/g,"'");
-        b.hidden=!line.includes(query);
+        b.hidden=!line.includes(query)&&!this.cues[+b.dataset.line]?.speaker?.toLowerCase().includes(query);
         if(!b.hidden)matches++;
       }
       $('shMatches').textContent=query?(matches?'Найдено · '+matches:'Такой фразы нет'):'';
@@ -266,16 +287,32 @@ class Player {
       if(!query)this.highlight(this.index);
     };
     $('shFindReset').onclick=()=>{find.value='';find.oninput()};
-    $('shText').innerHTML=this.lines.map((line,i)=>`<button data-line="${i}"><span>${this.cues.length?clock(this.cues[i].a):String(i+1).padStart(2,'0')}</span>${esc(line)}</button>`).join('');
+    const names=[...new Set(this.cues.map(c=>c.speaker).filter(Boolean))];
+    $('shTranscriptTitle').textContent=names.length>1?'Диалог':'Реплики';
+    box.classList.toggle('sh-dialogue',!!names.length);
+    box.innerHTML=this.lines.map((line,i)=>{
+      const c=this.cues[i],name=c?.speaker;
+      const who=name?`<b class="sh-who" data-voice="${names.indexOf(name)%3}">${esc(name)}</b>`:'';
+      const time=c?clock(c.a):String(i+1).padStart(2,'0');
+      return `<button data-line="${i}" type="button"><span>${who}${time}</span><em>${esc(line)}</em></button>`;
+    }).join('');
+    box.scrollTop=0;
     $('shText').onclick=e=>{
       const btn=e.target.closest('[data-line]');
-      if(!btn||window.getSelection()?.toString().trim())return;
+      if(!btn||this.busy()||window.getSelection()?.toString().trim())return;
       const i=Number(btn.dataset.line),cue=this.cues[i];
       this.range(cue?cue.a:i,cue?cue.b:i);
       this.play();
     };
     this.text(this.mode!==3&&this.mode!==5);
     this.highlight(0);
+  }
+  followLine(){
+    const box=$('shText'),line=box.children[this.index];
+    if(!line||line.hidden||box.hidden||!box.clientHeight)return;
+    const dy=line.getBoundingClientRect().top-box.getBoundingClientRect().top;
+    if(dy<0||dy+line.offsetHeight>box.clientHeight-16)
+      box.scrollTop+=dy-Math.max(0,(box.clientHeight-line.offsetHeight)/2);
   }
   highlight(i){
     this.index=i;
@@ -284,14 +321,15 @@ class Player {
     $('shStepCue').disabled=!this.cues[this.nextCue()];
     $('shTriple').disabled=i<0&&this.nextCue()<0;
     $('shTriple').textContent=i<0?'Следующую × 3':'Эту фразу × 3';
-    $('shCaption').hidden=!this.cues[i]||$('shText').hidden;
-    $('shCaption').textContent=this.cues[i]?.line||'';
     const box=$('shText'),line=box.children[i];
+    // The active subtitle lives in its row. Do not duplicate the text above the dialogue.
+    $('shCaption')?.removeAttribute('id');
+    const active=this.cues[i]?line.querySelector('em'):box.nextElementSibling;
+    active.id='shCaption';
     box.querySelector('[aria-current]')?.removeAttribute('aria-current');
     if(line){
       line.setAttribute('aria-current','true');
-      const dy=line.getBoundingClientRect().top-box.getBoundingClientRect().top;
-      if(!line.hidden&&!box.hidden&&(dy<0||dy+line.offsetHeight>box.clientHeight))box.scrollTop+=dy-box.clientHeight/3;
+      this.followLine();
     }
     $('shPosition').textContent=line?'Фраза '+(i+1)+' из '+this.lines.length:'';
     $('shSaveLine').disabled=!line;
@@ -473,18 +511,25 @@ class Player {
   async loadCaptions(content,bundled=false){
     const id=this.captionId=(this.captionId||0)+1;
     try{
-      const cues=ShadowLibrary.subtitles(await content).filter(c=>c.b<=this.end()+1);
+      const cues=ShadowLibrary.subtitles(await content,!bundled).filter(c=>c.b<=this.end()+1);
+      const turns=this.item.turns;
+      if(bundled&&turns?.length===cues.length)cues.forEach((cue,i)=>cue.speaker=turns[i]);
       if(this.dead||id!==this.captionId)return;
       if(!cues.length||cues.length>2500)throw Error();
+      if(!bundled){this.stop();this.range(0,this.end())}
       this.useCaptions(cues,!bundled?'file':this.item.rss?'auto':'lesson');
     }catch{
-      if(!this.dead&&id===this.captionId)this.message(bundled?'Субтитры не загрузились. Проверь соединение.':'Не удалось прочитать таймкоды. Проверь файл VTT или SRT до 500 КБ.');
+      if(!this.dead&&id===this.captionId){
+        this.message(bundled?'Субтитры не загрузились. Проверь соединение.':'Не удалось прочитать таймкоды. Проверь файл VTT или SRT до 500 КБ.');
+        if($('shScriptNote'))$('shScriptNote').textContent=$('shMessage').textContent;
+      }
     }
   }
   useCaptions(cues,source){
       this.tutor?.reset();
       this.captionSource=source;
       this.cues=cues;this.lines=cues.map(c=>c.line);
+      if(cues.length&&$('shScriptTools'))$('shScriptTools').open=false;
       this.seriesState(false);
       this.renderLines();
       this.selection();
@@ -549,7 +594,12 @@ class Player {
     $('subFile').onchange=e=>{
       const f=e.target.files[0];
       if(!f)return;
-      if(f.size>512000){this.message('Выбери файл до 500 КБ.');return}
+      e.target.value='';
+      if(f.size>512000){
+        this.message('Выбери файл до 500 КБ.');
+        if($('shScriptNote'))$('shScriptNote').textContent=$('shMessage').textContent;
+        return;
+      }
       this.loadCaptions(f.text());
     };
     const bars=$('shBars');

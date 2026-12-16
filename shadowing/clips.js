@@ -3,6 +3,15 @@
 (function(root){
 'use strict';
 const L=typeof module==='undefined'?root.ShadowLibrary:require('./library');
+// Verified speaker per caption. One turn can extend over several consecutive cues.
+const roles={
+  introductions:['Pete','Anna','Pete','Anna','Anna & Pete','Anna','Anna','Pete','Pete','Anna'],
+  directions:['Anna','Anna','Pete','Pete','Pete','Anna','Pete','Pete','Pete'],
+  'friday-plans':['Marsha','Anna','Anna','Anna','Marsha'],
+  'new-job':['Anna','Anna','Anna','Ms. Weaver','Ms. Weaver','Anna','Ms. Weaver','Ms. Weaver','Anna'],
+  'people-watching':['Anna','Anna','Anna','Anna','Anna','Ashley'],
+  'next-summer':['Amelia','Anna','Amelia','Amelia','Anna','Amelia','Anna','Anna']
+};
 const clips=[
   {
     "id": "introductions",
@@ -566,7 +575,7 @@ const clips=[
   }
 ].map(c=>{
   const path='shadowing/clips/'+c.id,film=c.kind==='lesson';
-  return {...c,goals:c.goals.map(n=>L.goals[n]),lines:[],captions:path+'.vtt',
+  return {...c,turns:roles[c.id],goals:c.goals.map(n=>L.goals[n]),lines:[],captions:path+'.vtt',
     url:path+(film?'.mp4':'.mp3'),poster:film?path+'.jpg':undefined};
 });
 if(typeof module!=='undefined')module.exports=clips;

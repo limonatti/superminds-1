@@ -51,6 +51,26 @@ function panel(){
     <small>Нажми сразу после реплики. Если видео ещё не шло, прозвучит начало.</small>
   </details>`;
 }
+function scriptPanel(item){
+  const original=item.transcript?`<a id="shReadSource" href="${item.transcript}" target="_blank" rel="noopener noreferrer">Текст у ${item.source} ↗</a>`:'';
+  return `<section id="shScriptBox" hidden>
+    <div class="sh-row"><strong>Реплики под видео</strong>${original}</div>
+    <small>${item.yt?'YouTube показывает титры только внутри видео.':'В этом выпуске нет субтитров с таймкодами.'} Для повтора по строкам добавь свой текст или выбери «Диалоги».</small>
+    <details id="shScriptTools"><summary>Добавить свой диалог</summary>
+      <p>Используй текст, на который у тебя есть права. Загрузи VTT или SRT либо вставь по одной реплике на строку. Имена и время можно пропустить.</p>
+      <button type="button" id="shOpenFile">Выбрать файл</button>
+      <textarea id="shPaste" aria-label="Свой диалог" maxlength="150000" lang="en" rows="3" placeholder="0:02 Alex: Are we ready?&#10;0:05 Jo: Almost!"></textarea>
+      <button type="button" class="primary" id="shApplyText">Показать реплики</button>
+      <div id="shTiming" hidden>
+        <p id="shTimingLine" lang="en"></p>
+        <div class="sh-row"><button type="button" id="shMark" class="primary">Начало реплики</button>
+          <button type="button" id="shUndo">Назад</button></div>
+      </div>
+      <small>Текст останется в этой вкладке до смены материала.</small>
+      <small id="shScriptNote" role="status"></small>
+    </details>
+  </section>`;
+}
 function editor(){
   return `<details id="shOwnCues" hidden><summary>Мои фразы и субтитры</summary>
     <p>Отметь начало и конец реплики в плеере или выбери последние секунды. Можно уточнить время ниже.</p>
@@ -65,6 +85,7 @@ class Lab{
     this.player=player;
     const item=player.item;
     this.key='sh-lines-1:'+userId+':'+item.id;
+    if($('shScriptBox'))this.setupScript();
     this.local=[];
     if(!item.captions&&userId){
       try{
@@ -107,6 +128,47 @@ class Lab{
     $('shCueSave').onclick=()=>{
       const cue=player.cues[this.index];
       if(cue)player.saveWord(cue.line,this.meaning);
+    };
+  }
+  setupScript(){
+    const p=this.player,box=$('shPaste'),note=$('shScriptNote'),mark=$('shMark');
+    let rows=[],times=[];
+    const preview=()=>{
+      const c=rows[times.length];
+      $('shTimingLine').textContent=c?(times.length+1)+' / '+rows.length+' · '+(c.speaker?c.speaker+' — ':'')+c.line:'';
+      $('shUndo').disabled=!times.length;
+      mark.textContent=c?'Начало реплики '+(times.length+1):'Конец последней реплики';
+      note.textContent=c?'Включи оригинал. Нажимай «Начало реплики», когда слышишь показанную строку.':'Нажми в конце последней строки.';
+    };
+    const open=cues=>{
+      if(!cues.length||cues.length>2500||cues.some((c,i)=>!(c.a>=0&&c.b-c.a>=.09&&c.b<=p.end()+.01)||i&&c.a<cues[i-1].b-.001)){
+        note.textContent='Проверь время строк. Реплики должны идти по порядку в пределах записи без пересечений.';
+        return;
+      }
+      p.stop();p.captionId=(p.captionId||0)+1;
+      p.range(0,p.end());p.useCaptions(cues,'file');
+      $('shTranscript').scrollIntoView({block:'nearest'});
+    };
+    $('shOpenFile').onclick=()=>{if(!p.busy())$('subFile').click()};
+    box.oninput=()=>{
+      $('shApplyText').hidden=false;$('shTiming').hidden=true;note.textContent='';
+    };
+    $('shApplyText').onclick=()=>{
+      if(p.busy())return;
+      rows=ShadowLibrary.dialogue(box.value,p.end());times=[];
+      if(!rows.length||rows.length>2500){note.textContent='Введи до 2500 реплик, каждую с новой строки.';return}
+      if(rows.some(r=>r.a!=null)){open(rows);return}
+      $('shTiming').hidden=false;$('shApplyText').hidden=true;
+      preview();
+    };
+    $('shUndo').onclick=()=>{times.pop();preview()};
+    mark.onclick=()=>{
+      if(p.busy()||!rows.length)return;
+      const t=+p.media.currentTime.toFixed(3);
+      if(times.length&&t-times.at(-1)<.1){note.textContent='Дождись следующей реплики или вернись на шаг назад.';return}
+      if(times.length===rows.length){
+        open(rows.map((r,i)=>({...r,a:times[i],b:times[i+1]??t})));
+      }else{times.push(t);preview()}
     };
   }
   setupEditor(){
@@ -203,5 +265,5 @@ class Lab{
     $('shCueSlow').disabled=!Array.from($('shRate').options).some(o=>+o.value<1);
   }
 }
-root.ShadowPhrases={panel,editor,Lab,locate,suggestion};
+root.ShadowPhrases={panel,editor,scriptPanel,Lab,locate,suggestion};
 })(window);

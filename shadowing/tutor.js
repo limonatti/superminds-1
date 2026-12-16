@@ -38,9 +38,9 @@ function span(cues,index,breaks,focus='',choice=-1){
   const hi=Math.min(r,lo+group);
   const chunk=part(lo,hi);
   let from=index,to=index;
-  while(!l&&from>0&&!terminal(cues[from-1].line)&&cue.b-cues[from-1].a<10.5&&
+  while(!l&&from>0&&cues[from-1].speaker===cue.speaker&&!terminal(cues[from-1].line)&&cue.b-cues[from-1].a<10.5&&
     cues[from].a-cues[from-1].b<.85&&tokens(cues.slice(from-1,index+1).map(c=>c.line).join(' ')).length<=36)from--;
-  while(r===words.length&&!terminal(cues[to].line)&&to+1<cues.length&&cues[to+1].b-cues[from].a<10.5&&
+  while(r===words.length&&!terminal(cues[to].line)&&to+1<cues.length&&cues[to+1].speaker===cue.speaker&&cues[to+1].b-cues[from].a<10.5&&
     cues[to+1].a-cues[to].b<.85&&tokens(cues.slice(from,to+2).map(c=>c.line).join(' ')).length<=36)to++;
   const before=cues.slice(from,index).map(c=>c.line).join(' '),after=cues.slice(index+1,to+1).map(c=>c.line).join(' ');
   const sentence={a:from===index?part(l,r).a:cues[from].a,b:to===index?part(l,r).b:cues[to].b,

@@ -151,3 +151,17 @@ assert.equal(Object.keys(timing).length,tutorLessons.length+Object.keys(tracks).
 assert.deepEqual(phones.compare(target,sounds('TH IH NG K IH T'),samples).matched,['think','it']);
 assert.deepEqual(phones.compare(target,sounds('S IH NG K IH T'),samples).matched,['it']);
 console.log('Tutor ranges validated for',cueCount,'lines and',wordCount,'words.');
+const dialogues=videos.filter(v=>v.turns);
+assert.equal(dialogues.length,6);
+for(const v of dialogues){
+  const captions=L.subtitles(fs.readFileSync(v.captions,'utf8'));
+  assert.equal(v.turns.length,captions.length);
+  assert(new Set(v.turns).size>=2);
+}
+const custom=L.dialogue('WEBVTT\n\n00:01.500 --> 00:02.750\n<v Joni>Maybe tomorrow</v>\n\n00:02.750 --> 00:05.000\n[Pat] Yes!',10);
+assert.deepEqual(custom,[{a:1.5,b:2.75,speaker:'Joni',line:'Maybe tomorrow'},{a:2.75,b:5,speaker:'Pat',line:'Yes!'}]);
+assert.equal(tutor.span(custom,0).choices[2].text,'Maybe tomorrow');
+assert.equal(tutor.span(custom,1).choices[2].text,'Yes!');
+assert.deepEqual(L.dialogue('0:02 Jo: One\n00:04 Max: Two',8),[{a:2,b:4,speaker:'Jo',line:'One'},{a:4,b:8,speaker:'Max',line:'Two'}]);
+assert.deepEqual(L.dialogue('A: Good morning.\nB: Hello!',9),[{speaker:'A',line:'Good morning.'},{speaker:'B',line:'Hello!'}]);
+console.log('Verified distinct speaker turns for',dialogues.reduce((n,v)=>n+v.turns.length,0),'lines and private dialogue imports.');
