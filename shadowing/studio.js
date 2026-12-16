@@ -74,6 +74,7 @@ function start(user,role,stopSounds){
   });
   // The original sound drills share the diary. Never send free-form phrase text.
   let drill,drillSince;
+  window.ShadowStudio.mic=()=>player?.input;
   window.ShadowStudio.oldActivity=(action,own)=>{
     if(!ready)return;
     if(action==='listen'||action==='mic'){
@@ -221,6 +222,7 @@ function start(user,role,stopSounds){
       }).catch(()=>{});
     }
     if(!$('oldSh').hidden)syncOldNav();
+    placeMicPanel();
   }
   let learned=null;
   function drawHistory(){

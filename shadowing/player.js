@@ -174,7 +174,7 @@ class Player {
     };
     this.renderLines();
     this.mine=$('shMine');
-    this.input=new ShadowRecording.Input();
+    this.input=new ShadowRecording.Input(userId);
     this.mine.onplay=()=>{
       if(this.busy()){this.mine.pause();return}
       this.stop(false);this.activity('replay');this.playError='';this.soundNote();
@@ -189,6 +189,11 @@ class Player {
         this.playError='Попробуй ещё раз. Включу исходную запись.';
       }else this.playError='Браузер не смог воспроизвести эту запись. Запиши ещё раз.';
       this.soundNote();
+    };
+    $('shEnableAudio').onclick=()=>{
+      this.mine.muted=false;
+      if(!this.mine.volume)this.mine.volume=1;
+      this.listenMine(true);
     };
     $('shListenMine').onclick=()=>{
       if(!this.mine.paused)this.mine.pause();
@@ -724,9 +729,10 @@ class Player {
   soundNote(){
     if(this.dead)return;
     const mine=this.mine,take=this.take;
+    $('shEnableAudio').hidden=this.busy()||!take||(!mine.muted&&mine.volume>0);
     $('shListenMine').textContent=mine.paused?'▶ Послушать себя':'Ⅱ Пауза записи';
     $('shAudioNote').textContent=this.busy()||!take?'':this.playError||
-      (mine.muted||mine.volume===0?'Звук записи выключен. Включи динамик на полосе своей записи.':
+      (mine.muted||mine.volume===0?'Звук записи выключен.':
        take.quiet?'В записи почти нет звука. Проверь выбор микрофона и запиши ещё раз.':
        !mine.paused?'Сейчас звучит твоя запись.':
        take.gain>1.2&&!take.original?'Тихую запись усилили для прослушивания.':'');
@@ -750,6 +756,7 @@ class Player {
     this.mine.removeAttribute('src');this.mine.load();
     this.mine.hidden=true;
     $('shListenMine').hidden=true;
+    $('shEnableAudio').hidden=true;
     $('shAudioNote').textContent='';this.playError='';
     for(const take of this.takes)URL.revokeObjectURL(take.url);
     this.takes=[];
@@ -795,8 +802,7 @@ class Player {
       Object.assign(s,info);
     }
     if(s.state!=='recording')this.input.stop();
-    $('shInput').disabled=this.busy();
-    this.input.warning();
+    this.input.lock(this.busy());
     $('shListenMine').hidden=this.busy()||!this.take;
     this.soundNote();
     const btn=$('shMic'),hint=$('shRecHint');
@@ -813,7 +819,10 @@ class Player {
     if(s.state==='requesting')hint.textContent='Разреши доступ к микрофону.';
     if(s.state==='idle')hint.textContent='Запись отменена.';
     if(s.state==='recording'){
-      if(s.seconds===0){this.activity('mic');this.input.start(s.stream)}
+      if(s.seconds===0){
+        this.requested.inputName=s.stream.getAudioTracks()[0]?.label;
+        this.activity('mic');this.input.start(s.stream);
+      }
       hint.textContent='Идёт запись. До 5 минут.';
     }
     if(s.state==='error'){
@@ -836,7 +845,7 @@ class Player {
   }
   useTake(take){
     this.stop();this.take=take;this.url=take.url;
-    $('shAttempt').textContent='Попытка '+take.n+(take.phrase?' · '+take.phrase:'');
+    $('shAttempt').textContent='Попытка '+take.n+(take.phrase?' · '+take.phrase:'')+(take.inputName?' · '+take.inputName:'');
     $('shTakes').value=String(this.takes.indexOf(take));
     this.mine.src=this.url;this.mine.hidden=false;
     this.playError='';$('shListenMine').hidden=false;this.soundNote();

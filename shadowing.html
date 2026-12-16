@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="sm-warm.css?v=33876983">
-<link rel="stylesheet" href="shadowing/studio.css?v=ae3d5f55">
+<link rel="stylesheet" href="shadowing/studio.css?v=75a5431f">
 <style>
   /* Звуки слева в списке */
   .snd{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--color-divider);
@@ -223,10 +223,21 @@
         </div>
         <div id="shPlayer"></div>
         <div id="shRecord">
-          <label id="shInputLabel">Микрофон<select id="shInput"><option value="">Как в браузере</option></select></label>
-          <div id="shMicWarning" hidden>
-            <small id="shInputHint" role="status"></small>
-            <button type="button" id="shMacInput" hidden>Выбрать микрофон Mac</button>
+          <div id="shInputPanel">
+            <div class="sh-input-row">
+              <label id="shInputLabel">Микрофон<select id="shInput"><option value="">Как в браузере</option></select></label>
+              <button type="button" id="shSoundTest">Проверить динамики</button>
+            </div>
+            <small id="shSoundHint" role="status"></small>
+            <div id="shMicWarning" hidden>
+              <small id="shInputHint" role="status"></small>
+              <button type="button" id="shMacInput" hidden>Выбрать микрофон Mac</button>
+            </div>
+            <div id="shInputMeter" hidden>
+              <small id="shInputName"></small>
+              <meter id="shLevelBar" min="0" max="1" value="0" aria-label="Уровень микрофона"></meter>
+              <small id="shLevelMessage"></small>
+            </div>
           </div>
           <small id="shAttempt"></small>
           <div class="sh-row">
@@ -236,12 +247,8 @@
             <select hidden id="shTakes" aria-label="Выбрать попытку"></select>
             <audio id="shMine" controls playsinline preload="metadata" hidden aria-label="Моя запись"></audio>
           </div>
-          <div id="shInputMeter" hidden>
-            <small id="shInputName"></small>
-            <meter id="shLevelBar" min="0" max="1" value="0" aria-label="Уровень микрофона"></meter>
-            <small id="shLevelMessage"></small>
-          </div>
           <small id="shAudioNote" role="status"></small>
+          <button type="button" id="shEnableAudio" hidden>Включить звук и послушать</button>
           <small id="shRecHint" role="status">Запись остаётся в этой вкладке. При смене материала она удаляется.</small>
           <div id="shAnalysis"></div>
           <canvas id="shCurve" hidden aria-label="Высота голоса и громкость записи"></canvas>
@@ -292,15 +299,15 @@
 <script src="sm-auth.js?v=46ddfb56"></script>
 <script src="sm-shell.js?v=c94693f9"></script>
 <script src="sm-voice.js?v=6a1358e3"></script>
-<script src="sm-speech.js?v=e3dba6c4"></script>
-<script src="sm-voice-lab.js?v=57a0e774"></script>
+<script src="sm-speech.js?v=9c7d86f9"></script>
+<script src="sm-voice-lab.js?v=27214691"></script>
 <script src="coursework-store.js?v=b780e7a7"></script>
 <script src="sm-chat-recorder.js?v=f6558312"></script>
 <script src="shadowing/voa-index.js?v=5f505288"></script>
 <script src="shadowing/library.js?v=3a9623fd"></script>
 <script src="shadowing/clips.js?v=aefefbc8"></script>
 <script src="shadowing/videos.js?v=1710ebe0"></script>
-<script src="shadowing/recording.js?v=8a9e016e"></script>
+<script src="shadowing/recording.js?v=4cbda67e"></script>
 <script src="shadowing/review.js?v=2a15d7a8"></script>
 <script src="shadowing/coach.js?v=2e4d360f"></script>
 <script src="shadowing/youtube.js?v=5c4f51f7"></script>
@@ -308,8 +315,8 @@
 <script src="shadowing/phrase-lab.js?v=65bc2b0f"></script>
 <script src="shadowing/word-times.js?v=f3b7bce0"></script>
 <script src="shadowing/tutor.js?v=63361327"></script>
-<script src="shadowing/player.js?v=640311c2"></script>
-<script src="shadowing/studio.js?v=74d6e1ce"></script>
+<script src="shadowing/player.js?v=a9f3c68d"></script>
+<script src="shadowing/studio.js?v=5d5c77b4"></script>
 <script>
 const esc = SMUI.esc, icon = SMUI.icon;
 
@@ -423,7 +430,15 @@ function tts(text, rate, onend){
   } catch(e){ if (onend) onend(); }
 }
 
+function placeMicPanel(){
+  const slot=document.getElementById("oldSh").hidden?null:document.getElementById("oldMicSlot");
+  const host=slot||document.getElementById("shRecord");
+  const panel=document.getElementById("shInputPanel");
+  if(panel.parentNode!==host)host.prepend(panel);
+}
 function releaseExample(){
+  // Move the shared controls out before replacing the phrase pane.
+  if(document.querySelector("#pane #shInputPanel"))document.getElementById("shRecord").prepend(document.getElementById("shInputPanel"));
   cancelAnimationFrame(exampleTick);
   exampleVideo?.destroy();
   exampleVideo=null;
@@ -630,6 +645,7 @@ function drawPane(){
         '<button class="slow'+(slow?' on':'')+'" id="bSlow" aria-pressed="'+slow+'">'+(slow?'Вернуть скорость':'Замедлить')+'</button>' +
         '<label>Повторы с паузой <select id="oldRepeats"><option value="1">1 раз</option><option value="3">3 раза</option><option value="5">5 раз</option><option value="0">По кругу</option></select></label></div>' +
       '<div class="practice-step"><strong>2. Запиши себя</strong>' +
+        '<div class="sh" id="oldMicSlot"></div>' +
         '<button class="mic" id="bMic">Записать себя</button>' +
         '<span class="hint" id="hint" aria-live="polite">Произнеси фразу и нажми «Стоп».</span></div>' +
       '<div class="practice-step"><strong>3. Сравни</strong>' +
@@ -667,6 +683,7 @@ function drawPane(){
         '<span class="b sm">'+(b!=null? b+" / 100" : "открыть")+'</span></button>';
     }).join("") + '</div>' : "");
 
+  placeMicPanel();
   bind();
   if(lastBlob)ShadowCoach.attach(document.getElementById('oldAnalysis'),lastBlob,ph.text);
   if (myTrack || refTrack) redraw();
@@ -840,12 +857,16 @@ async function toggleRec(){
 
   pendingMic=true;
   window.ShadowStudio?.oldActivity?.("mic", OWN);
-  const recP = VL.record();
-  sessStop = null;
-  sess = (window.SMS && SMS.supported())
-    ? SMS.session(ph.text, { lang: langOf(), onInterim: tx => { if (VL.recording() && tx) setHint("Слышу: " + tx); } })
-    : null;
-  wordsState = !(window.SMS && SMS.supported()) ? "unsupported" : sess ? "on" : "failed";
+  const mic=window.ShadowStudio?.mic?.();
+  mic?.lock(true);
+  const recP = VL.record(mic?.media,stream=>{
+    mic?.start(stream);
+    sessStop = null;
+    sess = (window.SMS && SMS.supported())
+      ? SMS.session(ph.text, { lang: langOf(), audioTrack: stream.getAudioTracks()[0], onInterim: tx => { if (VL.recording() && tx) setHint("Слышу: " + tx); } })
+      : null;
+    wordsState = !(window.SMS && SMS.supported()) ? "unsupported" : sess ? "on" : "failed";
+  });
 
   let take;
   try { take = await recP; }
@@ -857,8 +878,15 @@ async function toggleRec(){
     if (b){ b.textContent = "🎤 Записать себя"; b.classList.remove("rec"); }
     setHint(err && err.message ? err.message : "Не получилось записать");
     return;
+  }finally{
+    mic?.stop();mic?.lock(false);
   }
 
+  const sound=await ShadowRecording.preview(take.blob,take.duration);
+  if(sound.preview){
+    URL.revokeObjectURL(take.url);
+    take.url=URL.createObjectURL(sound.preview);
+  }
   pendingMic=false;
   if (PHRASES[phSel] !== ph){ if (take && take.url) URL.revokeObjectURL(take.url); return; }
 
@@ -893,7 +921,7 @@ async function toggleRec(){
   myTrack=analysed;refTrack=reference;
 
   lastCompare = VL.compare(refTrack, myTrack, lastWords);
-  setHint("Готово. Послушай себя и сравни.");
+  setHint(sound.quiet?"В записи почти нет звука. Проверь микрофон и запиши ещё раз.":"Готово. Послушай себя и сравни.");
 
   redraw();
   drawResult();

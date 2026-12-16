@@ -44,28 +44,39 @@
 
   var rec = null, chunks = [], stopFn = null;
 
-  function record() {
+  function record(media, onStart) {
     return new Promise(function (resolve, reject) {
       if (!navigator.mediaDevices || !window.MediaRecorder) {
         reject(new Error("Браузер не умеет записывать звук"));
         return;
       }
-      navigator.mediaDevices.getUserMedia({
+      (media || navigator.mediaDevices).getUserMedia({
         audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false }
       }).then(function (stream) {
         chunks = [];
         var mime = MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? "audio/webm;codecs=opus"
                  : MediaRecorder.isTypeSupported("audio/mp4") ? "audio/mp4" : "";
-        rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+        try { rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
+        catch (e) { stream.getTracks().forEach(function (t) { t.stop(); }); throw e; }
         rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+        var started = Date.now();
         rec.onstop = function () {
           stream.getTracks().forEach(function (t) { t.stop(); });
           var blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" });
-          resolve({ blob: blob, url: URL.createObjectURL(blob) });
+          resolve({ blob: blob, url: URL.createObjectURL(blob), duration: (Date.now()-started)/1000 });
           rec = null;
         };
-        rec.onerror = function (e) { reject(e.error || new Error("Ошибка записи")); };
-        rec.start();
+        rec.onerror = function (e) {
+          stream.getTracks().forEach(function (t) { t.stop(); });
+          reject(e.error || new Error("Ошибка записи"));
+        };
+        try {
+          rec.start();
+          if (onStart) onStart(stream);
+        } catch (e) {
+          stream.getTracks().forEach(function (t) { t.stop(); });
+          reject(e);
+        }
       }).catch(function (err) {
         reject(err && err.name === "NotAllowedError"
           ? new Error("Нужно разрешить доступ к микрофону")

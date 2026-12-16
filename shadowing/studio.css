@@ -468,7 +468,15 @@
   #shRecord #shCompare{flex:1 1 100%}
   #shInputLabel select{font-size:16px}
 }
-#shRecord #shInputLabel{margin:0 0 8px}
-#shRecord #shMicWarning{padding:9px 12px;border-radius:10px;background:var(--color-accent-100);margin:0 0 8px}
+#shInputPanel{min-width:0;margin-bottom:8px}
+#shInputPanel .sh-input-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#shInputPanel #shInputLabel{margin:0;flex:1 1 250px;min-width:0}
+#shInputPanel #shSoundTest{color:var(--color-accent);background:var(--color-bg);border:var(--line);font-size:13px;padding:5px 9px;min-height:34px}
+#shInputPanel #shSoundTest:hover{border-color:var(--color-accent)}
+#shInputPanel #shSoundHint{margin-top:4px}
+#oldMicSlot{flex:1 1 100%;min-width:0}
+#oldMicSlot #shInputPanel{margin-bottom:0}
+#shRecord #shEnableAudio{margin-top:6px}
+#shInputPanel #shMicWarning{padding:9px 12px;border-radius:10px;background:var(--color-accent-100);margin-top:8px}
 #shMicWarning small{color:var(--color-accent);font-size:14px}
-#shRecord #shMacInput{margin-top:6px}
+#shInputPanel #shMacInput{margin-top:6px}

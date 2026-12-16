@@ -171,7 +171,10 @@
     };
     rec.onerror = function (e) { err = e.error || "speech-error"; };
     rec.onend = function () { ended = true; if (onEnd) onEnd(); };
-    try { rec.start(); } catch (e) { return null; }
+    try {
+      if (opts.audioTrack) rec.start(opts.audioTrack);
+      else rec.start();
+    } catch (e) { return null; }
 
     function result() {
       var got = finals.filter(Boolean);
