@@ -23,6 +23,7 @@ class Player {
     this.rate=({A1:.75,A2:.85})[item.level]||1;
     const tag=this.film?'video':'audio';
     if(this.youtube&&this.rate===.85)this.rate=.75;
+    $('shPlayer').after($('shRecord'));
     $('shPlayer').innerHTML=`
       <p id="shQuestion" lang="en" hidden>${esc(item.prompt)}</p>
       <div id="shOriginal">
@@ -41,6 +42,7 @@ class Player {
           ${item.poster?'poster="'+esc(item.poster)+'"':''} src="${esc(item.url)}"></${tag}>`}
         <button id="shCaption" lang="en" hidden title="Повторить эту фразу"></button>
         <strong id="shTurn" role="status" hidden>Твоя очередь · повтори вслух</strong>
+        ${ShadowTutor.markup()}
         <div id="shDrills" hidden>
           <button id="shTriple">Эту фразу × 3</button>
           <button id="shSeries" aria-pressed="false">Все фразы с паузами</button>
@@ -158,6 +160,8 @@ class Player {
     $('shMic').onclick=()=>this.record();
     $('shCompare').onclick=()=>this.play(this.take.a,this.take.b,true);
     this.takes=[];this.takeNumber=0;
+    this.tutor=new ShadowTutor.Tutor(this,userId);
+    this.tutor.follow(this.lab?.index??0);
     $('shTakes').onchange=e=>this.useTake(this.takes[+e.target.value]);
     this.clearTake();
     if(this.lab?.local.length)this.useCaptions(this.lab.local,'personal');
@@ -189,6 +193,9 @@ class Player {
     this.stop();
     this.seriesState(false);
     this.mode=mode;
+    this.tutor.dock();
+    const lang=$('shAnalysis').querySelector('select');
+    if(lang)lang.hidden=!this.speech&&mode!==5;
     $('shGap').checked=mode===1;
     // In repeat mode start with one utterance or a short clip instead of a whole interview.
     if(autoClip&&mode===4&&this.cues.length&&this.a===0&&this.b===this.end()){
@@ -228,6 +235,7 @@ class Player {
     $('shCaption').hidden=!visible||!this.cues[this.index];
     if(this.track)this.track.mode=visible?'hidden':'disabled';
     this.lab?.show(visible);
+    this.tutor?.update();
     if($('shListeningTip'))$('shListeningTip').hidden=!visible;
     $('shDrills').hidden=!this.cues.length;
     if(this.cues.length){
@@ -272,6 +280,7 @@ class Player {
   highlight(i){
     this.index=i;
     this.lab?.display(i);
+    this.tutor?.follow(this.lab?.index??0);
     $('shStepCue').disabled=!this.cues[this.nextCue()];
     $('shTriple').disabled=i<0&&this.nextCue()<0;
     $('shTriple').textContent=i<0?'Следующую × 3':'Эту фразу × 3';
@@ -337,7 +346,7 @@ class Player {
       $('shOnce').textContent=full?'↻ С начала':'↻ Повторить';
     }
   }
-  range(a,b){
+  range(a,b,fromTutor=false){
     if(this.busy())return;
 
     if(a<0 || b>this.end()+.01 || (this.speech ? a>b : b-a<.09) || !Number.isFinite(a+b)){
@@ -345,6 +354,7 @@ class Player {
     }else{
       this.stop();
       this.seriesState(false);
+      if(!fromTutor)this.tutor?.reset();
       this.a=a;this.b=b;
       this.selection();
       if(this.speech)this.highlight(a);
@@ -356,22 +366,25 @@ class Player {
     $('shA').value=this.a;$('shB').value=this.b;
   }
   stop(stopMine=true){
+    ShadowReview.stop();
     this.generation++;
     if(this.generation>1&&(!$('shTurn').hidden||$('shMessage').textContent.includes('Твоя очередь')))this.message('');
     this.resumeAt=null;this.rep=1;this.startAt=null;
-    this.waiting=false;
+    this.waiting=false;this.betweenLoops=false;
     clearTimeout(this.delay);
     cancelAnimationFrame(this.frame);
     window.speechSynthesis?.cancel();
     this.media?.pause();
     if(stopMine)this.mine?.pause();
     this.playing=false;
+    this.tutor?.syncLoop();
     this.compare=false;this.counter();
     $('shPlay').textContent=this.playLabel;
   }
   play(a=this.a,b=this.b,compare=false,repetition=1,rate=this.rate){
     if(this.busy())return;
     this.stop();
+    ShadowReview.dismiss();
     if(this.youtube&&location.protocol==='file:'){
       const site=new URL('https://english-with-asya.com/shadowing.html');
       site.searchParams.set('item',this.item.id);
@@ -388,6 +401,7 @@ class Player {
       if(controls.top>210)$('shPlayer').scrollIntoView({block:'start'});
     }
     this.playing=true;
+    this.tutor?.syncLoop();
     $('shPlay').textContent='Ⅱ Пауза';this.counter();
     if(this.speech)this.speak(a,b);
     else{
@@ -441,7 +455,10 @@ class Player {
     this.stop();
     if(compare)this.mine.play().catch(()=>{if(!this.dead)$('shRecHint').textContent='Нажми ▶ в своей записи, чтобы продолжить сравнение.'});
     else if(this.cycle?.())this.delay=setTimeout(()=>this.play(),1400);
-    else if(repeat)this.delay=setTimeout(()=>this.play(this.a,this.b,false,rep+1),240);
+    else if(repeat){
+      this.betweenLoops=true;this.tutor.syncLoop();
+      this.delay=setTimeout(()=>this.play(this.a,this.b,false,rep+1),240);
+    }
     else if(this.series){
       const next=this.cues.findIndex(c=>c.a>=this.b-.002&&c.b>this.b);
       if(next<0){this.seriesState(false);this.message('Все фразы пройдены. Выбери трудную строку или запиши себя.')}
@@ -465,6 +482,7 @@ class Player {
     }
   }
   useCaptions(cues,source){
+      this.tutor?.reset();
       this.captionSource=source;
       this.cues=cues;this.lines=cues.map(c=>c.line);
       this.seriesState(false);
@@ -518,6 +536,7 @@ class Player {
     $('markA').onclick=()=>{
       const a=+m.currentTime.toFixed(1);
       if(a>=this.end()||this.busy())return;
+      this.tutor.reset();
       this.a=a;this.b=this.end();this.until=this.b;
       $('shA').value=a;$('shB').value=this.b;
       this.selection();this.message('В конце отрывка нажми «Конец здесь».');
@@ -569,6 +588,7 @@ class Player {
       this.frame=requestAnimationFrame(tick);
     };
     m.onplay=()=>{
+      ShadowReview.dismiss();
       if(this.busy()||document.hidden||$('shOriginal').closest('[hidden]')){m.pause();return}
       if(this.youtube)$('shUnavailable').hidden=true;
       if(!this.playing||this.waiting){
@@ -629,6 +649,8 @@ class Player {
     this.mine.hidden=true;
     for(const take of this.takes)URL.revokeObjectURL(take.url);
     this.takes=[];
+    this.take=null;
+    $('shAttempt').textContent='';
     $('shAnalysis').replaceChildren();
     $('shTakes').hidden=true;
     this.url=null;
@@ -642,11 +664,21 @@ class Player {
     if(this.busy())return;
     this.stop();
     this.seriesState(false);
+    if(this.mode!==5&&!this.tutor.target&&this.a===0&&this.b===this.end()){
+      const line=this.cues[this.lab?.index];
+      if(line)this.range(line.a,line.b);
+      else if(this.speech)this.range(this.index,this.index);
+      else if(this.media){
+        const time=this.media.currentTime;
+        this.range(Math.max(0,time-5),Math.min(this.end(),time>=.5?time:5));
+      }
+    }
+    this.tutor?.syncLoop();
     this.capture?.cancel();
     this.capture=new SMChatRecorder.Capture({kind:'audio',onState:s=>this.micState(s)});
     const cue=this.cues.findIndex(c=>Math.abs(c.a-this.a)<.01&&Math.abs(c.b-this.b)<.01);
-    const phrase=this.mode===5?'':this.speech?this.lines[this.index]:this.lines[cue]||'';
-    this.requested={a:this.a,b:this.b,phrase,independent:this.mode===5};
+    const phrase=this.mode===5?'':this.speech?this.lines[this.index]:this.tutor.target?.text||this.lines[cue]||'';
+    this.requested={a:this.a,b:this.b,phrase,independent:this.mode===5,stage:this.tutor.stage};
     this.capture.start();
   }
   micState(s){
@@ -658,6 +690,9 @@ class Player {
     $('shMine').hidden=this.busy()||!this.url;
     $('shPlay').disabled=this.busy();
     $('shCompare').disabled=this.busy()||!this.url;
+    $('shAnalysis').hidden=this.busy();
+    $('shAttempt').hidden=this.busy();
+    for(const el of document.querySelectorAll('#shPace button,#shTokens button,#shPractice button'))el.disabled=this.busy();
     if(s.state==='requesting')hint.textContent='Разреши доступ к микрофону.';
     if(s.state==='idle')hint.textContent='Запись отменена.';
     if(s.state==='recording'){
@@ -667,7 +702,11 @@ class Player {
     if(s.state==='error')hint.textContent=s.error;
     if(s.state==='preview'){
       this.takes.unshift({...this.requested,n:++this.takeNumber,url:URL.createObjectURL(s.blob),duration:s.duration,blob:s.blob});
-      if(this.takes.length>3)URL.revokeObjectURL(this.takes.pop().url);
+      // Keep older short attempts selectable without a per-session recording limit.
+      let size=this.takes.reduce((n,t)=>n+t.blob.size,0);
+      while(this.takes.length>1&&size>24*1024*1024){
+        const old=this.takes.pop();size-=old.blob.size;URL.revokeObjectURL(old.url);
+      }
       $('shTakes').innerHTML=this.takes.map((t,i)=>`<option value="${i}">Попытка ${t.n} · ${clock(t.duration)}</option>`).join('');
       $('shTakes').hidden=this.takes.length===1;
       this.useTake(this.takes[0]);
@@ -676,13 +715,15 @@ class Player {
   }
   useTake(take){
     this.stop();this.take=take;this.url=take.url;
+    $('shAttempt').textContent='Попытка '+take.n+(take.phrase?' · '+take.phrase:'');
+    $('shTakes').value=String(this.takes.indexOf(take));
     this.mine.src=this.url;this.mine.hidden=false;
     $('shCompare').disabled=false;
     $('shCurve').hidden=true;
     $('shCurve').setAttribute('aria-label','Высота голоса и громкость записи');
-    $('shRecHint').textContent='Запись '+clock(take.duration)+'. В этой вкладке доступны три последние попытки до смены материала.';
+    $('shRecHint').textContent='Запись '+clock(take.duration)+'. Выбери попытку для проверки. Записи хранятся в этой вкладке до смены материала (до 24 МБ).';
     $('shAnalysis').replaceChildren();
-    if(take.duration<=12)ShadowCoach.attach($('shAnalysis'),take.blob,take.phrase);
+    if(take.duration<=12)ShadowCoach.attach($('shAnalysis'),take.blob,take.phrase,{take,player:this});
     else $('shAnalysis').textContent='Для разбора произношения запиши одну фразу до 12 секунд.';
     if(take.duration>=.5&&take.duration<=30)this.curve(take.blob,this.url);
   }
@@ -706,6 +747,7 @@ class Player {
       if(!bytes||this.dead||this.url!==url)return;
       const ref=await VL.analyse(bytes,{a:take.a,b:take.b});
       if(this.dead||this.url!==url||ref.voiced<.15)return;
+      take.reference=ref;
       VL.draw(canvas,ref,track);
       const seconds=d=>d.toFixed(1).replace('.',',')+' с';
       canvas.setAttribute('aria-label','Сравнение интонации и громкости оригинала и записи');
@@ -718,10 +760,12 @@ class Player {
     if(this.busy())this.record();
   }
   destroy(){
+    $('shPlayer').after($('shRecord'));
     this.dead=true;
     this.stop();
     this.capture?.cancel();
     this.clearTake();
+    $('shAnalysis').hidden=false;$('shAttempt').hidden=false;
     $('shMode').disabled=false;
     $('shMic').textContent='Записать себя';$('shTakes').disabled=false;
     this.mine.onplay=null;

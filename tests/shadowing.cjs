@@ -128,3 +128,26 @@ for(const [id,[file,hash,duration]] of Object.entries(tracks)){
 }
 assert.equal(fs.readdirSync('shadowing/voa-cc').filter(f=>f.endsWith('.vtt')).length,Object.keys(tracks).length);
 console.log(lines,'reviewed lines,',expressions,'source vocabulary links,',Object.keys(guides).length,'video guides,',Object.keys(tracks).length,'VOA videos,',auto,'automatic cues validated.');
+const timing=require('../shadowing/word-times');
+const tutor=require('../shadowing/tutor');
+const tutorLessons=videos.filter(v=>v.captions);
+let cueCount=0,wordCount=0;
+for(const [id,rows] of Object.entries(timing)){
+  const file=tutorLessons.find(v=>v.id===id)?.captions||'shadowing/voa-cc/'+id+'.vtt';
+  const cues=L.subtitles(fs.readFileSync(file,'utf8'));
+  assert.equal(rows.length,cues.length,id);
+  for(const [i,c] of cues.entries()){
+    const parts=tutor.tokens(c.line),steps=tutor.span(cues,i,rows[i],lessons[id]?.[i]?.[0]);
+    assert(parts.length&&steps,id+' '+i);
+    assert.equal(rows[i].length,parts.length-1,id+' '+c.line);
+    assert(rows[i].every((ms,k)=>ms>(rows[i][k-1]||0)&&ms<1000*(c.b-c.a)),id+' '+i);
+    const [word,chunk,sentence]=steps.choices;
+    assert(word.text&&chunk.text&&sentence.text&&word.a>=c.a-.001&&word.b<=c.b+.001,id+' '+c.line);
+    assert(chunk.a<=word.a&&chunk.b>=word.b&&sentence.a<=chunk.a&&sentence.b>=chunk.b,id+' '+c.line);
+    cueCount++;wordCount+=parts.length;
+  }
+}
+assert.equal(Object.keys(timing).length,tutorLessons.length+Object.keys(tracks).length);
+assert.deepEqual(phones.compare(target,sounds('TH IH NG K IH T'),samples).matched,['think','it']);
+assert.deepEqual(phones.compare(target,sounds('S IH NG K IH T'),samples).matched,['it']);
+console.log('Tutor ranges validated for',cueCount,'lines and',wordCount,'words.');

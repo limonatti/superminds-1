@@ -23,41 +23,6 @@ const tips={
   R:['L','Приподними кончик языка, оставив зазор до нёба. Попробуй right, red.'],
   L:['R','Коснись кончиком языка бугорков за верхними зубами. Сравни light и right.']
 };
-function contour(track,text){
-  const points=track.pitch.filter(p=>p.hz>65&&p.hz<480);
-  if(points.length<15||track.voiced<.15)return '';
-  const end=points.at(-1).t,tail=points.filter(p=>end-p.t<=.42);
-  if(tail.length<10||end-tail[0].t<.18)return '';
-  const median=arr=>arr.map(p=>p.hz).sort((a,b)=>a-b)[Math.floor(arr.length/2)];
-  const n=Math.floor(tail.length/3);
-  const delta=12*Math.log2(median(tail.slice(-n))/median(tail.slice(0,n)));
-  if(!Number.isFinite(delta)||Math.abs(delta)>9)return '';
-  const trend=delta>1.6?'↑ Тон поднимается.':delta< -1.6?'↓ Тон опускается.':'→ Тон почти ровный.';
-  const question=/\?$/.test(text);
-  const yesNo=question&&/^(are|am|is|was|were|do|does|did|will|would|can|could|may|have|has|should)\b/i.test(text);
-  if(yesNo)return trend+(delta>1.6?' Сохрани этот подъём и сравни с вопросом спикера.':' Для нейтрального вопроса с ответом yes/no попробуй небольшой подъём на последнем ударном слоге.');
-  if(/[.]$/.test(text)||question&&/^(who|what|how|when|where|why|which)\b/i.test(text))
-    return trend+(delta< -1.6?' Сравни с образцом, на каком слоге начинается снижение.':' Попробуй мягко опустить голос к концу, чтобы мысль прозвучала законченной.');
-  return trend+' Сравни окончание с голосом спикера и повтори его мелодику.';
-}
-function notes(result){
-  if(!result)return ['Не удалось уверенно сопоставить запись с фразой. Запиши её целиком без звука образца.'];
-  const lines=[];
-  for(const s of result.sounds){
-    const tip=tips[s.expected];
-    if(!tip||!tip[0].split(' ').includes(s.heard))continue;
-    lines.push(s.word+' · '+s.at.toFixed(1)+' с. Вместо /'+ipa[s.expected]+'/ мог прозвучать /'+ipa[s.heard]+'/. '+tip[1]);
-    if(lines.length===3)break;
-  }
-  if(!lines.length)lines.push('Уверенных подсказок по отдельным звукам нет. Сравни запись с образцом на слух.');
-  const stress=result.stress.find(s=>s.prominent)||result.stress[0];
-  if(stress){
-    lines.push(stress.word+' · по словарю ударение на '+stress.primary+'-м слоге. '+
-      (stress.prominent?'В записи громче звучит '+stress.prominent+'-й. ':'')+
-      'Выдели ударный слог длиной и голосом, а остальные произнеси легче. Одна громкость не определяет ударение.');
-  }
-  return lines;
-}
 let worker,idle,job;
 function release(){
   clearTimeout(idle);
@@ -67,7 +32,7 @@ function release(){
 function run(samples,text){
   if(job)release();
   clearTimeout(idle);
-  worker??=new Worker('shadowing/voice/worker.js?v=2');
+  worker??=new Worker('shadowing/voice/worker.js?v=3');
   return new Promise(resolve=>{
     const timeout=setTimeout(()=>{job({error:'model'});release()},180000);
     job=value=>{
@@ -79,49 +44,190 @@ function run(samples,text){
     worker.postMessage({samples,text},[samples.buffer]);
   });
 }
-const errors={
-  words:'Выбери короткую английскую фразу без цифр. Для части слов или имён нет словарного произношения.',
-  quiet:'Почти не слышно голоса. Придвинь микрофон и запиши ещё раз.',
-  model:'Не удалось загрузить или запустить модель. Проверь связь и свободную память устройства.',
-  cancel:'Анализ прерван. Попробуй ещё раз.'
+const english={
+  TH:'Put the tip of your tongue just between your teeth and let air flow without voicing. Try think, three.',
+  DH:'Touch the edges of your upper teeth with your tongue and add voice. Try this, then.',
+  W:'Round your lips, then open them without touching your teeth. Compare west and vest.',
+  V:'Touch your lower lip with your upper teeth and add voice. Try very, visit.',
+  F:'Rest your upper teeth on your lower lip and blow gently without voicing. Try fine.',
+  S:'Keep the tongue behind the teeth and send a thin stream of air forward. Try see.',
+  Z:'Stay behind the teeth and add a buzz. Compare sip and zip.',
+  CH:'Stop the air briefly, then release it into a sh sound. Try cheap.',
+  SH:'Round your lips a little and keep the air flowing. Try she, ship.',
+  IY:'Lift the front of your tongue and spread your lips slightly. Compare sheep and ship.',
+  IH:'Relax your tongue and lower it a little. Compare sit and seat.',
+  AE:'Open your mouth wider, keeping your tongue forward. Compare bad and bed.',
+  EH:'Close your jaw a little more than for the vowel in bad. Compare pen and pan.',
+  UW:'Round your lips and lift the back of your tongue. Compare pool and pull.',
+  UH:'Relax your lips and lower your tongue slightly. Compare full and fool.',
+  NG:'Keep the back of your tongue against the soft palate. Let air out through your nose. Try sing, sin.',
+  R:'Raise the tip of your tongue without touching the roof of your mouth. Try right, red.',
+  L:'Touch the ridge behind your top teeth with the tip of your tongue. Try light and right.'
 };
-function attach(el,blob,phrase){
+function contour(track){
+  const points=track?.pitch.filter(p=>p.hz>65&&p.hz<480);
+  if(!points||points.length<15||track.voiced<.15)return null;
+  const end=points.at(-1).t,tail=points.filter(p=>end-p.t<=.42);
+  if(tail.length<10||end-tail[0].t<.18)return null;
+  const median=arr=>arr.map(p=>p.hz).sort((a,b)=>a-b)[Math.floor(arr.length/2)];
+  const n=Math.floor(tail.length/3);
+  const delta=12*Math.log2(median(tail.slice(-n))/median(tail.slice(0,n)));
+  if(!Number.isFinite(delta)||Math.abs(delta)>9)return null;
+  return delta>1.6?1:delta< -1.6?-1:0;
+}
+// Report only observed matches. Do not infer correct stress from loudness alone.
+function feedback({track,result,error,ref},en){
+  const rows=[];
+  const add=(kind,ru,us,clip=kind)=>rows.push({kind,line:en?us:ru,clip:kind==='retry'&&error?error:clip});
+  if(error==='quiet'||error==='long'){
+    if(error==='long')add('retry','Выбери фразу до 12 секунд и запиши её отдельно.','Choose one line of up to 12 seconds and record it separately.');
+    else add('retry','Голос почти не слышен. Поднеси микрофон ближе и повтори без звука образца.','I could barely hear your voice. Move closer to the microphone and repeat without the original playing.');
+    return rows;
+  }
+  const ending=contour(track),native=contour(ref);
+  const matched=result?.matched?.filter(w=>w.length>=2).sort((a,b)=>b.length-a.length).slice(0,2);
+  const endRu=['снижение','ровный тон','подъём'][ending+1],endEn=['a fall','a level tone','a rise'][ending+1];
+  if(matched?.length){
+    const words=[...new Set(matched)].join(', ');
+    add('plus',(words.includes(',')?'В словах':'В слове')+' «'+words+'» звуки хорошо совпали с образцом из словаря.',
+      'I could match the sounds in “'+words+'” to the target pronunciation.');
+  }
+  if(result&&ending!==null&&ending===native&&ref.dur>.8&&track.dur>.8)
+    add('plus','В конце у тебя и у спикера слышно одно и то же движение голоса — '+endRu+'.',
+      'Your voice and the speaker’s voice both end with '+endEn+'.','melody');
+  if(result&&track.dur>1.1&&ref?.dur>1.1){
+    const diff=track.dur-ref.dur;
+    const d=Math.abs(diff).toFixed(1);
+    if(Math.abs(diff)<ref.dur*.12&&!rows.length)
+      add('plus','По длине твоя реплика близка к образцу.','Your line is close in length to the original.','pace');
+    if(Math.abs(diff)>Math.max(.35,ref.dur*.25))
+      add('pace','Твоя реплика на '+d+' с '+(diff>0?'длиннее. Прислушайся к паузам и соедини слова.':'короче. Проверь, не теряются ли окончания.'),
+        'Your line is '+d+' seconds '+(diff>0?'longer. Try linking words across short pauses.':'shorter. Listen for the ends of words.'),diff>0?'longer':'shorter');
+  }
+  if(error==='words')add('retry','В словаре нет части слов. Проверь текст, напиши числа словами или выбери отрывок без имён.',
+    'Some words are missing from the dictionary. Check the text, spell out numbers or try a shorter part without names.');
+  else if(error==='model')add('retry','Не удалось запустить модель. Проверь соединение и свободную память устройства.',
+    'The speech model could not start. Check your connection and available memory.');
+  else if(!result)add('retry','Мне не удалось уверенно сопоставить речь с текстом. Проверь выбранную фразу и запиши её без фоновых голосов.',
+    'I could not match the recording to the text with confidence. Check the line and try again without other voices.');
+  if(result){
+    const issues=result.sounds.filter(s=>tips[s.expected]?.[0].split(' ').includes(s.heard)).slice(0,2);
+    for(const s of issues){
+      const at=s.word+' · '+s.at.toFixed(1)+(en?' s. ':' с. ');
+      const diff='/'+ipa[s.expected]+'/ → /'+ipa[s.heard]+'/';
+      add('sound',at+'Возможная замена '+diff+'. '+tips[s.expected][1],
+        at+'Possible sound change '+diff+'. '+english[s.expected],s.expected);
+    }
+    const stress=result.stress.find(s=>s.prominent)||result.stress[0];
+    if(stress)add('stress',stress.word+' · по словарю ударение на '+stress.primary+'-м слоге. '+
+      (stress.prominent?'В записи громче звучит '+stress.prominent+'-й слог. Громкость сама по себе не определяет ударение. ':'')+
+      'Слегка удлини ударный гласный и произнеси остальные слоги легче.',
+      stress.word+' · dictionary stress falls on syllable '+stress.primary+'. '+
+      (stress.prominent?'Syllable '+stress.prominent+' sounds louder here. Volume alone does not determine stress. ':'')+
+      'Hold the stressed vowel a little longer and lighten the other syllables.');
+    if(!issues.length&&!stress&&!rows.some(r=>r.kind==='plus'))add('note','Надёжных подсказок по отдельным звукам пока нет. Послушай образец ещё раз и сравни окончания.',
+      'No clear sound differences stood out. Replay the original and compare the endings.');
+  }
+  if(ending!==null&&track.dur>.7&&(!result||ending!==native||ref?.dur<=.8)){
+    const compare=result&&native!==null&&ref.dur>.8&&native!==ending;
+    add('tone','В конце слышно '+endRu+'. '+(compare?'У спикера '+['снижение','ровный тон','подъём'][native+1]+'. Повтори мелодию на одном гласном.':'Сравни последнюю ударную гласную с образцом.'),
+      'Your line ends with '+endEn+'. '+(compare?'The speaker ends with '+['a fall','a level tone','a rise'][native+1]+'. Hum the tune first.':'Compare the final stressed vowel with the original.'),compare?'different':['down','flat','up'][ending+1]);
+  }
+  if(result)add('next',rows.some(r=>r.kind==='sound')?'Повтори трудное слово дважды. Затем произнеси его в короткой фразе и запиши ещё раз.':'Повтори без подсказки и сравни две попытки.',
+    rows.some(r=>r.kind==='sound')?'Repeat the tricky word twice, then put it back into a short phrase and record it.':'Try without the text and compare your two attempts.',rows.some(r=>r.kind==='sound')?'practice':'next');
+  return rows;
+}
+const titles={
+  plus:['Что получилось','What went well'],sound:['Как поправить звук','Try this sound'],
+  stress:['Ударение','Word stress'],pace:['Темп','Pace'],tone:['Интонация','Intonation'],
+  retry:['Попробуй ещё раз','Try again'],note:['Звуки','Sounds'],next:['Следующий шаг','Next step']
+};
+const cache=new WeakMap();
+function attach(el,blob,phrase,{take,player}={}){
   if(!el||!blob)return;
+  ShadowReview.stop();
   el.replaceChildren();
   const form=document.createElement('form');
   form.className='sh-coach';
-  form.innerHTML='<label>Что ты произнёс?<input lang="en" maxlength="180" placeholder="Введи одну фразу из субтитров" required></label>'+
-    '<button>Разобрать произношение</button><small>До 12 секунд. Анализ на устройстве, при первом запуске загрузится около 137 МБ. Подсказки ориентировочные, словарь американский.</small>'+
-    '<div role="status"></div>';
+  form.innerHTML='<label><span></span><input lang="en" maxlength="180" required></label>'+
+    '<button type="submit"></button><small></small>'+
+    '<select aria-label="Язык тьютора"><option value="ru">Русский</option><option value="en">English</option></select>'+
+    '<div class="sh-result"><div class="sh-response" role="status"></div></div>';
   el.append(form);
-  const input=form.querySelector('input'),btn=form.querySelector('button'),box=form.querySelector('div');
-  input.value=phrase||'';
-  input.oninput=()=>box.replaceChildren();
-  const line=message=>{const p=document.createElement('p');p.textContent=message;box.append(p);return p};
+  const find=s=>form.querySelector(s);
+  const input=find('input'),btn=find('button'),box=find('[role=status]');
+  const lang=find('select');
+  const current=()=>el.contains(form)&&el.isConnected&&(!player||!player.dead&&player.take===take);
+  let en=player?.tutor?.lang==='en',busy=false,report=cache.get(blob),reviewing=false;
+  lang.hidden=!!player&&!player.speech&&player.mode!==5;
+  input.value=take?.draft??report?.text??phrase??'';
+  if(report?.text!==input.value.trim())report=null;
+  function label(){
+    lang.value=en?'en':'ru';
+    find('label span').textContent=en?'What did you say?':'Что ты произнёс?';
+    input.placeholder=en?'Type the words you practised':'Введи слова из отрывка';
+    btn.textContent=busy?(en?'Checking…':'Проверяю…'):(en?'Check pronunciation':'Проверить произношение');
+    find('small').textContent=en?'Up to 12 seconds. Private, on-device check. First download about 137 MB. US dictionary. Hints may be inaccurate.':
+      'До 12 секунд. Проверка на устройстве, при первом запуске около 137 МБ. Словарь США. Подсказки могут быть неточными.';
+  }
+  function render(){
+    ShadowReview.stop();
+    form.querySelector('.sh-mentor')?.remove();
+    label();
+    box.lang=en?'en':'ru';
+    box.textContent=busy?(en?'Listening for sounds and stress…':'Сопоставляю звуки и ударение…'):'';
+    if(!report||busy)return;
+    const rows=feedback(report,en);
+    if(reviewing)ShadowReview.show(box,rows,en,player);
+    for(const row of rows){
+      const card=document.createElement('p'),title=document.createElement('strong');
+      card.className='sh-'+row.kind;title.textContent=titles[row.kind][Number(en)];
+      card.append(title,row.line);box.append(card);
+    }
+  }
+  const change=value=>{en=value==='en';render()};
+  form.addEventListener('tutor-dismiss',()=>{
+    reviewing=false;
+    form.querySelector('.sh-mentor')?.remove();
+  });
+  lang.addEventListener('tutor-language',e=>change(e.detail));
+  lang.onchange=()=>{
+    change(lang.value);
+    if(player){const selector=document.getElementById('shTutorLang');selector.value=lang.value;selector.onchange()}
+  };
+  input.oninput=()=>{
+    reviewing=false;
+    if(take)take.draft=input.value;
+    report=cache.get(blob)?.text===input.value.trim()?cache.get(blob):null;
+    render();
+  };
   form.onsubmit=async e=>{
     e.preventDefault();
     const text=input.value.trim();
-    if(!text||btn.disabled)return;
-    btn.disabled=input.disabled=true;
-    box.textContent='Проверяю запись…';
+    if(!text||busy||player?.busy())return;
+    player?.stop();reviewing=true;
+    if(report?.text===text&&!report.error){render();return}
+    busy=btn.disabled=input.disabled=true;render();
+    let data={text};
     try{
       const track=await VL.analyse(blob);
-      box.replaceChildren();
-      if(track.rawDur>12.1){line('Запиши одну фразу длиной до 12 секунд.');return}
-      if(track.voiced<.12||track.rawDur<.35){line(errors.quiet);return}
-      const tone=contour(track,text);
-      if(tone)line('Интонация в конце фразы. '+tone);
-      const context=new OfflineAudioContext(1,16000,16000);
-      const audio=await context.decodeAudioData(await blob.arrayBuffer());
-      if(!el.contains(form))return;
-      const pending=line('Загружаю модель и сопоставляю звуки…');
-      const response=await run(audio.getChannelData(0).slice(),text);
-      pending.remove();
-      if(response.error)line(errors[response.error]);
-      else notes(response.result).forEach(line);
-    }catch{line(errors.model)}
-    finally{btn.disabled=input.disabled=false}
+      if(!current())return;
+      data.track=track;
+      if(track.rawDur>12.1)data.error='long';
+      else if(track.voiced<.12||track.rawDur<.35)data.error='quiet';
+      else{
+        const context=new OfflineAudioContext(1,16000,16000);
+        const audio=await context.decodeAudioData(await blob.arrayBuffer());
+        if(!current())return;
+        Object.assign(data,await run(audio.getChannelData(0).slice(),text));
+        if(take?.reference&&text===phrase)data.ref=take.reference;
+      }
+    }catch{data.error='model'}
+    if(!current())return;
+    report=data;cache.set(blob,data);
+    busy=btn.disabled=input.disabled=false;render();
   };
+  render();
 }
-window.ShadowCoach={attach};
+window.ShadowCoach={attach,feedback};
 })();

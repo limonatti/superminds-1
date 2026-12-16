@@ -32,7 +32,7 @@ function reference(text,dict){
   text=text.replace(/\bcafé(?![a-z])/gi,'cafe');
   const tokens=text.toLowerCase().replace(/[’‘]/g,"'").match(/[a-z]+(?:'[a-z]+)*/g);
   const pronunciations=word=>dict.get(word)||extra.get(word)||(word==='artefact'?dict.get('artifact'):null);
-  if(!tokens||tokens.length>24||/[^a-zA-Z’‘'\s.,!?:;…"“”()–—-]/.test(text)||tokens.some(w=>!pronunciations(w)))return null;
+  if(!tokens||tokens.length>36||/[^a-zA-Z’‘'\s.,!?:;…"“”()–—-]/.test(text)||tokens.some(w=>!pronunciations(w)))return null;
   return tokens.map(word=>({word,variants:pronunciations(word).map(s=>s.split(' '))}));
 }
 // Dynamic programming across the pronunciation variants of one word at a time.
@@ -71,10 +71,11 @@ function energy(samples,sound){
 function compare(target,heard,samples){
   const {steps,cost}=align(target,heard);
   if(!heard.length||cost>steps.length*.32||steps.filter(x=>x.sound?.p>.6).length<steps.length*.65)return null;
-  const sounds=[],stress=[];
+  const sounds=[],stress=[],matched=[];
   for(const [i,word] of target.entries()){
     const parts=steps.filter(x=>x.index===i);
     const mismatch=parts.filter(x=>x.sound?.name!==x.name);
+    if(!mismatch.length&&parts.length>=2&&parts.every(s=>s.sound.p>=.78))matched.push(word.word);
     if(mismatch.length===1&&parts.length>=3&&word.variants.length===1){
       const s=mismatch[0];
       // Single-frame spikes gave false alerts on /s/ and /θ/ in short takes.
@@ -91,7 +92,7 @@ function compare(target,heard,samples){
     const prominent=peak!==primary&&strengths[peak]>strengths[primary]*1.65&&vowels[peak].stress==='0'?peak+1:null;
     stress.push({word:word.word,primary:primary+1,prominent});
   }
-  return {sounds,stress};
+  return {sounds,stress,matched};
 }
 const api={normalize,reference,decode,compare};
 if(typeof module!=='undefined')module.exports=api;

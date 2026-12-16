@@ -355,3 +355,65 @@
 #shFindRow input{min-width:0;flex:1 1 155px}
 #shFindRow small{margin-top:0}
 #shFindRow:not([hidden])+#shText{margin-top:5px}
+
+/* The recorder stays beside the practice target, also on small screens. */
+#shTutor{margin-top:8px;padding:10px 14px;background:var(--color-surface);border:var(--line);border-radius:14px}
+.sh-tutor-top,.sh-tutor-top strong,#shPace,#shPractice{display:flex;align-items:center;gap:6px}
+.sh-tutor-top{justify-content:space-between;margin:0 0 8px}
+.sh-tutor-top strong{font-size:17px;color:var(--color-accent)}
+.sh .sh-tutor-top select{font-size:13px;min-height:34px;padding-block:4px}
+#shPace button,#shPractice button{flex:1;min-width:0;line-height:1.18;align-self:stretch;padding:7px 5px}
+#shPace [aria-pressed=true],#shRepeatTarget[aria-pressed=true]{background:var(--color-accent);color:white}
+#shTokens{display:flex;flex-wrap:wrap;gap:2px 4px;justify-content:center;margin-top:5px}
+#shTokens button{color:var(--color-text);border-color:transparent;background:none;padding:4px 5px;min-height:36px;font-size:18px;overflow-wrap:anywhere}
+#shTokens button[aria-pressed=true],#shTokens button:hover{color:var(--color-accent);background:var(--color-accent-100)}
+.sh #shTutorTip{font-weight:650;margin:6px 0 8px;overflow-wrap:anywhere}
+#shDock #shRecord{border-top:var(--line);margin-top:9px;padding-top:9px;background:transparent}
+#shRecord #shMic{flex:1 1 auto;line-height:1.35}
+#shDock #shMine{flex-basis:100%}
+#shRecord #shTakes{flex:1 1 auto}
+#shRecord #shAttempt:not(:empty){margin-bottom:6px;color:var(--color-accent);overflow-wrap:anywhere}
+#shRecord #shRecHint{margin-top:6px;font-size:12px}
+#shRecord #shCompare:disabled{display:none}
+#shDock #shMic:only-child{width:100%}
+#shRecord .sh-coach{padding:8px 0 2px;margin-top:8px}
+.sh-coach .sh-response{display:grid;gap:8px}
+.sh-coach .sh-response p{font-weight:650;margin:0;font-size:15px;background:var(--color-bg);padding:9px 12px;border-radius:9px}
+.sh-coach .sh-response strong{display:block;color:var(--color-accent);font-size:13px;margin-bottom:4px}
+.sh-coach .sh-response .sh-plus strong{color:#25624c}
+@media(max-width:600px){
+  #shTutor{padding:9px}
+  .sh #shPace,.sh #shPractice{gap:4px}
+  .sh #shPace button,.sh #shPractice button{font-size:12px;min-height:42px;padding-inline:2px;overflow-wrap:anywhere}
+  #shPace button:last-child,#shPractice button:last-child{flex:1.4}
+  #shTokens button{font-size:16px;min-height:34px}
+  .sh #shTutorTip{font-size:12px}
+  #shDock .sh-coach button[type=submit]{flex:1 1 100%}
+  #shDock #shTakes{width:100%}
+  #shRecord #shCompare,#shRecord #shMic{font-size:13px;padding-inline:6px}
+}
+
+/* Only the learner's requested review has a tutor portrait. */
+.sh .sh-result{display:flex;align-items:flex-start;gap:14px;min-width:0}
+.sh .sh-result:has(.sh-response:empty){display:none}
+.sh .sh-mentor{flex:0 0 clamp(122px,24%,168px);min-width:0;display:grid;justify-items:center;gap:7px;position:sticky;top:68px;text-align:center}
+.sh .sh-mentor strong{font-size:14px;color:var(--color-accent)}
+.sh .sh-mentor button{width:100%;font-size:14px;white-space:normal;line-height:1.2;padding:8px 5px}
+.sh .sh-face{display:block;width:100%;max-width:144px;height:auto}
+.sh .sh-mentor .sh-mouth{transform-origin:92px 109px;transform:scaleY(var(--mouth,1));transition:transform .08s linear}
+.sh .sh-result .sh-response{min-width:0;flex:1}
+.sh .sh-result .sh-response .sh-active{background:var(--color-accent-100);box-shadow:inset 3px 0 var(--color-accent)}
+.sh .sh-coach .sh-response .sh-plus{background:#edf6ee}
+.sh .sh-result .sh-mentor.speaking .sh-eyes{animation:shBlink 4.1s infinite;transform-origin:90px 82px}
+@keyframes shBlink{0%,92%,96%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+@media(prefers-reduced-motion:reduce){
+  .sh .sh-result .sh-mentor.speaking .sh-eyes{animation:none}
+  .sh .sh-mentor .sh-mouth{transform:none;transition:none}
+}
+@media(max-width:600px){
+ .sh .sh-result{gap:9px}
+ .sh .sh-mentor{flex-basis:86px;gap:5px}
+ .sh .sh-mentor strong{font-size:12px}
+ .sh .sh-mentor button{min-height:42px;font-size:12px;padding-inline:2px}
+ .sh .sh-result .sh-response p{font-size:14px;padding:8px}
+}
