@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="sm-warm.css?v=33876983">
-<link rel="stylesheet" href="shadowing/studio.css?v=66111ed9">
+<link rel="stylesheet" href="shadowing/studio.css?v=70c45b75">
 <style>
   /* Звуки слева в списке */
   .snd{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--color-divider);
@@ -194,7 +194,7 @@
           <details id="more"><summary>Ещё фильтры</summary>
             <label>Тема<select id="shTopic"></select></label>
             <label>Длительность<select id="shDuration"><option value="">Любая</option><option value="short">До 1 минуты</option><option value="medium">1–3 минуты</option><option value="long">Более 3 минут</option></select></label>
-            <label>Формат<select id="shKind"><option value="">Все материалы</option><option value="direct">Без YouTube</option><option value="saved">Избранное</option><option value="accents">Акценты</option><option value="voice">Голоса BBC Radio 4</option><option value="youtube">YouTube</option><option value="stars">Актёры и спикеры</option><option value="bbc">BBC · уроки и интервью</option><option value="bbc-video">BBC Learning English</option><option value="lesson">Видео по фразам</option><option value="speech">С текстом по фразам</option><option value="podcast">Подкасты с видео и аудио</option><option value="audio">Аудио VOA</option><option value="video">Видео VOA</option></select></label>
+            <label>Формат<select id="shKind"><option value="">Все материалы</option><option value="direct">Без YouTube</option><option value="saved">Избранное</option><option value="accents">Акценты</option><option value="voice">Голоса BBC Radio 4</option><option value="youtube">YouTube</option><option value="stars">Актёры и спикеры</option><option value="bbc">BBC · уроки и интервью</option><option value="bbc-video">BBC Learning English</option><option value="lesson">Видео по фразам</option><option value="timed">С субтитрами и разбором</option><option value="speech">С текстом по фразам</option><option value="podcast">Подкасты с видео и аудио</option><option value="audio">Аудио VOA</option><option value="video">Видео VOA</option></select></label>
             <button id="resetFilters">Сбросить фильтры</button>
           </details>
         </div>
@@ -244,11 +244,12 @@
         </section>
         <details id="shVocab">
           <summary>Лексика и произношение</summary>
+          <small id="shPairHelp"></small>
           <div id="shPairs" class="sh-row"></div>
           <form id="shWord" class="sh-row">
             <label>Слово или выражение<input id="shEn" lang="en" required maxlength="130"></label>
             <label>Перевод<input id="shRu" maxlength="180"></label>
-            <button id="shSayWord" type="button">▶ Произнести</button>
+            <button id="shSayWord" type="button" hidden>▶ Из записи</button>
             <button class="primary">В мой словарь</button>
             <a id="yg" target="_blank" rel="noopener noreferrer">Примеры в YouGlish ↗</a>
           </form>
@@ -281,13 +282,16 @@
 <script src="sm-voice-lab.js?v=57a0e774"></script>
 <script src="coursework-store.js?v=b780e7a7"></script>
 <script src="sm-chat-recorder.js?v=f6558312"></script>
-<script src="shadowing/library.js?v=d03dc1a4"></script>
-<script src="shadowing/clips.js?v=32e7520a"></script>
+<script src="shadowing/voa-index.js?v=5f505288"></script>
+<script src="shadowing/library.js?v=2e4269a7"></script>
+<script src="shadowing/clips.js?v=6a7fd003"></script>
 <script src="shadowing/videos.js?v=e05fcaa2"></script>
 <script src="shadowing/coach.js?v=19ece854"></script>
 <script src="shadowing/youtube.js?v=5c4f51f7"></script>
-<script src="shadowing/player.js?v=4719d8f8"></script>
-<script src="shadowing/studio.js?v=b06e553e"></script>
+<script src="shadowing/line-notes.js?v=b08aec24"></script>
+<script src="shadowing/phrase-lab.js?v=a5fd557a"></script>
+<script src="shadowing/player.js?v=6b5bfdca"></script>
+<script src="shadowing/studio.js?v=ea2ae895"></script>
 <script>
 const esc = SMUI.esc, icon = SMUI.icon;
 
@@ -295,6 +299,7 @@ const esc = SMUI.esc, icon = SMUI.icon;
 let SOUNDS = [], PHRASES = [], sndSel = 0, phSel = 0, OWN = false, ownForm = false;
 let lastBlob=null,refTrack = null, myTrack = null, myUrl = null, refAudio = null, slow = false;
 let lastCompare = null, lastWords = null, wordsState = null, BEST = {};
+let exampleVideo = null, exampleTick;
 let refVersion = 0, refDelay, refActive = false, pendingMic = false, phraseRun = 0;
 let sess = null, sessStop = null, ownAudioUrl = null, playback = null;
 
@@ -377,6 +382,8 @@ function syncOldNav(){
 function stopAll(){
   window.ShadowStudio?.oldActivity?.("stop", OWN);
   refVersion++; clearTimeout(refDelay); refActive=false;
+  cancelAnimationFrame(exampleTick);
+  exampleVideo?.pause();
   const listen=document.getElementById("bListen");
   if(listen)listen.textContent="▶ Слушать образец";
   try { if (window.SM_stopSpeak) SM_stopSpeak(); else speechSynthesis.cancel(); } catch(e){}
@@ -398,12 +405,47 @@ function tts(text, rate, onend){
   } catch(e){ if (onend) onend(); }
 }
 
-function speakRef(compare=false){
+function releaseExample(){
+  cancelAnimationFrame(exampleTick);
+  exampleVideo?.destroy();
+  exampleVideo=null;
+}
+function playExample(ph,version,end){
+  const frame=document.getElementById("oldFrame");
+  if(!frame||!/^[-\w]{11}$/.test(ph.yt_id)){end({type:"error"});return}
+  const start=Number(document.getElementById('oldStart').value);
+  const finish=Number(document.getElementById('oldEnd').value);
+  if(!Number.isFinite(start+finish)||start<0||finish-start<.2){
+    stopAll();setHint("Проверь границы отрывка.");return;
+  }
+  frame.hidden=false;frame.scrollIntoView({block:"nearest"});
+  const m=exampleVideo??=new ShadowYouTube({yt:ph.yt_id,seconds:finish},frame);
+  let done=false;
+  const close=()=>{
+    if(done||version!==refVersion)return;
+    done=true;cancelAnimationFrame(exampleTick);m.pause();end();
+  };
+  const tick=()=>{
+    if(done||version!==refVersion||m.paused)return;
+    if(m.currentTime>=finish){close();return}
+    exampleTick=requestAnimationFrame(tick);
+  };
+  m.onplaying=()=>{cancelAnimationFrame(exampleTick);tick()};
+  m.onended=close;
+  m.onblocked=()=>{if(version===refVersion)setHint("Нажми ▶ в видео.")};
+  m.onerror=()=>{
+    if(version!==refVersion)return;
+    stopAll();setHint("Показ YouTube недоступен. В тренировке есть «Видео по фразам» без YouTube.");
+  };
+  m.currentTime=start;m.playbackRate=slow ? .75 : 1;
+  m.play().catch(()=>m.onerror());
+}
+function speakRef(compare=false,videoOnly=false){
   const ph=PHRASES[phSel]; if (!ph || micBusy()) return;
   if (refActive && !compare){ stopAll(); setHint("Остановлено."); return; }
   stopAll();
   const version=refVersion;
-  const count=compare?1:Number(document.getElementById("oldRepeats").value);
+  const count=compare||videoOnly?1:Number(document.getElementById("oldRepeats").value);
   let index=0;
   function play(){
     if(version!==refVersion)return;
@@ -426,7 +468,9 @@ function speakRef(compare=false){
         stopAll(); setHint("Твоя очередь. Запиши фразу и сравни с образцом.");
       }
     }
-    if(ph.audio_url){
+    if(ph.yt_id&&(videoOnly||!ph.audio_url)){
+      playExample(ph,version,end);
+    }else if(ph.audio_url){
       refAudio=new Audio(ph.audio_url);
       refAudio.playbackRate=slow ? 0.7 : 1;
       refAudio.onended=end;
@@ -517,7 +561,7 @@ function chunksHTML(F){
 }
 
 /* ---------- экран ---------- */
-function voiceBar(){
+function voiceBar(accentOnly=false){
   let opts = '<option value="">голос: лучший из доступных</option>';
   const cur = store.get(voiceKey(), "");
   if (window.SM_voices){
@@ -528,10 +572,11 @@ function voiceBar(){
   return '<div class="vbar"><span>Акцент</span>' +
     '<span class="seg"><button data-acc="GB" aria-pressed="'+(ACCENT==="GB")+'">Британский</button>' +
     '<button data-acc="US" aria-pressed="'+(ACCENT==="US")+'">Американский</button></span>' +
-    '<select id="voiceSel" aria-label="Голос образца">'+opts+'</select></div>';
+    (accentOnly?'':'<select id="voiceSel" aria-label="Голос образца">'+opts+'</select>')+'</div>';
 }
 
 function drawPane(){
+  releaseExample();
   if (ownForm) return drawOwnForm();
   const p = document.getElementById("pane");
   const s = SOUNDS[sndSel];
@@ -545,6 +590,8 @@ function drawPane(){
 
   const ph = PHRASES[phSel];
   const canGraph = !!ph.audio_url;
+  const sourceVideo=!!ph.yt_id;
+  const from=Number(ph.yt_start)||0,to=Number(ph.yt_end)>from?Number(ph.yt_end):from+5;
   const best = BEST[bestKey(ph)];
   const F = SMS.flow(ph.text, { accent: ACCENT });
 
@@ -570,14 +617,15 @@ function drawPane(){
       '<div class="practice-step"><strong>3. Сравни</strong>' +
         '<button class="play" id="bCompare" disabled>Образец → моя запись</button>' +
         '<button class="play" id="bMine" disabled>▶ Моя запись</button></div>' +
-      '<small>'+(canGraph?'Есть аудио для сравнения интонации.':'Образец читает синтезатор. График покажет только твой голос.')+
+      '<small>'+(canGraph?'Есть аудио для сравнения интонации.':sourceVideo?'Образец звучит из видео. Уточни начало и конец отрывка под разбором.':'Образец читает синтезатор. График покажет только твой голос.')+
         ' Для проверки слов браузер может отправлять речь на распознавание.</small>' +
     '</div>' +
     '<div class="sh" id="oldAnalysis"></div><div id="res"></div>' +
     '<div class="chart" id="oldChart" hidden><canvas id="cv" hidden></canvas><div class="cap" id="cap"></div></div>' +
     (PHRASES.length>1?'<div class="phrase-nav"><button data-p="'+(phSel-1)+'" '+(phSel===0?'disabled':'')+'>← Назад</button><span>Фраза '+(phSel+1)+' из '+PHRASES.length+'</span><button data-p="'+(phSel+1)+'" '+(phSel===PHRASES.length-1?'disabled':'')+'>Дальше →</button></div>':'') +
-    '<details class="old-extra"><summary>Голос и акцент · '+(ACCENT==='US'?'американский':'британский')+'</summary>'+voiceBar()+'</details>' +
-    '<details class="old-extra"><summary>Повторить по частям</summary>'+chunksHTML(F)+'</details>' +
+    (canGraph||sourceVideo?'<details class="old-extra"><summary>Акцент для разбора текста</summary>'+voiceBar(true)+'</details>':'') +
+    (!canGraph&&!sourceVideo?'<details class="old-extra"><summary>Голос и акцент · '+(ACCENT==='US'?'американский':'британский')+'</summary>'+voiceBar()+'</details>' +
+    '<details class="old-extra"><summary>Повторить по частям</summary>'+chunksHTML(F)+'</details>':'') +
     '<details class="old-extra"><summary>Как соединяются слова и где ударение</summary>' +
       '<div class="flow"><div class="fl-line" aria-label="Разметка связной речи">'+flowHTML(F)+'</div>' +
       '<div class="say"><span class="k">Звучит примерно как</span><b>'+esc(F.say)+'</b></div>' +
@@ -585,9 +633,9 @@ function drawPane(){
 
     (ph.yt_id ? '<div class="yt"><div class="sect" style="padding-left:0"><span>Живой пример</span><span>как звучит в речи</span></div>' +
       '<button class="listen" id="oldYT" type="button">▶ Показать пример здесь</button>'+
-      '<iframe hidden data-video="https://www.youtube.com/embed/'+encodeURIComponent(ph.yt_id)+
-        '?start='+(ph.yt_start||0)+(ph.yt_end?'&end='+ph.yt_end:'')+'&rel=0&cc_load_policy=1&cc_lang_pref=en&playsinline=1" ' +
-        'title="Пример произношения" allow="accelerometer; encrypted-media; picture-in-picture" ' +
+      '<div class="sh sh-row bounds"><label>От, с<input id="oldStart" type="number" min="0" step=".1" value="'+from+'"></label>'+
+        '<label>До, с<input id="oldEnd" type="number" min=".2" step=".1" value="'+to+'"></label></div>'+
+      '<iframe id="oldFrame" hidden title="Пример произношения" allow="autoplay; encrypted-media; picture-in-picture" ' +
         'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>' +
       '<div class="cap">При запуске плеер YouTube может использовать cookie.</div></div>' : "") +
 
@@ -618,11 +666,15 @@ function bind(){
   $("bListen").onclick = () => speakRef();
   if($("oldYT"))$("oldYT").onclick=e=>{
     if(location.protocol==='file:'){location.assign('https://english-with-asya.com/shadowing.html');return}
-    const frame=e.currentTarget.nextElementSibling;
-    frame.src=frame.dataset.video;frame.hidden=false;e.currentTarget.hidden=true;
+    speakRef(false,true);
   };
   $("oldRepeats").value=store.get("sh_repeats","1");
   $("oldRepeats").onchange=e=>{stopAll();store.set("sh_repeats", e.target.value);};
+  for(const name of ['oldStart','oldEnd'])if($(name))$(name).onchange=()=>{
+    stopAll();
+    const ph=PHRASES[phSel];
+    ph.yt_start=+$('oldStart').value;ph.yt_end=+$('oldEnd').value;
+  };
   $("bSlow").onclick = () => { if(micBusy())return; stopAll(); slow = !slow; drawPane(); };
   $("bMic").onclick = toggleRec;
   if ($("bEdit")) $("bEdit").onclick = () => openOwnForm(true);
@@ -661,7 +713,8 @@ function parseYt(u){
       t = (h ? +h[1]*3600 : 0) + (mi ? +mi[1]*60 : 0) + (s ? +s[1] : 0);
     }
   }
-  return { id, start: t };
+  const end=Number(u.match(/[?&#]end=(\d+)/)?.[1]);
+  return { id, start:t, end:end>t?end:null };
 }
 
 function openOwnForm(keep){
@@ -672,6 +725,7 @@ function openOwnForm(keep){
 }
 
 function drawOwnForm(){
+  releaseExample();
   const p = document.getElementById("pane");
   const recent = store.get("sh_own_recent", []);
   const cur = OWN && PHRASES.length && PHRASES[0].own ? PHRASES : null;
@@ -684,7 +738,7 @@ function drawOwnForm(){
     '<div class="ownf">' +
       '<label>Что хочешь произнести?' +
         '<textarea id="ownText" placeholder="Например: I was gonna tell you about it, but I kind of forgot.">'+esc(curText)+'</textarea>' +
-        '<span class="sm">Введи свой текст или материал с разрешением на использование. Длинный текст разобью на предложения.</span></label>' +
+        '<span class="sm">Введи свой текст или материал с разрешением на использование. Текст без записи разобью на предложения. С записью тренируем один отрывок целиком.</span></label>' +
       '<details class="own-options"><summary>Добавить перевод, видео или свой аудиообразец</summary>' +
       '<label>Перевод (необязательно)<input type="text" id="ownRu" value="'+esc(curRu)+'"></label>' +
       '<label>YouTube с таймкодом (необязательно)<input type="url" id="ownYt" placeholder="https://youtu.be/…?t=83" value="'+esc(curYt)+'">' +
@@ -722,7 +776,7 @@ async function submitOwn(){
   const yt = parseYt(ytRaw);
   if (ytRaw && !yt){ msg.textContent = "Не узнала ссылку YouTube — проверь её или оставь поле пустым."; return; }
 
-  const parts = (text.match(/[^.!?…]+[.!?…]*["»)]?/g) || [text]).map(x => x.trim()).filter(x => /[A-Za-z]/.test(x));
+  const parts = (file||yt)?[text]:(text.match(/[^.!?…]+[.!?…]*["»)]?/g) || [text]).map(x => x.trim()).filter(x => /[A-Za-z]/.test(x));
   if (file){
     if (ownAudioUrl) URL.revokeObjectURL(ownAudioUrl);
     ownAudioUrl = URL.createObjectURL(file);
@@ -731,7 +785,7 @@ async function submitOwn(){
     id: null, own: true, text: x,
     translation: parts.length === 1 ? ru : "",
     audio_url: parts.length === 1 && file ? ownAudioUrl : null,
-    yt_id: yt ? yt.id : null, yt_start: yt ? yt.start : 0, yt_raw: ytRaw
+    yt_id: yt ? yt.id : null, yt_start: yt ? yt.start : 0, yt_end: yt?.end, yt_raw: ytRaw
   }));
 
   const recent = store.get("sh_own_recent", []).filter(r => r.text !== text);
@@ -741,7 +795,7 @@ async function submitOwn(){
   ownForm = false; phSel = 0; resetTake();
   await loadBest();
   drawPane();
-  if (file && parts.length > 1) setHint("Аудио прикрепляется, только когда фраза одна — для сравнения нужен кусок ровно с этой фразой.");
+  if(yt&&!yt.end)setHint("Для повтора выбраны первые 5 секунд от отметки. Границы можно уточнить под видео.");
 }
 
 /* ---------- запись и разбор ---------- */
@@ -917,7 +971,7 @@ async function load(){
           return false;
         }
         stopAll();
-        document.querySelectorAll("#oldSh iframe").forEach(frame => { frame.src = frame.src; });
+        if(exampleVideo)exampleVideo.pause();
         return true;
       });
     } catch(e){ console.error(e); document.getElementById("oldSh").hidden=false; }
@@ -928,7 +982,7 @@ async function load(){
   /* голоса браузер отдаёт с задержкой — обновим список, когда придут */
   if (window.SM_voicesReady) SM_voicesReady().then(() => { if (!ownForm && PHRASES.length && !pendingMic && !refActive){
     const bar=document.querySelector("#pane .vbar");
-    if(bar){bar.outerHTML=voiceBar();bind()}
+    if(bar&&bar.querySelector("#voiceSel")){bar.outerHTML=voiceBar();bind()}
   } });
 }
 

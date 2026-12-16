@@ -6,7 +6,8 @@ const esc=SMUI.esc;
 const clock=sec=>Math.floor(sec/60)+':'+String(Math.floor(sec%60)).padStart(2,'0');
 const rates=[.5,.65,.75,.85,1,1.15,1.25,1.5];
 class Player {
-  constructor(item,activity,saveWord){
+  constructor(item,activity,saveWord,userId){
+    this.saveWord=saveWord;
     this.item=item;
     this.activity=activity;
     this.speech=item.kind==='speech';
@@ -45,6 +46,7 @@ class Player {
           <button id="shSeries" aria-pressed="false">Все фразы с паузами</button>
           <button id="shStepCue">Следующая →</button>
         </div>
+        ${this.speech?'':ShadowPhrases.panel()}
         <div class="sh-row transport">
           <button id="shPrev" aria-label="Назад">${this.speech?'← Назад':'−5 с'}</button>
           <button id="shPlay" class="dark">${this.playLabel}</button>
@@ -70,8 +72,14 @@ class Player {
             <label>От, с<input id="shA" type="number" step=".1" min="0"></label>
             <label>До, с<input id="shB" type="number" step=".1" min="0.1"></label></div>
           <label class="sh-sub">Свои субтитры VTT или SRT<input type="file" id="subFile" accept=".srt,.vtt"></label></details>`}
+        ${this.speech?'':ShadowPhrases.editor()}
         <small id="shMessage" role="status"></small>
         ${item.tip?`<details id="shListeningTip"><summary>На что обратить внимание</summary><p>${esc(item.tip)}</p></details>`:''}
+        <div id="shFindRow" class="sh-row" hidden>
+          <label>Фразы из записи<input id="shFind" type="search" autocomplete="off" maxlength="100" placeholder="Найти в субтитрах"></label>
+          <small id="shMatches" role="status"></small>
+          <button id="shFindReset" hidden>Все фразы</button>
+        </div>
         <div id="shText" lang="en"></div>
         <div id="shFocus" class="sh-row"><span id="shPosition"></span><button id="shSaveLine">В словарь</button></div>
       </div>`;
@@ -97,6 +105,7 @@ class Player {
       };
       this.media.onblocked=()=>{this.stop();this.message('Нажми ▶ внутри видео, чтобы продолжить.')};
     }
+    if(this.media)this.lab=new ShadowPhrases.Lab(this,userId);
     if(this.speech){
       for(const id of ['shA','shB']) $(id).innerHTML=this.lines.map((_,i)=>`<option value="${i}">${i+1}</option>`).join('');
       this.b=this.lines.length-1;
@@ -131,10 +140,10 @@ class Player {
     $('shSaveLine').onclick=()=>{
       const selection=window.getSelection();
       const selected=selection?.anchorNode && $('shText').contains(selection.anchorNode) && selection.toString().trim();
-      saveWord(selected||this.lines[this.index]||'','');
+      saveWord(selected||this.lines[this.index]||'',selected?'':this.lab?.meaning||'');
     };
     $('shCaption').onclick=()=>this.practiceLine(this.index);
-    $('shTriple').onclick=()=>this.practiceLine(this.index<0?0:this.index,3);
+    $('shTriple').onclick=()=>this.practiceLine(this.index<0?Math.max(0,this.nextCue()):this.index,3);
     $('shStepCue').onclick=()=>this.practiceLine(this.nextCue());
     $('shSeries').onclick=()=>{
       if(this.busy())return;
@@ -151,6 +160,7 @@ class Player {
     this.takes=[];this.takeNumber=0;
     $('shTakes').onchange=e=>this.useTake(this.takes[+e.target.value]);
     this.clearTake();
+    if(this.lab?.local.length)this.useCaptions(this.lab.local,'personal');
   }
   seriesState(on){
     this.series=on;
@@ -160,14 +170,14 @@ class Player {
   nextCue(){
     return this.index>=0?this.index+1:this.cues.findIndex(c=>c.a>this.media.currentTime);
   }
-  practiceLine(i,count,series=false){
+  practiceLine(i,count,series=false,rate){
     const cue=this.cues[i];
     if(!cue||this.busy())return;
     this.range(cue.a,Math.min(this.end(),cue.b));
     if(count)$('shCount').value=String(count);
     this.seriesState(series);
     if(series)$('shGap').checked=true;
-    this.play();
+    this.play(this.a,this.b,false,1,rate);
   }
   message(t){
     const turn=!!this.cues.length&&t.includes('Твоя очередь');
@@ -214,13 +224,15 @@ class Player {
   text(visible){
     const has=this.lines.length>0;
     $('shText').hidden=!visible||!has;
+    $('shFindRow').hidden=!visible||!this.cues.length;
     $('shCaption').hidden=!visible||!this.cues[this.index];
     if(this.track)this.track.mode=visible?'hidden':'disabled';
+    this.lab?.show(visible);
     if($('shListeningTip'))$('shListeningTip').hidden=!visible;
     $('shDrills').hidden=!this.cues.length;
     if(this.cues.length){
       // Keep the time-based shortcut under precise controls for captioned lessons.
-      if($('shLast').parentElement.classList.contains('transport'))$('subFile').closest('details').append($('shLast'));
+      if($('shLast').parentElement.classList.contains('transport')&&!this.youtube&&this.item.captions)$('subFile').closest('details').append($('shLast'));
     }
     $('shSaveLine').hidden=!visible||!has;
     $('shHide').hidden=!has;
@@ -228,6 +240,24 @@ class Player {
     $('shHide').setAttribute('aria-expanded',String(visible&&has));
   }
   renderLines(){
+    const find=$('shFind'),box=$('shText');
+    find.value='';
+    $('shMatches').textContent='';
+    $('shFindReset').hidden=true;
+    find.oninput=()=>{
+      const query=find.value.toLowerCase().trim().replace(/’/g,"'");
+      let matches=0;
+      for(const b of box.children){
+        const line=this.lines[+b.dataset.line].toLowerCase().replace(/’/g,"'");
+        b.hidden=!line.includes(query);
+        if(!b.hidden)matches++;
+      }
+      $('shMatches').textContent=query?(matches?'Найдено · '+matches:'Такой фразы нет'):'';
+      $('shFindReset').hidden=!query;
+      box.scrollTop=0;
+      if(!query)this.highlight(this.index);
+    };
+    $('shFindReset').onclick=()=>{find.value='';find.oninput()};
     $('shText').innerHTML=this.lines.map((line,i)=>`<button data-line="${i}"><span>${this.cues.length?clock(this.cues[i].a):String(i+1).padStart(2,'0')}</span>${esc(line)}</button>`).join('');
     $('shText').onclick=e=>{
       const btn=e.target.closest('[data-line]');
@@ -241,8 +271,10 @@ class Player {
   }
   highlight(i){
     this.index=i;
+    this.lab?.display(i);
     $('shStepCue').disabled=!this.cues[this.nextCue()];
-    $('shTriple').disabled=i<0;
+    $('shTriple').disabled=i<0&&this.nextCue()<0;
+    $('shTriple').textContent=i<0?'Следующую × 3':'Эту фразу × 3';
     $('shCaption').hidden=!this.cues[i]||$('shText').hidden;
     $('shCaption').textContent=this.cues[i]?.line||'';
     const box=$('shText'),line=box.children[i];
@@ -250,7 +282,7 @@ class Player {
     if(line){
       line.setAttribute('aria-current','true');
       const dy=line.getBoundingClientRect().top-box.getBoundingClientRect().top;
-      if(dy<0||dy+line.offsetHeight>box.clientHeight)box.scrollTop+=dy-box.clientHeight/3;
+      if(!line.hidden&&!box.hidden&&(dy<0||dy+line.offsetHeight>box.clientHeight))box.scrollTop+=dy-box.clientHeight/3;
     }
     $('shPosition').textContent=line?'Фраза '+(i+1)+' из '+this.lines.length:'';
     $('shSaveLine').disabled=!line;
@@ -317,7 +349,7 @@ class Player {
       this.selection();
       if(this.speech)this.highlight(a);
       else{
-        if(this.media.readyState||a)this.media.currentTime=a;
+        if(this.media.readyState||a||this.youtube)this.media.currentTime=a;
         if(this.cues.length)this.highlight(this.cueAt(a));
       }
     }
@@ -337,7 +369,7 @@ class Player {
     this.compare=false;this.counter();
     $('shPlay').textContent=this.playLabel;
   }
-  play(a=this.a,b=this.b,compare=false,repetition=1){
+  play(a=this.a,b=this.b,compare=false,repetition=1,rate=this.rate){
     if(this.busy())return;
     this.stop();
     if(this.youtube&&location.protocol==='file:'){
@@ -349,7 +381,7 @@ class Player {
       return;
     }
     this.compare=compare;this.rep=repetition;
-    if(this.media&&this.item.captions&&repetition===1&&!compare&&(!this.series||this.index===0)&&matchMedia('(max-width: 600px)').matches&&
+    if(this.media&&this.cues.length&&repetition===1&&!compare&&(!this.series||this.index===0)&&matchMedia('(max-width: 600px)').matches&&
         ($('shDrills').getBoundingClientRect().bottom>window.innerHeight||$('shPlayer').getBoundingClientRect().top<0))$('shPlayer').scrollIntoView({block:'start'});
     if(this.speech&&repetition===1&&!compare&&matchMedia('(max-width: 600px)').matches){
       const controls=$('shPlay').getBoundingClientRect();
@@ -362,7 +394,7 @@ class Player {
       this.until=b;
       if(!this.youtube&&!this.media.readyState)this.startAt=a;
       this.media.currentTime=a;
-      this.media.playbackRate=this.rate;
+      this.media.playbackRate=rate;
       const gen=this.generation;
       this.media.play().catch(()=>{
         if(gen!==this.generation)return;
@@ -427,12 +459,22 @@ class Player {
       const cues=ShadowLibrary.subtitles(await content).filter(c=>c.b<=this.end()+1);
       if(this.dead||id!==this.captionId)return;
       if(!cues.length||cues.length>2500)throw Error();
+      this.useCaptions(cues,!bundled?'file':this.item.rss?'auto':'lesson');
+    }catch{
+      if(!this.dead&&id===this.captionId)this.message(bundled?'Субтитры не загрузились. Проверь соединение.':'Не удалось прочитать таймкоды. Проверь файл VTT или SRT до 500 КБ.');
+    }
+  }
+  useCaptions(cues,source){
+      this.captionSource=source;
       this.cues=cues;this.lines=cues.map(c=>c.line);
       this.seriesState(false);
       this.renderLines();
       this.selection();
       this.highlight(this.cueAt(this.media.currentTime));
-      this.message(bundled?'Нажми на строку для повтора. В серии после каждой фразы будет время на ответ.':'Текст загружен только на этом устройстве.');
+      this.onCaptions?.();
+      this.message(source==='lesson'?'Нажми на реплику, чтобы услышать её в оригинале.':
+        source==='auto'?'Автосубтитры VOA. Возможны ошибки в тексте и границах фраз.':
+        source==='personal'?'Мои субтитры · только в этом браузере.':'Текст загружен только на этом устройстве.');
       if(!this.youtube&&this.film&&window.VTTCue){
         const m=this.media;
         this.track??=m.addTextTrack('captions','English','en');
@@ -450,21 +492,19 @@ class Player {
         document.addEventListener('fullscreenchange',fullscreen,{signal:this.fullscreen.signal});
         fullscreen();
       }
-    }catch{
-      if(!this.dead&&id===this.captionId)this.message(bundled?'Субтитры не загрузились. Проверь соединение.':'Не удалось прочитать таймкоды. Проверь файл VTT или SRT до 500 КБ.');
-    }
+  }
+  recent(seconds,count){
+    if(this.busy())return;
+    const end=Math.min(this.end(),this.media.currentTime||0);
+    const b=end<.5?Math.min(seconds,this.end()):end;
+    this.range(Math.max(0,b-seconds),b);
+    $('shCount').value=String(count);
+    this.message('Повтори за спикером. Границы можно изменить в «Точное время и субтитры».');
+    this.play();
   }
   bindMedia(){
     const m=this.media;
-    $('shLast').onclick=()=>{
-      if(this.busy())return;
-      const end=Math.min(this.end(),m.currentTime||0);
-      const b=end<.5?Math.min(5,this.end()):end;
-      this.range(Math.max(0,b-5),b);
-      $('shCount').value=3;
-      this.message('Повтори за спикером. Если нужно, уточни границы в «Точное время и субтитры».');
-      this.play();
-    };
+    $('shLast').onclick=()=>this.recent(5,3);
     $('shStep').onclick=()=>{
       if(this.busy())return;
       const c=this.cues.find(c=>c.a>=this.b-.002&&c.b>this.b);
@@ -570,7 +610,8 @@ class Player {
   stopNativeDelay(){clearTimeout(this.delay);this.waiting=false}
   mediaEnd(){
     if(!this.playing||this.waiting)return;
-    const cue=this.cues.findIndex(c=>Math.abs(c.a-this.a)<.01&&Math.abs(c.b-this.b)<.01);
+    const source=this.compare?this.take:this;
+    const cue=this.cues.findIndex(c=>Math.abs(c.a-source.a)<.01&&Math.abs(c.b-source.b)<.01);
     if(cue>=0&&cue!==this.index)this.highlight(cue);
     if($('shGap').checked&&!this.compare){
       this.waiting=true;
@@ -655,7 +696,7 @@ class Player {
       VL.draw(canvas,null,track);
       $('shRecHint').textContent='Линия показывает высоту твоего голоса, заливка — громкость. Сравни ритм и ударения на слух.';
       const take=this.take;
-      if(take.independent||!this.item.licence||take.b-take.a>20)return;
+      if(take.independent||(!this.item.licence&&this.item.kind!=='lesson')||take.b-take.a>20)return;
       // Only the licensed same-origin recordings can be decoded for a comparison.
       this.referenceBytes??=fetch(this.item.url,{credentials:'omit'}).then(r=>{
         if(!r.ok)throw Error('source');

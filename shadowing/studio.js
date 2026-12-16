@@ -10,7 +10,8 @@ const choices=(id,any,pairs)=>$(id).innerHTML=(any?option('',any):'')+pairs.map(
 const format={speech:'По фразам',audio:'Подкаст',video:'Видео',lesson:'Видео · CC',voice:'Аудио · CC',youtube:'YouTube'};
 const videos=window.ShadowVideos;
 const podcasts=i=>['audio','voice'].includes(i.kind)||['6 Minute English','Real Easy English'].includes(i.show);
-const kindMatch=(i,k)=>!k||i.kind===k||k==='bbc'&&i.source.startsWith('BBC')||
+const kindMatch=(i,k)=>!k||i.kind===k||k==='timed'&&!!i.captions||
+  k==='lesson'&&i.kind==='video'&&!!i.captions||k==='bbc'&&i.source.startsWith('BBC')||
   k==='bbc-video'&&i.source==='BBC Learning English'||k==='stars'&&i.speakers?.length||k==='podcast'&&podcasts(i)||k==='direct'&&!i.yt||
   k==='accents'&&(i.kind==='voice'||i.topic==='Акценты'||i.id==='chloe-moretz');
 const accentName=i=>['US','GB','AU'].includes(i.accent)?i.accent:L.accents[i.accent];
@@ -149,7 +150,8 @@ function start(user,role,stopSounds){
     showPlan();
     if(stage===1){
       $('shVocab').open=true;
-      $('shHelp').textContent='Выбери выражение или введи своё. Нажми «Произнести», повтори и сохрани в словарь.';
+      $('shHelp').textContent=player.speech?'Послушай синтетическую озвучку, повтори и сохрани выражение.':
+        player.cues.length?'Нажми на выражение, послушай оригинал и повтори за спикером.':'Выдели фрагмент в плеере, повтори его и сохрани выражение.';
       $('shVocab').scrollIntoView({block:'nearest'});
     }
     if(stage===2)$('shVocab').open=false;
@@ -247,6 +249,7 @@ function start(user,role,stopSounds){
       for(let n=0;n<Math.max(...groups.map(g=>g.length));n++)for(const group of groups)if(group[n])list.push(group[n]);
       return list;
     }
+    if(kind==='video')matches.sort((a,b)=>Number(!!b.captions)-Number(!!a.captions));
     if(kind==='saved')matches.sort((a,b)=>history.records['pin:'+b.id].at-history.records['pin:'+a.id].at);
     // Keep direct playback available first even when combining filters.
     else if(matches[0]?.yt){
@@ -261,7 +264,7 @@ function start(user,role,stopSounds){
     $('matchCount').textContent=visible.length;
     const quick=({podcast:[['audio','Аудио VOA'],['voice','BBC Radio 4'],['bbc-video','Видео BBC']],
       accents:[['Cockney','Кокни'],['Scotland','Шотландия'],['IE','Ирландия'],['AU','Австралия']],
-      direct:[['lesson','Видео с текстом'],['voice','Голоса BBC'],['video','Видео VOA'],['audio','Подкасты VOA']],
+      direct:[['timed','С разбором'],['lesson','Видео с текстом'],['voice','Голоса BBC'],['video','Видео VOA'],['audio','Подкасты VOA']],
       bbc:[['bbc-video','BBC Learning English'],['voice','BBC Radio 4']]})[$('shKind').value]||[];
     const tools=$('shCollectionTools');
     tools.hidden=!quick.length;
@@ -269,7 +272,7 @@ function start(user,role,stopSounds){
     $('shResults').innerHTML=visible.slice(0,limit).map(i=>`
       <button class="material" data-item="${i.id}" aria-pressed="${i===item}">
         ${i.poster?`<img src="${esc(i.poster)}" loading="lazy" alt="" referrerpolicy="strict-origin-when-cross-origin">`:''}
-        <small>${pinned(i)?'★ ':''}${esc(i.level)} · ${format[i.kind]} · ${i.kind==='speech'?'≈ ':''}${clock(i.seconds)} · ${esc(accentName(i))}</small>
+        <small>${pinned(i)?'★ ':''}${esc(i.level)} · ${i.rss&&i.captions?'Видео · авто-CC':format[i.kind]} · ${i.kind==='speech'?'≈ ':''}${clock(i.seconds)} · ${esc(accentName(i))}</small>
         <strong lang="en">${esc(i.title)}</strong>
         ${i.show?`<small>${esc(i.rss?'VOA':i.source)}${i.show===i.source?'':' · '+esc(i.show)}</small>`:''}
       </button>`).join('')+(visible.length>limit?'<button id="shMore">Показать ещё</button>':'')||
@@ -302,7 +305,7 @@ function start(user,role,stopSounds){
     hw=assignment;item=next;
     $('studio').classList.toggle('sh-film',!!item.yt||!!item.captions||item.kind==='video');
     const label=item.yt?external(item.link,item.source+' · '+item.show+' · YouTube'):
-      item.rss?external(item.link,'VOA Learning English')+' · '+esc(item.show):
+      item.rss?external(item.link,'VOA Learning English')+' · '+esc(item.show)+(item.captions?' · Автосубтитры EN':''):
       item.licence?external(item.link,item.source)+(item.source===item.show?'':' · '+esc(item.show))+
         ' · '+external(item.licence==='VOA'?'https://learningenglish.voanews.com/p/6861.html':'https://creativecommons.org/licenses/by/3.0/',item.licence==='VOA'?'learningenglish.voanews.com':item.licence):
       esc(item.source)+(item.captions?' · видео с субтитрами':' · синтез речи');
@@ -335,7 +338,7 @@ function start(user,role,stopSounds){
       };
       $('shTitle').append(native);
     }
-    player=new ShadowPlayer(item,mark,word);
+    player=new ShadowPlayer(item,mark,word,user.id);
     if(item.yt){
       const next=alternative(item);
       $('shBackup').textContent=(next.kind==='voice'?'Слушать':'Смотреть')+' без YouTube · '+next.title;
@@ -360,9 +363,20 @@ function start(user,role,stopSounds){
       if(Array.isArray(clip)&&clip.length===2&&clip.every(Number.isFinite))player.range(...clip);
     }
     $('shVocab').open=false;
-    $('shPairs').innerHTML=item.pairs.map(([en],i)=>`<button data-pair="${i}">${esc(en)}</button>`).join('');
-    $('shPairs').querySelectorAll('button').forEach(b=>b.onclick=()=>word(...item.pairs[b.dataset.pair]));
-    $('shEn').value='';$('shRu').value='';$('shWordNote').textContent='';lookup();
+    player.onCaptions=()=>{
+      drawPairs();
+      if(!assignment&&q.get('item')===item.id&&item.captions&&player.captionSource!=='file'){
+        const j=Number(q.get('phrase'))-1;
+        const cue=player.cues[j];
+        if(cue&&!player.playing){
+          player.range(cue.a,cue.b);
+          $('shLinePanel').open=true;
+          q.delete('phrase');
+        }
+      }
+    };
+    $('shEn').value='';$('shRu').value='';$('shWordNote').textContent='';
+    drawPairs();
     drawHomework();
     if(teacher)drawAssign();
     if(mobile()&&collapse){
@@ -371,18 +385,68 @@ function start(user,role,stopSounds){
     }
     results();
   }
+  function drawPairs(){
+    const box=$('shPairs'),help=$('shPairHelp');
+    const timed=player.cues.length>0;
+    help.textContent=player.speech?'Текстовое упражнение с синтезом речи.':
+      timed?'Нажми на выражение, чтобы услышать всю реплику спикера.':
+      item.pairs.length?'Слова по теме для самостоятельного ответа. Звук доступен при повторе отрывка в самом плеере.':
+      'Для повтора выбери отрывок в плеере.';
+    box.replaceChildren();
+    const pairs=item.pairs.map(([en,ru])=>[en,ru,ShadowPhrases.locate(player.cues,en)]);
+    if(timed&&!pairs.some(row=>row[2]>=0)){
+      const unique=new Set();
+      for(const [i,c] of player.cues.entries()){
+        if(c.line.length<12||c.line.length>82||/welcome to english in a minute/i.test(c.line)||unique.has(c.line))continue;
+        pairs.push([c.line,'',i]);unique.add(c.line);
+        if(unique.size>=4)break;
+      }
+    }
+    for(const [n,[en,ru,i]] of pairs.entries()){
+      if(timed&&i<0)continue;
+      const button=document.createElement('button');
+      button.dataset.pair=n;button.lang='en';
+      button.textContent=i<0?en:'▶ '+clock(player.cues[i].a)+' · '+en;
+      button.title=i<0?ru:player.cues[i].line;
+      button.onclick=()=>{
+        if(player.busy())return;
+        word(en,ru,i<0);
+        if(i>=0)original(i);
+      };
+      box.append(button);
+    }
+    lookup();
+  }
+  function original(i){
+    if(i<0||!player.cues[i]||player.busy())return;
+    if(player.mode===5)mode(2);
+    player.practiceLine(i,1);
+    if(!$('shText').hidden){
+      $('shLinePanel').open=true;
+      $('shWordNote').textContent='Фраза '+(i+1)+' · '+player.cues[i].line;
+    }
+    $('shPlayer').scrollIntoView({block:'start'});
+  }
   function lookup(){
     const value=$('shEn').value.trim();
     $('yg').href=value?'https://youglish.com/pronounce/'+encodeURIComponent(value)+'/english':'https://youglish.com/';
+    const button=$('shSayWord');
+    button.hidden=!player.speech&&player.cues.length===0;
+    button.disabled=!player.speech&&ShadowPhrases.locate(player.cues,value)<0;
+    button.textContent=player.speech?'▶ Синтез речи':button.disabled&&value?'Нет в субтитрах':'▶ Из записи';
   }
-  function word(en,ru){
+  function word(en,ru,focus=true){
     $('shVocab').open=true;$('shEn').value=en;$('shRu').value=ru;$('shWordNote').textContent='';lookup();
-    $('shEn').focus();
+    if(focus)$('shEn').focus();
   }
   $('shSayWord').onclick=()=>{
     const en=$('shEn').value.trim();
     if(!en){$('shEn').focus();return}
     if(player.busy())return;
+    if(!player.speech){
+      original(ShadowPhrases.locate(player.cues,en,player.index));
+      return;
+    }
     player.stop();
     if(!window.speechSynthesis){$('shWordNote').textContent='Синтез речи недоступен.';return}
     const u=new SpeechSynthesisUtterance(en);
@@ -402,7 +466,7 @@ function start(user,role,stopSounds){
       if(item===selected)$('shWordNote').textContent=result.ok?'Сохранено в «Мои слова».':result.dup?'Уже есть в словаре.':'Не удалось сохранить. Попробуй ещё раз.';
     }catch{$('shWordNote').textContent='Проверь соединение и повтори.'}finally{button.disabled=false}
   };
-  $('shEn').oninput=lookup;
+  $('shEn').oninput=()=>{$('shWordNote').textContent='';lookup()};
   function closePodcast(){$('shPodcast')?.replaceChildren()}
   function sources(){
     $('shLinks').innerHTML=L.sources.map(([label,href,note,show],i)=>`<div class="sh-row">${external(href,label)}
@@ -559,7 +623,7 @@ function start(user,role,stopSounds){
     if(speaker){
       const kind=$('shKind').value;
       for(const el of document.querySelectorAll('.sh-filters input,.sh-filters select'))if(el.id!=='shSpeaker')el.value='';
-      $('shKind').value=['direct','voice','lesson','saved'].includes(kind)?kind:'stars';
+      $('shKind').value=['direct','voice','lesson','timed','saved'].includes(kind)?kind:'stars';
     }
     refresh();
   };
@@ -619,7 +683,7 @@ function start(user,role,stopSounds){
       'speakout-b1plus':'B1','speakout-b2plus':'B2','solutions-int':'B1'})[window.SM_COURSE?.id]||'A1';
     const preferredItems=candidates.filter(i=>i.level===preferred);
     const supported=!$('shLevel').value&&preferredItems.length?preferredItems:candidates.length?candidates:L.scripts;
-    const native=filtered.filter(i=>i.captions&&($('shLevel').value||i.level===preferred));
+    const native=filtered.filter(i=>!i.rss&&i.captions&&($('shLevel').value||i.level===preferred));
     const pool=native.length?native:supported;
     const suggested=requested&&filtered.length?filtered[0]:L.choose(pool,history.records,day());
     select(target||items.get(q.get('item'))||suggested,target?task:null,false);

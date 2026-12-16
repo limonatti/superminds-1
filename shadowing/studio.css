@@ -310,3 +310,48 @@
   #shTitle h2{font-size:21px}
   .sh #shMedia.sh-portrait{max-height:40vh}
 }
+
+/* Keep the spoken line, translation and practice actions next to the player. */
+#shOriginal :is(#shLinePanel,#shVideoGuide,#shOwnCues){
+  margin-block:8px;background:var(--color-surface);border:var(--line);border-radius:10px;
+  padding:0 14px;line-height:1.45;overflow-wrap:anywhere
+}
+#shOriginal :is(#shLinePanel,#shVideoGuide,#shOwnCues) summary{padding-block:10px;min-height:42px}
+#shOriginal :is(#shLinePanel,#shVideoGuide,#shOwnCues)[open]{padding-bottom:12px}
+#shNoteTime{float:right;font-size:13px;color:var(--quiet);font-variant-numeric:tabular-nums}
+#shCueOriginal{display:block;width:100%;text-align:left;font-size:18px;line-height:1.4;font-weight:750}
+#shCueOriginal strong{color:var(--color-accent);background:var(--color-accent-100);border-radius:3px;padding-inline:2px}
+#shMeaning{margin-top:8px;font-weight:800}
+#shSoundTip,#shVideoGuide ol,#shOwnCues p{font-weight:650;font-size:15px;line-height:1.5;margin:6px 0 10px}
+#shVideoGuide ol{padding-left:22px}
+#shLinePanel .sh-row button,#shVideoGuide .sh-row button{min-height:40px;font-size:13px}
+#shVideoGuide .sh-row{align-items:center;font-size:14px;font-weight:750}
+#shVideoGuide small,#shOwnCues small,#shPersonal .sh-row{margin-top:6px}
+#shAddCue label,#shPersonal button:first-child{flex:1 1 180px;text-align:left}
+#shPersonal button{overflow-wrap:anywhere}
+#shPairHelp{margin:0 0 8px}
+#shPairs button{text-align:left;overflow-wrap:anywhere}
+#shLinePanel:has(#shCueOriginal:focus-visible){border-color:var(--color-accent)}
+@media(max-width:600px){
+  #shOriginal :is(#shLinePanel,#shVideoGuide,#shOwnCues){padding-inline:9px}
+  #shOriginal #shLinePanel summary{font-size:13px}
+  #shNoteTime{font-size:12px}
+  #shLinePanel .sh-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;align-items:stretch}
+  #shLinePanel .sh-row button{padding:6px;min-height:44px}
+  #shCueOriginal{font-size:16px}
+  #shPersonal .sh-row button{font-size:13px}
+}
+#shLinksInLine{border-top:var(--line);margin-bottom:6px}
+#shLinksInLine .fl-line{font-size:21px;padding:24px 4px 12px;margin:0 0 4px;overflow:auto}
+#shLinksInLine .fl-line .wd{flex:0 0 auto}
+#shLinksInLine .pats li{grid-template-columns:minmax(105px,26%) 1fr}
+#shLinksInLine .pats{margin-bottom:12px}
+@media(max-width:600px){
+  #shLinksInLine .pats li{grid-template-columns:1fr}
+  #shLinksInLine .fl-line{font-size:19px}
+}
+#shFindRow{margin-top:12px;align-items:center}
+#shFindRow label{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-weight:800}
+#shFindRow input{min-width:0;flex:1 1 155px}
+#shFindRow small{margin-top:0}
+#shFindRow:not([hidden])+#shText{margin-top:5px}

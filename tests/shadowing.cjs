@@ -87,3 +87,44 @@ const frames=new Float32Array(43*5).fill(-10);
 [31,31,40,16,40].forEach((token,i)=>frames[i*43+token]=4);
 assert.deepEqual(phones.decode(frames,43).map(v=>v.name),['TH','IH']);
 console.log('Video catalogue, timed text, CTC decoding, phoneme substitution and uncertainty checks passed.');
+
+const {lessons,guides,prompts}=require('../shadowing/line-notes');
+const tracks=require('../shadowing/voa-index');
+const crypto=require('node:crypto');
+const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/[^\p{L}\d']+/gu,' ').trim();
+for(const [id,prompt] of Object.entries(prompts)){
+  assert(!tracks[id]&&prompt.length===3&&prompt.every(s=>s.length>5),id);
+}
+let lines=0,expressions=0,auto=0;
+for(const v of videos){
+  if(v.yt){
+    assert(guides[v.yt]?.length===3&&guides[v.yt].every(s=>s.length>5),v.title);
+    continue;
+  }
+  const cues=L.subtitles(fs.readFileSync(v.captions,'utf8'));
+  assert.equal(lessons[v.id].length,cues.length,v.id);
+  for(const [i,cue] of cues.entries()){
+    const [focus,translation,tip]=lessons[v.id][i];
+    assert(cue.line.toLowerCase().includes(focus.toLowerCase()),v.id+' '+focus);
+    assert(translation&&tip.length>20,v.id+' '+cue.line);lines++;
+  }
+  for(const [en] of v.pairs){
+    assert(cues.some(c=>(' '+norm(c.line)+' ').includes(' '+norm(en)+' ')),v.id+' '+en);expressions++;
+  }
+}
+for(const [id,[file,hash,duration]] of Object.entries(tracks)){
+  assert.match(id,/^voa-\d+$/);
+  const row={id,zone:'3619',title:'Test',seconds:Math.round(duration),url:'https://voa-video-ns.akamaized.net/pangeavideo/'+file};
+  const episode=L.episode(row);
+  assert.equal(episode.captions,'shadowing/voa-cc/'+id+'.vtt?v='+hash);
+  assert.equal(L.episode({...row,url:row.url+'-other.mp4'}).captions,undefined);
+  const data=fs.readFileSync(episode.captions.split('?')[0],'utf8');
+  assert.equal(crypto.createHash('sha256').update(data).digest('hex').slice(0,10),hash,id);
+  const cues=L.subtitles(data);
+  assert(cues.length>=4&&cues.every((c,i)=>c.a>=0&&c.b-c.a>=.25&&c.b-c.a<=6.5&&
+    c.b<=duration+.02&&(!i||c.a>=cues[i-1].b)),id+' has bad cue bounds');
+  assert.equal(cues.length,(data.match(/-->/g)||[]).length,id);
+  auto+=cues.length;
+}
+assert.equal(fs.readdirSync('shadowing/voa-cc').filter(f=>f.endsWith('.vtt')).length,Object.keys(tracks).length);
+console.log(lines,'reviewed lines,',expressions,'source vocabulary links,',Object.keys(guides).length,'video guides,',Object.keys(tracks).length,'VOA videos,',auto,'automatic cues validated.');

@@ -102,6 +102,7 @@ const sources = [
   ['VOA Learning English','https://learningenglish.voanews.com/podcasts','Аудио и видео из RSS'],
   ['YouGlish','https://youglish.com/','Примеры произношения']
 ];
+const tracks=typeof module==='undefined'?root.ShadowVoa||{}:require('./voa-index');
 const shows = {
   '3619':['B1','Общение','video','English in a Minute',[0,1,5]],
   '4716':['B2','Учёба','video','Everyday Grammar TV',[0,5]],
@@ -115,8 +116,11 @@ function episode(row) {
   const allowed=kind==='video' ? /^https:\/\/voa-video-ns\.akamaized\.net\/pangeavideo\/[\w./-]+\.mp4(?:\?cb=\w+)?$/ :
     /^https:\/\/voa-audio\.voanews\.eu\/vle\/[\w./-]+\.mp3$/;
   if (!allowed.test(row.url)) return null;
-  const title=row.title.replace(/^(English in a Minute|Everyday Grammar Video):\s*/i,'').replace(/ - \w+ \d+, \d{4}$/,'').trim();
-  return {id:row.id,title,kind,show,level,topic,accent:'US',seconds:row.seconds,goals:targets.map(i=>goals[i]),
+  const track=tracks[row.id];
+  const captioned=kind==='video'&&track&&row.url.split('?')[0].endsWith('/'+track[0]);
+  const title=row.title.replace(/^(English in a Minute|Everyday Grammar(?: Video| TV)?):\s*/i,'').replace(/ - \w+ \d+, \d{4}$/,'').trim();
+  return {id:row.id,title,kind,show,level,topic,accent:'US',seconds:captioned?track[2]:row.seconds,
+    captions:captioned?'shadowing/voa-cc/'+row.id+'.vtt?v='+track[1]:undefined,goals:targets.map(i=>goals[i]),
     url:row.url,link:'https://learningenglish.voanews.com/a/'+row.id.slice(4)+'.html',
     source:'VOA Learning English',prompt:'Explain the main idea in your own words. Give an example from your life.',
     pairs:[],lines:[],rss:{id:row.id,zone:row.zone,title:row.title,seconds:row.seconds,url:row.url}};
