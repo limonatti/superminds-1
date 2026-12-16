@@ -165,6 +165,55 @@ const base=process.env.BASE_URL||'http://127.0.0.1:8771/';
     assert.deepEqual(await $('#shText .sh-who').allInnerTexts(),['Host','Guest']);
     assert.equal(await $('#shText em').first().innerText(),'Is it your first time here?');
     console.log('Dialogue, original playback, speaker roles, personal timing and bilingual search passed.');
+    await go('shadowing.html?item=yt-asrGCMGSmY0');
+    await click('#shPoster');await p.waitForFunction(()=>window.yt?.plays===1);
+    // Fake browser device labels exercise the Continuity selection path without a real microphone.
+    await p.evaluate(()=>{
+      const devices=navigator.mediaDevices;
+      const capture=devices.getUserMedia.bind(devices);
+      devices.enumerateDevices=async()=>[
+        {kind:'audioinput',deviceId:'default',label:'Default - iPhone Microphone'},
+        {kind:'audioinput',deviceId:'phone',label:'iPhone Microphone'},
+        {kind:'audioinput',deviceId:'mac',label:'MacBook Air Microphone'}
+      ];
+      devices.getUserMedia=opts=>{
+        window.inputTest=opts.audio.deviceId?.exact;
+        if(window.inputTest==='phone')return Promise.reject(new DOMException('Unavailable','NotReadableError'));
+        delete opts.audio.deviceId;
+        return capture(opts);
+      };
+      devices.dispatchEvent(new Event('devicechange'));
+    });
+    await $('#shMacInput').waitFor();
+    assert.match(await $('#shInputHint').innerText(),/iPhone/);
+    await $('#shInput').selectOption('phone');
+    await click('#shMic');
+    await p.waitForFunction(()=>!shInput.disabled&&shInputHint.textContent.includes('Не удалось'));
+    await click('#shMacInput');
+    assert.equal(await $('#shInput').inputValue(),'mac');
+    assert(await $('#shMicWarning').isHidden());
+    await click('#shMic');await p.waitForFunction(()=>shMic.textContent.includes('Стоп'));
+    assert.equal(await p.evaluate(()=>inputTest),'mac');
+    assert(await $('#shInputMeter').isVisible());
+    await p.waitForTimeout(1650);await click('#shMic');await $('#shListenMine').waitFor();
+    assert(await $('#shInputMeter').isHidden());
+    await click('#shListenMine');
+    await p.waitForFunction(()=>!shMine.paused&&shMine.currentTime>.1);
+    const before=await p.evaluate(()=>shMine.currentTime);
+    await p.evaluate(()=>{yt.events.onError({data:150});yt.events.onAutoplayBlocked();yt.events.onStateChange({data:1})});
+    await p.waitForFunction(t=>!shMine.paused&&shMine.currentTime>t+.12,before);
+    await click('#shListenMine');
+    assert(await p.evaluate(()=>shMine.paused));
+    await p.evaluate(()=>{shMine.muted=true});
+    await p.waitForFunction(()=>shAudioNote.textContent.includes('выключен'));
+    await p.evaluate(()=>{shMine.muted=false});
+    await p.waitForFunction(()=>!shAudioNote.textContent.includes('выключен'));
+    await p.evaluate(()=>{shMine.currentTime=shMine.duration-.04});
+    await click('#shCompare');
+    await p.waitForFunction(()=>!shMine.paused);
+    assert(await p.evaluate(()=>shMine.currentTime<.75),'comparison must restart the recording');
+    await click('#shListenMine');
+    console.log('Independent take, input meter, mute warning, late YouTube events and restart passed.');
     // Vocabulary must seek inside the lesson. Browser synthesis is reserved for text drills.
     await go('shadowing.html?item=chloe-moretz');
     await $('#shCaption').waitFor();

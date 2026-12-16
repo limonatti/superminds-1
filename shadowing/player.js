@@ -112,7 +112,7 @@ class Player {
         if(options)$('shRate').innerHTML=options.map(r=>`<option value="${r}">${r}×</option>`).join('');
         $('shRate').value=rate;this.rate=rate;
       };
-      this.media.onblocked=()=>{this.stop();this.message('Нажми ▶ внутри видео, чтобы продолжить.')};
+      this.media.onblocked=()=>{this.sourceFailed();this.message('Нажми ▶ внутри видео, чтобы продолжить.')};
     }
     if(this.media){
       const media=this.youtube?$('shScreen'):$('shMedia');
@@ -174,7 +174,26 @@ class Player {
     };
     this.renderLines();
     this.mine=$('shMine');
-    this.mine.onplay=()=>{this.stop(false);this.activity('replay')};
+    this.input=new ShadowRecording.Input();
+    this.mine.onplay=()=>{
+      if(this.busy()){this.mine.pause();return}
+      this.stop(false);this.activity('replay');this.playError='';this.soundNote();
+    };
+    this.mine.onpause=this.mine.onended=this.mine.onvolumechange=()=>this.soundNote();
+    this.mine.onerror=()=>{
+      if(!this.take||!this.mine.error)return;
+      if(this.take.preview&&!this.take.original){
+        this.take.original=true;
+        URL.revokeObjectURL(this.url);
+        this.mine.src=this.url=this.take.url=URL.createObjectURL(this.take.blob);
+        this.playError='Попробуй ещё раз. Включу исходную запись.';
+      }else this.playError='Браузер не смог воспроизвести эту запись. Запиши ещё раз.';
+      this.soundNote();
+    };
+    $('shListenMine').onclick=()=>{
+      if(!this.mine.paused)this.mine.pause();
+      else this.listenMine(false);
+    };
     $('shMic').onclick=()=>this.record();
     $('shCompare').onclick=()=>this.play(this.take.a,this.take.b,true);
     this.takes=[];this.takeNumber=0;
@@ -450,7 +469,7 @@ class Player {
       const gen=this.generation;
       this.media.play().catch(()=>{
         if(gen!==this.generation)return;
-        this.stop();this.message('Не удалось воспроизвести выпуск. Открой оригинал или выбери другой материал.');
+        this.sourceFailed();this.message('Не удалось воспроизвести выпуск. Открой оригинал или выбери другой материал.');
       });
     }
   }
@@ -491,7 +510,7 @@ class Player {
   done(){
     const compare=this.compare,repeat=!this.speech&&this.more(),rep=this.rep;
     this.stop();
-    if(compare)this.mine.play().catch(()=>{if(!this.dead)$('shRecHint').textContent='Нажми ▶ в своей записи, чтобы продолжить сравнение.'});
+    if(compare)this.listenMine(true);
     else if(this.cycle?.())this.delay=setTimeout(()=>this.play(),1400);
     else if(repeat){
       this.betweenLoops=true;this.tutor.syncLoop();
@@ -638,6 +657,8 @@ class Player {
       this.frame=requestAnimationFrame(tick);
     };
     m.onplay=()=>{
+      if(this.dead||m.paused)return;
+      if(this.youtube&&!this.mine.paused&&!this.playing&&m.player?.getPlayerState?.()!==1){m.pause();return}
       ShadowReview.dismiss();
       if(this.busy()||document.hidden||$('shOriginal').closest('[hidden]')){m.pause();return}
       if(this.youtube)$('shUnavailable').hidden=true;
@@ -666,7 +687,7 @@ class Player {
     };
     m.onended=()=>this.mediaEnd();
     m.onerror=code=>{
-      this.stop();
+      this.sourceFailed();
       if(this.youtube){
         $('shVideoError').textContent=code===153?'YouTube не получил адрес платформы. Можно продолжить здесь с другим видео.':
           code===100?'Это видео больше недоступно. Выбери другой урок.':
@@ -692,11 +713,44 @@ class Player {
       },Math.max(1600,Math.min(15000,(this.b-this.a)*1000/this.rate+500)));
     }else this.done();
   }
-  busy(){return ['requesting','recording','stopping'].includes(this.capture?.state)}
+  sourceFailed(){
+    const compare=this.compare;
+    this.stop(false);
+    if(compare&&this.take){
+      this.playError='Оригинал недоступен. Нажми «Послушать себя», чтобы включить свою запись отдельно.';
+      this.soundNote();
+    }
+  }
+  soundNote(){
+    if(this.dead)return;
+    const mine=this.mine,take=this.take;
+    $('shListenMine').textContent=mine.paused?'▶ Послушать себя':'Ⅱ Пауза записи';
+    $('shAudioNote').textContent=this.busy()||!take?'':this.playError||
+      (mine.muted||mine.volume===0?'Звук записи выключен. Включи динамик на полосе своей записи.':
+       take.quiet?'В записи почти нет звука. Проверь выбор микрофона и запиши ещё раз.':
+       !mine.paused?'Сейчас звучит твоя запись.':
+       take.gain>1.2&&!take.original?'Тихую запись усилили для прослушивания.':'');
+  }
+  listenMine(restart){
+    if(this.busy()||!this.take)return;
+    this.stop(false);ShadowReview.dismiss();
+    const mine=this.mine,take=this.take;
+    if(restart||mine.ended||Number.isFinite(mine.duration)&&mine.duration-mine.currentTime<.12)mine.currentTime=0;
+    this.playError='';this.soundNote();
+    mine.play().catch(e=>{
+      if(this.dead||this.take!==take||e.name==='AbortError')return;
+      this.playError=e.name==='NotAllowedError'?'Нажми «Послушать себя», чтобы браузер включил запись.':
+        'Не получилось включить запись. Попробуй ▶ на полосе аудио.';
+      this.soundNote();
+    });
+  }
+  busy(){return !!this.preparing||['requesting','recording','stopping'].includes(this.capture?.state)}
   clearTake(){
     this.mine.pause();
-    this.mine.removeAttribute('src');
+    this.mine.removeAttribute('src');this.mine.load();
     this.mine.hidden=true;
+    $('shListenMine').hidden=true;
+    $('shAudioNote').textContent='';this.playError='';
     for(const take of this.takes)URL.revokeObjectURL(take.url);
     this.takes=[];
     this.take=null;
@@ -725,13 +779,26 @@ class Player {
     }
     this.tutor?.syncLoop();
     this.capture?.cancel();
-    this.capture=new SMChatRecorder.Capture({kind:'audio',onState:s=>this.micState(s)});
+    this.capture=new SMChatRecorder.Capture({kind:'audio',media:this.input.media,onState:s=>this.micState(s)});
     const cue=this.cues.findIndex(c=>Math.abs(c.a-this.a)<.01&&Math.abs(c.b-this.b)<.01);
     const phrase=this.mode===5?'':this.speech?this.lines[this.index]:this.tutor.target?.text||this.lines[cue]||'';
     this.requested={a:this.a,b:this.b,phrase,independent:this.mode===5,stage:this.tutor.stage};
     this.capture.start();
   }
-  micState(s){
+  async micState(s){
+    if(s.state==='preview'){
+      const capture=this.capture;
+      this.preparing=true;
+      const info=await ShadowRecording.preview(s.blob,s.duration);
+      if(this.dead||this.capture!==capture)return;
+      this.preparing=false;
+      Object.assign(s,info);
+    }
+    if(s.state!=='recording')this.input.stop();
+    $('shInput').disabled=this.busy();
+    this.input.warning();
+    $('shListenMine').hidden=this.busy()||!this.take;
+    this.soundNote();
     const btn=$('shMic'),hint=$('shRecHint');
     btn.textContent=({requesting:'Отменить',recording:'■ Стоп · '+clock(s.seconds),stopping:'Сохраняю…'})[s.state]||
       (this.mode===5?'Записать ответ':'Записать себя');
@@ -746,16 +813,20 @@ class Player {
     if(s.state==='requesting')hint.textContent='Разреши доступ к микрофону.';
     if(s.state==='idle')hint.textContent='Запись отменена.';
     if(s.state==='recording'){
-      if(s.seconds===0){this.activity('mic')}
+      if(s.seconds===0){this.activity('mic');this.input.start(s.stream)}
       hint.textContent='Идёт запись. До 5 минут.';
     }
-    if(s.state==='error')hint.textContent=s.error;
+    if(s.state==='error'){
+      hint.textContent=this.input.issue?'Попробуй записать ещё раз.':s.error;
+    }
     if(s.state==='preview'){
-      this.takes.unshift({...this.requested,n:++this.takeNumber,url:URL.createObjectURL(s.blob),duration:s.duration,blob:s.blob});
+      this.takes.unshift({...this.requested,n:++this.takeNumber,url:URL.createObjectURL(s.preview||s.blob),
+        duration:s.duration,blob:s.blob,preview:s.preview,gain:s.gain,quiet:s.quiet});
       // Keep older short attempts selectable without a per-session recording limit.
-      let size=this.takes.reduce((n,t)=>n+t.blob.size,0);
+      const bytes=t=>t.blob.size+(t.preview?.size||0);
+      let size=this.takes.reduce((n,t)=>n+bytes(t),0);
       while(this.takes.length>1&&size>24*1024*1024){
-        const old=this.takes.pop();size-=old.blob.size;URL.revokeObjectURL(old.url);
+        const old=this.takes.pop();size-=bytes(old);URL.revokeObjectURL(old.url);
       }
       $('shTakes').innerHTML=this.takes.map((t,i)=>`<option value="${i}">Попытка ${t.n} · ${clock(t.duration)}</option>`).join('');
       $('shTakes').hidden=this.takes.length===1;
@@ -768,6 +839,7 @@ class Player {
     $('shAttempt').textContent='Попытка '+take.n+(take.phrase?' · '+take.phrase:'');
     $('shTakes').value=String(this.takes.indexOf(take));
     this.mine.src=this.url;this.mine.hidden=false;
+    this.playError='';$('shListenMine').hidden=false;this.soundNote();
     $('shCompare').disabled=false;
     $('shCurve').hidden=true;
     $('shCurve').setAttribute('aria-label','Высота голоса и громкость записи');
@@ -813,12 +885,12 @@ class Player {
     $('shPlayer').after($('shRecord'));
     this.dead=true;
     this.stop();
-    this.capture?.cancel();
+    this.capture?.cancel();this.input.destroy();
     this.clearTake();
     $('shAnalysis').hidden=false;$('shAttempt').hidden=false;
     $('shMode').disabled=false;
     $('shMic').textContent='Записать себя';$('shTakes').disabled=false;
-    this.mine.onplay=null;
+    this.mine.onplay=this.mine.onpause=this.mine.onended=this.mine.onvolumechange=this.mine.onerror=null;
     if(this.media){
       for(const name of ['onloadedmetadata','onplay','onplaying','onpause','onended','onerror','onseeked'])this.media[name]=null;
       this.fullscreen?.abort();
