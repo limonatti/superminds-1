@@ -256,6 +256,14 @@
 .sh-coach small,.sh-coach div{flex:1 1 100%;overflow-wrap:anywhere}
 .sh-coach button{background:var(--color-accent);color:white}
 .sh-coach p{margin:6px 0;font-size:15px;line-height:1.45}
+.sh-coach .sh-speechsuper{flex:1 1 100%;min-width:0;margin:0;padding:9px 12px;border:var(--line);border-radius:10px;background:var(--color-surface);font:700 13px/1.45 var(--font-body)}
+.sh-coach .sh-speechsuper[hidden]{display:none}
+.sh-coach .sh-speechsuper :is(label,div){display:flex;align-items:center;gap:8px;min-height:30px}
+.sh-coach .sh-speechsuper div{flex-wrap:wrap;gap:4px 16px}
+.sh-coach .sh-speechsuper label{flex:0 1 auto;cursor:pointer}
+.sh-coach .sh-speechsuper input{appearance:auto;accent-color:var(--color-accent);width:18px;height:18px;min-height:0;margin:0;padding:0;flex:none}
+.sh-coach .sh-speechsuper a{margin-inline-start:26px;color:var(--color-accent)}
+.sh-coach :is(.sh-score,.sh-wordScores){font-variant-numeric:tabular-nums}
 #shAnalysis{font-size:14px}
 #shPoster{position:relative;display:block;width:100%;height:100%;min-height:200px;background:#201b1a;border:none;padding:0;overflow:hidden}
 #shPoster img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}

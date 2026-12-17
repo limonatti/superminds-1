@@ -383,6 +383,47 @@ async presentationSession() {
   if(error) throw error;
   return data.session?.user || null;
 },
+// The optional second opinion is separate from the tutor's video requests.
+// Never store a recording or a provider key in the client or service worker.
+async pronunciationCheck({action,text,dialect,consent,samples}, signal) {
+  if(location.origin!=='https://english-with-asya.com'||signal?.aborted)return null;
+  if(action!=='status'&&action!=='assess')return null;
+  const c=ensureClient();
+  if(!c)return null;
+  const {data,error}=await c.auth.getSession();
+  if(signal?.aborted||error||!data.session?.access_token)return null;
+  const body={action};
+  if(action==='assess'){
+    if(consent!==true||!['uk','us'].includes(dialect)||typeof text!=='string'||text.length>180||
+       !(samples instanceof Float32Array)||samples.length<5600||samples.length>192000)return null;
+    const words=text.match(/[a-z]+(?:['’][a-z]+)*/gi);
+    if(!words||words.length<2||words.length>36)return null;
+    // Send canonical mono PCM. The server builds a fresh WAV without metadata.
+    const bytes=new Uint8Array(samples.length*2),view=new DataView(bytes.buffer);
+    for(let i=0;i<samples.length;i++){
+      if(!Number.isFinite(samples[i]))return null;
+      view.setInt16(i*2,Math.round(Math.max(-1,Math.min(1,samples[i]))*32767),true);
+    }
+    let binary='';
+    for(let offset=0;offset<bytes.length;offset+=8192)
+      binary+=String.fromCharCode(...bytes.subarray(offset,offset+8192));
+    Object.assign(body,{text,dialect,consent:true,pcm:btoa(binary)});
+  }
+  const controller=new AbortController();
+  const cancel=()=>controller.abort();
+  const timer=setTimeout(cancel,action==='status'?4000:8000);
+  signal?.addEventListener('abort',cancel,{once:true});
+  try{
+    const res=await fetch('/api/shadowing/pronunciation/check',{
+      method:'POST',mode:'same-origin',credentials:'omit',redirect:'error',cache:'no-store',
+      referrerPolicy:'origin',signal:controller.signal,
+      headers:{'Content-Type':'application/json',Authorization:'Bearer '+data.session.access_token},
+      body:JSON.stringify(body)
+    });
+    return res.ok ? await res.json() : null;
+  }catch{return null}
+  finally{clearTimeout(timer);signal?.removeEventListener('abort',cancel)}
+},
 // The tutor needs only the selected English example. No recording, confidence
 // scores, reference track or transcript of the rest of the attempt is sent.
 async shadowingExample({word,group,focus,cue}, signal) {

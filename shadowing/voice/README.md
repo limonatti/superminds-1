@@ -1,4 +1,10 @@
-# Local pronunciation hints
+# Pronunciation hints
+
+By default, the recording stays on the device. A separate optional SpeechSuper check requires an eligible session and the learner's explicit consent for each take. A status request contains no recording or text. One assessment sends 16 kHz mono PCM and the English reference text to the platform for the selected UK or US evaluation. Supported takes contain 2–36 words, up to 180 characters and 12 seconds. The choice of dialect affects scoring, not the tutor's own voice.
+
+Replaying feedback and changing the display language reuse the same result. If an external assessment fails, the page identifies the local fallback. The server counts a request before contacting the provider. A failed request can use a slot. It keeps aggregate counts, a teacher account binding, and a short in-memory duplicate check. The service has no access to the voice model. Run `node tests/shadowing-speechsuper.cjs` and `node tests/shadowing-speechsuper-browser.cjs` to check consent and sample feedback offline.
+
+## On-device checks
 
 The worker loads after a learner requests a check. It receives a decoded 16 kHz mono take and the expected text from this page. Recognition uses static resources. The platform plays a prepared coaching tip after recognition and can follow it with a newly generated English example. The loopback preview also supports local synthesis. The legacy speech recognition option in the sounds tab is separate.
 
@@ -20,7 +26,7 @@ For a proposed substitution, the aligned word must have contiguous evidence and 
 
 Each submitted take chooses one focus. Confident contrasts take priority. When the evidence is inconclusive, practice suggestions explicitly describe a sound, stress pattern, word ending or link in the text. They are not assessments of an unobserved mistake. The language switch and replay use the same analysis. New takes rotate suitable exercises.
 
-The browser analyses the recording locally. On production the signed-in client requests a short English model from the platform using the target word, a group of up to five words and a focus code. The authenticated route verifies the session and checks dictionary membership. It never requests the pupil's audio. The private renderer on the instructor’s VPS independently validates the request and returns a finished model only after checking the target phones. Custom text outside the lesson corpus uses at most a short pair or the target word. Unavailable or late results leave the local cue and text usable. Stop, a new take or leaving the page cancels follow-up playback.
+On production the signed-in client requests a short English model from the platform using the target word, a group of up to five words and a focus code. The example route verifies the session and checks dictionary membership. It never requests the pupil's audio. The private renderer on the instructor’s VPS independently validates the request and returns a finished model only after checking the target phones. Custom text outside the lesson corpus uses at most a short pair or the target word. Unavailable or late results leave the local cue and text usable. Stop, a new take or leaving the page cancels follow-up playback.
 
 English model examples use [Pocket TTS by Kyutai](https://huggingface.co/kyutai/pocket-tts) with the [ONNX conversion by lookbe](https://huggingface.co/lookbe/pocket-tts-onnx) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The weights are unchanged. Voice conditioning and video generation run privately with the instructor's permission.
 

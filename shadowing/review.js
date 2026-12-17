@@ -24,14 +24,14 @@ function lookup(lang,row){
   return {reply,exact:!!exact&&reply===exact,fallback};
 }
 function exampleTarget(row,text){
-  if(!text||!['practice','stress','sound'].includes(row.kind)||!row.word||!row.group)return;
+  if(!text||!['practice','stress','sound','plus'].includes(row.kind)||!row.word||!row.group)return;
   const word=row.word.toLowerCase(),group=row.group.toLowerCase();
   const tokens=text.toLowerCase().replace(/[’‘]/g,"'").replace(/café/g,'cafe').match(/[a-z]+(?:'[a-z]+)*/g);
   if(!tokens||!(' '+tokens.join(' ')+' ').includes(' '+group+' '))return;
   if(!group.split(' ').includes(word)||group.split(' ').length>5)return;
   // A syllable or final consonant is easier to hear in isolation.
   const short=['stress','ending'].includes(row.clip);
-  return {word,group:short?word:group,focus:row.clip};
+  return {word,group:short?word:group,focus:row.kind==='plus'?'rhythm':row.clip};
 }
 function approvedMedia(reply){
   return !!reply&&typeof reply.text==='string'&&
@@ -193,7 +193,8 @@ function show(box,rows,en,player,{auto=false,text=''}={}){
       caption.textContent=personal?.text||reply?.text||row.line;
       const target=exampleTarget(row,text);
       if(!personal&&row.group){
-        hint.textContent=(en?'Practise “':'Тренируем «')+row.group+(en?'”':'»');
+        hint.textContent=(row.kind==='plus'?(en?'Example · ':'Пример · '):(en?'Practise “':'Тренируем «'))+row.group+
+          (row.kind==='plus'?'':en?'”':'»');
       }
       card.classList.add('sh-active');
       const alive=()=>current===job&&!hidden()&&!(player?player.busy():root.micBusy?.());

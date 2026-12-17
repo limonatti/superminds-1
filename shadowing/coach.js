@@ -1,4 +1,4 @@
-/* Opt-in pronunciation hints for a single short take. No numeric grade. */
+/* Local pronunciation hints by default. SpeechSuper scores require consent per take. */
 (function(){
 'use strict';
 const ipa={TH:'θ',DH:'ð',S:'s',Z:'z',D:'d',T:'t',F:'f',B:'b',V:'v',W:'w',P:'p',SH:'ʃ',CH:'tʃ',JH:'dʒ',
@@ -212,14 +212,104 @@ function practice(words,stress,turn,en){
   return row('rhythm','В «'+group+'» выдели голосом «'+word+'». Остальные слова скажи чуть быстрее.',
     'In “'+group+'”, put the emphasis on “'+word+'”. Say the other words a little faster.');
 }
-// Only a supported, confident contrast can produce a "sound" correction.
+// The optional provider may use IPA or stressed ARPAbet. Never derive a
+// replacement from the score or from the spelling of the word.
+const pronunciations={...ipa,AA:'ɑ',AO:'ɔː',AW:'aʊ',AY:'aɪ',AH:'ʌ',ER:'ɝ',EY:'eɪ',HH:'h',OW:'oʊ',OY:'ɔɪ',Y:'j',
+  AX:'ə',AXR:'ɚ',IX:'ɨ',OH:'ɒ',UX:'ʉ'};
+const phoneMap=new Map(Object.entries(pronunciations).map(([key,value])=>[value,key]));
+for(const [value,key] of Object.entries({r:'R',g:'G',e:'EH',i:'IY',u:'UW','t͡ʃ':'CH','d͡ʒ':'JH'}))phoneMap.set(value,key);
+function soundLabel(value){
+  if(typeof value!=='string')return;
+  const raw=value.trim().replace(/[/ˈˌ[\]]/g,'').replace(/:/g,'ː').replace(/[012]$/,'');
+  const key=phoneMap.get(raw)||raw.toUpperCase();
+  if(!Object.hasOwn(pronunciations,key)&&!/^[ɑɒəɛɜɝɚæʌɔʊɪʒʃθðŋɹɡaoei]{1,2}ː?$/.test(raw))return;
+  return {key,ipa:phoneMap.has(raw)?raw:pronunciations[key]||raw};
+}
+function sentence(text){
+  if(text.length>180||/[^a-zA-Z'’‘ .,!?;:…“”"()–—-]/.test(text))return;
+  const tokens=Array.from(text.toLowerCase().replace(/[’‘]/g,"'").matchAll(/[a-z]+(?:'[a-z]+)*/g));
+  if(tokens.length<2||tokens.length>36)return;
+  let end=0;
+  return tokens.map((token,index)=>{
+    const pauseBefore=/[.,!?:;…()–—]/.test(text.slice(end,token.index));
+    end=token.index+token[0].length;
+    return {word:token[0],index,pauseBefore};
+  });
+}
+const scoreOK=n=>Number.isFinite(n)&&n>=0&&n<=100;
+function assessment(reply,words,dialect){
+  if(!scoreOK(reply?.score)||!Array.isArray(reply.words))return;
+  const rated=[];
+  const token=item=>typeof item?.word==='string'?item.word.toLowerCase().replace(/[’‘]/g,"'").replace(/^[^a-z]+|[^a-z]+$/g,''):'';
+  const aligned=reply.words.length===words.length&&reply.words.every((w,i)=>token(w)===words[i].word);
+  const indexed=reply.words.some(w=>w?.index!=null);
+  if(indexed&&!reply.words.every((w,i)=>Number.isInteger(w?.index)&&words[w.index]?.word===token(w)&&
+      (!i||w.index>reply.words[i-1].index)))return;
+  for(const [index,item] of reply.words.entries()){
+    if(!scoreOK(item?.score))continue;
+    const word=token(item);
+    // Do not assign a partial result to the wrong occurrence of a repeated word.
+    const matches=words.filter(w=>w.word===word);
+    const target=indexed?words[item.index]:aligned?words[index]:matches.length===1&&reply.words.filter(w=>token(w)===word).length===1&&matches[0];
+    if(!target||rated.some(w=>w.index===target.index))continue;
+    let phone;
+    for(const p of Array.isArray(item.phones)?item.phones:[]){
+      if(!scoreOK(p?.score)||p.score>=(phone?.score??Infinity))continue;
+      const expected=soundLabel(p.phone);
+      if(expected)phone={...expected,score:p.score,heard:soundLabel(p.heard)};
+    }
+    rated.push({...target,score:item.score,phone});
+  }
+  const rank=w=>Math.min(w.score,w.phone?.score??100);
+  const weak=rated.length?rated.reduce((a,b)=>rank(a)<=rank(b)?a:b):null;
+  const {score,fluency,rhythm,completeness}=reply;
+  const missing=indexed&&scoreOK(completeness)&&completeness<100?
+    words.find(w=>!reply.words.some(item=>item.index===w.index)):null;
+  return {score,fluency,rhythm,completeness,dialect,rated,weak,words,missing};
+}
+function assessmentRows({score,fluency,rhythm,completeness,dialect,rated,weak,words,missing},en){
+  const metrics=[['SpeechSuper · '+dialect.toUpperCase(),score],[en?'Fluency':'Беглость',fluency],
+    [en?'Rhythm':'Ритм',rhythm],[en?'Completeness':'Полнота',completeness]];
+  const summary=metrics.filter(([,n])=>scoreOK(n)).map(([name,n])=>name+' '+Math.round(n)+'/100').join(' · ');
+  if(!weak)return [practice(words,[],0,en),{kind:'score',line:summary}];
+  const scores=rated.map(w=>displayWord(w.word)+' '+Math.round(w.score)).join(' · ');
+  const details=[{kind:'score',line:summary},{kind:'wordScores',line:scores}];
+  if(missing){
+    const target=focus(words,missing);
+    const line=en?'SpeechSuper could not pick out “'+displayWord(missing.word)+'” in “'+target.group+'”. Listen to the link between words.':
+      'В «'+target.group+'» сервис не различил «'+displayWord(missing.word)+'». Послушай, как соединяются слова.';
+    return [{kind:'practice',clip:'link',...target,line},...details];
+  }
+  if(rated.length===words.length&&score>=90&&(completeness==null||completeness>=95)&&
+    Math.min(weak.score,weak.phone?.score??100)>=85){
+    const best=rated.reduce((a,b)=>a.score>b.score?a:b);
+    const word=displayWord(best.word),points=Math.round(best.score);
+    const line=en?'All words came through. “'+word+'” scored '+points+'/100. You can move on.':
+      'Все слова прозвучали отчётливо. За «'+word+'» — '+points+'/100. Можно идти дальше.';
+    return [{kind:'plus',clip:'plus',...focus(words,best),line},...details];
+  }
+  const target=focus(words,weak),word=displayWord(weak.word);
+  const phone=weak.phone?.score<70||weak.phone?.score<=weak.score?weak.phone:null,tip=tips[phone?.key];
+  const compare=phone&&phone.score<70&&phone.heard&&phone.heard.key!==phone.key;
+  const line=(en?'Practise “':'Потренируй «')+word+(en?'”':'»')+
+    (phone?' · /'+phone.ipa+'/ '+Math.round(phone.score)+'/100':'')+'. '+
+    (compare?(en?'SpeechSuper may have heard /':'SpeechSuper мог распознать /')+phone.heard.ipa+'/. ':'')+
+    (tip?tip[en?2:1]:en?'Listen to the word on its own, then match the rhythm of the example.':
+      'Произнеси слово отдельно, затем повтори в ритме образца.');
+  return [{kind:phone&&phone.score<70?'sound':'practice',clip:tip?phone.key:'rhythm',...target,line},
+    ...details];
+}
+// Only a supported, confident contrast can produce a local "sound" correction.
 // A practice card is an exercise based on the text, never a diagnosis.
 function feedback({track,result,error,ref,accent,turn=0,missing=[],text=''},en){
+  if(result?.assessment)return assessmentRows(result.assessment,en);
   const rows=[];
   const add=(kind,ru,us,clip=kind)=>rows.push({kind,line:en?us:ru,clip});
   if(!result){
     if(error==='long')add('retry','Выбери фразу до 12 секунд и запиши её отдельно.','Choose one line of up to 12 seconds and record it separately.','long');
     else if(error==='quiet')add('retry','Голос почти не слышен. Поднеси микрофон ближе и повтори без звука образца.','I could barely hear your voice. Move closer to the microphone and repeat without the original playing.','quiet');
+    else if(error==='sentence')add('retry','Для SpeechSuper введи от 2 до 36 английских слов, до 180 символов. Запиши числа словами.',
+      'SpeechSuper needs 2–36 English words and up to 180 characters. Spell out numbers.','words');
     else if(error==='words'&&missing.length)add('retry',
       'В словаре нет «'+missing.join('», «')+'». Проверь написание или запиши отрывок без этих слов.',
       'I could not find “'+missing.join('”, “')+'” in the dictionary. Check the spelling or record a shorter part without those words.','words');
@@ -287,6 +377,7 @@ function feedback({track,result,error,ref,accent,turn=0,missing=[],text=''},en){
   return rows;
 }
 const titles={
+  score:['Оценка записи','Recording score'],wordScores:['Слова · из 100','Words · out of 100'],
   plus:['Что получилось','What went well'],sound:['Сравни на слух','Listen closely'],
   stress:['Ударение','Word stress'],pace:['Темп','Pace'],tone:['Интонация','Intonation'],
   duration:['Длительность','Timing'],retry:['Попробуй ещё раз','Try again'],note:['Звуки','Sounds'],practice:['Для тренировки','Practice']
@@ -308,6 +399,7 @@ function quickRows({track,ref},en){
 }
 function progressText(info,en){
   const stage=info?.stage;
+  if(stage==='speechsuper')return en?'Checking with SpeechSuper…':'Проверяю в SpeechSuper…';
   if(stage==='download'){
     const amount=Math.round(info.loaded/1e6),total=Math.round(info.total/1e6);
     return en?'Downloading sound model · '+amount+' of '+total+' MB':'Загружаю модель · '+amount+' из '+total+' МБ';
@@ -317,7 +409,36 @@ function progressText(info,en){
   if(stage==='analyse')return en?'Comparing individual sounds…':'Сравниваю отдельные звуки…';
   return en?'Measuring your voice…':'Анализирую запись…';
 }
-const cache=new WeakMap(),attempts=new WeakMap();
+// Never automatically resubmit an assessment, even after a failed request,
+// a text edit or a switch back to an earlier take.
+const submitted=new WeakSet(),cache=new WeakMap(),attempts=new WeakMap();
+function voiceSamples(audio){
+  const samples=audio.getChannelData(0).slice();
+  const channels=audio.numberOfChannels;
+  for(let ch=1;ch<channels;ch++){
+    const channel=audio.getChannelData(ch);
+    for(let i=0;i<samples.length;i++)samples[i]+=channel[i];
+  }
+  if(channels>1)for(let i=0;i<samples.length;i++)samples[i]/=channels;
+  return samples;
+}
+function audible(samples){
+  if(samples.length<5600||samples.length>192000)return false;
+  const mean=samples.reduce((sum,x)=>sum+x,0)/samples.length;
+  const variance=samples.reduce((sum,x)=>sum+(x-mean)**2,0)/samples.length;
+  return Number.isFinite(variance)&&variance>.003**2;
+}
+async function assess(blob,text,dialect,samples,words){
+  if(submitted.has(blob))return;
+  submitted.add(blob);
+  const controller=new AbortController(),cancel=()=>controller.abort();
+  window.addEventListener('pagehide',cancel,{once:true});
+  try{
+    const result=await window.SM.pronunciationCheck({action:'assess',text,dialect,consent:true,samples},controller.signal);
+    return assessment(result,words,dialect);
+  }catch{return null}
+  finally{window.removeEventListener('pagehide',cancel)}
+}
 function attach(el,blob,phrase,{take,player}={}){
   if(!el||!blob)return;
   ShadowReview.stop();
@@ -333,13 +454,33 @@ function attach(el,blob,phrase,{take,player}={}){
   el.append(form);
   const find=s=>form.querySelector(s);
   const input=find('input'),btn=find('button'),box=find('[role=status]');
-  const lang=find('select');
+  const lang=find('select'),info=find('small');
   const current=()=>el.contains(form)&&el.isConnected&&(!player||!player.dead&&player.take===take);
   let en=player?.tutor?.lang==='en',busy=false,report=cache.get(blob),reviewing=false;
   lang.hidden=!!player&&!player.speech&&player.mode!==5;
   input.value=take?.draft??report?.text??phrase??'';
   if(report?.text!==input.value.trim())report=null;
   const loading=find('.sh-loading'),bar=find('progress');
+  let provider,consent,us,remaining;
+  async function offerAssessment(){
+    if(typeof window.SM?.pronunciationCheck!=='function'||submitted.has(blob))return;
+    let status;
+    try{status=await window.SM.pronunciationCheck({action:'status'})}catch{return}
+    if(status?.enabled!==true||!current()||submitted.has(blob))return;
+    if(status.pilot&&Number.isInteger(status.remaining))remaining=status.remaining;
+    provider=document.createElement('fieldset');
+    provider.className='sh-speechsuper';
+    provider.innerHTML='<label><input type="checkbox" autocomplete="off"><span></span></label>'+
+      '<a href="https://www.speechsuper.com/privacy.html" target="_blank" rel="noopener noreferrer"></a>'+
+      '<div><span></span><label><input type="radio" name="sh-dialect" value="uk" checked>UK</label>'+
+      '<label><input type="radio" name="sh-dialect" value="us">US</label></div>';
+    consent=provider.querySelector('input');
+    consent.checked=false;
+    us=provider.querySelector('[value=us]');
+    consent.onchange=label;
+    info.after(provider);
+    label();
+  }
   function updateProgress(){
     const info=report?.progress;
     loading.hidden=!busy;
@@ -359,7 +500,23 @@ function attach(el,blob,phrase,{take,player}={}){
     find('label span').textContent=en?'What did you say?':'Что ты произнёс?';
     input.placeholder=en?'Type the words you practised':'Введи слова из отрывка';
     btn.textContent=busy?(en?'Checking…':'Проверяю…'):(en?'Check pronunciation':'Проверить произношение');
-    find('small').textContent=en?
+    if(provider){
+      provider.disabled=busy;
+      provider.hidden=submitted.has(blob);
+      provider.querySelector('label span').textContent=en?
+        'I agree to send this recording and text through the platform to SpeechSuper for one pronunciation check.':
+        'Разрешаю отправить эту запись и текст через платформу в SpeechSuper для одной проверки произношения.';
+      provider.querySelector('a').textContent=en?'Privacy policy':'Конфиденциальность';
+      provider.querySelector(':scope > div > span').textContent=(remaining!=null?(en?'Checks left · ':'Осталось проверок · ')+remaining+' · ':'')+
+        (en?'Target pronunciation':'Вариант произношения');
+    }
+    if(report?.fallback)info.textContent=en?
+      'SpeechSuper is unavailable. Switched to the on-device check with a US dictionary. First download about 137 MB.':
+      'SpeechSuper недоступен. Переключились на проверку на устройстве по американскому словарю. Первая загрузка около 137 МБ.';
+    else if(report?.result?.assessment||report?.progress?.stage==='speechsuper'||consent?.checked&&!provider.hidden)
+      info.textContent=en?'SpeechSuper · 2–36 English words, up to 12 seconds. For voice examples the platform uses up to five words.':
+        'SpeechSuper · 2–36 английских слов, до 12 секунд. Для озвучки примера платформа использует до пяти слов.';
+    else info.textContent=en?
       'Up to 12 seconds. Your recording is analysed on this device using a US dictionary. For voice examples, the platform receives up to five practice words without your audio. First download about 137 MB.':
       'До 12 секунд. Запись проверяется на устройстве по американскому словарю. Для озвучки платформа получает до пяти слов упражнения без записи голоса. Первая загрузка около 137 МБ.';
     updateProgress();
@@ -390,7 +547,16 @@ function attach(el,blob,phrase,{take,player}={}){
       }
       box.append(card);
     }
-    if(reviewing&&!busy)ShadowReview.show(box,rows,en,player,{auto,text:report.result?report.text:''});
+    if(reviewing&&!busy){
+      ShadowReview.show(box,rows,en,player,{auto,text:report.result?report.text:''});
+      const privacy=find('.sh-feedback-privacy');
+      if(privacy&&report.result?.assessment)privacy.textContent=en?
+        'SpeechSuper assessed this recording. Asya models the practice words.':
+        'Запись проверил SpeechSuper. Ася показывает, как произнести слова.';
+      else if(privacy&&report.fallback)privacy.textContent=en?
+        'SpeechSuper was unavailable. This check ran on your device.':
+        'SpeechSuper недоступен. Проверка выполнена на устройстве.';
+    }
     if(auto)form.dispatchEvent(new Event('sh-check-ready',{bubbles:true}));
   }
   const change=value=>{en=value==='en';render()};
@@ -424,25 +590,43 @@ function attach(el,blob,phrase,{take,player}={}){
     e.preventDefault();
     const text=input.value.trim();
     if(!text||busy||(player?player.busy():window.micBusy?.()))return;
+    const dialect=consent?.checked&&!submitted.has(blob)?(us.checked?'us':'uk'):null;
     ShadowReview.unlock?.();
     player?.stop();reviewing=true;
-    if(report?.text===text&&!report.error){render(true);return}
+    if(report?.text===text&&!report.error&&!dialect){render(true);return}
     const data={text,pending:true,accent:player?.item?.accent};
     cache.set(blob,data);
     follow(data);
     try{
+      const words=dialect&&sentence(text);
+      if(dialect&&!words){
+        data.error='sentence';
+        return;
+      }
       // Reuse one offline decode for both pitch and phonemes. No speaker
       // initialization should delay a check or contend with the microphone.
       const context=new OfflineAudioContext(1,16000,16000);
       const audio=await context.decodeAudioData(await blob.arrayBuffer());
       const track=await VL.analyse(audio);
       data.track=track;
-      if(track.rawDur>12.1)data.error='long';
-      else if(track.voiced<.12||track.rawDur<.35)data.error='quiet';
+      if(track.rawDur>(dialect?12:12.1))data.error='long';
+      else if(!(track.voiced>=.12&&track.rawDur>=.35))data.error='quiet';
       else{
         if(take?.reference&&text===phrase)data.ref=take.reference;
         data.refresh(false);
-        const samples=audio.getChannelData(0).slice();
+        const samples=dialect?voiceSamples(audio):audio.getChannelData(0).slice();
+        if(dialect){
+          if(audio.sampleRate!==16000||!audible(samples)||take?.quiet){data.error='quiet';return}
+          if(!current()||!consent.checked){data.error='cancelled';return}
+          data.progress={stage:'speechsuper'};
+          const pending=assess(blob,text,dialect,samples,words);
+          data.refresh(false);
+          const result=await pending;
+          if(result){data.result={assessment:result};return}
+          data.fallback=true;
+          data.progress=null;
+          data.refresh(false);
+        }
         const referenceSamples=await referenceForCheck(context,player,take,text===phrase);
         Object.assign(data,await run(samples,text,referenceSamples,progress=>{
           data.progress=progress;
@@ -451,14 +635,17 @@ function attach(el,blob,phrase,{take,player}={}){
         if(take?.reference&&text===phrase)data.ref=take.reference;
       }
     }catch{data.error='model'}
-    if(data.result&&current()&&report===data){
-      data.turn=attempts.get(el)||0;
-      attempts.set(el,data.turn+1);
+    finally{
+      if(data.result&&current()&&report===data){
+        data.turn=attempts.get(el)||0;
+        attempts.set(el,data.turn+1);
+      }
+      data.pending=false;
+      data.refresh(false,true);
+      delete data.refresh;
     }
-    data.pending=false;
-    data.refresh(false,true);
-    delete data.refresh;
   };
+  offerAssessment();
   if(report?.pending){follow(report);return}
   render();
 }
