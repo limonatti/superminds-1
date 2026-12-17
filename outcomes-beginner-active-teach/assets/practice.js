@@ -18,7 +18,9 @@ function tracks(e,course,book,page){
 }
 function capture(previous={}){
  if(!current)return previous;
- return {...previous,mode:q('#answerMode')?.value||'tap',oneAtATime:!!q('#taskOne')?.checked,step:current.step||0,stages:qa('[data-stage][aria-pressed="true"]').map(b=>b.dataset.stage),helpUsed:!!current.helpUsed,optionalNotes:q('#personalNotes')?.value??previous?.optionalNotes??''};
+ const wordList=q('.knownWords');
+ const knownWords=wordList?qa('[data-known][aria-pressed="true"]',wordList).map(b=>b.dataset.known):previous.knownWords;
+ return {...previous,knownWords,mode:q('#answerMode')?.value||'tap',oneAtATime:!!q('#taskOne')?.checked,step:current.step||0,stages:qa('[data-stage][aria-pressed="true"]').map(b=>b.dataset.stage),helpUsed:!!current.helpUsed,optionalNotes:q('#personalNotes')?.value??previous?.optionalNotes??''};
 }
 function enhance({exercise:e,record,save:onSave,course}){
  current={e,step:record.practice?.step||0,helpUsed:record.practice?.helpUsed||false};save=onSave;
@@ -37,8 +39,26 @@ function enhance({exercise:e,record,save:onSave,course}){
   const old=qa('[data-response]',fields);if(e.responseMode!=='oral'){const details=document.createElement('details');details.className='optionalWriting';details.innerHTML='<summary>Мои заметки · по желанию</summary>';while(fields.firstChild)details.append(fields.firstChild);fields.append(details)}
   const activity=document.createElement('section');activity.className='personalPractice';
   const listening=/listen|repeat/i.test(e.instruction),speaking=/say|speak|talk|discuss|pairs|groups|partner|conversation|ask/i.test(e.instruction);
-  const labels=listening?['Послушал(а) запись','Повторил(а) или ответил(а) вслух','Сравнил(а) с записью / примером']:speaking?['Выбрал(а) пример на странице','Составил(а) свой ответ вслух','Ответил(а) на все части задания']:['Рассмотрел(а) материал на странице','Подготовил(а) свой ответ','Сравнил(а) с примером / обсудил(а)'];
+  const labels=e.practice?.stages??(listening?['Послушал(а) запись','Повторил(а) или ответил(а) вслух','Сравнил(а) с записью / примером']:speaking?['Выбрал(а) пример на странице','Составил(а) свой ответ вслух','Ответил(а) на все части задания']:['Рассмотрел(а) материал на странице','Подготовил(а) свой ответ','Сравнил(а) с примером / обсудил(а)']);
   activity.innerHTML='<h4>Мой маршрут</h4><p>Выполните задание на странице. Отмечайте пройденные шаги; это самопроверка без оценки.</p><div class="personalStages">'+labels.map((label,i)=>`<button type="button" data-stage="${i}" aria-pressed="${(record.practice?.stages||[]).includes(String(i))}">${safe(label)}</button>`).join('')+'</div>'+(e.responseMode==='oral'?`<details><summary>Заметка по желанию</summary><textarea id="personalNotes" aria-label="Личная заметка" rows="3">${safe(record.practice?.optionalNotes||'')}</textarea></details>`:'');fields.prepend(activity);
+  if(e.practice?.knownWords){
+   const group=document.createElement('fieldset');
+   group.className='knownWords';
+   group.innerHTML='<legend>Отметь знакомые слова</legend><div class="exerciseChoices"></div>';
+   for(const word of e.practice.knownWords){
+    const button=document.createElement('button');
+    button.type='button';
+    button.dataset.known=word;
+    button.textContent=word;
+    button.setAttribute('aria-pressed',String(record.practice?.knownWords?.includes(word)??false));
+    button.onclick=()=>{
+     button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'));
+     save();
+    };
+    group.querySelector('.exerciseChoices').append(button);
+   }
+   activity.prepend(group);
+  }
   qa('[data-stage]').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');save()});if(q('#personalNotes'))q('#personalNotes').oninput=save;
  }
  // Source banks are explicit printed material, never answer-key-derived.
