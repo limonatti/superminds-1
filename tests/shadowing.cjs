@@ -44,8 +44,13 @@ const fs=require('node:fs');
       assert.ok(answers[lang+':'+clip],lang+' '+clip);
     }
   }
-  for(const item of Object.values(answers)){
+  for(const [key,item] of Object.entries(answers)){
     assert.ok(item.text.trim());
+    if(item.cue){
+      assert.equal(item.cue,key);
+      assert.deepEqual(Object.keys(item).sort(),['cue','text']);
+      continue;
+    }
     for(const asset of [item.video,item.audio,item.depth]){
       assert.match(asset,/^\/shadowing\/voice\/answers\/[a-f0-9]+\.(mp4|bin)$/);
       assert.ok(fs.statSync(asset.slice(1)).size>100);

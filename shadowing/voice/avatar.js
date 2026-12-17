@@ -102,7 +102,7 @@ async function readDepth(url,signal){
 
 function mount(host,{en=false,visible=true}={}){
  const poster=new Image();
- let canvas,renderer,slider,job,dead=false;
+ let canvas,renderer,slider,job,playback,dead=false;
  const reduce=root.matchMedia('(prefers-reduced-motion: reduce)');
  function paint(){
    if(!canvas||dead)return;
@@ -198,7 +198,9 @@ function mount(host,{en=false,visible=true}={}){
    stop();
    if(dead)throw Error('Detached portrait');
    const video=Boolean(reply.video&&!reduce.matches);
-   const media=primed||document.createElement(video?'video':'audio');
+   // A single learner action starts the tip and the English example.
+   // Retain the unlocked media element across both parts on mobile Safari.
+   const media=playback=primed||playback||document.createElement('video');
    primed=null;
    media.dataset.asyaFeedback='1';
    media.playsInline=true;

@@ -44,12 +44,34 @@ function decode(data,width){
 // Small supplement for compounds in the recordings. Multiple variants suppress
 // substitution warnings when the speaker uses a different vowel in "jaw".
 const extra=new Map([['jawlines',['JH AO1 L AY2 N Z','JH AA1 L AY2 N Z']],['seascape',['S IY1 S K EY2 P']]]);
-function reference(text,dict){
-  text=text.replace(/\bcafé(?![a-z])/gi,'cafe');
-  const tokens=text.toLowerCase().replace(/[’‘]/g,"'").match(/[a-z]+(?:'[a-z]+)*/g);
+function reference(text,dict,missing=[]){
+  text=text.replace(/\bcafé(?![a-z])/gi,'cafe').replace(/[’‘]/g,"'");
+  if(/[^a-zA-Z'\s.,!?:;…"“”()–—-]/.test(text))return null;
+  const tokens=Array.from(text.toLowerCase().matchAll(/[a-z]+(?:'[a-z]+)*/g));
+  if(!tokens.length||tokens.length>36)return null;
   const pronunciations=word=>dict.get(word)||extra.get(word)||(word==='artefact'?dict.get('artifact'):null);
-  if(!tokens||tokens.length>36||/[^a-zA-Z’‘'\s.,!?:;…"“”()–—-]/.test(text)||tokens.some(w=>!pronunciations(w)))return null;
-  return tokens.map(word=>({word,variants:pronunciations(word).map(s=>s.split(' '))}));
+  let end=0;
+  const target=tokens.map(token=>{
+    const word=token[0],variants=pronunciations(word);
+    const pauseBefore=/[\r\n.,!?:;…()–—]/.test(text.slice(end,token.index));
+    end=token.index+word.length;
+    if(!variants&&!missing.includes(word))missing.push(word);
+    return {word,pauseBefore,variants:variants?.map(s=>s.split(' '))};
+  });
+  // Dropping an unknown token would move all following word boundaries.
+  return missing.length?null:target;
+}
+// Practice cues describe the target. Use only features common to every
+// dictionary pronunciation, independently of what the recogniser heard.
+function practiceWords(target){
+  return target.map(({word,pauseBefore,variants},index)=>{
+    const strong=variants.map(v=>new Set(v.filter(p=>!p.endsWith('0')).map(p=>p.replace(/\d$/,''))));
+    const endings=variants.map(v=>v.at(-1).replace(/\d$/,''));
+    return {word,index,pauseBefore,
+      sounds:[...strong[0]].filter(p=>strong.every(set=>set.has(p))),
+      vowelStart:variants.every(v=>/\d$/.test(v[0])),
+      last:endings.every(p=>p===endings[0])?endings[0]:null};
+  });
 }
 // Dynamic programming across the pronunciation variants of one word at a time.
 function align(target,heard){
@@ -115,7 +137,7 @@ function compare(target,heard,samples,referenceHeard){
       const verified=!reference||(reference.cost<=reference.steps.length*.32&&original.length===parts.length&&
         reliable(original,referenceHeard,.80,reference.steps)&&original.every((x,n)=>x.sound.name===parts[n].name));
       if(verified&&s.sound.p>=.95&&s.sound.end-s.sound.t>=.019&&s.stress!=='0'){
-        sounds.push({word:word.word,expected:s.name,heard:s.sound.name,at:s.sound.t,
+        sounds.push({word:word.word,index:i,expected:s.name,heard:s.sound.name,at:s.sound.t,
           from:Math.max(0,parts[0].sound.t-.12),to:parts.at(-1).sound.end+.16,verified:!!reference});
       }
     }
@@ -126,12 +148,12 @@ function compare(target,heard,samples,referenceHeard){
     const strengths=vowels.map(s=>energy(samples,s.sound));
     const peak=strengths.indexOf(Math.max(...strengths));
     const prominent=peak!==primary&&strengths[peak]>strengths[primary]*1.65&&vowels[peak].stress==='0'?peak+1:null;
-    stress.push({word:word.word,primary:primary+1,prominent});
+    stress.push({word:word.word,index:i,primary:primary+1,prominent});
   }
   // Praise a repeated word only if every occurrence was unambiguous.
   const consistent=[...new Set(matched)].filter(word=>
     matched.filter(w=>w===word).length===target.filter(t=>t.word===word).length);
-  return {sounds,stress,matched:consistent};
+  return {sounds,stress,matched:consistent,words:practiceWords(target)};
 }
 const api={normalize,reference,decode,compare,speechWindow};
 if(typeof module!=='undefined')module.exports=api;

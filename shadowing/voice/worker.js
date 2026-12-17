@@ -1,6 +1,6 @@
 /* No recording or reference text leaves this worker. Fetch only static assets. */
 'use strict';
-importScripts('./phones.js?v=5');
+importScripts('./phones.js?v=6');
 const modelURL='https://huggingface.co/ron-jo/hubert-base-phoneme-en-onnx/resolve/f3bb2cd6e990ec859a9a2f7bb5e29d083893dd41/hubert_phoneme_int8.onnx';
 const sha='87d0debefeef6ebbc2b5e5bcdafeeebf171714c424abe517c66cedac198eba06';
 const wasmSHA='71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4';
@@ -150,8 +150,9 @@ self.onmessage=async({data:{id,samples,text,referenceSamples,preload}})=>{
       postMessage({id,stage:'dictionary'});
       await ensureDictionary();
     }
-    const target=ShadowPhones.reference(text,dictionary);
-    if(!target)return postMessage({id,error:'words'});
+    const missing=[];
+    const target=ShadowPhones.reference(text,dictionary,missing);
+    if(!target)return postMessage({id,error:'words',missing:missing.slice(0,3)});
     if(!session)await ensureSession(id);
     const task=queue.then(async()=>{
       postMessage({id,stage:'analyse'});

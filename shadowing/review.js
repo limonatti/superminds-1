@@ -2,17 +2,57 @@
 (function(root){
 'use strict';
 let context,current,serial=0;
-const priority=['sound','stress','retry','pace','tone','plus','note','next'];
+const priority=['retry','sound','stress','practice','pace','tone','plus','note'];
 
-const groups={model:'retry',words:'retry',note:'retry',melody:'plus',longer:'pace',
-  shorter:'pace',different:'tone',flat:'tone',up:'tone',down:'tone',next:'practice'};
+// Choose one applicable cue per take. Replaying the same answer keeps its wording.
+const variants=new Map();
+const groups={model:'retry',words:'retry',note:'retry',melody:'rhythm',longer:'pace',
+  shorter:'pace',different:'tone',flat:'tone',up:'tone',down:'tone'};
 function lookup(lang,row){
   const catalog=root.ShadowAnswers||{};
-  const sound=lang+':'+row.clip;
+  const key=lang+':'+row.clip;
   const word=row.part?.word?.toLowerCase();
-  const exact=word&&catalog[sound+':'+word+':'+row.part.heard];
-  const reply=exact||catalog[sound]||catalog[lang+':'+(groups[row.clip]||row.kind)];
-  return {reply,exact:!!exact};
+  const exact=word&&catalog[key+':'+word+':'+row.part.heard];
+  const choices=[catalog[key],catalog[key+':2'],catalog[key+':3'],catalog[key+':4']].filter(Boolean);
+  if(exact)choices.unshift(exact);
+  if(!choices.length)choices.push(catalog[lang+':'+(groups[row.clip]||row.kind)]);
+  const id=exact?key+':'+word:key;
+  const i=variants.get(id)||0;
+  if(choices.length>1)variants.set(id,(i+1)%choices.length);
+  const reply=choices[i%choices.length];
+  const fallback=reply?.cue?choices.find(item=>item&&!item.cue):reply;
+  return {reply,exact:!!exact&&reply===exact,fallback};
+}
+function exampleTarget(row,text){
+  if(!text||!['practice','stress','sound'].includes(row.kind)||!row.word||!row.group)return;
+  const word=row.word.toLowerCase(),group=row.group.toLowerCase();
+  const tokens=text.toLowerCase().replace(/[’‘]/g,"'").replace(/café/g,'cafe').match(/[a-z]+(?:'[a-z]+)*/g);
+  if(!tokens||!(' '+tokens.join(' ')+' ').includes(' '+group+' '))return;
+  if(!group.split(' ').includes(word)||group.split(' ').length>5)return;
+  // A syllable or final consonant is easier to hear in isolation.
+  const short=['stress','ending'].includes(row.clip);
+  return {word,group:short?word:group,focus:row.clip};
+}
+function approvedMedia(reply){
+  return !!reply&&typeof reply.text==='string'&&
+    typeof reply.video==='string'&&/^\/api\/shadowing\/media\/[a-f0-9]{48}\.mp4$/.test(reply.video)&&
+    reply.audio===reply.video&&reply.depth===reply.video.slice(0,-4)+'.bin';
+}
+// Both requests belong to the same playback. A slow introduction can fall
+// back independently while the English example continues to render.
+function requestMedia(payload,accept,signal,timeout){
+  const controller=new AbortController();
+  const cancel=()=>controller.abort();
+  signal.addEventListener('abort',cancel,{once:true});
+  const stopped=new Promise(resolve=>controller.signal.addEventListener('abort',()=>resolve(null),{once:true}));
+  const timer=setTimeout(cancel,timeout);
+  const request=Promise.resolve().then(()=>controller.signal.aborted?null:
+    root.SM.shadowingExample(payload,controller.signal))
+    .then(data=>approvedMedia(data)&&accept(data.text)?data:null).catch(()=>null);
+  return Promise.race([request,stopped]).finally(()=>{
+    clearTimeout(timer);
+    signal.removeEventListener('abort',cancel);
+  });
 }
 function valid(reply,base){
   return reply?.text&&reply.audio&&[reply.audio,reply.video,reply.depth].every(path=>{
@@ -69,7 +109,7 @@ async function part(blob,range,button,en,player){
   }
 }
 
-function show(box,rows,en,player,{auto=false}={}){
+function show(box,rows,en,player,{auto=false,text=''}={}){
   const primary=priority.map(kind=>rows.findIndex(row=>row.kind===kind)).find(i=>i>=0);
   if(primary===undefined)return;
   const lang=en?'en':'ru';
@@ -100,6 +140,7 @@ function show(box,rows,en,player,{auto=false}={}){
     aside.avatar?.visible(check.checked);
   };
 
+  const choices=new Map();
   const replay=en?'▶ Replay tip':'▶ Повторить совет';
   const initial=en?'▶ Listen to tip':'▶ Послушать совет';
   const hidden=()=>!aside.isConnected||document.hidden||aside.closest('[hidden]');
@@ -118,8 +159,9 @@ function show(box,rows,en,player,{auto=false}={}){
     if(hidden()||(player?player.busy():root.micBusy?.()))return;
     prepare(player);
     const row=rows[index],card=box.children[index];
-    const {reply,exact}=lookup(lang,row);
-    const answer=personal||reply;
+    if(!choices.has(index))choices.set(index,lookup(lang,row));
+    const {reply,exact,fallback:local}=choices.get(index);
+    if(!personal)aside.querySelector('.sh-example')?.remove();
     const previous=control.textContent;
     let main=button.textContent;
     const description=control.getAttribute('aria-label');
@@ -129,26 +171,90 @@ function show(box,rows,en,player,{auto=false}={}){
     const observer=new MutationObserver(()=>{if(current===job&&hidden())stop()});
     for(let el=aside;el;el=el.parentElement)
       observer.observe(el,{childList:true,attributeFilter:['hidden']});
+    const abort=new AbortController();
     const job=current={button:control,aside,cancel(){
+      abort.abort();
       current=null;
       observer.disconnect();
       aside.avatar?.stop();
       card.classList.remove('sh-active');
-      aside.classList.remove('speaking');
+      aside.classList.remove('speaking','sh-generating');
       control.textContent=previous;
       if(description)control.setAttribute('aria-label',description);
       button.textContent=main;
       hint.textContent='';
     }};
     try{
-      if(!aside.avatar||!valid(answer,personal?'/api/shadowing/media/':'/shadowing/voice/answers/'))
-        throw Error('Unavailable');
-      caption.textContent=answer.text;
-      if(!personal&&!exact&&row.part){
-        hint.textContent=(en?'Practise “':'Тренируем «')+row.part.word+(en?'”':'»');
+      if(!aside.avatar)throw Error('Unavailable');
+      const cloud=location.origin==='https://english-with-asya.com'&&typeof root.SM?.shadowingExample==='function';
+      const cue=!personal&&reply?.cue;
+      const fallback=valid(local,'/shadowing/voice/answers/')?local:null;
+      if(personal&&!valid(personal,'/api/shadowing/media/'))throw Error('Unavailable');
+      caption.textContent=personal?.text||reply?.text||row.line;
+      const target=exampleTarget(row,text);
+      if(!personal&&row.group){
+        hint.textContent=(en?'Practise “':'Тренируем «')+row.group+(en?'”':'»');
       }
       card.classList.add('sh-active');
-      await aside.avatar.play(answer,()=>{if(current===job)stop()});
+      const alive=()=>current===job&&!hidden()&&!(player?player.busy():root.micBusy?.());
+      const done=()=>{if(current===job)stop()};
+      const intro=cloud&&cue&&root.ShadowAnswers?.[cue]===reply?
+        requestMedia({cue},line=>line===reply.text,abort.signal,1800):null;
+      const example=cloud&&target&&!personal&&(!exact||target.word!==target.group)?
+        requestMedia(target,line=>[target.word,target.group].includes(line.toLowerCase().replace(/[.?!]$/,'')),
+          abort.signal,8500):null;
+      async function continueExample(){
+        if(!example||!alive())return done();
+        hint.textContent=(en?'Example · ':'Пример · ')+row.group;
+        aside.classList.add('sh-generating');
+        let timer;
+        const ready=await Promise.race([example,new Promise(resolve=>{timer=setTimeout(()=>resolve(null),2500)})]);
+        clearTimeout(timer);
+        if(current!==job)return;
+        aside.classList.remove('sh-generating');
+        if(!alive())return done();
+        if(!ready){
+          done();
+          if(!hidden())hint.textContent=en?'Example unavailable. Replay the original.':'Пример пока недоступен. Послушай оригинал.';
+          return;
+        }
+        caption.textContent=ready.text;
+        hint.textContent=en?'Listen to Asya':'Послушай, как звучит';
+        const replayExample=aside.querySelector('.sh-example')||document.createElement('button');
+        replayExample.className='sh-example';
+        replayExample.type='button';
+        replayExample.textContent=(en?'▶ Example':'▶ Пример')+' · '+ready.text;
+        replayExample.onclick=()=>play(replayExample,index,ready);
+        aside.querySelector('.sh-feedback').append(replayExample);
+        try{
+          await aside.avatar.play(ready,done);
+          if(current!==job)return;
+          if(!alive())return done();
+          main=replay;
+          aside.classList.add('speaking');
+        }
+        catch{
+          if(current!==job)return;
+          done();
+          if(!hidden())hint.textContent=en?'Tap to play the example.':'Нажми, чтобы услышать пример.';
+        }
+      }
+      const privateTip=intro?await intro:null;
+      if(!alive())return done();
+      const answer=personal||privateTip||fallback;
+      if(!answer){
+        if(example)return continueExample();
+        throw Error('Unavailable');
+      }
+      caption.textContent=answer.text;
+      const afterTip=example?continueExample:done;
+      try{await aside.avatar.play(answer,afterTip)}
+      catch(error){
+        if(!privateTip||!alive()||error?.name==='NotAllowedError')throw error;
+        if(!fallback)return continueExample();
+        caption.textContent=fallback.text;
+        await aside.avatar.play(fallback,afterTip);
+      }
       if(current!==job)return;
       if(hidden()){stop();return}
       main=replay;

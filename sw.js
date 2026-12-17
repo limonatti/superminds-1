@@ -30,6 +30,7 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;       // Supabase, CDN, шрифты Google
+  if (url.pathname.startsWith('/api/shadowing/')) return;
   if (req.headers.has("range") || SKIP_EXT.test(url.pathname)) return;
 
   // Страницы: сеть → кэш → офлайн-заглушка

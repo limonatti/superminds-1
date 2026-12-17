@@ -1,6 +1,6 @@
 # Local pronunciation hints
 
-The worker loads after a learner requests a check. It receives a decoded 16 kHz mono take and the expected text from this page. Recognition uses static resources. The platform loads one prepared clip after recognition. The loopback preview also supports local synthesis. The legacy speech recognition option in the sounds tab is separate.
+The worker loads after a learner requests a check. It receives a decoded 16 kHz mono take and the expected text from this page. Recognition uses static resources. The platform plays a prepared coaching tip after recognition and can follow it with a newly generated English example. The loopback preview also supports local synthesis. The legacy speech recognition option in the sounds tab is separate.
 
 - [ONNX Runtime Web 1.22.0](https://www.npmjs.com/package/onnxruntime-web/v/1.22.0) runs on one WebAssembly thread. The three ort files are from its dist directory. See [MIT license](ort-license).
 - [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict) provides US pronunciation variants and stress markers. See [license](cmudict-license).
@@ -18,12 +18,14 @@ For a proposed substitution, the aligned word must have contiguous evidence and 
 
 ## Spoken tutor feedback
 
-A completed, learner-initiated check automatically starts one video. Replays are manual. Changing language, starting another take, playing the original or hiding the page stops playback. The player selects a prepared word and contrast if available, then falls back to the target sound. Its static catalog covers 18 phonemes in both languages and separate stress, pacing, pitch, recording and retry prompts. The browser fetches only the matched clip and its depth map. If autoplay is blocked the learner can tap play. No speech synthesis endpoint is required for the static site.
+Each submitted take chooses one focus. Confident contrasts take priority. When the evidence is inconclusive, practice suggestions explicitly describe a sound, stress pattern, word ending or link in the text. They are not assessments of an unobserved mistake. The language switch and replay use the same analysis. New takes rotate suitable exercises.
 
-The private loopback preview can prepare a second response containing an unfamiliar word in parallel. Only this preview sends the word, phoneme pair and language to the local endpoint. The recording and full sentence stay in the browser. A new take cancels the client request. An already running local render may finish and enter the private cache.
+The browser analyses the recording locally. On production the signed-in client requests a short English model from the platform using the target word, a group of up to five words and a focus code. The authenticated route verifies the session and checks dictionary membership. It never requests the pupil's audio. The private renderer on the instructor’s VPS independently validates the request and returns a finished model only after checking the target phones. Custom text outside the lesson corpus uses at most a short pair or the target word. Unavailable or late results leave the local cue and text usable. Stop, a new take or leaving the page cancels follow-up playback.
+
+English model examples use [Pocket TTS by Kyutai](https://huggingface.co/kyutai/pocket-tts) with the [ONNX conversion by lookbe](https://huggingface.co/lookbe/pocket-tts-onnx) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The weights are unchanged. Voice conditioning and video generation run privately with the instructor's permission.
 
 The renderer uses nine takes from the same shoot. It fits opening, spread and jaw motion to the original performance and times the new speech against phoneme estimates. The mouth and chin update at 50 fps while the eyes keep the original 25 fps camera timing. The frontal view plays the MP4 directly. During a small turn, WebGL selects the surface for the current decoded video timestamp. Reduced motion uses the portrait. No Wav2Lip model or output is used by this catalog.
 
-The static site needs only the finished media and catalog. The source footage and synthesis tools stay private. Test with `node tests/shadowing.cjs` and `node tests/shadowing-browser.cjs` against a local site.
+Entries with a cue identifier are served privately after session verification. Their titles and identifiers are the only catalog data in Git. The server issues temporary media links for these tips and the generated examples. The source footage, private video files, voice profile and synthesis tools stay outside the public site. Test with `node tests/shadowing.cjs`, `node tests/shadowing-example.cjs` and `node tests/shadowing-browser.cjs` against a local site.
 
 word-times.js lists estimated internal word boundaries in milliseconds relative to the start of each caption. They come from word alignment of the existing local lessons and automatic VOA subtitles. Regenerate the affected rows when replacing a caption track or media. Unaligned streams use clearly marked time windows. User-supplied caption files use approximate word splits.

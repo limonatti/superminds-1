@@ -2,26 +2,46 @@
 (function(){
 'use strict';
 const ipa={TH:'θ',DH:'ð',S:'s',Z:'z',D:'d',T:'t',F:'f',B:'b',V:'v',W:'w',P:'p',SH:'ʃ',CH:'tʃ',JH:'dʒ',
-  IY:'iː',IH:'ɪ',AE:'æ',EH:'ɛ',UW:'uː',UH:'ʊ',NG:'ŋ',N:'n',L:'l',R:'ɹ'};
+  IY:'iː',IH:'ɪ',AE:'æ',EH:'ɛ',UW:'uː',UH:'ʊ',NG:'ŋ',N:'n',L:'l',R:'ɹ',K:'k',G:'ɡ',M:'m',ZH:'ʒ'};
+// Each cue is usable both after a supported substitution and as a practice
+// prompt. Only the former may describe a difference in the learner's recording.
 const tips={
-  TH:['S T F','Слегка выведи кончик языка между зубами и плавно выдохни без голоса. Попробуй think, three.'],
-  DH:['Z D V','Коснись кончиком языка края верхних зубов и добавь голос. Скажи this, then.'],
-  W:['V','Округли губы и плавно раскрой их, не касаясь зубами нижней губы. Сравни west и vest.'],
-  V:['W F B','Коснись нижней губы верхними зубами и протяни звук с голосом. Повтори very, visit.'],
-  F:['V TH','Коснись нижней губы верхними зубами. Выпусти воздух без голоса. Повтори fine.'],
-  S:['TH SH','Оставь язык за зубами и направь узкую струю воздуха вперёд. Попробуй see.'],
-  Z:['S DH','Удержи язык за зубами и добавь гудение. Сравни sip и zip.'],
-  CH:['SH JH','Сначала на миг останови воздух как для /t/, затем отпусти в /ʃ/. Попробуй cheap.'],
-  SH:['CH S','Слегка округли губы и протяни ровное шипение. Повтори she, ship.'],
-  IY:['IH','Подними переднюю часть языка и немного растяни губы. Сравни sheep и ship.'],
-  IH:['IY','Расслабь язык и опусти его чуть ниже. Сравни sit и seat.'],
-  AE:['EH','Открой рот шире, удерживая язык впереди. Повтори bad и bed.'],
-  EH:['AE','Чуть прикрой рот по сравнению с /æ/. Сравни pen и pan.'],
-  UW:['UH','Округли губы и подними язык выше. Сравни pool и pull.'],
-  UH:['UW','Расслабь губы и слегка опусти язык. Сравни full и fool.'],
-  NG:['N','Подними заднюю часть языка к мягкому нёбу и направь звук в нос. Сравни sing и sin.'],
-  R:['L','Приподними кончик языка, оставив зазор до нёба. Попробуй right, red.'],
-  L:['R','Коснись кончиком языка бугорков за верхними зубами. Сравни light и right.']
+  TH:['S T F','Покажи кончик языка между зубами и плавно выдохни без голоса.',
+    'Let the tip of your tongue show between your teeth and breathe out gently without voicing.'],
+  DH:['Z D V','Коснись кончиком языка края верхних зубов. Добавь голос и почувствуй вибрацию в горле.',
+    'Touch the edge of your upper teeth with your tongue. Add your voice and feel your throat vibrate.'],
+  W:['V','Округли губы и плавно раскрой их. Оставь зазор между верхними зубами и нижней губой.',
+    'Round your lips, then open them smoothly. Keep your upper teeth clear of your lower lip.'],
+  V:['W F B','Слегка коснись нижней губы верхними зубами и протяни звук с голосом.',
+    'Rest your upper teeth on your lower lip and keep your voice buzzing.'],
+  F:['V TH','Коснись нижней губы верхними зубами и выпусти воздух без голоса.',
+    'Touch your lower lip with your upper teeth and let the air out without voicing.'],
+  S:['TH SH','Держи кончик языка за нижними зубами. Направь узкую струю воздуха вперёд.',
+    'Keep your tongue tip behind your lower teeth. Send a thin stream of air forward.'],
+  Z:['S DH','Держи язык за зубами и добавь голос. Проверь ладонью, вибрирует ли горло.',
+    'Keep your tongue behind your teeth and add a buzz. Feel the vibration in your throat.'],
+  CH:['SH JH','На миг останови воздух, как для /t/, и сразу отпусти его в /ʃ/.',
+    'Stop the air briefly as for /t/, then release it straight into /ʃ/.'],
+  SH:['CH S','Слегка округли губы и протяни ровное шипение.',
+    'Round your lips a little and let the air flow steadily.'],
+  IY:['IH','Приподними переднюю часть языка и слегка растяни губы.',
+    'Lift the front of your tongue and spread your lips slightly.'],
+  IH:['IY','Расслабь губы и опусти язык чуть ниже, чем для /iː/.',
+    'Relax your lips and lower your tongue a little from its position for /iː/.'],
+  AE:['EH','Опусти челюсть чуть ниже. Удерживай язык впереди.',
+    'Lower your jaw a little. Keep your tongue forward.'],
+  EH:['AE','Прикрой рот чуть больше, чем для /æ/. Оставь язык впереди.',
+    'Close your jaw slightly from its position for /æ/. Keep your tongue forward.'],
+  UW:['UH','Округли губы и подними язык выше, чем для /ʊ/.',
+    'Round your lips and lift your tongue a little higher than for /ʊ/.'],
+  UH:['UW','Расслабь губы и опусти язык чуть ниже, чем для /uː/.',
+    'Relax your lips and lower your tongue a little from its position for /uː/.'],
+  NG:['N','Подними заднюю часть языка к мягкому нёбу и направь звук в нос.',
+    'Lift the back of your tongue to the soft palate and let the sound resonate through your nose.'],
+  R:['L','Слегка приподними кончик языка, оставляя зазор до нёба.',
+    'Lift the tip of your tongue slightly, leaving a gap below the roof of your mouth.'],
+  L:['R','Коснись кончиком языка бугорков за верхними зубами. Выпусти воздух по бокам языка.',
+    'Touch the ridge behind your top teeth with your tongue tip. Let air flow around the sides.']
 };
 let worker,idle,warming,ready=false,serial=0;
 const jobs=new Map();
@@ -35,7 +55,7 @@ function release(){
 function dispatch(payload,transfers,progress){
   clearTimeout(idle);
   if(!worker){
-    const active=worker=new Worker('shadowing/voice/worker.js?v=6');
+    const active=worker=new Worker('shadowing/voice/worker.js?v=7');
     active.onmessage=({data})=>{
       const job=jobs.get(data.id);
       if(!job||active!==worker)return;
@@ -99,26 +119,6 @@ async function referenceForCheck(context,player,take,original){
     }catch{return new Float32Array(0)}
   }
 }
-const english={
-  TH:'Put the tip of your tongue just between your teeth and let air flow without voicing. Try think, three.',
-  DH:'Touch the edges of your upper teeth with your tongue and add voice. Try this, then.',
-  W:'Round your lips, then open them without touching your teeth. Compare west and vest.',
-  V:'Touch your lower lip with your upper teeth and add voice. Try very, visit.',
-  F:'Rest your upper teeth on your lower lip and blow gently without voicing. Try fine.',
-  S:'Keep the tongue behind the teeth and send a thin stream of air forward. Try see.',
-  Z:'Stay behind the teeth and add a buzz. Compare sip and zip.',
-  CH:'Stop the air briefly, then release it into a sh sound. Try cheap.',
-  SH:'Round your lips a little and keep the air flowing. Try she, ship.',
-  IY:'Lift the front of your tongue and spread your lips slightly. Compare sheep and ship.',
-  IH:'Relax your tongue and lower it a little. Compare sit and seat.',
-  AE:'Open your mouth wider, keeping your tongue forward. Compare bad and bed.',
-  EH:'Close your jaw a little more than for the vowel in bad. Compare pen and pan.',
-  UW:'Round your lips and lift the back of your tongue. Compare pool and pull.',
-  UH:'Relax your lips and lower your tongue slightly. Compare full and fool.',
-  NG:'Keep the back of your tongue against the soft palate. Let air out through your nose. Try sing, sin.',
-  R:'Raise the tip of your tongue without touching the roof of your mouth. Try right, red.',
-  L:'Touch the ridge behind your top teeth with the tip of your tongue. Try light and right.'
-};
 function contour(track){
   const points=track?.pitch.filter(p=>p.hz>65&&p.hz<480);
   if(!points||points.length<15||track.voiced<.15)return null;
@@ -130,79 +130,166 @@ function contour(track){
   if(!Number.isFinite(delta)||Math.abs(delta)>9)return null;
   return delta>1.6?1:delta< -1.6?-1:0;
 }
-// Report only observed matches. Do not infer correct stress from loudness alone.
-function feedback({track,result,error,ref,accent},en){
+function displayWord(word){return word.replace(/^i\b/,'I')}
+const unfinished=new Set('a an the to of for by with and but or my our your their its his her at in on'.split(' '));
+// Keep the corrected occurrence in context, even in a line with repeated words.
+// Index the same tokens the worker used, and never join across a pause.
+function focus(words,item){
+  const word=item.word;
+  const index=words[item.index]?.word===word?item.index:words.findIndex(w=>w.word===word);
+  if(index<0)return {word,group:displayWord(word)};
+  let first=index,last=index;
+  while(last-first<4){
+    const left=first>0&&!words[first].pauseBefore;
+    const right=last+1<words.length&&!words[last+1].pauseBefore;
+    if(left&&(!right||index-first<=last-index))first--;
+    else if(right)last++;
+    else break;
+  }
+  // A short model should end on “use the machine”, not “use the machine by the”.
+  if(words[last+1]&&!words[last+1].pauseBefore){
+    while(last>index&&unfinished.has(words[last].word))last--;
+  }
+  return {word,index,group:words.slice(first,last+1).map(w=>displayWord(w.word)).join(' ')};
+}
+const consonants=new Set('P B M T D K G F V TH DH S Z SH ZH CH JH N NG L'.split(' '));
+const unstressed=new Set('a an the and or of for to it its is are was were with at as in on from by he she his her my your i we you they them'.split(' '));
+function practice(words,stress,turn,en){
+  const sounds=[],links=[],endings=[];
+  const content=words.filter(w=>!unstressed.has(w.word));
+  const targets=content.length?content:words;
+  const rank=Object.keys(tips);
+  for(const w of words){
+    const i=w.index,next=words[i+1];
+    for(const clip of w.sounds||[]){
+      if(tips[clip])sounds.push({...w,clip,rank:rank.indexOf(clip)+(unstressed.has(w.word)?rank.length:0)});
+    }
+    if(!consonants.has(w.last))continue;
+    if(next?.vowelStart&&!next.pauseBefore)links.push(w);
+    if(!next||next.pauseBefore)endings.push(w);
+  }
+  sounds.sort((a,b)=>a.rank-b.rank);
+  // Rotate only across real options for this line. A language change or a
+  // replay reads the same report and therefore keeps the same target.
+  const prominent=turn===0&&stress.find(s=>s.prominent);
+  const options=[sounds,links,stress,endings,targets].filter(group=>group.length);
+  if(!options.length)return;
+  const pool=prominent?stress:options[turn%options.length];
+  const w=prominent||pool[Math.floor(turn/options.length)%pool.length];
+  const base=focus(words,w),word=displayWord(w.word),group=base.group;
+  const row=(clip,ru,us,extra={})=>({kind:'practice',clip,...base,line:en?us:ru,...extra});
+  if(pool===stress){
+    const heard=w.prominent;
+    return row('stress',
+      'В «'+word+'» выдели '+w.primary+'-й слог. '+
+      (heard?'В записи громче звучит '+heard+'-й слог. Громкость сама по себе не определяет ударение. ':'')+
+      'Чуть удлини ударный гласный, а остальные слоги скажи легче.',
+      'In “'+word+'”, stress syllable '+w.primary+'. '+
+      (heard?'Syllable '+heard+' sounds louder here. Volume alone does not determine stress. ':'')+
+      'Hold the stressed vowel a little longer and lighten the other syllables.',
+      {kind:'stress',primary:w.primary});
+  }
+  if(pool===sounds){
+    const phone='/'+ipa[w.clip]+'/',tip=tips[w.clip];
+    return row(w.clip,'Попробуй звук '+phone+' в «'+word+'». '+tip[1],
+      'Try '+phone+' in “'+word+'”. '+tip[2],{phoneme:w.clip});
+  }
+  if(pool===links){
+    const next=displayWord(words[w.index+1].word),pair=word+' '+next,phone='/'+ipa[w.last]+'/';
+    return row('link',
+      'Соедини «'+pair+'». От '+phone+' в конце «'+word+'» сразу переходи к гласному в «'+next+'».',
+      'Link “'+pair+'”. Move straight from the final '+phone+' in “'+word+'” into the vowel in “'+next+'”.',
+      {group:pair,phoneme:w.last});
+  }
+  if(pool===endings){
+    const phone='/'+ipa[w.last]+'/';
+    return row('ending','Закончи «'+word+'» на '+phone+'. Остановись на согласном, без добавочного гласного.',
+      'End “'+word+'” on '+phone+'. Stop on the consonant without adding a vowel.',{phoneme:w.last});
+  }
+  if(group===word)return row('rhythm',
+    'Скажи «'+word+'» на одном выдохе. Сначала на ровном тоне, затем с понижением к концу.',
+    'Say “'+word+'” in one breath. Try a level pitch first, then let your voice fall at the end.');
+  return row('rhythm','В «'+group+'» выдели голосом «'+word+'». Остальные слова скажи чуть быстрее.',
+    'In “'+group+'”, put the emphasis on “'+word+'”. Say the other words a little faster.');
+}
+// Only a supported, confident contrast can produce a "sound" correction.
+// A practice card is an exercise based on the text, never a diagnosis.
+function feedback({track,result,error,ref,accent,turn=0,missing=[],text=''},en){
   const rows=[];
-  const add=(kind,ru,us,clip=kind)=>rows.push({kind,line:en?us:ru,clip:kind==='retry'&&error?error:clip});
-  if(error==='quiet'||error==='long'){
-    if(error==='long')add('retry','Выбери фразу до 12 секунд и запиши её отдельно.','Choose one line of up to 12 seconds and record it separately.');
-    else add('retry','Голос почти не слышен. Поднеси микрофон ближе и повтори без звука образца.','I could barely hear your voice. Move closer to the microphone and repeat without the original playing.');
+  const add=(kind,ru,us,clip=kind)=>rows.push({kind,line:en?us:ru,clip});
+  if(!result){
+    if(error==='long')add('retry','Выбери фразу до 12 секунд и запиши её отдельно.','Choose one line of up to 12 seconds and record it separately.','long');
+    else if(error==='quiet')add('retry','Голос почти не слышен. Поднеси микрофон ближе и повтори без звука образца.','I could barely hear your voice. Move closer to the microphone and repeat without the original playing.','quiet');
+    else if(error==='words'&&missing.length)add('retry',
+      'В словаре нет «'+missing.join('», «')+'». Проверь написание или запиши отрывок без этих слов.',
+      'I could not find “'+missing.join('”, “')+'” in the dictionary. Check the spelling or record a shorter part without those words.','words');
+    else if(error==='words')add('retry','Оставь до 36 английских слов. Запиши числа словами и убери специальные символы.',
+      'Use up to 36 English words. Spell out numbers and remove special symbols.','words');
+    else if(error==='model')add('retry','Подробный разбор звуков не загрузился. Запись сохранена в этой вкладке. Попробуй проверить её ещё раз.',
+      'The sound check could not load. Your take is still in this tab. Try checking it again.','model');
+    else add('retry','Не могу уверенно различить звуки. Проверь текст под записью и повтори короткий отрывок в тишине.',
+      'I could not match the recording to the text with confidence. Check the line and try again without other voices.');
     return rows;
   }
-  const ending=contour(track),native=contour(ref);
-  const matched=result?.matched?.filter(w=>w.length>=2).sort((a,b)=>b.length-a.length).slice(0,2);
-  const endRu=['снижение','ровный тон','подъём'][ending+1],endEn=['a fall','a level tone','a rise'][ending+1];
-  if(matched?.length){
-    const words=[...new Set(matched)].join(', ');
-    add('plus',(words.includes(',')?'В словах':'В слове')+' «'+words+'» я различила все звуки из словарного варианта.',
-      'I could match the sounds in “'+words+'” to the target pronunciation.');
-    rows.at(-1).word=matched[0];
+  // A previous worker may still be cached when a new version goes live.
+  const words=result.words||(text.toLowerCase().replace(/[’‘]/g,"'").match(/[a-z]+(?:'[a-z]+)*/g)||[])
+    .map((word,index)=>({word,index}));
+  const issues=result.sounds.filter(s=>{
+    if(!tips[s.expected]?.[0].split(' ').includes(s.heard))return false;
+    // An American dictionary alone cannot establish a speaker's local pronunciation.
+    if(!s.verified&&accent&&accent!=='US'&&['TH','DH','R','IY','IH','AE','EH','UH','UW','NG'].includes(s.expected))return false;
+    return true;
+  });
+  if(issues.length){
+    for(let i=0;i<Math.min(2,issues.length);i++){
+      const s=issues[(turn+i)%issues.length];
+      const at=s.at.toFixed(1),expected='/'+ipa[s.expected]+'/',heard='/'+ipa[s.heard]+'/';
+      const word=displayWord(s.word),tip=tips[s.expected];
+      add('sound','В «'+word+'» на '+at.replace('.',',')+' с мне послышалось '+heard+' вместо '+expected+'. '+tip[1],
+        'In “'+word+'” at '+at+' s I may have heard '+heard+' instead of '+expected+'. '+tip[2],s.expected);
+      Object.assign(rows.at(-1),focus(words,s),{part:s,phoneme:s.expected});
+    }
+  }else{
+    const exercise=practice(words,result.stress,turn,en);
+    if(exercise)rows.push(exercise);
   }
-  if(result&&ending!==null&&ending===native&&ref.dur>.8&&track.dur>.8)
-    add('plus','В конце у тебя и у спикера слышно одно и то же движение голоса — '+endRu+'.',
-      'Your voice and the speaker’s voice both end with '+endEn+'.','melody');
-  if(result&&track.dur>1.1&&ref?.dur>1.1){
+  const matched=result.matched.filter(w=>w.length>=2&&!rows.some(r=>r.word===w));
+  if(matched.length){
+    const word=matched[turn%matched.length];
+    const target=focus(words,{word}),end=words[target.index]?.last;
+    if(turn%2&&consonants.has(end)){
+      add('plus','В конце «'+word+'» хорошо слышен звук /'+ipa[end]+'/.',
+        'I could hear the final /'+ipa[end]+'/ in “'+word+'”.');
+    }else add('plus','В слове «'+word+'» я различила все звуки из словаря.',
+      'I could match the sounds in “'+word+'” to the target pronunciation.');
+    Object.assign(rows.at(-1),target);
+  }
+  if(track.dur>1.1&&ref?.dur>1.1){
     const diff=track.dur-ref.dur;
     const d=Math.abs(diff).toFixed(1);
-    if(Math.abs(diff)<ref.dur*.12&&!rows.length)
-      add('plus','По длине твоя реплика близка к образцу.','Your line is close in length to the original.','pace');
     if(Math.abs(diff)>Math.max(.35,ref.dur*.25))
-      add('pace','Твоя реплика на '+d+' с '+(diff>0?'длиннее. Прислушайся к паузам и соедини слова.':'короче. Проверь, не теряются ли окончания.'),
-        'Your line is '+d+' seconds '+(diff>0?'longer. Try linking words across short pauses.':'shorter. Listen for the ends of words.'),diff>0?'longer':'shorter');
+      add('pace','Твоя реплика на '+d.replace('.',',')+' с '+(diff>0?'длиннее. Сократи паузы между словами.':'короче. Проверь, слышны ли окончания слов.'),
+        'Your line is '+d+' seconds '+(diff>0?'longer. Try shorter pauses between words.':'shorter. Listen for the ends of words.'),diff>0?'longer':'shorter');
   }
-  if(error==='words')add('retry','В словаре нет части слов. Проверь текст, напиши числа словами или выбери отрывок без имён.',
-    'Some words are missing from the dictionary. Check the text, spell out numbers or try a shorter part without names.');
-  else if(error==='model')add('retry','Подробный разбор звуков не загрузился. Запись сохранена в этой вкладке. Попробуй проверить её ещё раз.',
-    'The sound check could not load. Your take is still in this tab. Try checking it again.');
-  else if(!result)add('retry','Не могу уверенно различить звуки. Проверь текст под записью и повтори короткий отрывок в тишине.',
-    'I could not match the recording to the text with confidence. Check the line and try again without other voices.');
-  if(result){
-    const issues=result.sounds.filter(s=>{
-      if(!tips[s.expected]?.[0].split(' ').includes(s.heard))return false;
-      // An American dictionary alone cannot establish a speaker's local pronunciation.
-      if(!s.verified&&accent&&accent!=='US'&&['TH','DH','R','IY','IH','AE','EH','UH','UW','NG'].includes(s.expected))return false;
-      return true;
-    }).slice(0,2);
-    for(const s of issues){
-      const at=s.at.toFixed(1),expected='/'+ipa[s.expected]+'/',heard='/'+ipa[s.heard]+'/';
-      add('sound','В «'+s.word+'» на '+at.replace('.',',')+' с мне послышалось '+heard+' вместо '+expected+'. '+tips[s.expected][1],
-        'In “'+s.word+'” at '+at+' s I may have heard '+heard+' instead of '+expected+'. '+english[s.expected],s.expected);
-      rows.at(-1).part=s;
-    }
-    const stress=result.stress.find(s=>s.prominent)||result.stress[0];
-    if(stress)add('stress',stress.word+' · по словарю ударение на '+stress.primary+'-м слоге. '+
-      (stress.prominent?'В записи громче звучит '+stress.prominent+'-й слог. По одной громкости нельзя судить об ударении. ':'')+
-      'Слегка удлини ударный гласный и произнеси остальные слоги легче.',
-      stress.word+' · dictionary stress falls on syllable '+stress.primary+'. '+
-      (stress.prominent?'Syllable '+stress.prominent+' sounds louder here. Volume alone does not determine stress. ':'')+
-      'Hold the stressed vowel a little longer and lighten the other syllables.');
-    if(stress)Object.assign(rows.at(-1),{word:stress.word,primary:stress.primary});
-    if(!issues.length&&!stress&&!rows.some(r=>r.kind==='plus'))add('note','Надёжных подсказок по отдельным звукам пока нет. Послушай образец ещё раз и сравни окончания.',
-      'No clear sound differences stood out. Replay the original and compare the endings.');
+  const ending=contour(track),native=contour(ref);
+  if(ending!==null&&track.dur>.7){
+    const ru=['снижается','звучит ровно','повышается'],us=['falls','stays level','rises'];
+    if(native!==null&&ref.dur>.8){
+      if(native!==ending)add('tone','В конце твой голос '+ru[ending+1]+', а у спикера '+ru[native+1]+'. Напой мелодию последнего слова на одном гласном.',
+        'Your voice '+us[ending+1]+' at the end. The speaker’s voice '+us[native+1]+'. Try humming the pitch of the last word.','different');
+      else if(!matched.length)add('plus','В конце твой голос '+ru[ending+1]+', как у спикера.',
+        'Your voice '+us[ending+1]+' at the end, just like the speaker’s.','melody');
+    }else add('tone','На последних слогах твой голос '+ru[ending+1]+'.',
+      'Your voice '+us[ending+1]+' at the end.',['down','flat','up'][ending+1]);
   }
-  if(ending!==null&&track.dur>.7&&(!result||ending!==native||ref?.dur<=.8)){
-    const compare=result&&native!==null&&ref.dur>.8&&native!==ending;
-    add('tone','В конце слышно '+endRu+'. '+(compare?'У спикера '+['снижение','ровный тон','подъём'][native+1]+'. Повтори мелодию на одном гласном.':'Сравни последнюю ударную гласную с образцом.'),
-      'Your line ends with '+endEn+'. '+(compare?'The speaker ends with '+['a fall','a level tone','a rise'][native+1]+'. Hum the tune first.':'Compare the final stressed vowel with the original.'),compare?'different':['down','flat','up'][ending+1]);
-  }
-  if(result)add('next',rows.some(r=>r.kind==='sound')?'Повтори трудное слово дважды. Затем произнеси его в короткой фразе и запиши ещё раз.':'Повтори без подсказки и сравни две попытки.',
-    rows.some(r=>r.kind==='sound')?'Repeat the tricky word twice, then put it back into a short phrase and record it.':'Try without the text and compare your two attempts.',rows.some(r=>r.kind==='sound')?'practice':'next');
+  if(!rows.length)add('note','Сравни, как звучит последний слог у тебя и в образце.',
+    'Compare the final syllable in your recording and in the original.');
   return rows;
 }
 const titles={
   plus:['Что получилось','What went well'],sound:['Сравни на слух','Listen closely'],
   stress:['Ударение','Word stress'],pace:['Темп','Pace'],tone:['Интонация','Intonation'],
-  duration:['Длительность','Timing'],retry:['Попробуй ещё раз','Try again'],note:['Звуки','Sounds'],next:['Следующий шаг','Next step']
+  duration:['Длительность','Timing'],retry:['Попробуй ещё раз','Try again'],note:['Звуки','Sounds'],practice:['Для тренировки','Practice']
 };
 // Show only measurements that do not depend on the phoneme recogniser.
 function quickRows({track,ref},en){
@@ -230,10 +317,11 @@ function progressText(info,en){
   if(stage==='analyse')return en?'Comparing individual sounds…':'Сравниваю отдельные звуки…';
   return en?'Measuring your voice…':'Анализирую запись…';
 }
-const cache=new WeakMap();
+const cache=new WeakMap(),attempts=new WeakMap();
 function attach(el,blob,phrase,{take,player}={}){
   if(!el||!blob)return;
   ShadowReview.stop();
+  ShadowReview.remove(el);
   el.replaceChildren();
   const form=document.createElement('form');
   form.className='sh-coach';
@@ -271,8 +359,9 @@ function attach(el,blob,phrase,{take,player}={}){
     find('label span').textContent=en?'What did you say?':'Что ты произнёс?';
     input.placeholder=en?'Type the words you practised':'Введи слова из отрывка';
     btn.textContent=busy?(en?'Checking…':'Проверяю…'):(en?'Check pronunciation':'Проверить произношение');
-    find('small').textContent=busy?'':en?'Up to 12 seconds. On-device feedback, not a grade. US dictionary. First download about 137 MB.':
-      'До 12 секунд. Подсказки на устройстве по словарю США. При первом запуске около 137 МБ.';
+    find('small').textContent=en?
+      'Up to 12 seconds. Your recording is analysed on this device using a US dictionary. For voice examples, the platform receives up to five practice words without your audio. First download about 137 MB.':
+      'До 12 секунд. Запись проверяется на устройстве по американскому словарю. Для озвучки платформа получает до пяти слов упражнения без записи голоса. Первая загрузка около 137 МБ.';
     updateProgress();
   }
   function render(auto=false){
@@ -301,7 +390,7 @@ function attach(el,blob,phrase,{take,player}={}){
       }
       box.append(card);
     }
-    if(reviewing&&!busy)ShadowReview.show(box,rows,en,player,{auto});
+    if(reviewing&&!busy)ShadowReview.show(box,rows,en,player,{auto,text:report.result?report.text:''});
     if(auto)form.dispatchEvent(new Event('sh-check-ready',{bubbles:true}));
   }
   const change=value=>{en=value==='en';render()};
@@ -362,6 +451,10 @@ function attach(el,blob,phrase,{take,player}={}){
         if(take?.reference&&text===phrase)data.ref=take.reference;
       }
     }catch{data.error='model'}
+    if(data.result&&current()&&report===data){
+      data.turn=attempts.get(el)||0;
+      attempts.set(el,data.turn+1);
+    }
     data.pending=false;
     data.refresh(false,true);
     delete data.refresh;

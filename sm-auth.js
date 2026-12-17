@@ -383,6 +383,22 @@ async presentationSession() {
   if(error) throw error;
   return data.session?.user || null;
 },
+// The tutor needs only the selected English example. No recording, confidence
+// scores, reference track or transcript of the rest of the attempt is sent.
+async shadowingExample({word,group,focus,cue}, signal) {
+  if (location.origin!=='https://english-with-asya.com') return null;
+  const c=ensureClient();
+  if (!c) return null;
+  const {data,error}=await c.auth.getSession();
+  if (signal.aborted || error || !data.session?.access_token) return null;
+  const res=await fetch('/api/shadowing/example', {
+    method:'POST', mode:'same-origin', credentials:'omit', redirect:'error',
+    referrerPolicy:'origin', cache:'no-store', signal,
+    headers:{'Content-Type':'application/json',Authorization:'Bearer '+data.session.access_token},
+    body:JSON.stringify(cue ? {cue} : {word,group,focus})
+  });
+  return res.ok ? res.json() : null;
+},
 async readIeltsBookAsset(path, expectedOwner) {
   const c = ensureClient();
   if (!c || !/^(?:(?:sb|wb|tb)\/[0-9]{3}\.webp|audio\/(?:sb|wb|tb)-[0-9]{2,3}\.mp3|manifest(?:-v2)?\.json)$/.test(path)) return null;
