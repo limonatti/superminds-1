@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="sm-warm.css?v=33876983">
-<link rel="stylesheet" href="shadowing/studio.css?v=75a5431f">
+<link rel="stylesheet" href="shadowing/studio.css?v=0758869e">
 <style>
   /* Звуки слева в списке */
   .snd{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--color-divider);
@@ -300,7 +300,7 @@
 <script src="sm-shell.js?v=c94693f9"></script>
 <script src="sm-voice.js?v=6a1358e3"></script>
 <script src="sm-speech.js?v=9c7d86f9"></script>
-<script src="sm-voice-lab.js?v=27214691"></script>
+<script src="sm-voice-lab.js?v=62cf140e"></script>
 <script src="coursework-store.js?v=b780e7a7"></script>
 <script src="sm-chat-recorder.js?v=f6558312"></script>
 <script src="shadowing/voa-index.js?v=5f505288"></script>
@@ -308,8 +308,10 @@
 <script src="shadowing/clips.js?v=aefefbc8"></script>
 <script src="shadowing/videos.js?v=1710ebe0"></script>
 <script src="shadowing/recording.js?v=4cbda67e"></script>
-<script src="shadowing/review.js?v=2a15d7a8"></script>
-<script src="shadowing/coach.js?v=2e4d360f"></script>
+<script src="shadowing/voice/answers.js?v=9426a8be"></script>
+<script src="shadowing/voice/avatar.js?v=f6b6f8c3"></script>
+<script src="shadowing/review.js?v=58f1e891"></script>
+<script src="shadowing/coach.js?v=40ac8132"></script>
 <script src="shadowing/youtube.js?v=5c4f51f7"></script>
 <script src="shadowing/line-notes.js?v=b08aec24"></script>
 <script src="shadowing/phrase-lab.js?v=65bc2b0f"></script>
@@ -405,6 +407,7 @@ function syncOldNav(){
   document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===(OWN?"own":"sounds"))));
 }
 function stopAll(){
+  window.ShadowReview?.stop();
   window.ShadowStudio?.oldActivity?.("stop", OWN);
   refVersion++; clearTimeout(refDelay); refActive=false;
   cancelAnimationFrame(exampleTick);
@@ -719,7 +722,7 @@ function bind(){
     ACCENT = b.dataset.acc; store.set("sh_accent", ACCENT); stopAll(); drawPane();
   });
   const vs = $("voiceSel");
-  if (vs) vs.onchange = () => { if(micBusy())return; store.set(voiceKey(), vs.value); const p = PHRASES[phSel]; if (p) tts(p.text, 0.92); };
+  if (vs) vs.onchange = () => { if(micBusy())return; stopAll(); store.set(voiceKey(), vs.value); const p = PHRASES[phSel]; if (p) tts(p.text, 0.92); };
   document.querySelectorAll(".chunks [data-say]").forEach(b => b.onclick = () => {
     if(micBusy())return;
     stopAll(); b.classList.add("on");
@@ -952,7 +955,7 @@ function drawResult(){
 
   let words = "";
   if (lastWords && lastWords.words){
-    words = '<div class="sect"><span>Точность слов</span><span>по распознаванию речи</span></div>' +
+    words = '<div class="sect"><span>Сравнение с текстом</span><span>распознавание может ошибаться</span></div>' +
       '<div class="words">' + lastWords.words.map(w =>
         '<span class="'+(w.state==="miss"?"no":w.state)+'">'+esc(w.word)+'</span>').join("") + '</div>' +
       '<div class="heard">Услышано: «'+esc(lastWords.heard || "…")+'»</div>';
@@ -964,11 +967,11 @@ function drawResult(){
 
   box.innerHTML =
     (c.total == null ? "" : '<div class="grades">' +
-      g("Итог", c.total, "среднее по доступным") +
+      g("Сходство", c.total, "по доступным признакам") +
       g("Слова", c.words, "что расслышано") +
       g("Интонация", c.pitch, "движение голоса") +
       g("Темп", c.tempo, "скорость и длина") +
-      g("Ударения", c.stress, "где громче") +
+      g("Громкость", c.stress, "сходство пиков") +
     '</div>') + words +
     (c.notes.length
       ? '<div class="notes"><span class="who">Разбор</span><ul style="margin:0;padding-left:19px">' +

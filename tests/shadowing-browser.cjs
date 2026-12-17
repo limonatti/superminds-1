@@ -2,12 +2,21 @@
 const assert=require('node:assert/strict');
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 const base=process.env.BASE_URL||'http://127.0.0.1:8771/';
+// PCM fixtures exercise the browser's real media pipeline without a voice service.
+function tone(seconds){
+  const rate=8000,n=rate*seconds,wav=Buffer.alloc(44+n);
+  wav.write('RIFF');wav.write('WAVEfmt ',8);wav.write('data',36);
+  for(const [i,v] of [[4,36+n],[16,16],[24,rate],[28,rate],[40,n]])wav.writeUInt32LE(v,i);
+  for(const [i,v] of [[20,1],[22,1],[32,1],[34,8]])wav.writeUInt16LE(v,i);
+  for(let i=0;i<n;i++)wav[44+i]=128+30*Math.sin(2*Math.PI*440*i/rate);
+  return wav;
+}
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,headless:true,
     args:['--disable-audio-output','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
   const ctx=await browser.newContext({viewport:{width:1400,height:1000},serviceWorkers:'block'});
   const p=await ctx.newPage(),errors=[],state={hw:[],responses:{},words:[],save:true};
-  p.setDefaultTimeout(5500);
+  p.setDefaultTimeout(Number(process.env.SHADOWING_TEST_TIMEOUT_MS)||5500);
   const $=s=>p.locator(s);
   const click=s=>$(s).click();
   p.on('pageerror',e=>{console.error(e);errors.push(e.message)});
@@ -32,8 +41,27 @@ const base=process.env.BASE_URL||'http://127.0.0.1:8771/';
       default:return [];
     }
   });
+  const writes=[],played=[],sampleAudio=tone(5);
+  const answer=(file,text)=>({text,audio:'/shadowing/voice/answers/'+file+'.wav'});
+  const answers={
+    'ru:quiet':answer('q1','Поднеси микрофон ближе.'),
+    'en:quiet':answer('q2','Move closer to the microphone.'),
+    'ru:W:wine:V':answer('w1','Округли губы. Wine.'),
+    'ru:W':answer('w2','Округли губы и плавно раскрой их.')
+  };
+  const files=new Set(Object.values(answers).map(item=>item.audio));
   await ctx.route('**/*',r=>{
-    const u=new URL(r.request().url());
+    const req=r.request(),u=new URL(req.url());
+    if(!['GET','HEAD'].includes(req.method())){
+      writes.push([req.method(),u.pathname]);
+      return r.abort();
+    }
+    if(u.origin===new URL(base).origin&&u.pathname==='/shadowing/voice/answers.js')
+      return r.fulfill({contentType:'application/javascript',body:'window.ShadowAnswers='+JSON.stringify(answers)+';'});
+    if(u.origin===new URL(base).origin&&files.has(u.pathname)){
+      played.push(u.pathname+u.search);
+      return r.fulfill({contentType:'audio/wav',body:sampleAudio});
+    }
     if(u.pathname.endsWith('/sm-auth.js'))return r.fulfill({contentType:'application/javascript',body:`
       window.SM_ready=Promise.resolve();window.SM=new Proxy({watchPresentationAuth:()=>()=>{}},
         {get:(obj,key)=>obj[key]||((...args)=>mockSM(key,args))});
@@ -326,6 +354,20 @@ const base=process.env.BASE_URL||'http://127.0.0.1:8771/';
     await click('#shRepeatTarget');
     assert.equal(await $('#shCount').inputValue(),'1');
     assert(await p.evaluate(()=>shMedia.paused));
+    // Install before the first microphone click so preloading and inference reuse the same worker.
+    await p.evaluate(()=>{
+      window.originalWorker=window.Worker;
+      window.workers=[];window.requests=[];
+      window.Worker=class{
+        constructor(){workers.push(this)}
+        postMessage(data){
+          if(data.preload){this.onmessage({data:{id:data.id,ready:true}});return}
+          requests.push(data);
+          this.onmessage({data:{id:data.id,stage:'download',loaded:30000000,total:121921968}});
+        }
+        terminate(){this.dead=true}
+      };
+    });
     await click('#shMic');await p.waitForFunction(()=>shMic.innerText.includes('Стоп'));
     await p.waitForTimeout(750);await click('#shMic');await $('#shMine').waitFor();
     assert.equal(await $('#shAnalysis input[lang]').inputValue(),'emotional');
@@ -334,26 +376,113 @@ const base=process.env.BASE_URL||'http://127.0.0.1:8771/';
     assert.equal(await $('#shAnalysis button[type=submit]').innerText(),'Check pronunciation');
     await $('#shTutorLang').selectOption('ru');
     assert.equal(await $('.sh-mentor').count(),0);
-    // Exercise the opt-in feedback path without downloading the speech model in CI.
+    // A submitted check must start a local tip without a separate play click.
     await p.evaluate(()=>{
       window.realAnalyse=VL.analyse;
       VL.analyse=async()=>({rawDur:.75,voiced:0});
     });
     await click('#shAnalysis button[type=submit]');
     await $('#shAnalysis .sh-mentor').waitFor();
+    assert.match(await $('.sh-mentor strong').innerText(),/Ася/);
+    assert.match(await $('.sh-feedback-privacy').innerText(),/запис/i);
+    await $('.sh-mentor.speaking').waitFor();
+    assert.equal(await $('.sh-feedback-text').innerText(),answers['ru:quiet'].text);
+    assert(played.includes(answers['ru:quiet'].audio));
+    await $('#shAnalysis .sh-avatar canvas').waitFor();
+    await $('.sh-portrait-toggle input').uncheck();
+    assert.equal(await $('.sh-avatar canvas').count(),0);
+    assert(await $('.sh-feedback-play').isVisible());
     await p.evaluate(()=>{VL.analyse=window.realAnalyse;delete window.realAnalyse});
+    assert(await $('.sh-mentor.speaking').isVisible(),'hiding the portrait keeps the voice playing');
+    await click('.sh-feedback-play');
     assert.equal(await $('.sh-mentor.speaking').count(),0);
-    await click('.sh-mentor button');
+    assert.match(await $('.sh-response').innerText(),/Голос почти не слышен/);
+    await click('.sh-feedback-play');
     await $('.sh-mentor.speaking').waitFor();
+    assert.equal(await $('.sh-feedback-text').innerText(),answers['ru:quiet'].text);
     await $('#shTutorLang').selectOption('en');
-    assert.equal(await $('.sh-mentor.speaking').count(),0);
+    await p.waitForTimeout(150);
+    assert.equal(await $('.sh-mentor.speaking').count(),0,'changing language stops the current tip without autoplay');
     assert.match(await $('.sh-response').innerText(),/barely hear/);
-    await click('.sh-mentor button');
+    assert.match(await $('.sh-mentor strong').innerText(),/Asya/);
+    assert.equal(await $('.sh-avatar canvas').count(),0,'the portrait remains hidden on language change');
+    assert.equal(await $('.sh-portrait-toggle input').isChecked(),false);
+    await click('.sh-feedback-play');
     await $('.sh-mentor.speaking').waitFor();
+    assert(played.includes(answers['en:quiet'].audio));
+    assert.equal(await $('.sh-feedback-text').innerText(),answers['en:quiet'].text);
+    await $('.sh-portrait-toggle input').check();
+    assert.equal(await $('.sh-avatar canvas').count(),1);
+    assert(await $('.sh-mentor.speaking').isVisible());
     await click('#shReplay');
     await $('#shTutorLang').selectOption('ru');
     assert.equal(await $('.sh-mentor').count(),0);
     assert.equal(await p.evaluate(()=>said.length),0);
+    // Do not let the previous practice clip finish during the next standalone check.
+    await p.waitForFunction(()=>shMedia.paused);
+    // A second take must not restart a download or receive the first take's result.
+    await p.evaluate(async()=>{
+      window.realAnalyse=VL.analyse;
+      VL.analyse=async()=>({rawDur:1.2,voiced:.45,dur:1.12,pitch:[]});
+      window.sampleBlob=await (await fetch(shMine.src)).blob();
+      window.trySample=text=>{
+        ShadowCoach.attach(shAnalysis,sampleBlob.slice(0,sampleBlob.size,sampleBlob.type),text);
+        shAnalysis.querySelector('form').requestSubmit();
+      };
+      trySample('three');
+    });
+    await $('#shAnalysis progress').waitFor();
+    assert.match(await $('.sh-loading strong').innerText(),/30 .*122/);
+    assert(await $('.sh-duration').isVisible());
+    assert.equal(await $('.sh-mentor').count(),0);
+    await p.evaluate(()=>trySample('wine tasting'));
+    await p.waitForFunction(()=>requests.length===2);
+    await p.evaluate(()=>{
+      const result={sounds:[],matched:['three'],stress:[]};
+      workers[0].onmessage({data:{id:requests[0].id,result}});
+    });
+    assert.equal(await p.evaluate(()=>workers.length),1);
+    assert.equal(await $('.sh-mentor').count(),0);
+    assert.equal(await $('#shAnalysis input').inputValue(),'wine tasting');
+    await p.evaluate(()=>{
+      const sounds=[{word:'wine',expected:'W',heard:'V',at:.12,from:.04,to:.41}];
+      workers[0].onmessage({data:{id:requests[1].id,result:{sounds,matched:['tasting'],stress:[{word:'tasting',primary:1}]}}});
+    });
+    await $('.sh-mentor.speaking').waitFor();
+    await $('.sh-avatar canvas').waitFor();
+    assert.match(await $('.sh-response').innerText(),/wine/);
+    assert.doesNotMatch(await $('.sh-response').innerText(),/three/);
+    assert(await $('#shAnalysis .sh-loading').isHidden());
+    await $('.sh-sound.sh-active').waitFor();
+    assert(played.includes(answers['ru:W:wine:V'].audio));
+    assert.equal(await $('.sh-feedback-text').innerText(),answers['ru:W:wine:V'].text);
+    await click('.sh-feedback-play');
+    await click('.sh-hear-tip');
+    await $('.sh-mentor.speaking').waitFor();
+    await $('.sh-sound.sh-active').waitFor();
+    assert.equal(await $('.sh-feedback-text').innerText(),answers['ru:W:wine:V'].text);
+    assert.equal(await $('.sh-response .sh-active').count(),1);
+    await click('.sh-feedback-play');
+    assert.equal(await $('.sh-response .sh-active').count(),0);
+    assert.match(await $('.sh-hear-tip').innerText(),/Совет Аси/);
+    // No prerecorded "west" clip. Give the correct sound hint and keep the actual word in the UI.
+    await p.evaluate(()=>trySample('west'));
+    await p.waitForFunction(()=>requests.length===3);
+    await p.evaluate(()=>{
+      const sounds=[{word:'west',expected:'W',heard:'V',at:.1,from:.03,to:.44}];
+      workers[0].onmessage({data:{id:requests[2].id,result:{sounds,matched:[],stress:[]}}});
+      window.Worker=originalWorker;VL.analyse=realAnalyse;
+    });
+    await $('.sh-mentor.speaking').waitFor();
+    await $('.sh-sound.sh-active').waitFor();
+    assert.match(await $('.sh-response').innerText(),/west/);
+    assert.match(await $('.sh-feedback-state').innerText(),/west/);
+    assert.equal(await $('.sh-feedback-text').innerText(),answers['ru:W'].text);
+    assert(played.includes(answers['ru:W'].audio));
+    assert(played.every(path=>files.has(path)),'voice requests contain only static asset paths');
+    assert.deepEqual(writes,[],'the browser must not upload learner audio, words or assessment data');
+    await click('.sh-feedback-play');
+    console.log('Local tutor autoplay, stop, replay, language, portrait and word/sound selection passed.');
     await $('#shFind').fill('therapy');
     assert.equal(await $('#shText button:visible').count(),1);
     await click('#shText button:visible');
@@ -553,17 +682,11 @@ const base=process.env.BASE_URL||'http://127.0.0.1:8771/';
     assert.equal(await $('[data-line]').count(),1);
     await $('#shKind').selectOption('audio');assert.equal(await $('audio#shMedia').count(),1);
     // Use an in-memory tone to exercise real native playback without accessing a provider.
-    await p.evaluate(()=>{
-      const data=new Uint8Array(16000);
-      for(let i=0;i<data.length;i++)data[i]=128+30*Math.sin(2*Math.PI*440*i/8000);
-      const bytes=new ArrayBuffer(44),view=new DataView(bytes);
-      for(const [i,c] of [[0,'RIFF'],[8,'WAVEfmt '],[36,'data']])for(let n=0;n<c.length;n++)view.setUint8(i+n,c.charCodeAt(n));
-      for(const [i,v] of [[4,16036],[16,16],[24,8000],[28,8000],[40,16000]])view.setUint32(i,v,true);
-      for(const [i,v] of [[20,1],[22,1],[32,1],[34,8]])view.setUint16(i,v,true);
+    await p.evaluate(bytes=>{
       const m=document.querySelector('#shMedia');
-      m.src=URL.createObjectURL(new Blob([bytes,data],{type:'audio/wav'}));
+      m.src=URL.createObjectURL(new Blob([bytes],{type:'audio/wav'}));
       window.played=0;m.addEventListener('playing',()=>window.played++);m.load();
-    });
+    },new Uint8Array(tone(2)));
     await p.waitForFunction(()=>document.querySelector('#shMedia').duration===2);
     await $('#shCount').selectOption('3');
     await p.evaluate(()=>{document.querySelector('#shMedia').currentTime=.1});

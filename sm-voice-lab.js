@@ -11,7 +11,7 @@
    API:
      VL.record()                       -> Promise<{blob, url, buffer}>  (стоп — VL.stop())
      VL.stop()
-     VL.analyse(arrayBufferOrBlob, clip) -> Promise<Track> · clip = {a, b} в секундах (необязательно)
+     VL.analyse(audioBufferOrBytes, clip) -> Promise<Track> · clip = {a, b} в секундах (необязательно)
      VL.compare(refTrack, myTrack, words)
                                        -> {pitch, tempo, stress, words, total, notes[]}
         words — результат SMS.score / SMS.session (необязательно)
@@ -91,6 +91,7 @@
   /* ---------- разбор ---------- */
 
   function toBuffer(src) {
+    if (src && typeof src.getChannelData === 'function') return Promise.resolve(src);
     if (src instanceof ArrayBuffer) return actx().decodeAudioData(src.slice(0));
     if (src instanceof Blob) return src.arrayBuffer().then(function (ab) { return actx().decodeAudioData(ab); });
     if (typeof src === "string") {
@@ -248,18 +249,15 @@
     return num / Math.sqrt(da * db);
   }
 
-  /* Доля времени с голосом до и после — грубая оценка пауз */
-  function pauseRatio(track) {
-    var n = track.pitch.length;
-    if (!n) return 0;
-    var silent = track.pitch.filter(function (p) { return !p.hz; }).length;
-    return silent / n;
-  }
-
   function compare(ref, my, words) {
     var N = 120;
     var notes = [];
     my = my || { dur: 0, pitch: [], rms: [] };
+
+    // A silent track must not produce apparently precise scores.
+    if (my.voiced < .12 || my.rawDur < .35)
+      return {pitch:null,tempo:null,stress:null,words:null,total:null,notes:["Не хватает различимой речи. Запиши фразу ещё раз."]};
+    if (ref && ref.voiced < .12) ref = null;
 
     /* --- интонация --- */
     var pitchScore = null;
@@ -269,9 +267,9 @@
       var c = corr(rs, ms);
       if (c !== null) {
         pitchScore = Math.round(Math.max(0, Math.min(1, (c + 1) / 2)) * 100);
-        if (pitchScore >= 80) notes.push("Интонация повторяет образец — отлично.");
-        else if (pitchScore >= 60) notes.push("Интонация похожа, но в середине фразы расходится с образцом.");
-        else notes.push("Мелодия фразы своя: у носителя голос движется иначе. Послушай ещё раз и повтори движение тона.");
+        if (pitchScore >= 80) notes.push("Движение тона похоже на образец.");
+        else if (pitchScore >= 60) notes.push("Движение тона частично совпало. Послушай обе записи.");
+        else notes.push("На графиках голос движется по-разному. Сравни, где он поднимается и опускается.");
       }
     }
 
@@ -281,8 +279,8 @@
       var ratio = my.dur / ref.dur;
       var dev = Math.abs(Math.log2(ratio));         // 0 = точь-в-точь
       tempoScore = Math.round(Math.max(0, 1 - dev * 1.6) * 100);
-      if (ratio > 1.25)      notes.push("Ты говоришь заметно медленнее образца — попробуй не растягивать.");
-      else if (ratio < 0.8)  notes.push("Ты торопишься: фраза короче образца, звуки съедаются.");
+      if (ratio > 1.25)      notes.push("Твоя запись длиннее образца. Сравни длительность пауз.");
+      else if (ratio < 0.8)  notes.push("Твоя запись короче образца. Послушай обе фразы в одном темпе.");
       else                   notes.push("Темп близок к образцу.");
     }
 
@@ -297,15 +295,8 @@
       var cc = corr(nrm(rr), nrm(mr));
       if (cc !== null) {
         stressScore = Math.round(Math.max(0, Math.min(1, (cc + 1) / 2)) * 100);
-        if (stressScore < 60) notes.push("Ударения падают не туда: посмотри на график — у носителя громче другие места.");
+        if (stressScore < 60) notes.push("Пики громкости в записях различаются. Сравни, какие слоги выделяет спикер.");
       }
-      var pr = pauseRatio(ref), pm = pauseRatio(my);
-      if (pm - pr > 0.18) notes.push("Много пауз внутри фразы — попробуй сказать её на одном дыхании.");
-    }
-
-    /* --- без образца: хотя бы паузы по своей записи --- */
-    if (!ref && my.pitch.length && pauseRatio(my) > 0.5) {
-      notes.push("Больше половины записи — паузы. Попробуй сказать фразу слитно, на одном выдохе.");
     }
 
     /* --- слова по распознаванию --- */
@@ -314,10 +305,9 @@
       wordsScore = words.score;
       var miss = words.words.filter(function (w) { return w.state === "miss"; }).map(function (w) { return w.word; });
       var near = words.words.filter(function (w) { return w.state === "near"; }).map(function (w) { return w.word; });
-      if (!miss.length && !near.length) notes.push("Все слова распознаны — дикция чистая.");
-      if (miss.length) notes.push("Не расслышала: " + miss.slice(0, 5).join(", ") +
-        ". Часто это безударные слова — они должны звучать коротко, но не пропадать.");
-      if (near.length) notes.push("Почти: " + near.slice(0, 5).join(", ") + " — проверь гласные и окончания.");
+      if (!miss.length && !near.length) notes.push("Распознанные слова совпали с текстом.");
+      if (miss.length) notes.push("Распознавание пропустило " + miss.slice(0, 5).join(", ") + ". Проверь на слух.");
+      if (near.length) notes.push("Распознавание дало другой вариант для " + near.slice(0, 5).join(", ") + ". Сравни со своей записью.");
     }
 
     var parts = [pitchScore, tempoScore, stressScore, wordsScore].filter(function (x) { return x !== null; });

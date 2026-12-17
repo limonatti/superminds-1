@@ -28,6 +28,32 @@ console.log('Shadowing plans, levels, goals, daily selection, RSS sources and SR
 const videos=require('../shadowing/videos');
 const phones=require('../shadowing/voice/phones');
 const fs=require('node:fs');
+{
+  const sample=new Float32Array(32000);
+  sample.fill(.08,6400,22400);
+  const window=phones.speechWindow(sample);
+  assert.equal(window.offset,.30);
+  assert.equal(window.samples.length,19200);
+  assert.equal(window.samples[1600],sample[6400]);
+  assert.equal(phones.speechWindow(new Float32Array(4000)).offset,0);
+  const sandbox={window:{}};
+  require('node:vm').runInNewContext(fs.readFileSync('shadowing/voice/answers.js','utf8'),sandbox);
+  const answers=sandbox.window.ShadowAnswers;
+  for(const lang of ['ru','en']){
+    for(const clip of 'TH DH W V F S Z CH SH IY IH AE EH UW UH NG R L retry stress quiet pace tone plus long practice'.split(' ')){
+      assert.ok(answers[lang+':'+clip],lang+' '+clip);
+    }
+  }
+  for(const item of Object.values(answers)){
+    assert.ok(item.text.trim());
+    for(const asset of [item.video,item.audio,item.depth]){
+      assert.match(asset,/^\/shadowing\/voice\/answers\/[a-f0-9]+\.(mp4|bin)$/);
+      assert.ok(fs.statSync(asset.slice(1)).size>100);
+    }
+    const grid=require('node:zlib').inflateSync(fs.readFileSync(item.depth.slice(1)));
+    assert.equal(grid.length%(41*41),0);
+  }
+}
 assert.equal(new Set(videos.map(v=>v.id)).size,videos.length);
 assert(videos.filter(v=>v.speakers?.length).length>=30);
 assert(videos.filter(v=>v.kind==='youtube').length>=40);
@@ -76,6 +102,24 @@ const samples=new Float32Array(16000).fill(.4);
 const target=phones.reference('Think it.',dict);
 assert.equal(phones.compare(target,sounds('S IH NG K IH T'),samples).sounds[0].expected,'TH');
 assert.equal(phones.compare(target,sounds('S'),samples),null);
+const accentExample=sounds('S IH NG K IH T');
+assert.deepEqual(phones.compare(target,accentExample,samples,accentExample).sounds,[]);
+assert.deepEqual(phones.compare(target,accentExample,samples,[]).sounds,[]);
+const original=sounds('TH IH NG K IH T');
+const suggested=phones.compare(target,accentExample,samples,original).sounds[0];
+assert(suggested.verified&&suggested.from===0&&suggested.to>.3);
+const uncertain=sounds('TH IH NG K IH T');uncertain[0].p=.90083;
+assert(!phones.compare(target,uncertain,samples).matched.includes('think'));
+const insertion=sounds('TH IH S NG K IH T');
+assert(!phones.compare(target,insertion,samples).matched.includes('think'));
+assert.deepEqual(phones.compare(target,sounds('TH IH NG K S IH T'),samples).matched,[]);
+const twice=phones.reference('think think',dict);
+const mixed=phones.compare(twice,sounds('S IH NG K TH IH NG K'),samples);
+assert.equal(mixed.sounds[0].word,'think');
+assert.deepEqual(mixed.matched,[]);
+assert.deepEqual(phones.compare(twice,sounds('TH IH NG K TH IH NG K'),samples).matched,['think']);
+const badContext=sounds('S IH NG K IH T');badContext[1].p=.78;
+assert.deepEqual(phones.compare(target,badContext,samples).sounds,[]);
 const spike=sounds('S IH NG K IH T');spike[0].end=spike[0].t;
 assert.deepEqual(phones.compare(target,spike,samples).sounds,[]);
 const weak=sounds('S IH NG K IH T');weak[0].p=.3;

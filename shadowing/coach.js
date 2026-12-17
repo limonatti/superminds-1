@@ -23,26 +23,81 @@ const tips={
   R:['L','Приподними кончик языка, оставив зазор до нёба. Попробуй right, red.'],
   L:['R','Коснись кончиком языка бугорков за верхними зубами. Сравни light и right.']
 };
-let worker,idle,job;
+let worker,idle,warming,ready=false,serial=0;
+const jobs=new Map();
 function release(){
   clearTimeout(idle);
   worker?.terminate();worker=null;
-  if(job)job({error:'cancel'});
+  ready=false;
+  for(const job of jobs.values()){clearTimeout(job.timer);job.resolve({error:'model'})}
+  jobs.clear();
 }
-function run(samples,text){
-  if(job)release();
+function dispatch(payload,transfers,progress){
   clearTimeout(idle);
-  worker??=new Worker('shadowing/voice/worker.js?v=3');
-  return new Promise(resolve=>{
-    const timeout=setTimeout(()=>{job({error:'model'});release()},180000);
-    job=value=>{
-      clearTimeout(timeout);job=null;
-      idle=setTimeout(release,90000);resolve(value);
+  if(!worker){
+    const active=worker=new Worker('shadowing/voice/worker.js?v=6');
+    active.onmessage=({data})=>{
+      const job=jobs.get(data.id);
+      if(!job||active!==worker)return;
+      clearTimeout(job.timer);
+      if(data.stage){
+        if(data.stage==='analyse')ready=true;
+        job.timer=setTimeout(release,180000);
+        job.progress(data);
+        return;
+      }
+      jobs.delete(data.id);
+      if(data.ready)ready=true;
+      if(!jobs.size){
+        if(data.ready===false&&!ready)release();
+        else idle=setTimeout(release,300000);
+      }
+      job.resolve(data);
     };
-    worker.onmessage=e=>job?.(e.data);
-    worker.onerror=()=>{job?.({error:'model'});release()};
-    worker.postMessage({samples,text},[samples.buffer]);
+    active.onerror=active.onmessageerror=()=>{if(active===worker)release()};
+  }
+  return new Promise(resolve=>{
+    const id=++serial;
+    // The timeout measures a stalled download, not total time spent practising.
+    jobs.set(id,{resolve,progress,timer:setTimeout(release,180000)});
+    try{worker.postMessage({id,...payload},transfers)}catch{release()}
   });
+}
+function run(samples,text,referenceSamples,progress){
+  const transfers=[samples.buffer];
+  if(referenceSamples)transfers.push(referenceSamples.buffer);
+  return dispatch({samples,text,referenceSamples},transfers,progress);
+}
+async function warm(){
+  if(ready){
+    if(!jobs.size){clearTimeout(idle);idle=setTimeout(release,300000)}
+    return true;
+  }
+  if(warming)return warming;
+  if(jobs.size)return false;
+  try{
+    warming=dispatch({preload:true},[],()=>{}).then(data=>!!data.ready);
+    return await warming;
+  }catch{return false}
+  finally{warming=null}
+}
+document.addEventListener('click',e=>{
+  if(!e.target.closest?.('#shMic,#shCueRecord,#bMic'))return;
+  ShadowReview.unlock?.();
+  warm();
+},true);
+async function referenceForCheck(context,player,take,original){
+  if(original&&take&&!take.independent&&player&&(player.item?.licence||player.item?.kind==='lesson')&&take.b-take.a<=12.1){
+    // The player exposes bytes only for licensed same-origin clips, never embeds.
+    // An early click can beat the waveform. Missing evidence must never look
+    // like a confirmed substitution. Never hold a check up for a slow video.
+    if(!take.reference||!player.referenceBytes)return new Float32Array(0);
+    try{
+      const bytes=await player.referenceBytes;
+      const src=await context.decodeAudioData(bytes.slice(0));
+      return src.getChannelData(0).slice(Math.floor(take.a*16000),Math.ceil(take.b*16000));
+    }catch{return new Float32Array(0)}
+  }
 }
 const english={
   TH:'Put the tip of your tongue just between your teeth and let air flow without voicing. Try think, three.',
@@ -76,7 +131,7 @@ function contour(track){
   return delta>1.6?1:delta< -1.6?-1:0;
 }
 // Report only observed matches. Do not infer correct stress from loudness alone.
-function feedback({track,result,error,ref},en){
+function feedback({track,result,error,ref,accent},en){
   const rows=[];
   const add=(kind,ru,us,clip=kind)=>rows.push({kind,line:en?us:ru,clip:kind==='retry'&&error?error:clip});
   if(error==='quiet'||error==='long'){
@@ -89,8 +144,9 @@ function feedback({track,result,error,ref},en){
   const endRu=['снижение','ровный тон','подъём'][ending+1],endEn=['a fall','a level tone','a rise'][ending+1];
   if(matched?.length){
     const words=[...new Set(matched)].join(', ');
-    add('plus',(words.includes(',')?'В словах':'В слове')+' «'+words+'» звуки хорошо совпали с образцом из словаря.',
+    add('plus',(words.includes(',')?'В словах':'В слове')+' «'+words+'» я различила все звуки из словарного варианта.',
       'I could match the sounds in “'+words+'” to the target pronunciation.');
+    rows.at(-1).word=matched[0];
   }
   if(result&&ending!==null&&ending===native&&ref.dur>.8&&track.dur>.8)
     add('plus','В конце у тебя и у спикера слышно одно и то же движение голоса — '+endRu+'.',
@@ -106,25 +162,31 @@ function feedback({track,result,error,ref},en){
   }
   if(error==='words')add('retry','В словаре нет части слов. Проверь текст, напиши числа словами или выбери отрывок без имён.',
     'Some words are missing from the dictionary. Check the text, spell out numbers or try a shorter part without names.');
-  else if(error==='model')add('retry','Не удалось запустить модель. Проверь соединение и свободную память устройства.',
-    'The speech model could not start. Check your connection and available memory.');
-  else if(!result)add('retry','Мне не удалось уверенно сопоставить речь с текстом. Проверь выбранную фразу и запиши её без фоновых голосов.',
+  else if(error==='model')add('retry','Подробный разбор звуков не загрузился. Запись сохранена в этой вкладке. Попробуй проверить её ещё раз.',
+    'The sound check could not load. Your take is still in this tab. Try checking it again.');
+  else if(!result)add('retry','Не могу уверенно различить звуки. Проверь текст под записью и повтори короткий отрывок в тишине.',
     'I could not match the recording to the text with confidence. Check the line and try again without other voices.');
   if(result){
-    const issues=result.sounds.filter(s=>tips[s.expected]?.[0].split(' ').includes(s.heard)).slice(0,2);
+    const issues=result.sounds.filter(s=>{
+      if(!tips[s.expected]?.[0].split(' ').includes(s.heard))return false;
+      // An American dictionary alone cannot establish a speaker's local pronunciation.
+      if(!s.verified&&accent&&accent!=='US'&&['TH','DH','R','IY','IH','AE','EH','UH','UW','NG'].includes(s.expected))return false;
+      return true;
+    }).slice(0,2);
     for(const s of issues){
-      const at=s.word+' · '+s.at.toFixed(1)+(en?' s. ':' с. ');
-      const diff='/'+ipa[s.expected]+'/ → /'+ipa[s.heard]+'/';
-      add('sound',at+'Возможная замена '+diff+'. '+tips[s.expected][1],
-        at+'Possible sound change '+diff+'. '+english[s.expected],s.expected);
+      const at=s.at.toFixed(1),expected='/'+ipa[s.expected]+'/',heard='/'+ipa[s.heard]+'/';
+      add('sound','В «'+s.word+'» на '+at.replace('.',',')+' с мне послышалось '+heard+' вместо '+expected+'. '+tips[s.expected][1],
+        'In “'+s.word+'” at '+at+' s I may have heard '+heard+' instead of '+expected+'. '+english[s.expected],s.expected);
+      rows.at(-1).part=s;
     }
     const stress=result.stress.find(s=>s.prominent)||result.stress[0];
     if(stress)add('stress',stress.word+' · по словарю ударение на '+stress.primary+'-м слоге. '+
-      (stress.prominent?'В записи громче звучит '+stress.prominent+'-й слог. Громкость сама по себе не определяет ударение. ':'')+
+      (stress.prominent?'В записи громче звучит '+stress.prominent+'-й слог. По одной громкости нельзя судить об ударении. ':'')+
       'Слегка удлини ударный гласный и произнеси остальные слоги легче.',
       stress.word+' · dictionary stress falls on syllable '+stress.primary+'. '+
       (stress.prominent?'Syllable '+stress.prominent+' sounds louder here. Volume alone does not determine stress. ':'')+
       'Hold the stressed vowel a little longer and lighten the other syllables.');
+    if(stress)Object.assign(rows.at(-1),{word:stress.word,primary:stress.primary});
     if(!issues.length&&!stress&&!rows.some(r=>r.kind==='plus'))add('note','Надёжных подсказок по отдельным звукам пока нет. Послушай образец ещё раз и сравни окончания.',
       'No clear sound differences stood out. Replay the original and compare the endings.');
   }
@@ -138,10 +200,36 @@ function feedback({track,result,error,ref},en){
   return rows;
 }
 const titles={
-  plus:['Что получилось','What went well'],sound:['Как поправить звук','Try this sound'],
+  plus:['Что получилось','What went well'],sound:['Сравни на слух','Listen closely'],
   stress:['Ударение','Word stress'],pace:['Темп','Pace'],tone:['Интонация','Intonation'],
-  retry:['Попробуй ещё раз','Try again'],note:['Звуки','Sounds'],next:['Следующий шаг','Next step']
+  duration:['Длительность','Timing'],retry:['Попробуй ещё раз','Try again'],note:['Звуки','Sounds'],next:['Следующий шаг','Next step']
 };
+// Show only measurements that do not depend on the phoneme recogniser.
+function quickRows({track,ref},en){
+  if(!track||track.voiced<.12)return [];
+  const duration=t=>t.dur.toFixed(1)+(en?' s':' с');
+  const rows=[{kind:'duration',line:(en?'Your speech took ':'Твоя реплика — ')+duration(track)+
+    (ref?(en?', the original took ':' · образец — ')+duration(ref):'')}];
+  const tone=contour(track);
+  if(tone!==null&&track.dur>.7){
+    const names=en?['falls','stays level','rises']:['понижается','остаётся ровным','повышается'];
+    const native=contour(ref);
+    rows.push({kind:'tone',line:(en?'Your voice ':'В конце твой голос ')+names[tone+1]+
+      (native!==null&&ref.dur>.8?(en?', the speaker’s voice ':' · у спикера ')+names[native+1]:'')+'.'});
+  }
+  return rows;
+}
+function progressText(info,en){
+  const stage=info?.stage;
+  if(stage==='download'){
+    const amount=Math.round(info.loaded/1e6),total=Math.round(info.total/1e6);
+    return en?'Downloading sound model · '+amount+' of '+total+' MB':'Загружаю модель · '+amount+' из '+total+' МБ';
+  }
+  if(stage==='dictionary')return en?'Preparing the dictionary…':'Готовлю словарь…';
+  if(stage==='load')return en?'Starting the sound model…':'Запускаю модель…';
+  if(stage==='analyse')return en?'Comparing individual sounds…':'Сравниваю отдельные звуки…';
+  return en?'Measuring your voice…':'Анализирую запись…';
+}
 const cache=new WeakMap();
 function attach(el,blob,phrase,{take,player}={}){
   if(!el||!blob)return;
@@ -152,6 +240,7 @@ function attach(el,blob,phrase,{take,player}={}){
   form.innerHTML='<label><span></span><input lang="en" maxlength="180" required></label>'+
     '<button type="submit"></button><small></small>'+
     '<select aria-label="Язык тьютора"><option value="ru">Русский</option><option value="en">English</option></select>'+
+    '<div class="sh-loading" hidden><strong></strong><progress hidden max="100"></progress><small></small></div>'+
     '<div class="sh-result"><div class="sh-response" role="status"></div></div>';
   el.append(form);
   const find=s=>form.querySelector(s);
@@ -162,33 +251,63 @@ function attach(el,blob,phrase,{take,player}={}){
   lang.hidden=!!player&&!player.speech&&player.mode!==5;
   input.value=take?.draft??report?.text??phrase??'';
   if(report?.text!==input.value.trim())report=null;
+  const loading=find('.sh-loading'),bar=find('progress');
+  function updateProgress(){
+    const info=report?.progress;
+    loading.hidden=!busy;
+    if(!busy)return;
+    const label=progressText(info,en);
+    loading.querySelector('strong').textContent=label;
+    bar.hidden=info?.stage!=='download';
+    if(!bar.hidden){
+      bar.value=100*info.loaded/info.total;
+      bar.setAttribute('aria-label',label);
+    }
+    loading.querySelector('small').textContent=info?.stage==='download'||info?.stage==='load'?
+      (en?'Keep practising. Your feedback will stay with this take.':'Можно тренироваться дальше. Разбор останется у этой попытки.'):'';
+  }
   function label(){
     lang.value=en?'en':'ru';
     find('label span').textContent=en?'What did you say?':'Что ты произнёс?';
     input.placeholder=en?'Type the words you practised':'Введи слова из отрывка';
     btn.textContent=busy?(en?'Checking…':'Проверяю…'):(en?'Check pronunciation':'Проверить произношение');
-    find('small').textContent=en?'Up to 12 seconds. Private, on-device check. First download about 137 MB. US dictionary. Hints may be inaccurate.':
-      'До 12 секунд. Проверка на устройстве, при первом запуске около 137 МБ. Словарь США. Подсказки могут быть неточными.';
+    find('small').textContent=busy?'':en?'Up to 12 seconds. On-device feedback, not a grade. US dictionary. First download about 137 MB.':
+      'До 12 секунд. Подсказки на устройстве по словарю США. При первом запуске около 137 МБ.';
+    updateProgress();
   }
-  function render(){
+  function render(auto=false){
     ShadowReview.stop();
-    form.querySelector('.sh-mentor')?.remove();
+    ShadowReview.remove(form);
     label();
     box.lang=en?'en':'ru';
-    box.textContent=busy?(en?'Listening for sounds and stress…':'Сопоставляю звуки и ударение…'):'';
-    if(!report||busy)return;
-    const rows=feedback(report,en);
-    if(reviewing)ShadowReview.show(box,rows,en,player);
+    box.replaceChildren();
+    if(!report)return;
+    const rows=busy?quickRows(report,en):feedback(report,en);
     for(const row of rows){
       const card=document.createElement('p'),title=document.createElement('strong');
       card.className='sh-'+row.kind;title.textContent=titles[row.kind][Number(en)];
-      card.append(title,row.line);box.append(card);
+      card.append(title,row.line);
+      if(row.part){
+        const listen=document.createElement('button');
+        listen.type='button';listen.className='sh-hear-word';
+        listen.textContent=(en?'▶ Hear your “':'▶ Мой вариант «')+row.part.word+(en?'”':'»');
+        listen.onclick=()=>ShadowReview.part(take?.preview||blob,row.part,listen,en,player);
+        const tip=document.createElement('button');
+        tip.type='button';tip.className='sh-hear-tip';
+        tip.textContent=en?'▶ Asya’s tip':'▶ Совет Аси';
+        tip.setAttribute('aria-label',tip.textContent.slice(2)+' · '+row.part.word);
+        card.append(document.createElement('br'),listen);
+        if(reviewing)card.append(tip);
+      }
+      box.append(card);
     }
+    if(reviewing&&!busy)ShadowReview.show(box,rows,en,player,{auto});
+    if(auto)form.dispatchEvent(new Event('sh-check-ready',{bubbles:true}));
   }
   const change=value=>{en=value==='en';render()};
   form.addEventListener('tutor-dismiss',()=>{
     reviewing=false;
-    form.querySelector('.sh-mentor')?.remove();
+    ShadowReview.remove(form);
   });
   lang.addEventListener('tutor-language',e=>change(e.detail));
   lang.onchange=()=>{
@@ -201,33 +320,54 @@ function attach(el,blob,phrase,{take,player}={}){
     report=cache.get(blob)?.text===input.value.trim()?cache.get(blob):null;
     render();
   };
+  function follow(data){
+    busy=btn.disabled=input.disabled=true;
+    report=data;
+    data.refresh=(stageOnly,auto=false)=>{
+      if(current()&&report===data){
+        busy=btn.disabled=input.disabled=data.pending;
+        if(stageOnly)updateProgress();else render(auto);
+      }
+    };
+    render();
+  }
   form.onsubmit=async e=>{
     e.preventDefault();
     const text=input.value.trim();
-    if(!text||busy||player?.busy())return;
+    if(!text||busy||(player?player.busy():window.micBusy?.()))return;
+    ShadowReview.unlock?.();
     player?.stop();reviewing=true;
-    if(report?.text===text&&!report.error){render();return}
-    busy=btn.disabled=input.disabled=true;render();
-    let data={text};
+    if(report?.text===text&&!report.error){render(true);return}
+    const data={text,pending:true,accent:player?.item?.accent};
+    cache.set(blob,data);
+    follow(data);
     try{
-      const track=await VL.analyse(blob);
-      if(!current())return;
+      // Reuse one offline decode for both pitch and phonemes. No speaker
+      // initialization should delay a check or contend with the microphone.
+      const context=new OfflineAudioContext(1,16000,16000);
+      const audio=await context.decodeAudioData(await blob.arrayBuffer());
+      const track=await VL.analyse(audio);
       data.track=track;
       if(track.rawDur>12.1)data.error='long';
       else if(track.voiced<.12||track.rawDur<.35)data.error='quiet';
       else{
-        const context=new OfflineAudioContext(1,16000,16000);
-        const audio=await context.decodeAudioData(await blob.arrayBuffer());
-        if(!current())return;
-        Object.assign(data,await run(audio.getChannelData(0).slice(),text));
+        if(take?.reference&&text===phrase)data.ref=take.reference;
+        data.refresh(false);
+        const samples=audio.getChannelData(0).slice();
+        const referenceSamples=await referenceForCheck(context,player,take,text===phrase);
+        Object.assign(data,await run(samples,text,referenceSamples,progress=>{
+          data.progress=progress;
+          data.refresh(true);
+        }));
         if(take?.reference&&text===phrase)data.ref=take.reference;
       }
     }catch{data.error='model'}
-    if(!current())return;
-    report=data;cache.set(blob,data);
-    busy=btn.disabled=input.disabled=false;render();
+    data.pending=false;
+    data.refresh(false,true);
+    delete data.refresh;
   };
+  if(report?.pending){follow(report);return}
   render();
 }
-window.ShadowCoach={attach,feedback};
+window.ShadowCoach={attach,feedback,warm};
 })();

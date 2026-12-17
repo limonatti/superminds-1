@@ -3,6 +3,22 @@
 (function(root){
 'use strict';
 const labels='AA AE AH AO AW AY B CH D DH EH ER EY F G HH IH IY JH K L M N NG OW OY P R S SH T TH UH UW V W Y Z ZH'.split(' ');
+// Exclude button-handling silence from the phone model. Keep 100 ms of
+// context on both sides for fricatives. Replay still uses the original clock.
+function speechWindow(samples){
+  const hop=160,pad=10;
+  const power=new Float32Array(Math.ceil(samples.length/hop));
+  for(let i=0;i<samples.length;i++)power[Math.floor(i/hop)]+=samples[i]*samples[i];
+  const floor=Math.max(.0015**2*hop,Math.max(...power)*.025**2);
+  const first=power.findIndex(p=>p>=floor);
+  if(first<0)return {samples,offset:0};
+  let last=power.length-1;
+  while(last>first&&power[last]<floor)last--;
+  const start=Math.max(0,first-pad)*hop;
+  const end=Math.min((last+1+pad)*hop,samples.length);
+  if(end-start<4800)return {samples,offset:0};
+  return {samples:samples.subarray(start,end),offset:start/16000};
+}
 function normalize(samples){
   const mean=samples.reduce((a,b)=>a+b,0)/samples.length;
   const sd=Math.sqrt(samples.reduce((a,b)=>a+(b-mean)**2,0)/samples.length);
@@ -68,23 +84,43 @@ function energy(samples,sound){
   const part=samples.subarray(Math.max(0,center-480),center+480);
   return Math.sqrt(part.reduce((n,y)=>n+y*y,0)/part.length);
 }
-function compare(target,heard,samples){
+function compare(target,heard,samples,referenceHeard){
   const {steps,cost}=align(target,heard);
   if(!heard.length||cost>steps.length*.32||steps.filter(x=>x.sound?.p>.6).length<steps.length*.65)return null;
+  // A deletion, an extra phone, or a patch of uncertain speech makes a local
+  // dictionary match ambiguous. In particular, alignment skips insertions.
+  const reference=referenceHeard?align(target,referenceHeard):null;
+  const reliable=(parts,sequence,min,path)=>{
+    if(parts.some(s=>!s.sound||s.sound.p<min))return false;
+    const start=sequence.indexOf(parts[0].sound),end=start+parts.length;
+    if(parts.some((s,n)=>sequence[start+n]!==s.sound))return false;
+    // An unassigned sound at a word boundary affects both neighbours.
+    const first=path.indexOf(parts[0]),after=first+parts.length;
+    if(first===0?start!==0:!start||path[first-1].sound!==sequence[start-1])return false;
+    if(after===path.length?end!==sequence.length:end===sequence.length||path[after].sound!==sequence[end])return false;
+    return true;
+  };
   const sounds=[],stress=[],matched=[];
   for(const [i,word] of target.entries()){
     const parts=steps.filter(x=>x.index===i);
     const mismatch=parts.filter(x=>x.sound?.name!==x.name);
-    if(!mismatch.length&&parts.length>=2&&parts.every(s=>s.sound.p>=.78))matched.push(word.word);
+    if(!parts.length||!reliable(parts,heard,.88,steps))continue;
+    if(!mismatch.length&&parts.length>=2&&parts.every(s=>s.sound.p>=.95))matched.push(word.word);
     if(mismatch.length===1&&parts.length>=3&&word.variants.length===1){
       const s=mismatch[0];
       // Single-frame spikes gave false alerts on /s/ and /θ/ in short takes.
-      if(s.sound?.p>=.95&&s.sound.end-s.sound.t>=.019&&s.stress!=='0'){
-        sounds.push({word:word.word,expected:s.name,heard:s.sound.name,at:s.sound.t});
+      // Require the actual licensed speaker to support a proposed contrast
+      // when a reference exists, even if their accent differs from the lexicon.
+      const original=reference?.steps.filter(x=>x.index===i);
+      const verified=!reference||(reference.cost<=reference.steps.length*.32&&original.length===parts.length&&
+        reliable(original,referenceHeard,.80,reference.steps)&&original.every((x,n)=>x.sound.name===parts[n].name));
+      if(verified&&s.sound.p>=.95&&s.sound.end-s.sound.t>=.019&&s.stress!=='0'){
+        sounds.push({word:word.word,expected:s.name,heard:s.sound.name,at:s.sound.t,
+          from:Math.max(0,parts[0].sound.t-.12),to:parts.at(-1).sound.end+.16,verified:!!reference});
       }
     }
     const vowels=parts.filter(s=>s.stress!=null);
-    if(mismatch.length||vowels.length<2||word.variants.length!==1||vowels.some(s=>s.sound.p<.75))continue;
+    if(mismatch.length||vowels.length<2||word.variants.length!==1||vowels.some(s=>s.sound.p<.94))continue;
     const primary=vowels.findIndex(s=>s.stress==='1');
     if(primary<0)continue;
     const strengths=vowels.map(s=>energy(samples,s.sound));
@@ -92,9 +128,12 @@ function compare(target,heard,samples){
     const prominent=peak!==primary&&strengths[peak]>strengths[primary]*1.65&&vowels[peak].stress==='0'?peak+1:null;
     stress.push({word:word.word,primary:primary+1,prominent});
   }
-  return {sounds,stress,matched};
+  // Praise a repeated word only if every occurrence was unambiguous.
+  const consistent=[...new Set(matched)].filter(word=>
+    matched.filter(w=>w===word).length===target.filter(t=>t.word===word).length);
+  return {sounds,stress,matched:consistent};
 }
-const api={normalize,reference,decode,compare};
+const api={normalize,reference,decode,compare,speechWindow};
 if(typeof module!=='undefined')module.exports=api;
 else root.ShadowPhones=api;
 })(globalThis);

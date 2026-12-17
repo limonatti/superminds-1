@@ -387,29 +387,42 @@
   #shRecord #shCompare,#shRecord #shMic{font-size:13px;padding-inline:6px}
 }
 
+.sh-coach .sh-loading{padding:10px 12px;border-radius:10px;background:var(--color-surface);font:750 14px/1.45 var(--font-body)}
+.sh-loading progress{display:block;width:100%;height:9px;accent-color:var(--color-accent);margin:4px 0 6px}
+.sh-loading strong{color:var(--color-accent)}
+.sh-response :is(.sh-hear-word,.sh-hear-tip){padding:6px 10px;font-size:13px;min-height:36px;margin:9px 6px 0 0;background:var(--color-accent-100);color:var(--color-accent);border-color:var(--color-accent);overflow-wrap:anywhere}
 /* Only the learner's requested review has a tutor portrait. */
-.sh .sh-result{display:flex;align-items:flex-start;gap:14px;min-width:0}
+.sh .sh-result{display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px;min-width:0;container-type:inline-size}
 .sh .sh-result:has(.sh-response:empty){display:none}
-.sh .sh-mentor{flex:0 0 clamp(122px,24%,168px);min-width:0;display:grid;justify-items:center;gap:7px;position:sticky;top:68px;text-align:center}
-.sh .sh-mentor strong{font-size:14px;color:var(--color-accent)}
-.sh .sh-mentor button{width:100%;font-size:14px;white-space:normal;line-height:1.2;padding:8px 5px}
-.sh .sh-face{display:block;width:100%;max-width:144px;height:auto}
-.sh .sh-mentor .sh-mouth{transform-origin:92px 109px;transform:scaleY(var(--mouth,1));transition:transform .08s linear}
-.sh .sh-result .sh-response{min-width:0;flex:1}
-.sh .sh-result .sh-response .sh-active{background:var(--color-accent-100);box-shadow:inset 3px 0 var(--color-accent)}
+.sh .sh-mentor{flex:0 0 clamp(176px,32%,244px);min-width:0;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:8px;position:sticky;top:68px;overflow-wrap:anywhere}
+.sh-mentor .sh-avatar{min-width:0;width:100%;position:relative}
+.sh-mentor .sh-avatar canvas{display:block;aspect-ratio:400/464;width:100%;height:auto;border-radius:12px}
+.sh-mentor .sh-avatar canvas.sh-projected{position:relative;z-index:1;clip-path:inset(0 1px round 12px)}
+.sh-mentor .sh-avatar video[data-asya-feedback]{position:absolute;top:0;left:0;width:100%;height:auto;aspect-ratio:400/464;border-radius:12px;pointer-events:none}
+.sh-mentor .sh-avatar video[data-asya-feedback][hidden]{display:none}
+.sh-mentor .sh-view{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;margin-top:4px;font-size:12px}
+.sh-mentor .sh-view input{margin:0;padding:0;min-height:32px;accent-color:var(--color-accent);border:none;cursor:ew-resize}
+.sh-mentor .sh-feedback{display:grid;gap:6px;min-width:0;justify-items:center;text-align:center}
+.sh-mentor .sh-feedback strong{font-size:15px;color:var(--color-accent)}
+.sh-mentor .sh-feedback small{font-size:12px;font-weight:600;line-height:1.35}
+.sh-mentor .sh-feedback-play{width:100%;font-size:14px;white-space:normal;line-height:1.25;padding:8px 5px}
+.sh-mentor .sh-portrait-toggle{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;line-height:1.2;min-height:32px}
+.sh-mentor .sh-portrait-toggle input{width:16px;height:16px;min-height:0;accent-color:var(--color-accent);margin:0;padding:0}
+.sh-mentor .sh-feedback-state,.sh-mentor .sh-feedback-text{grid-column:1/-1;font-size:14px;line-height:1.45}
+.sh-mentor .sh-feedback-text{padding:9px 12px;background:var(--color-bg);border-radius:9px;font-weight:650}
+.sh-mentor .sh-feedback-text:empty{display:none}
+.sh-mentor.sh-generating .sh-feedback-play{background:var(--color-surface);border-color:var(--color-accent);color:var(--color-accent)}
+.sh .sh-result .sh-response{min-width:0;flex:1 1 268px}
 .sh .sh-coach .sh-response .sh-plus{background:#edf6ee}
-.sh .sh-result .sh-mentor.speaking .sh-eyes{animation:shBlink 4.1s infinite;transform-origin:90px 82px}
-@keyframes shBlink{0%,92%,96%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
-@media(prefers-reduced-motion:reduce){
-  .sh .sh-result .sh-mentor.speaking .sh-eyes{animation:none}
-  .sh .sh-mentor .sh-mouth{transform:none;transition:none}
-}
-@media(max-width:600px){
- .sh .sh-result{gap:9px}
- .sh .sh-mentor{flex-basis:86px;gap:5px}
- .sh .sh-mentor strong{font-size:12px}
- .sh .sh-mentor button{min-height:42px;font-size:12px;padding-inline:2px}
+.sh .sh-result .sh-response .sh-active{background:var(--color-accent-100);box-shadow:inset 3px 0 var(--color-accent)}
+@container (max-width:530px){
+ .sh .sh-mentor{flex:1 1 100%;grid-template-columns:42% minmax(0,1fr);gap:10px;position:static}
+ .sh .sh-mentor:has(.sh-avatar[hidden]){grid-template-columns:minmax(0,1fr)}
+ .sh-mentor .sh-feedback-play{font-size:13px}
  .sh .sh-result .sh-response p{font-size:14px;padding:8px}
+}
+@container (max-width:360px){
+ .sh-mentor .sh-view{grid-template-columns:minmax(0,1fr);text-align:center;gap:0}
 }
 
 /* A single readable transcript, directly below the recording. */
