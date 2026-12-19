@@ -15,6 +15,20 @@ for(const [page,tracks] of Object.entries(wbPages))for(const track of tracks)tra
 for(const p of D.books.sb.pages.filter(p=>p.page>=148&&p.page<=165))for(const match of p.text.matchAll(/TRACKS?\s+(\d+)(?:\s*&\s*(\d+))?/g))for(const track of match.slice(1).filter(Boolean))transcript['sb:'+track]={kind:'script',pages:[p.id,...(p.page<165?[p.id+1]:[])]};
 for(const media of D.media){const id=media.book+':'+media.track;if(!transcript[id])transcript[id]={kind:'printed',pages:D.books[media.book].pages.filter(p=>media.pages.includes(p.page)).map(p=>p.id)}}
 const regions=JSON.parse(fs.readFileSync(base+'data/transcript-regions.json'));for(const [track,boxes] of Object.entries(regions))transcript['wb:'+track].regions=boxes;
+// SB Unit 3: the four scripts end on printed p. 151. Track 57 uses the box on p. 27.
+// Coordinates relative to the transcript viewer's 1281 x 1643 SVG canvas.
+const sb27Regions = {
+  "55": [154, 0.087, 0.078, 0.394, 0.314],
+  "56": [154, 0.087, 0.393, 0.394, 0.123],
+  "57": [30, 0.502, 0.249, 0.408, 0.157],
+  "58": [154, 0.087, 0.517, 0.394, 0.252],
+  "59": [154, 0.087, 0.77, 0.394, 0.084]
+};
+for (const [track, [page, ...box]] of Object.entries(sb27Regions)) {
+  const entry = transcript['sb:' + track];
+  entry.pages = [page];
+  entry.regions = [{page, box}];
+}
 fs.writeFileSync(base+'assets/transcripts.js','window.OUTCOMES_TRANSCRIPTS='+JSON.stringify(transcript)+';\n');
 const personal=e=>e.responseMode==='oral'||(e.check.mode!=='items'&&e.kind!=='writing'&&!/\bwrite|\bcomplete|\bcorrect|\bspell|\bfill|\brewrite/i.test(e.instruction));
 const baseline=JSON.parse(fs.readFileSync('scripts/outcomes-audit/typing-baseline.json'));

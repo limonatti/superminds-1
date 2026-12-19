@@ -11,7 +11,7 @@ function spec(e,source={}){
  let wordBank=source.wordBank||[];const box=/\bbox[.!]?\s*\n([\s\S]+)/i.exec(text);
  if(box){const lines=[];for(const line of box[1].split('\n').slice(0,4)){if(!/^[A-Za-z’' ,–-]+$/.test(line.trim()))break;lines.push(line)}const words=[...new Set(lines.join(' ').split(/\s+/).filter(Boolean))];if(words.length>=2&&words.length<=24&&fields.length&&fields.every(f=>typeof f.key==='string'&&!f.soft&&!f.match&&words.some(w=>norm(w)===norm(f.key))))wordBank=words}
  return fields.map((f,i)=>{
-  const r={kind:'text',prompt:''},key=Array.isArray(f.key)?f.key[0]:f.key;if(f.self||f.soft||f.given||e.practice?.parts?.[i])return r;
+  const r={kind:'text',prompt:e.practice?.prompts?.[i]||''},key=Array.isArray(f.key)?f.key[0]:f.key;if(f.self||f.soft||f.given||e.practice?.parts?.[i])return r;
   if(e.practice?.compose?.[i])return {...r,kind:'compose'};
   if(e.practice?.choices?.[i])return {...r,kind:'choice',options:e.practice.choices[i]};
   if(e.practice?.orders?.[i])return {...r,kind:'order',tokens:e.practice.orders[i]};
