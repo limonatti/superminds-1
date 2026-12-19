@@ -11,11 +11,26 @@ function mount(host,exercise,values=[],reflection=''){
  const fields=exercise.answerSpec?.length?exercise.answerSpec:exercise.responseFields||[];
  if(model.type==='fields'){
   fields.forEach((field,i)=>{
-   const row=make('label',undefined,'answer-row field-row');row.append(make('span',field.label));
+   const suggestion=model.alternatives?.[i];
+   const row=make(suggestion?'div':'label',undefined,suggestion?'answer-row field-row cf-authored-row':'answer-row field-row');
+   row.append(make('span',field.label+(suggestion?' · '+suggestion.prompt:''),suggestion?'interaction-prompt cf-authored-prompt':undefined));
    const multiline=field.long||field.kind==='set'||!exercise.answerSpec?.length;
    const input=make(multiline?'textarea':'input');input.dataset.answer='';input.value=values[i]||'';input.setAttribute('aria-label','Ответ '+field.label);input.autocomplete='off';input.spellcheck=false;input.maxLength=field.long?12000:4000;
    if(multiline)input.rows=field.long?6:2;else input.type='text';
    if(field.kind==='set')input.placeholder='Ответы через ;';
+   if(suggestion){
+    const choices=make('div',undefined,'choice-buttons');choices.style.marginBottom='12px';
+    choices.setAttribute('role','group');choices.setAttribute('aria-label',suggestion.prompt);
+    const actions=suggestion.options.map(option=>{
+     const item=button(option);choices.append(item);
+     item.onclick=()=>{input.value=option;emit(input);};
+     return item;
+    });
+    const refresh=()=>actions.forEach(b=>b.setAttribute('aria-pressed',String(input.value===b.textContent)));
+    input.addEventListener('input',refresh);refresh();
+    input.placeholder='Можно вписать свой вариант';input.setAttribute('aria-label',field.label+' · '+suggestion.prompt);
+    row.append(choices);
+   }
    row.append(input);host.append(row);
   });return true;
  }

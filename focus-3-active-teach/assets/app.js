@@ -70,7 +70,7 @@ function openExercise(id){
  if(mixed)$('#fields').insertAdjacentHTML('beforeend',`<label class="reflection-label" for="reflection">Объяснения и собственные примеры · проверяет преподаватель</label><textarea id="reflection" maxlength="12000" placeholder="Напиши свободную часть ответа…">${esc(restored.reflection)}</textarea>`);
  if(active.personalChoices)$('#fields').insertAdjacentHTML('beforeend',`<fieldset class="personal-choices"><legend>Верно для меня · без оценки</legend>${active.personalChoices.map((t,i)=>`<label><input type="checkbox" data-personal="${i}" ${(responses[id]?.personalChecks||[]).includes(i)?'checked':''}><span>Пункт ${i+1} — верно для меня</span></label>`).join('')}</fieldset>`);
  if(previousAnswers.length)$('#fields').insertAdjacentHTML('beforeend',`<details class="previous-answers"><summary>Ранее сохранённые ответы</summary><p>Поля задания уточнены. Твои предыдущие ответы сохранены; перенеси нужные в новые поля для проверки.</p>${previousAnswers.map(r=>`<ol>${r.values.map((v,i)=>`<li>${r.labels?.[i]?esc(r.labels[i])+': ':''}${esc(v||'—')}</li>`).join('')}</ol>${r.reflection?`<p>${esc(r.reflection)}</p>`:''}`).join('')}</details>`);
- $('#check').hidden=!automatic;$('#keyPanel').open=false;$('#keyText').textContent=active.key;$('#feedback').textContent='';
+ $('#check').hidden=!automatic;$('#keyPanel').open=false;$('#keyText').textContent=active.key+(active.checkedTranscript?'\n\nИнтервью · '+active.audioTracks[0]+'\n'+active.checkedTranscript:'');$('#feedback').textContent='';
  $('#saveAnswer').textContent=active.responseMode==='oral'?(responses[id]?.completed?'Снять отметку выполнения':'Отметить выполнение'):'Сохранить ответ';if(active.responseMode==='oral')$('#saveAnswer').setAttribute('aria-pressed',String(!!responses[id]?.completed));else $('#saveAnswer').removeAttribute('aria-pressed');$('#resetAnswer').hidden=active.responseMode==='oral';updateKey();
  $$('[data-personal]').forEach(el=>el.addEventListener('change',()=>save(false)));
  $$('[data-answer],#reflection').forEach(el=>el.addEventListener('input',()=>{clearMarking();save(false);}));
@@ -174,7 +174,12 @@ async function loadHomework(){
 }
 (async()=>{
  workStore=new CourseWorkStore({course:"focus-3",legacy(u){try{return JSON.parse(localStorage.getItem(NS+':'+(u?.id||'guest'))||'{}')}catch{return {}}},onStatus:status,onAccountChange:()=>CourseWorkUI.accountChanged(),onChange(rows,change){responses=rows;if(ready&&change.remote){renderProgress();if(active&&$('#exercise').open&&shownRecord!==JSON.stringify(rows[active.id]||{}))openExercise(active.id);}}});
- await workStore.start();user=workStore.user;responses=workStore.records;storageKey=workStore.key();CourseWorkUI.bind(workStore,()=>{save(false);return sync()});
+ await workStore.start();user=workStore.user;responses=workStore.records;storageKey=workStore.key();CourseWorkUI.bind(workStore,()=>{
+  const complete=active?.reviewAfterSave && $('#exercise').open &&
+   active.responseFields?.length && $$('[data-answer]').length===active.responseFields.length &&
+   $$('[data-answer]').every(input=>input.value.trim());
+  save(!!complete);return sync();
+ });
  ready=true;page=params.has('page')?D.pages.find(p=>p.book===book&&p.page===Number(params.get('page'))):null;if(page)unit=String(page.unit);render();persist();assigner=window.Focus3Assign.create({getUser:()=>user,getPage:()=>page,onChange:updateAssignMarkers});assigner.init();await loadHomework();const wanted=params.get('ex');if(wanted&&page.exercises.some(e=>e.id===wanted))openExercise(wanted);})();
 function renderMaterials(){const category=$('#resourceCategory').value,query=$('#resourceSearch').value.toLowerCase();$('#resourceList').innerHTML=D.resources.filter(r=>r.category===category&&r.title.toLowerCase().includes(query)).map(r=>`<a class="resource" href="${esc(r.path)}" target="_blank" rel="noopener">${esc(r.title)} ↗</a>`).join('')||'<p>Материалов по этому запросу нет.</p>';}
 $('#materials').onclick=()=>{renderMaterials();$('#materialsDialog').showModal();};$('#closeMaterials').onclick=()=>$('#materialsDialog').close();$('#resourceCategory').onchange=renderMaterials;$('#resourceSearch').oninput=renderMaterials;
