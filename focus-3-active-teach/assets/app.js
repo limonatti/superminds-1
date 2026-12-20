@@ -55,6 +55,11 @@ function openExercise(id){
  $('#exerciseTitle').textContent=`Упражнение ${active.label}`;$('#exerciseLocation').textContent=`${book==='sb'?'Student’s Book':book==='ws'?'Word Store':'Workbook'} · стр. ${page.page}`;
  $('#exerciseAudio').innerHTML=(active.audioTracks||page.tracks).map(t=>`<label>Трек ${esc(t)}<audio controls preload="none" src="${audioPath(t)}"></audio></label>`).join('');$('#fullPage').setAttribute('aria-pressed','false');$('#exerciseImage').src=page.image;$('#exerciseImage').onload=resizeCrop;
  const restored=M.saved(active,responses[id]);previousAnswers=restored.previous;
+ // The older number task omitted 313. Keep the existing last response with “3 or 4”.
+ const order=active.legacySlotOrder;
+ if(order && restored.values.length===order.length-1){
+  restored.values=order.map(i=>i===null?'':restored.values[i]??'');
+ }
  const vals=restored.values,spec=active.answerSpec||[],automatic=spec.length>0,mixed=active.marking.mode==='mixed';
  $('#instruction').textContent=active.marking.instruction||(automatic?'Впиши ответы в поля с номерами из задания. Несколько пропусков одного пункта разделяй запятой.':'Выполни задание по условию. Сохрани письменный ответ или заметки для устного ответа.');
  if(!active.nativeInteraction&&spec.some(f=>f.kind==='set'))$('#instruction').textContent+=' В полях «Список» разделяй ответы точкой с запятой; порядок не важен.';
@@ -70,7 +75,7 @@ function openExercise(id){
  if(mixed)$('#fields').insertAdjacentHTML('beforeend',`<label class="reflection-label" for="reflection">Объяснения и собственные примеры · проверяет преподаватель</label><textarea id="reflection" maxlength="12000" placeholder="Напиши свободную часть ответа…">${esc(restored.reflection)}</textarea>`);
  if(active.personalChoices)$('#fields').insertAdjacentHTML('beforeend',`<fieldset class="personal-choices"><legend>Верно для меня · без оценки</legend>${active.personalChoices.map((t,i)=>`<label><input type="checkbox" data-personal="${i}" ${(responses[id]?.personalChecks||[]).includes(i)?'checked':''}><span>Пункт ${i+1} — верно для меня</span></label>`).join('')}</fieldset>`);
  if(previousAnswers.length)$('#fields').insertAdjacentHTML('beforeend',`<details class="previous-answers"><summary>Ранее сохранённые ответы</summary><p>Поля задания уточнены. Твои предыдущие ответы сохранены; перенеси нужные в новые поля для проверки.</p>${previousAnswers.map(r=>`<ol>${r.values.map((v,i)=>`<li>${r.labels?.[i]?esc(r.labels[i])+': ':''}${esc(v||'—')}</li>`).join('')}</ol>${r.reflection?`<p>${esc(r.reflection)}</p>`:''}`).join('')}</details>`);
- $('#check').hidden=!automatic;$('#keyPanel').open=false;$('#keyText').textContent=active.key+(active.checkedTranscript?'\n\nИнтервью · '+active.audioTracks[0]+'\n'+active.checkedTranscript:'');$('#feedback').textContent='';
+ $('#check').hidden=!automatic;$('#keyPanel').open=false;$('#keyText').textContent=active.key+(active.checkedTranscript?'\n\n'+(active.transcriptTitle||'Интервью')+' · '+active.audioTracks[0]+'\n'+active.checkedTranscript:'');$('#feedback').textContent='';
  $('#saveAnswer').textContent=active.responseMode==='oral'?(responses[id]?.completed?'Снять отметку выполнения':'Отметить выполнение'):'Сохранить ответ';if(active.responseMode==='oral')$('#saveAnswer').setAttribute('aria-pressed',String(!!responses[id]?.completed));else $('#saveAnswer').removeAttribute('aria-pressed');$('#resetAnswer').hidden=active.responseMode==='oral';updateKey();
  $$('[data-personal]').forEach(el=>el.addEventListener('change',()=>save(false)));
  $$('[data-answer],#reflection').forEach(el=>el.addEventListener('input',()=>{clearMarking();save(false);}));
@@ -78,14 +83,20 @@ function openExercise(id){
  window.ExerciseSource.columns($('#exercise'),$('#solutionColumns'),$('#solutionOriginal'),$('#solutionColumns .focus-responses'));window.ExerciseSource.mount($('#solutionOriginal'),active.id);if(!$('#exercise').open)$('#exercise').showModal();document.body.classList.add('focus-exercise-open');window.ExerciseSource.controls($('#solutionOriginal'));resizeCrop();updateAssignMarkers();
  // Every task opens with its own visible answer controls. Full-page scans
  // and the inline workbench must not push those controls below the task.
- window.ExercisePlay.attach({dialog:$('#exercise'),source:$('#solutionOriginal'),responses:$('#solutionColumns .focus-responses'),id:active.id,text:'',fields:[],native:true,reviewComplete:()=>M.canReveal(active,responses[active?.id])});
+ window.ExercisePlay.attach({dialog:$('#exercise'),source:$('#solutionOriginal'),responses:$('#solutionColumns .focus-responses'),id:active.id,text:'',fields:[],native:true,reviewComplete:canReview});
  focusTaskSource();
  const panels=!$('#exercise .play-workbench');
  $('#exercise').classList.toggle('focus-task-panels',panels);$('#exerciseViews').hidden=!panels;exerciseView('answers');
  for(const selector of ['#solutionColumns','#solutionOriginal','#exerciseResponses'])$(selector).scrollTop=0;
  focusDialog();
 }
-function updateKey(){const allowed=M.canReveal(active,responses[active?.id]);$('#keyPanel').hidden=!allowed;$('#keyPanel').classList.toggle('play-key-locked',!allowed);if(!allowed)$('#keyPanel').open=false;}
+function canReview(){
+ const record=responses[active?.id];
+ if(active?.reviewAllFields && (record?.values?.length!==active.responseFields.length ||
+    !record.values.every(v=>String(v).trim())))return false;
+ return M.canReveal(active,record);
+}
+function updateKey(){const allowed=canReview();$('#keyPanel').hidden=!allowed;$('#keyPanel').classList.toggle('play-key-locked',!allowed);if(!allowed)$('#keyPanel').open=false;}
 function clearMarking(){$$('.answer-row').forEach(row=>{row.classList.remove('correct','incorrect');row.querySelector('.answer-result')?.remove();row.querySelector('[data-answer]')?.removeAttribute('aria-invalid');});$('#feedback').textContent='';}
 function save(explicit){
  if(!active||!ready)return;

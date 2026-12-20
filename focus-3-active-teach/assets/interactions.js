@@ -18,7 +18,11 @@ function mount(host,exercise,values=[],reflection=''){
    const input=make(multiline?'textarea':'input');input.dataset.answer='';input.value=values[i]||'';input.setAttribute('aria-label','Ответ '+field.label);input.autocomplete='off';input.spellcheck=false;input.maxLength=field.long?12000:4000;
    if(multiline)input.rows=field.long?6:2;else input.type='text';
    if(field.kind==='set')input.placeholder='Ответы через ;';
-   if(suggestion){
+   if(suggestion && !suggestion.options.length){
+    input.setAttribute('aria-label',field.label+' · '+suggestion.prompt);
+    input.placeholder='Пропущенные слова или число целиком';
+   }
+   if(suggestion?.options.length){
     const choices=make('div',undefined,'choice-buttons');choices.style.marginBottom='12px';
     choices.setAttribute('role','group');choices.setAttribute('aria-label',suggestion.prompt);
     const actions=suggestion.options.map(option=>{
