@@ -22,9 +22,9 @@ function capture(previous={}){
  const knownWords=wordList?qa('[data-known][aria-pressed="true"]',wordList).map(b=>b.dataset.known):previous.knownWords;
  return {...previous,knownWords,mode:q('#answerMode')?.value||'tap',oneAtATime:!!q('#taskOne')?.checked,step:current.step||0,stages:qa('[data-stage][aria-pressed="true"]').map(b=>b.dataset.stage),helpUsed:!!current.helpUsed,optionalNotes:q('#personalNotes')?.value??previous?.optionalNotes??''};
 }
-function enhance({exercise:e,record,save:onSave,course}){
+function enhance({exercise:e,record,save:onSave,course,priorValues}){
  current={e,step:record.practice?.step||0,helpUsed:record.practice?.helpUsed||false};save=onSave;
- const panel=q('.responsePanel'),fields=q('#responseFields'),ui=root.OutcomesInteractions.spec(e,root.OUTCOMES_INTERACTIONS?.[e.id]);
+ const panel=q('.responsePanel'),fields=q('#responseFields'),ui=root.OutcomesInteractions.responseSpec(e,root.OUTCOMES_INTERACTIONS?.[e.id]);
  const partsClickable=!!e.practice?.compose||Object.entries(e.practice?.parts||{}).some(([i,parts])=>parts.some(p=>p.options)||e.practice.bank||e.practice.banks?.[i]);
  const toolbar=document.createElement('div');toolbar.className='practiceSettings';
  toolbar.innerHTML=`<label><input type="checkbox" id="taskOne" ${record.practice?.oneAtATime!==false?'checked':''}> По одному пункту</label>${(partsClickable||ui.some(f=>f.options||f.kind==='order'))?'<label>Способ ответа <select id="answerMode"><option value="tap">Нажатия</option><option value="type">Ввод текста</option></select></label>':''}<label ${(partsClickable||ui.some(f=>f.kind==='order'||f.kind==='bank'||f.kind==='match'))?'':'hidden'}><input type="checkbox" id="taskDrag"> Перетаскивание</label><p>Нажатия работают пальцем, мышью и клавишами Tab + Enter. Переключение сохраняет ответы.</p>`;
@@ -41,10 +41,27 @@ function enhance({exercise:e,record,save:onSave,course}){
   const listening=/listen|repeat/i.test(e.instruction),speaking=/say|speak|talk|discuss|pairs|groups|partner|conversation|ask/i.test(e.instruction);
   const labels=e.practice?.stages??(listening?['Послушал(а) запись','Повторил(а) или ответил(а) вслух','Сравнил(а) с записью / примером']:speaking?['Выбрал(а) пример на странице','Составил(а) свой ответ вслух','Ответил(а) на все части задания']:['Рассмотрел(а) материал на странице','Подготовил(а) свой ответ','Сравнил(а) с примером / обсудил(а)']);
   activity.innerHTML='<h4>Мой маршрут</h4><p>Выполните задание на странице. Отмечайте пройденные шаги; это самопроверка без оценки.</p><div class="personalStages">'+labels.map((label,i)=>`<button type="button" data-stage="${i}" aria-pressed="${(record.practice?.stages||[]).includes(String(i))}">${safe(label)}</button>`).join('')+'</div>'+(e.responseMode==='oral'?`<details><summary>Заметка по желанию</summary><textarea id="personalNotes" aria-label="Личная заметка" rows="3">${safe(record.practice?.optionalNotes||'')}</textarea></details>`:'');fields.prepend(activity);
+  if(e.practice?.recall&&priorValues?.some(v=>v?.trim())){
+   const details=document.createElement('details'),title=document.createElement('summary'),list=document.createElement('ol');
+   title.textContent=e.practice.recallLabel;
+   priorValues.forEach((v,i)=>{
+    const item=document.createElement('li'),prompt=e.practice.recallPrompts?.[i];
+    item.textContent=prompt?prompt.replace('___',()=>v||'___'):v||'…';
+    list.append(item);
+   });
+   details.append(title,list);
+   activity.prepend(details);
+  }
   if(e.practice?.knownWords){
    const group=document.createElement('fieldset');
    group.className='knownWords';
    group.innerHTML='<legend>Отметь знакомые слова</legend><div class="exerciseChoices"></div>';
+   if(e.practice.knownWordsLabel)q('legend',group).textContent=e.practice.knownWordsLabel;
+   const updateLimit=()=>{
+    if(!e.practice.knownLimit)return;
+    const full=qa('[aria-pressed="true"]',group).length>=e.practice.knownLimit;
+    for(const b of qa('[data-known]',group))b.disabled=full&&b.getAttribute('aria-pressed')!=='true';
+   };
    for(const word of e.practice.knownWords){
     const button=document.createElement('button');
     button.type='button';
@@ -53,11 +70,11 @@ function enhance({exercise:e,record,save:onSave,course}){
     button.setAttribute('aria-pressed',String(record.practice?.knownWords?.includes(word)??false));
     button.onclick=()=>{
      button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'));
-     save();
+     updateLimit();save();
     };
     group.querySelector('.exerciseChoices').append(button);
    }
-   activity.prepend(group);
+   updateLimit();activity.prepend(group);
   }
   qa('[data-stage]').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');save()});if(q('#personalNotes'))q('#personalNotes').oninput=save;
  }
@@ -94,7 +111,7 @@ function composeField(i,config){
  const render=()=>{const values=input.value?input.value.split(/,\s*/):[];host.innerHTML=Array.from({length:Math.max(config.rows,values.length)},(_,row)=>{const parts=config.columns.length===1?[values[row]||'']:(values[row]||'').split(config.join);return `<fieldset><legend>${safe(config.label)} ${row+1}</legend>${config.columns.map((column,col)=>{const value=parts[col]||'',options=column.options.includes(value)||!value?column.options:[value,...column.options];return `<label>${safe(column.label)}<select data-compose="${i}:${row}:${col}"><option value="">—</option>${options.map(v=>`<option value="${safe(v)}" ${v===value?'selected':''}>${safe(v)}</option>`).join('')}</select></label>`}).join('')}</fieldset>`}).join('');qa('select',host).forEach(el=>el.onchange=()=>{input.value=qa('fieldset',host).map(row=>qa('select',row).map(s=>s.value).filter(Boolean).join(config.join)).filter(Boolean).join(', ');host.lastValue=input.value;input.dispatchEvent(new Event('input',{bubbles:true}))});host.lastValue=input.value};
  host.refresh=()=>{if(host.lastValue!==input.value)render()};render();
 }
-function setMode(){const typed=q('#answerMode')?.value==='type';q('.responsePanel')?.classList.toggle('typedAnswers',typed);qa('.responseField:not(.printedExample)').forEach(box=>{const input=q('[data-response]',box);if(!input)return;const composer=q('.menuComposer',box);if(composer){composer.hidden=typed;input.hidden=!typed;if(!typed)composer.refresh();return;}if(q('[data-part]',box)){qa('[data-part]',box).forEach(p=>p.readOnly=!typed&&!!q(`[data-part-for="${p.dataset.part}"]`,box));return;}const ui=root.OutcomesInteractions.spec(current.e,root.OUTCOMES_INTERACTIONS?.[current.e.id])[+input.dataset.response];if(input.tagName==='INPUT'&&['choice','multi','order','bank','match'].includes(ui?.kind)){input.type=typed||['bank','match'].includes(ui.kind)?'text':'hidden';input.readOnly=!typed&&['bank','match'].includes(ui.kind)}})}
+function setMode(){const typed=q('#answerMode')?.value==='type';q('.responsePanel')?.classList.toggle('typedAnswers',typed);qa('.responseField:not(.printedExample)').forEach(box=>{const input=q('[data-response]',box);if(!input)return;const composer=q('.menuComposer',box);if(composer){composer.hidden=typed;input.hidden=!typed;if(!typed)composer.refresh();return;}if(q('[data-part]',box)){qa('[data-part]',box).forEach(p=>p.readOnly=!typed&&!!q(`[data-part-for="${p.dataset.part}"]`,box));return;}const ui=root.OutcomesInteractions.responseSpec(current.e,root.OUTCOMES_INTERACTIONS?.[current.e.id])[+input.dataset.response];if(input.tagName==='INPUT'&&['choice','multi','order','bank','match'].includes(ui?.kind)){input.type=typed||['bank','match'].includes(ui.kind)?'text':'hidden';input.readOnly=!typed&&['bank','match'].includes(ui.kind)}})}
 function showStep(){const rows=qa('#responseFields > .responseField:not(.printedExample)'),enabled=q('#taskOne')?.checked&&rows.length>1;current.step=Math.max(0,Math.min(current.step,rows.length-1));rows.forEach((el,i)=>el.hidden=enabled&&i!==current.step);const nav=q('.responseStepper');nav.hidden=!enabled;q('span',nav).textContent=`Пункт ${current.step+1} из ${rows.length}`;q('[data-step="-1"]',nav).disabled=current.step===0;q('[data-step="1"]',nav).disabled=current.step>=rows.length-1;root.OutcomesFocus?.sync()}
 function addTranscript(audio,course,host){const m=course.media.find(m=>(typeof audio==='string'?audio:audio.getAttribute('src'))===m.path);if(!m)return;const entry=root.OUTCOMES_TRANSCRIPTS?.[m.book+':'+m.track];const d=document.createElement('details');d.className='audioTranscript';d.innerHTML=`<summary>Текст записи ${safe(m.track)}</summary><p>${entry?.kind==='printed'?'Текст / слова записи напечатаны в самом задании.':'Оригинальная расшифровка из книги. Номер трека указан на странице; продолжение может быть на следующей.'}</p>`;
  for(const region of entry?.regions||[]){const p=course.books[m.book].pages.find(p=>p.id===region.page);if(!p)continue;const [x,y,width,height]=region.box;d.insertAdjacentHTML('beforeend',`<svg class="transcriptCrop" role="img" aria-label="Оригинальный текст записи ${safe(m.track)} · стр. ${p.page}" viewBox="${x*1281} ${y*1643} ${width*1281} ${height*1643}"><image href="${safe(p.image)}" width="1281" height="1643"></image></svg>`)}

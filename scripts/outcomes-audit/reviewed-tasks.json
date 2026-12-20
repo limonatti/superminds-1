@@ -6349,11 +6349,11 @@
     {
       "n": 1,
       "x": 0.0695,
-      "y": 0.2209,
-      "instruction": "Say five things about you and your things with not.",
+      "y": 0.132,
+      "instruction": "Choose two activities.",
       "count": 1,
       "id": "sb-31-70-221",
-      "height": 0.0885,
+      "height": 0.1407,
       "kind": "answers",
       "book": "sb",
       "page": 28,
@@ -6363,13 +6363,28 @@
         "reason": "oral",
         "revision": "946caa9b63a6"
       },
-      "unit": 3
+      "unit": 3,
+      "audioTracks": [],
+      "practice": {
+        "knownWordsLabel": "Выберите два задания. Чтобы заменить одно, снимите отметку.",
+        "knownLimit": 2,
+        "knownWords": [
+          "Write or say all the adjectives you know.",
+          "Add eight different words to I’m …",
+          "Say five things about you and your things with not."
+        ],
+        "stages": [
+          "Выбрал(а) два задания",
+          "Выполнил(а) первое",
+          "Выполнил(а) второе"
+        ]
+      }
     },
     {
       "n": 2,
       "x": 0.0657,
       "y": 0.3094,
-      "instruction": "Look at the sentences. Then match the verbs in",
+      "instruction": "Look at the sentences. Then match the verbs in the box with the groups of words 1–3.",
       "count": 3,
       "id": "sb-31-66-309",
       "height": 0.6306,
@@ -6402,14 +6417,20 @@
       },
       "unit": 3,
       "practice": {
-        "note": "Ответьте по номерам задания. Можно изменить ответ и попробовать ещё раз.",
+        "note": "Подберите один глагол для всей группы.",
         "sourceControls": "Learner-page options transcribed during full-course typing audit, 2026-11-14",
         "bank": [
           "go",
           "take",
           "want"
+        ],
+        "prompts": [
+          "___ the bus / a photo / a shower / a long time",
+          "___ to the park every day / to the doctor / on holiday / shopping",
+          "___ a coffee / a new house / to go to China / to buy some clothes"
         ]
-      }
+      },
+      "audioTracks": []
     },
     {
       "n": 3,
@@ -6428,13 +6449,23 @@
         "reason": "oral",
         "revision": "946caa9b63a6"
       },
-      "unit": 3
+      "unit": 3,
+      "audioTracks": [
+        60
+      ],
+      "practice": {
+        "stages": [
+          "Послушал(а) запись 60",
+          "Повторил(а) все три группы фраз",
+          "Сверил(а) произношение с записью"
+        ]
+      }
     },
     {
       "n": 4,
       "x": 0.5133,
       "y": 0.1306,
-      "instruction": "Work in pairs. Take turns.",
+      "instruction": "Work in pairs. Take turns. Student A: say a verb. Student B: don’t look. Say a phrase.",
       "count": 1,
       "id": "sb-31-513-131",
       "height": 0.2255,
@@ -6447,7 +6478,15 @@
         "reason": "oral",
         "revision": "946caa9b63a6"
       },
-      "unit": 3
+      "unit": 3,
+      "audioTracks": [],
+      "practice": {
+        "stages": [
+          "Назвал(а) глагол из № 2",
+          "Поменялись ролями",
+          "Сказал(а) фразу по памяти"
+        ]
+      }
     },
     {
       "n": 5,
@@ -6466,7 +6505,8 @@
         "items": [
           {
             "label": "1",
-            "key": "has"
+            "key": "has",
+            "given": "My sister has two children."
           },
           {
             "label": "2",
@@ -6502,33 +6542,130 @@
           "page": 41
         },
         "note": "Впишите только ответы. Несколько пропусков одного пункта — по порядку через точку с запятой. В списках слов используйте запятые.",
-        "revision": "f0dd333cf73d"
+        "revision": "0cef333335a1"
       },
       "unit": 3,
       "practice": {
         "parts": {
           "7": [
             {
-              "label": "Ответ 1"
+              "label": "8a · Marc",
+              "options": [
+                "work",
+                "works"
+              ]
             },
             {
-              "label": "Ответ 2"
+              "label": "8b · He",
+              "options": [
+                "lives",
+                "live"
+              ]
             }
           ]
         },
         "separator": ";",
-        "note": "Ответьте по номерам задания. Можно изменить ответ и попробовать ещё раз."
-      }
+        "note": "В пункте 1 уже дан пример. В последнем предложении выберите две формы.",
+        "prompts": [
+          "",
+          "He ___ lots of money. (not have)",
+          "The number 30 bus ___ near my house. (go)",
+          "He ___ to university. (not go)",
+          "He ___ his job. (like)",
+          "My mother ___ big cities. (not like)",
+          "My dad ___ the bus to work. He walks. (not take)",
+          "My friend, Marc, ___ for Google. He ___ in San Francisco. (work / live)"
+        ],
+        "choices": {
+          "1": [
+            {
+              "label": "don’t have",
+              "value": "don’t have"
+            },
+            {
+              "label": "doesn’t have",
+              "value": "doesn’t have"
+            },
+            {
+              "label": "doesn’t has",
+              "value": "doesn’t has"
+            }
+          ],
+          "2": [
+            {
+              "label": "go",
+              "value": "go"
+            },
+            {
+              "label": "goes",
+              "value": "goes"
+            }
+          ],
+          "3": [
+            {
+              "label": "doesn’t go",
+              "value": "doesn’t go"
+            },
+            {
+              "label": "don’t go",
+              "value": "don’t go"
+            },
+            {
+              "label": "doesn’t goes",
+              "value": "doesn’t goes"
+            }
+          ],
+          "4": [
+            {
+              "label": "likes",
+              "value": "likes"
+            },
+            {
+              "label": "like",
+              "value": "like"
+            }
+          ],
+          "5": [
+            {
+              "label": "don’t like",
+              "value": "don’t like"
+            },
+            {
+              "label": "doesn’t likes",
+              "value": "doesn’t likes"
+            },
+            {
+              "label": "doesn’t like",
+              "value": "doesn’t like"
+            }
+          ],
+          "6": [
+            {
+              "label": "doesn’t takes",
+              "value": "doesn’t takes"
+            },
+            {
+              "label": "doesn’t take",
+              "value": "doesn’t take"
+            },
+            {
+              "label": "don’t take",
+              "value": "don’t take"
+            }
+          ]
+        }
+      },
+      "audioTracks": []
     },
     {
       "n": 6,
       "x": 0.5133,
       "y": 0.5422,
-      "instruction": "Make six negative sentences about people you",
-      "count": 1,
+      "instruction": "Make six negative sentences about people you know. Use these verbs.",
+      "count": 6,
       "id": "sb-31-513-542",
       "height": 0.0694,
-      "kind": "answers",
+      "kind": "writing",
       "book": "sb",
       "page": 28,
       "quiz": false,
@@ -6541,7 +6678,16 @@
         },
         "revision": "1ce74829ac27"
       },
-      "unit": 3
+      "unit": 3,
+      "audioTracks": [],
+      "responseLabels": [
+        "1 · go",
+        "2 · have",
+        "3 · live",
+        "4 · take",
+        "5 · want",
+        "6 · work"
+      ]
     },
     {
       "n": 7,
@@ -6560,7 +6706,17 @@
         "reason": "oral",
         "revision": "946caa9b63a6"
       },
-      "unit": 3
+      "unit": 3,
+      "audioTracks": [],
+      "practice": {
+        "recall": "sb-31-513-542",
+        "recallLabel": "Мои предложения из № 6",
+        "stages": [
+          "Сказал(а) свои предложения",
+          "Послушал(а) партнёра или повторил(а) по памяти",
+          "Проверил(а) отрицания с doesn’t"
+        ]
+      }
     }
   ],
   "sb:32": [
@@ -6568,7 +6724,7 @@
       "n": 8,
       "x": 0.0615,
       "y": 0.622,
-      "instruction": "Read five things people want. Tick (v) the things",
+      "instruction": "Read five things people want. Tick (✓) the things you want.",
       "count": 1,
       "id": "sb-32-62-622",
       "height": 0.04,
@@ -6581,7 +6737,23 @@
         "reason": "personal",
         "revision": "af877e929493"
       },
-      "unit": 3
+      "unit": 3,
+      "audioTracks": [],
+      "practice": {
+        "knownWordsLabel": "Отметьте, чего хотите вы",
+        "knownWords": [
+          "I want to be happy.",
+          "I want to be well and live a long life.",
+          "I want more free time.",
+          "I want more money.",
+          "I want a good job."
+        ],
+        "stages": [
+          "Прочитал(а) пять высказываний",
+          "Отметил(а) подходящие мне фразы",
+          "Проверил(а) свой выбор"
+        ]
+      }
     },
     {
       "n": 9,
@@ -6601,42 +6773,76 @@
           {
             "label": "1",
             "key": "a new mobile phone",
-            "soft": true
+            "soft": true,
+            "reviewOptions": [
+              "some clothes",
+              "a new mobile phone",
+              "a car"
+            ]
           },
           {
             "label": "2",
             "key": "no",
-            "soft": true
+            "soft": true,
+            "reviewOptions": [
+              "yes",
+              "no"
+            ]
           },
           {
             "label": "3",
             "key": "yes",
-            "soft": true
+            "soft": true,
+            "reviewOptions": [
+              "yes",
+              "no"
+            ]
           },
           {
             "label": "4",
             "key": "no",
-            "soft": true
+            "soft": true,
+            "reviewOptions": [
+              "yes",
+              "no"
+            ]
           },
           {
             "label": "5",
             "key": "no",
-            "soft": true
+            "soft": true,
+            "reviewOptions": [
+              "yes",
+              "no"
+            ]
           },
           {
             "label": "6",
             "key": "no",
-            "soft": true
+            "soft": true,
+            "reviewOptions": [
+              "yes",
+              "no"
+            ]
           },
           {
             "label": "7",
             "key": "He’s a teacher.",
-            "soft": true
+            "soft": true,
+            "reviewOptions": [
+              "He’s a teacher.",
+              "He’s a doctor."
+            ]
           },
           {
             "label": "8",
             "key": "two hours",
-            "soft": true
+            "soft": true,
+            "reviewOptions": [
+              "two days",
+              "twenty hours",
+              "two hours"
+            ]
           }
         ],
         "source": {
@@ -6644,19 +6850,32 @@
           "page": 42
         },
         "note": "Впишите только ответы. Несколько пропусков одного пункта — по порядку через точку с запятой. В списках слов используйте запятые.",
-        "revision": "674712cba64c"
+        "revision": "2f645c841ee8"
       },
       "unit": 3,
       "practice": {
-        "note": "Ответьте по номерам задания. Можно изменить ответ и попробовать ещё раз."
-      }
+        "note": "Найдите подтверждение в рассказе. Можно выбрать вариант или написать ответ своими словами.",
+        "prompts": [
+          "What does Josh want for his birthday?",
+          "Does Josh like his clothes?",
+          "Is Bettina married?",
+          "Does Bettina have a daughter?",
+          "Does Matthieu work a lot?",
+          "Does Matthieu want more money?",
+          "What does Angelo do?",
+          "How long does it take Angelo to get to work?"
+        ]
+      },
+      "audioTracks": [
+        61
+      ]
     },
     {
       "n": 10,
       "x": 0.501,
       "y": 0.5986,
-      "instruction": "Complete the questions with the name of",
-      "count": 1,
+      "instruction": "Complete the questions with the name of people in the class. Use a different name in each sentence.",
+      "count": 6,
       "id": "sb-32-501-599",
       "height": 0.1543,
       "kind": "answers",
@@ -6666,19 +6885,68 @@
       "check": {
         "mode": "self",
         "reason": "personal",
-        "revision": "af877e929493"
+        "revision": "498637446a07",
+        "note": "Обозначьте одноклассников буквами A–F или впишите имена. Для каждого вопроса выберите другого человека."
       },
-      "unit": 3
+      "unit": 3,
+      "audioTracks": [],
+      "practice": {
+        "classQuestions": [
+          "What does ___ do?",
+          "Does ___ have any brothers or sisters?",
+          "Where does ___ live?",
+          "Where does ___ work?",
+          "How does ___ come to class?",
+          "What food does ___ like?"
+        ]
+      }
     },
     {
       "n": 11,
       "x": 0.501,
       "y": 0.7529,
-      "instruction": "Work in groups. Ask and answer the questions",
+      "instruction": "Work in groups. Ask and answer the questions about people in the class.",
       "count": 1,
       "id": "sb-32-501-753",
       "height": 0.1467,
       "kind": "answers",
+      "book": "sb",
+      "page": 29,
+      "quiz": false,
+      "check": {
+        "mode": "self",
+        "reason": "oral",
+        "revision": "946caa9b63a6"
+      },
+      "unit": 3,
+      "audioTracks": [],
+      "practice": {
+        "recall": "sb-32-501-599",
+        "recallLabel": "Мои вопросы из № 10",
+        "recallPrompts": [
+          "What does ___ do?",
+          "Does ___ have any brothers or sisters?",
+          "Where does ___ live?",
+          "Where does ___ work?",
+          "How does ___ come to class?",
+          "What food does ___ like?"
+        ],
+        "stages": [
+          "Задал(а) свои вопросы",
+          "Ответил(а) на вопросы группы или сменил(а) роль",
+          "Проверил(а) порядок слов в вопросах с does"
+        ]
+      }
+    },
+    {
+      "n": 12,
+      "x": 0.5031,
+      "y": 0.8996,
+      "instruction": "Write four sentences about things you have and things you want – and don’t want – in your life. Say why. Use a dictionary if you need to.",
+      "count": 1,
+      "id": "sb-32-503-900",
+      "height": 0.0404,
+      "kind": "writing",
       "book": "sb",
       "page": 29,
       "quiz": false,
@@ -6691,26 +6959,8 @@
         },
         "revision": "f41df9f731b8"
       },
-      "unit": 3
-    },
-    {
-      "n": 12,
-      "x": 0.5031,
-      "y": 0.8996,
-      "instruction": "Write four sentences about things you have and",
-      "count": 1,
-      "id": "sb-32-503-900",
-      "height": 0.0404,
-      "kind": "writing",
-      "book": "sb",
-      "page": 29,
-      "quiz": false,
-      "check": {
-        "mode": "self",
-        "reason": "personal",
-        "revision": "af877e929493"
-      },
-      "unit": 3
+      "unit": 3,
+      "audioTracks": []
     }
   ],
   "sb:33": [

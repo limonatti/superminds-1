@@ -4,6 +4,14 @@
 const norm=s=>String(s||'').replace(/[‘’]/g,"'").toLowerCase().replace(/[?.!,]/g,'').trim();
 function numbered(text){const rows={};let label=null;for(const line of text.split('\n')){const m=/^\s*(\d{1,2}|[a-p])\s+(.+)$/i.exec(line);if(m){label=m[1];rows[label]=m[2]}else if(label)rows[label]+=' '+line}return rows}
 function shuffled(tokens,seed=''){let h=Array.from(seed).reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,17);const a=tokens.map((text,id)=>({text,id}));for(let i=a.length-1;i>0;i--){h=(Math.imul(h,1664525)+1013904223)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}if(a.length>1&&a.every((v,i)=>v.id===i))a.push(a.shift());return a}
+// Personal choices have no graded fields or right answers.
+function responseSpec(e,source={}){
+ if(e.practice?.classQuestions){
+  const options=Array.from('ABCDEF',value=>({value,label:value}));
+  return e.practice.classQuestions.map(prompt=>({kind:'bank',prompt,options}));
+ }
+ return spec(e,source);
+}
 function spec(e,source={}){
  const text=source.text||'',rows=numbered(text),fields=e.check?.items||[];
  const matching=/match/i.test(e.instruction),ordering=/put.*words.*order|words.*correct order|order.*words/i.test(e.instruction)&&!/and add|correct.*form/i.test(e.instruction);
@@ -11,7 +19,9 @@ function spec(e,source={}){
  let wordBank=source.wordBank||[];const box=/\bbox[.!]?\s*\n([\s\S]+)/i.exec(text);
  if(box){const lines=[];for(const line of box[1].split('\n').slice(0,4)){if(!/^[A-Za-z’' ,–-]+$/.test(line.trim()))break;lines.push(line)}const words=[...new Set(lines.join(' ').split(/\s+/).filter(Boolean))];if(words.length>=2&&words.length<=24&&fields.length&&fields.every(f=>typeof f.key==='string'&&!f.soft&&!f.match&&words.some(w=>norm(w)===norm(f.key))))wordBank=words}
  return fields.map((f,i)=>{
-  const r={kind:'text',prompt:e.practice?.prompts?.[i]||''},key=Array.isArray(f.key)?f.key[0]:f.key;if(f.self||f.soft||f.given||e.practice?.parts?.[i])return r;
+  const r={kind:'text',prompt:e.practice?.prompts?.[i]||''},key=Array.isArray(f.key)?f.key[0]:f.key;
+  if(f.soft&&f.reviewOptions)return {...r,kind:'bank',options:f.reviewOptions.map(value=>({value,label:value}))};
+  if(f.self||f.soft||f.given||e.practice?.parts?.[i])return r;
   if(e.practice?.compose?.[i])return {...r,kind:'compose'};
   if(e.practice?.choices?.[i])return {...r,kind:'choice',options:e.practice.choices[i]};
   if(e.practice?.orders?.[i])return {...r,kind:'order',tokens:e.practice.orders[i]};
@@ -40,5 +50,5 @@ function selected(value,ui){
  const text=String(value||'');
  return (ui?.options||[]).filter(o=>{const escaped=o.value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return new RegExp('(?:^|,\\s*)'+escaped+'(?=\\s*,|$)','i').test(text)}).map(o=>o.value);
 }
-const api={norm,numbered,shuffled,spec,selected};if(typeof module!=='undefined'&&module.exports)module.exports=api;root.OutcomesInteractions=api;
+const api={norm,numbered,shuffled,spec,responseSpec,selected};if(typeof module!=='undefined'&&module.exports)module.exports=api;root.OutcomesInteractions=api;
 })(typeof window==='undefined'?globalThis:window);

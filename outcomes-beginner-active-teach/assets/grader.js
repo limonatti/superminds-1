@@ -43,7 +43,10 @@
    }
    return normalize(value)===normalize(key);
   });
-  return correct?'correct':field.soft?'review':'incorrect';
+  // A listed distractor can be rejected. Free wording still needs a human comparison.
+  if(correct)return 'correct';
+  if(field.soft&&!field.reviewOptions?.some(option=>normalize(option)===normalize(value)))return 'review';
+  return 'incorrect';
  }
  function check(spec,values){
   if(spec?.mode!=='items')return {version:VERSION,mode:'self',items:[],correct:0,total:0,complete:false};

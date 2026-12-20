@@ -29,6 +29,19 @@ for (const [track, [page, ...box]] of Object.entries(sb27Regions)) {
   entry.pages = [page];
   entry.regions = [{page, box}];
 }
+// SB pp. 28–29: the complete phrase list is on p. 151, the four accounts on p. 29.
+const sb28Regions = {
+  "60": [{"page": 154, "box": [0.502, 0.039, 0.39, 0.198]}],
+  "61": [{"page": 32, "box": [0.046447, 0.166667, 0.457256, 0.203463]},
+    {"page": 32, "box": [0.512959, 0.166667, 0.440594, 0.203463]},
+    {"page": 32, "box": [0.046447, 0.376623, 0.457256, 0.204185]},
+    {"page": 32, "box": [0.512959, 0.376623, 0.440594, 0.204185]}]
+};
+for (const [track, regions] of Object.entries(sb28Regions)) {
+  const entry = transcript['sb:' + track];
+  entry.pages = [regions[0].page];
+  entry.regions = regions;
+}
 fs.writeFileSync(base+'assets/transcripts.js','window.OUTCOMES_TRANSCRIPTS='+JSON.stringify(transcript)+';\n');
 const personal=e=>e.responseMode==='oral'||(e.check.mode!=='items'&&e.kind!=='writing'&&!/\bwrite|\bcomplete|\bcorrect|\bspell|\bfill|\brewrite/i.test(e.instruction));
 const baseline=JSON.parse(fs.readFileSync('scripts/outcomes-audit/typing-baseline.json'));
