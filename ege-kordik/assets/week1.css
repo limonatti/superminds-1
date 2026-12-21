@@ -110,3 +110,36 @@
 @media(min-width:960px){.week1 #main:has(.source-reader){max-width:1380px;padding-inline:24px}}
 @media(max-width:900px){.source-reader-workspace{grid-template-columns:1fr}.source-page-stage{height:66dvh;min-height:340px}.source-exercise-list{grid-template-columns:repeat(2,minmax(0,1fr))}.source-page-exercises{padding-top:2px}.source-reader.is-presenting{padding:12px}.source-reader.is-presenting .source-page-stage{height:65dvh}}
 @media(max-width:500px){.source-reader-toolbar{gap:6px}.source-page-label{flex-basis:100%}.source-reader-toolbar button{font-size:12px;padding:9px}.source-exercise-list{grid-template-columns:1fr}.source-page-stage{padding:12px;height:58dvh;min-height:320px}.source-reader-heading h2{font-size:27px}.source-dialog #fields{grid-template-columns:1fr}.week1 #exercise.source-dialog{width:calc(100vw - 12px);padding:12px}.source-dialog .focus-source-controls{gap:6px}.source-dialog .focus-source-controls button{font-size:12px;padding:8px}.source-reader.is-presenting .source-page-stage{height:56dvh}}
+
+.week-next{display:inline-block;color:var(--wine);font-weight:600;padding:10px 0;text-underline-offset:4px}
+.lesson-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:6px;margin-top:15px}
+.lesson-steps .step-go{display:flex;min-width:0;align-items:flex-start;flex-direction:column;gap:5px;border-radius:9px;padding:10px 12px;font-size:13px;line-height:1.25;text-align:left;background:#fffcf9;overflow-wrap:anywhere}
+.lesson-steps .step-go small{font:12px/1.2 Arial;color:var(--muted);font-variant-numeric:tabular-nums}
+.lesson-steps .step-go:is([aria-current=true],:hover,:focus-visible){border-color:var(--wine);background:#f5e8e7;color:var(--wine)}
+.lesson-steps .step-go.done small::after{content:' ✓';color:#386344}
+.lesson-steps .step-go:focus-visible{outline:2px solid var(--wine)}
+.task-tools a,.task-tools summary{display:block;color:var(--wine);font-weight:bold;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding-top:10px}
+.task-tools audio{width:100%}
+.voice-clock{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:0 0 14px;font-size:16px;color:var(--wine);font-variant-numeric:tabular-nums}
+.voice-brief{margin-top:12px;font-size:16px;line-height:1.54;white-space:pre-line;color:var(--ink);border-left:3px solid var(--wine);padding:0 12px}
+[data-week="2"] .source-answer-instruction{font-size:16px;color:var(--ink)}
+[data-week="2"] .source-exercise-entry{padding:9px 12px;gap:2px}
+[data-week="2"] .source-exercise-entry strong{font-size:13px}
+[data-week="2"] .source-exercise-status{display:none}
+[data-week="2"] .source-exercise-entry.done .source-exercise-status{display:block}
+@media(max-width:620px){.lesson-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.lesson-steps .step-go{padding:8px 10px;gap:3px}.lesson-steps .step-go:last-child:nth-child(odd){grid-column:1/-1}}
+
+@media(min-width:960px){
+body[data-week="2"] dialog#exercise.source-dialog.focus-dialog.play-dialog{width:min(1340px,calc(100vw - 48px))!important;max-width:calc(100vw - 48px)!important;height:min(860px,calc(100dvh - 40px))!important;max-height:calc(100dvh - 40px)!important}
+body[data-week="2"] #exercise.source-dialog .focus-columns{display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(360px,1fr)!important;gap:24px!important;flex:1!important;overflow:hidden!important;min-height:0!important;grid-template-rows:minmax(0,1fr)!important}
+body[data-week="2"] #exercise.source-dialog :is(#sourcePanel,#responses){align-self:stretch!important;min-height:0!important;height:100%!important;max-height:100%!important;overflow:auto!important;overscroll-behavior:contain;padding:0 10px 12px 0!important;border-top:none!important;box-sizing:border-box;scrollbar-width:thin}
+body[data-week="2"] #exercise.source-dialog #responses #fields:has(.answer-row:only-child){grid-template-columns:minmax(0,1fr)}
+}
+body[data-week="2"] #exercise.source-dialog #sourceOriginal{overflow-x:auto!important;overflow-y:hidden!important}
+body[data-week="2"] #exercise.source-dialog .recording{margin-top:8px;padding:10px}
+body[data-week="2"] #exercise.source-dialog .recording h4{margin-block:4px 10px}
+body[data-week="2"] #exercise.source-dialog .recording audio{max-width:100%}
+body[data-week="2"] #exercise.source-dialog .source-answer-instruction{margin-bottom:12px}
+body[data-week="2"] #exercise.source-dialog #answerForm:has(.voice-clock){display:flex;flex-direction:column}
+body[data-week="2"] #exercise.source-dialog #answerForm:has(.voice-clock) #freeResponse{order:1}
+body[data-week="2"] #exercise.source-dialog #answerForm:has(.voice-clock) :is(#checklist,.actions){order:2}

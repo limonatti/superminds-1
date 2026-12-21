@@ -1,0 +1,2722 @@
+{
+  "version": 2,
+  "title": "Уроки 3Б–5 · дом, покупки и сравнение фотографий",
+  "sourceDriven": true,
+  "assetStatus": "complete",
+  "defaultSession": "lesson3b-source",
+  "resource": "ege-kordik-week2-source-v1",
+  "books": [
+    {
+      "id": "evu",
+      "title": "English Vocabulary in Use Pre-intermediate and Intermediate",
+      "edition": "Stuart Redman, 4th edition, 2017",
+      "pages": "Страницы · 38, 39, 40, 41, 52, 53 / 52, 53, 168, 169"
+    },
+    {
+      "id": "upper",
+      "title": "English Vocabulary in Use Upper-intermediate",
+      "edition": "McCarthy / O’Dell, 4th edition, 2017",
+      "pages": "Страницы · 28, 29"
+    },
+    {
+      "id": "fce",
+      "title": "Cambridge Vocabulary for First Certificate",
+      "edition": "Thomas / Matthews, 2007",
+      "pages": "Страницы · 75, 80, 81, 83"
+    },
+    {
+      "id": "gatewayplus",
+      "title": "Gateway B1+ Second Edition · Student’s Book",
+      "edition": "David Spencer, 2nd edition, 2016",
+      "pages": "Страницы · 122"
+    },
+    {
+      "id": "fipi",
+      "title": "FIPI 2027 · Solo or in company",
+      "edition": "ЕГЭ 2027 · устная часть",
+      "pages": "Страницы · 7"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "lesson3b-source",
+      "kind": "lesson",
+      "displayNumber": "3Б",
+      "group": "lesson3b",
+      "title": "Урок 3Б. Кто что делает дома",
+      "day": "После Daily routines",
+      "duration": 60,
+      "intro": "Проверим твой рассказ, послушаем, как в семье делят дела, и сравним два дома. В конце ты запишешь, где тебе хотелось бы жить и почему.",
+      "sourceDriven": true,
+      "blocks": [
+        {
+          "id": "w2s-lesson3b-source-1",
+          "title": "Мой распорядок · 16.5",
+          "type": "speak",
+          "source": "English Vocabulary in Use Pre-intermediate and Intermediate (Stuart Redman, 4th edition, 2017), печ. с. 39 / PDF 40, 16.5. Опора на с. 38.",
+          "instructions": "Over to you. Find three facts from the opposite page that are similar in your routine, and three that are different. Complete the table.",
+          "responseInstruction": "Расскажи о своём дне без текста. Используй готовую таблицу, если запнулась. Ответь на новый вопрос о твоём дне и объясни почему. Покажи одно задание из банка, которое вызвало трудности.",
+          "fields": [
+            {
+              "id": "own",
+              "label": "Мой вариант Daily routines · вставь готовый текст после ответа или оставь поле пустым"
+            }
+          ],
+          "sourceView": {
+            "label": "16.5",
+            "sources": [
+              {
+                "image": "assets/source-pages/evu-p39-ex16-5.jpg",
+                "size": [
+                  1205,
+                  355
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 39,
+                "pdfPage": 40,
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "16.5",
+                "pdf": "downloads/source-pages/evu-p39-ex16-5.pdf",
+                "pdfFilePage": 1
+              },
+              {
+                "image": "assets/source-pages/evu-p38-exA-E.jpg",
+                "size": [
+                  1295,
+                  1735
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 38,
+                "pdfPage": 39,
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": true,
+                "isCrop": true,
+                "exerciseLabel": "A-E",
+                "pdf": "downloads/source-pages/evu-p38-exA-E.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "sourceExercise": "evu16.5",
+          "time": "0–8",
+          "minutes": 8,
+          "checklist": [
+            "Я рассказала о своём дне без чтения.",
+            "Я ответила на новый вопрос и объяснила причину."
+          ],
+          "practiceLink": {
+            "url": "bank.html?task=bank-s3-prep-2",
+            "text": "Банк · пять вопросов о твоём дне"
+          },
+          "shortTitle": "Мой день",
+          "paperNote": true
+        },
+        {
+          "id": "w2s-lesson3b-source-2",
+          "title": "Housework · 16D",
+          "type": "speak",
+          "source": "English Vocabulary in Use Pre-intermediate and Intermediate (Stuart Redman, 4th edition, 2017), печ. с. 38 / PDF 39, 16D.",
+          "instructions": "Housework. Language help.",
+          "responseInstruction": "Послушай 16D дважды. Сначала определи, кто помогает по дому. Затем запиши по одному делу для каждого и расскажи, как вы делите их дома.",
+          "fields": [
+            {
+              "id": "cleaner",
+              "label": "The cleaner"
+            },
+            {
+              "id": "speaker",
+              "label": "The speaker"
+            },
+            {
+              "id": "mum",
+              "label": "The speaker and Mum"
+            }
+          ],
+          "sourceView": {
+            "label": "16D",
+            "sources": [
+              {
+                "image": "assets/source-pages/home-evu-p38-16D.jpg",
+                "size": [
+                  1528,
+                  446
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 38,
+                "pdfPage": 39,
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "16D",
+                "pdf": "downloads/source-pages/home-evu-p38-16D.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "sourceExercise": "evu16D",
+          "time": "8–16",
+          "minutes": 8,
+          "checklist": [
+            "Я поняла, кто помогает и какие дела делает сама героиня."
+          ],
+          "audio": "assets/evu-pre-u016.D.mp3",
+          "audioLabel": "EVU Pre-intermediate · U_016.D · Housework",
+          "shortTitle": "Housework",
+          "paperNote": true
+        },
+        {
+          "id": "w2s-lesson3b-source-3",
+          "title": "Do, make или take · 81.1",
+          "type": "form",
+          "source": "English Vocabulary in Use Pre-intermediate and Intermediate (Stuart Redman, 4th edition, 2017), печ. с. 169 / PDF 170, 81.1. Опора на с. 168.",
+          "instructions": "Choose the correct verb(s). Sometimes both are correct.",
+          "responseInstruction": "№1 уже выполнен. Выбери глагол в №2–8. Если подходят оба, нажми Both. Произнеси сочетания целиком.",
+          "fields": [
+            {
+              "id": "2",
+              "label": "№2",
+              "options": [
+                "do",
+                "make",
+                "Both"
+              ]
+            },
+            {
+              "id": "3",
+              "label": "№3",
+              "options": [
+                "take",
+                "make",
+                "Both"
+              ]
+            },
+            {
+              "id": "4",
+              "label": "№4",
+              "options": [
+                "do",
+                "make",
+                "Both"
+              ]
+            },
+            {
+              "id": "5",
+              "label": "№5",
+              "options": [
+                "take",
+                "have",
+                "Both"
+              ]
+            },
+            {
+              "id": "6",
+              "label": "№6",
+              "options": [
+                "make",
+                "take",
+                "Both"
+              ]
+            },
+            {
+              "id": "7",
+              "label": "№7",
+              "options": [
+                "make",
+                "do",
+                "Both"
+              ]
+            },
+            {
+              "id": "8",
+              "label": "№8",
+              "options": [
+                "did",
+                "made",
+                "Both"
+              ]
+            }
+          ],
+          "sourceView": {
+            "label": "81.1",
+            "sources": [
+              {
+                "image": "assets/source-pages/home-evu-p169-81-1.jpg",
+                "size": [
+                  1390,
+                  233
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 169,
+                "pdfPage": 170,
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "81.1",
+                "pdf": "downloads/source-pages/home-evu-p169-81-1.pdf",
+                "pdfFilePage": 1
+              },
+              {
+                "image": "assets/source-pages/home-evu-p168-81A.jpg",
+                "size": [
+                  1562,
+                  562
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 168,
+                "pdfPage": 169,
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": true,
+                "isCrop": true,
+                "exerciseLabel": "81A",
+                "pdf": "downloads/source-pages/home-evu-p168-81A.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "sourceExercise": "evu81.1",
+          "time": "16–23",
+          "minutes": 7,
+          "shortTitle": "Do или make?",
+          "paperNote": true
+        },
+        {
+          "id": "w2s-lesson3b-source-4",
+          "title": "Домашние дела · 11.5, вопрос 3",
+          "type": "speak",
+          "source": "English Vocabulary in Use Upper-intermediate (McCarthy / O’Dell, 4th edition, 2017), печ. с. 29 / PDF 30, 11.5. Опора на с. 28.",
+          "instructions": "Answer these questions about yourself.",
+          "responseInstruction": "Начни с №3. Выбери одно любимое и одно нелюбимое дело. Объясни выбор, скажи, кто обычно делает это у вас. №1 и 2 оставь на случай, если останется время.",
+          "fields": [
+            {
+              "id": "most",
+              "label": "№3 · Most"
+            },
+            {
+              "id": "least",
+              "label": "№3 · Least"
+            }
+          ],
+          "sourceView": {
+            "label": "11.5",
+            "sources": [
+              {
+                "image": "assets/source-pages/home-upper-p29-11-5.jpg",
+                "size": [
+                  1372,
+                  402
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 29,
+                "pdfPage": 30,
+                "bookId": "upper",
+                "bookTitle": "English Vocabulary in Use Upper-intermediate",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "11.5",
+                "pdf": "downloads/source-pages/home-upper-p29-11-5.pdf",
+                "pdfFilePage": 1
+              },
+              {
+                "image": "assets/source-pages/home-upper-p28-11A-C.jpg",
+                "size": [
+                  1625,
+                  2185
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 28,
+                "pdfPage": 29,
+                "bookId": "upper",
+                "bookTitle": "English Vocabulary in Use Upper-intermediate",
+                "context": true,
+                "isCrop": true,
+                "exerciseLabel": "11A–C",
+                "pdf": "downloads/source-pages/home-upper-p28-11A-C.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "sourceExercise": "upper11.5",
+          "time": "23–31",
+          "minutes": 8,
+          "checklist": [
+            "Я назвала два дела и объяснила свой выбор."
+          ],
+          "shortTitle": "Обязанности",
+          "paperNote": true
+        },
+        {
+          "id": "w2s-lesson3b-source-5",
+          "title": "Our flat · 17.3",
+          "type": "form",
+          "source": "English Vocabulary in Use Pre-intermediate and Intermediate (Stuart Redman, 4th edition, 2017), печ. с. 41 / PDF 42, 17.3. Опора на с. 40.",
+          "instructions": "Label the pictures.",
+          "responseInstruction": "Посмотри на картинки и подпиши №2–6. Запись 17B поможет с домом и его деталями. Для №4 посмотри раздел C на с. 40.",
+          "fields": [
+            {
+              "id": "2",
+              "label": "№2"
+            },
+            {
+              "id": "3",
+              "label": "№3"
+            },
+            {
+              "id": "4",
+              "label": "№4"
+            },
+            {
+              "id": "5",
+              "label": "№5"
+            },
+            {
+              "id": "6",
+              "label": "№6"
+            }
+          ],
+          "sourceView": {
+            "label": "17.3",
+            "sources": [
+              {
+                "image": "assets/source-pages/home-evu-p41-17-3.jpg",
+                "size": [
+                  1390,
+                  395
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 41,
+                "pdfPage": 42,
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "17.3",
+                "pdf": "downloads/source-pages/home-evu-p41-17-3.pdf",
+                "pdfFilePage": 1
+              },
+              {
+                "image": "assets/source-pages/home-evu-p40-17A-C.jpg",
+                "size": [
+                  1625,
+                  2185
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 40,
+                "pdfPage": 41,
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": true,
+                "isCrop": true,
+                "exerciseLabel": "17A–C",
+                "pdf": "downloads/source-pages/home-evu-p40-17A-C.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "sourceExercise": "evu17.3",
+          "time": "31–39",
+          "minutes": 8,
+          "audio": "assets/evu-pre-u017.B.mp3",
+          "audioLabel": "EVU Pre-intermediate · U_017.B · Our flat",
+          "shortTitle": "Our flat",
+          "paperNote": true
+        },
+        {
+          "id": "w2s-lesson3b-source-6",
+          "title": "Houses and homes · 1.1–1.3",
+          "type": "form",
+          "source": "Cambridge Vocabulary for First Certificate (Thomas / Matthews, 2007), печ. с. 80 / PDF 76, Unit 18, 1.1–1.3. Слова о доме — Vocabulary in Use Upper-intermediate, с. 28.",
+          "instructions": "Which house is she describing? Match each of the types of houses to a picture. Look at the pictures again.",
+          "responseInstruction": "1.1. Выбери дом и покажи две подсказки в письме. 1.2. Соедини №2–6 с картинками. В 1.3 назови буквы устно, если останется время.",
+          "fields": [
+            {
+              "id": "house",
+              "label": "1.1 · House",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F"
+              ]
+            },
+            {
+              "id": "2",
+              "label": "1.2 · 2. cottage",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F"
+              ]
+            },
+            {
+              "id": "3",
+              "label": "1.2 · 3. terraced houses",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F"
+              ]
+            },
+            {
+              "id": "4",
+              "label": "1.2 · 4. apartment block",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F"
+              ]
+            },
+            {
+              "id": "5",
+              "label": "1.2 · 5. detached house",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F"
+              ]
+            },
+            {
+              "id": "6",
+              "label": "1.2 · 6. bungalow",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F"
+              ]
+            }
+          ],
+          "sourceView": {
+            "label": "1.1–1.3",
+            "sources": [
+              {
+                "image": "assets/source-pages/home-fce-p80-1-1-1-3.jpg",
+                "size": [
+                  1625,
+                  1749
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 80,
+                "pdfPage": 76,
+                "bookId": "fce",
+                "bookTitle": "Cambridge Vocabulary for First Certificate",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "1.1–1.3",
+                "pdf": "downloads/source-pages/home-fce-p80-1-1-1-3.pdf",
+                "pdfFilePage": 1
+              },
+              {
+                "image": "assets/source-pages/home-upper-p28-11A-C.jpg",
+                "size": [
+                  1625,
+                  2185
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 28,
+                "pdfPage": 29,
+                "bookId": "upper",
+                "bookTitle": "English Vocabulary in Use Upper-intermediate",
+                "context": true,
+                "isCrop": true,
+                "exerciseLabel": "11A–C",
+                "pdf": "downloads/source-pages/home-upper-p28-11A-C.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "sourceExercise": "fce18",
+          "time": "39–50",
+          "minutes": 11,
+          "shortTitle": "Поиск дома",
+          "paperNote": true
+        },
+        {
+          "id": "w2s-lesson3b-source-7",
+          "title": "Два дома и мой выбор · Speaking Part 3",
+          "type": "speak",
+          "source": "Cambridge Vocabulary for First Certificate (Thomas / Matthews, 2007), печ. с. 83 / PDF 79, Unit 18, Speaking Part 3. Опора на с. 80.",
+          "instructions": "Look at the pictures of houses on page 80. Think about advantages and disadvantages. Decide where you would live and give reasons. Record yourself for one minute.",
+          "responseInstruction": "Начни с B и C на с. 80. Скажи, чем они отличаются. Найди по одному плюсу и минусу у каждого. Где ты хотела бы жить и почему? Запиши минутный ответ, прослушай и улучши одну фразу.",
+          "fields": [
+            {
+              "id": "B",
+              "label": "B · + / −"
+            },
+            {
+              "id": "C",
+              "label": "C · + / −"
+            }
+          ],
+          "sourceView": {
+            "label": "Speaking Part 3",
+            "sources": [
+              {
+                "image": "assets/source-pages/home-fce-p83-Speaking-Part-3.jpg",
+                "size": [
+                  1622,
+                  242
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 83,
+                "pdfPage": 79,
+                "bookId": "fce",
+                "bookTitle": "Cambridge Vocabulary for First Certificate",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "Speaking Part 3",
+                "pdf": "downloads/source-pages/home-fce-p83-Speaking-Part-3.pdf",
+                "pdfFilePage": 1
+              },
+              {
+                "image": "assets/source-pages/home-fce-p80-1-1-1-3.jpg",
+                "size": [
+                  1625,
+                  1749
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 80,
+                "pdfPage": 76,
+                "bookId": "fce",
+                "bookTitle": "Cambridge Vocabulary for First Certificate",
+                "context": true,
+                "isCrop": true,
+                "exerciseLabel": "1.1–1.3",
+                "pdf": "downloads/source-pages/home-fce-p80-1-1-1-3.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "sourceExercise": "fce18.S3",
+          "time": "50–60",
+          "minutes": 10,
+          "checklist": [
+            "Я сравнила варианты B и C.",
+            "У каждого есть плюс и минус.",
+            "Я объяснила свой выбор и прослушала запись."
+          ],
+          "shortTitle": "Два дома",
+          "paperNote": true
+        }
+      ],
+      "quickAccess": true
+    },
+    {
+      "id": "lesson4-source",
+      "displayNumber": "4",
+      "group": "lesson4-source",
+      "kind": "lesson",
+      "title": "Урок 4. Shopping · магазины и покупки",
+      "day": "После урока 3Б",
+      "duration": 60,
+      "intro": "Узнаем, что покупатели ищут в четырёх диалогах. Сравним торговый центр и уличный рынок и объясним свой выбор.",
+      "sourceDriven": true,
+      "blocks": [
+        {
+          "id": "w2s-lesson4-source-1",
+          "sourceExercise": "gwp122.1",
+          "title": "Gateway B1+ SB · с. 122, упр. 1",
+          "source": "Gateway B1+ Second Edition · Student’s Book (David Spencer, 2nd ed., 2016), печ. с. 122 / PDF 124, упр. 1.",
+          "type": "speak",
+          "instructions": "Начни с покупок для дома. Выбери магазин из рамки и по очереди с Асей называй товары без повторов. Смените магазин.",
+          "minutes": 10,
+          "time": "0–10",
+          "fields": [
+            {
+              "id": "shop",
+              "label": "Магазин и три покупки для дома"
+            }
+          ],
+          "sourceView": {
+            "label": "1",
+            "sources": [
+              {
+                "image": "assets/source-pages/gatewayplus-p122-ex1.jpg",
+                "size": [
+                  1335,
+                  1734
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 122,
+                "pdfPage": 124,
+                "bookId": "gatewayplus",
+                "bookTitle": "Gateway B1+ Second Edition · Student’s Book",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "1",
+                "pdf": "downloads/source-pages/gatewayplus-p122-ex1.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "responseInstruction": "Начни с покупок для дома. Выбери магазин из рамки и по очереди с Асей называй товары без повторов. Смените магазин.",
+          "shortTitle": "Где купить?",
+          "paperNote": true
+        },
+        {
+          "id": "w2s-lesson4-source-2",
+          "sourceExercise": "gwp122.2",
+          "title": "Gateway B1+ SB · с. 122, упр. 2",
+          "source": "Gateway B1+ Second Edition · Student’s Book (David Spencer, 2nd ed., 2016), печ. с. 122 / PDF 124, упр. 2.",
+          "type": "write",
+          "instructions": "Прослушай четыре диалога. Сначала определи место, во второй раз допиши покупку. Если нужно, вернись к списку магазинов в № 1.",
+          "minutes": 13,
+          "time": "10–23",
+          "fields": [
+            {
+              "id": "1a",
+              "label": "1 · Where?"
+            },
+            {
+              "id": "1b",
+              "label": "1 · What?"
+            },
+            {
+              "id": "2a",
+              "label": "2 · Where?"
+            },
+            {
+              "id": "2b",
+              "label": "2 · What?"
+            },
+            {
+              "id": "3a",
+              "label": "3 · Where?"
+            },
+            {
+              "id": "3b",
+              "label": "3 · What?"
+            },
+            {
+              "id": "4a",
+              "label": "4 · Where?"
+            },
+            {
+              "id": "4b",
+              "label": "4 · What?"
+            }
+          ],
+          "sourceView": {
+            "label": "2",
+            "sources": [
+              {
+                "image": "assets/source-pages/gatewayplus-p122-ex2.jpg",
+                "size": [
+                  1335,
+                  405
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 122,
+                "pdfPage": 124,
+                "bookId": "gatewayplus",
+                "bookTitle": "Gateway B1+ Second Edition · Student’s Book",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "2",
+                "pdf": "downloads/source-pages/gatewayplus-p122-ex2.pdf",
+                "pdfFilePage": 1
+              },
+              {
+                "image": "assets/source-pages/gatewayplus-p122-ex1.jpg",
+                "size": [
+                  1335,
+                  1734
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 122,
+                "pdfPage": 124,
+                "bookId": "gatewayplus",
+                "bookTitle": "Gateway B1+ Second Edition · Student’s Book",
+                "context": true,
+                "isCrop": true,
+                "exerciseLabel": "1",
+                "pdf": "downloads/source-pages/gatewayplus-p122-ex1.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "audio": "assets/gateway-b1plus-u10-54.mp3",
+          "audioLabel": "Gateway B1+ · Unit 10 · track 54 · 2:28",
+          "responseInstruction": "Прослушай четыре диалога. Сначала определи место, во второй раз допиши покупку. Если нужно, вернись к списку магазинов в № 1.",
+          "shortTitle": "Аудио 54",
+          "paperNote": true
+        },
+        {
+          "id": "w2s-lesson4-source-3",
+          "sourceExercise": "gwp122.3",
+          "title": "Gateway B1+ SB · с. 122, упр. 3",
+          "source": "Gateway B1+ Second Edition · Student’s Book (David Spencer, 2nd ed., 2016), печ. с. 122 / PDF 124, упр. 3.",
+          "type": "speak",
+          "instructions": "Выбери слова из рамки, которые подходят к фото. Скажи, где находятся люди и что они делают.",
+          "minutes": 7,
+          "time": "23–30",
+          "fields": [
+            {
+              "id": "words",
+              "label": "Мои слова для описания"
+            }
+          ],
+          "sourceView": {
+            "label": "3",
+            "sources": [
+              {
+                "image": "assets/source-pages/gatewayplus-p122-ex3.jpg",
+                "size": [
+                  1335,
+                  1302
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 122,
+                "pdfPage": 124,
+                "bookId": "gatewayplus",
+                "bookTitle": "Gateway B1+ Second Edition · Student’s Book",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "3",
+                "pdf": "downloads/source-pages/gatewayplus-p122-ex3.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "responseInstruction": "Выбери слова из рамки, которые подходят к фото. Скажи, где находятся люди и что они делают.",
+          "shortTitle": "Фото у кассы",
+          "paperNote": true
+        },
+        {
+          "id": "w2s-lesson4-source-4",
+          "sourceExercise": "gwp122.4",
+          "title": "Gateway B1+ SB · с. 122, упр. 4",
+          "source": "Gateway B1+ Second Edition · Student’s Book (David Spencer, 2nd ed., 2016), печ. с. 122 / PDF 124, упр. 4.",
+          "type": "form",
+          "instructions": "Найди слова из № 3 по определениям. Сначала № 1–5 и 9–11. Если есть время, закончи остальные.",
+          "minutes": 10,
+          "time": "30–40",
+          "fields": [
+            {
+              "id": "1",
+              "label": "№ 1"
+            },
+            {
+              "id": "2",
+              "label": "№ 2"
+            },
+            {
+              "id": "3",
+              "label": "№ 3"
+            },
+            {
+              "id": "4",
+              "label": "№ 4"
+            },
+            {
+              "id": "5",
+              "label": "№ 5"
+            },
+            {
+              "id": "6",
+              "label": "№ 6"
+            },
+            {
+              "id": "7",
+              "label": "№ 7"
+            },
+            {
+              "id": "8",
+              "label": "№ 8"
+            },
+            {
+              "id": "9",
+              "label": "№ 9"
+            },
+            {
+              "id": "10",
+              "label": "№ 10"
+            },
+            {
+              "id": "11",
+              "label": "№ 11"
+            },
+            {
+              "id": "12",
+              "label": "№ 12"
+            }
+          ],
+          "sourceView": {
+            "label": "4",
+            "sources": [
+              {
+                "image": "assets/source-pages/gatewayplus-p122-ex4.jpg",
+                "size": [
+                  1500,
+                  1470
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 122,
+                "pdfPage": 124,
+                "bookId": "gatewayplus",
+                "bookTitle": "Gateway B1+ Second Edition · Student’s Book",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "4",
+                "pdf": "downloads/source-pages/gatewayplus-p122-ex4.pdf",
+                "pdfFilePage": 1
+              },
+              {
+                "image": "assets/source-pages/gatewayplus-p122-ex3.jpg",
+                "size": [
+                  1335,
+                  1302
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 122,
+                "pdfPage": 124,
+                "bookId": "gatewayplus",
+                "bookTitle": "Gateway B1+ Second Edition · Student’s Book",
+                "context": true,
+                "isCrop": true,
+                "exerciseLabel": "3",
+                "pdf": "downloads/source-pages/gatewayplus-p122-ex3.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "responseInstruction": "Найди слова из № 3 по определениям. Сначала № 1–5 и 9–11. Если есть время, закончи остальные.",
+          "shortTitle": "Определения",
+          "paperNote": true
+        },
+        {
+          "id": "w2s-lesson4-source-5",
+          "sourceExercise": "gwp122.6",
+          "title": "Gateway B1+ SB · с. 122, упр. 6",
+          "source": "Gateway B1+ Second Edition · Student’s Book (David Spencer, 2nd ed., 2016), печ. с. 122 / PDF 124, упр. 6.",
+          "type": "speak",
+          "instructions": "Ответь на вопросы по очереди с Асей. В № 1 скажи, как часто ходишь за покупками. В № 2–3 объясни почему.",
+          "minutes": 8,
+          "time": "40–48",
+          "fields": [
+            {
+              "id": "1",
+              "label": "№ 1"
+            },
+            {
+              "id": "2",
+              "label": "№ 2"
+            },
+            {
+              "id": "3",
+              "label": "№ 3"
+            }
+          ],
+          "sourceView": {
+            "label": "6",
+            "sources": [
+              {
+                "image": "assets/source-pages/gatewayplus-p122-ex6.jpg",
+                "size": [
+                  1500,
+                  375
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 122,
+                "pdfPage": 124,
+                "bookId": "gatewayplus",
+                "bookTitle": "Gateway B1+ Second Edition · Student’s Book",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "6",
+                "pdf": "downloads/source-pages/gatewayplus-p122-ex6.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "responseInstruction": "Ответь на вопросы по очереди с Асей. В № 1 скажи, как часто ходишь за покупками. В № 2–3 объясни почему.",
+          "shortTitle": "Мои покупки",
+          "paperNote": true
+        },
+        {
+          "id": "w2s-lesson4-source-6",
+          "sourceExercise": "evu23.3",
+          "title": "English Vocabulary in Use · с. 53, упр. 23.3",
+          "source": "English Vocabulary in Use Pre-intermediate and Intermediate (Stuart Redman, 4th ed., 2017), печ. с. 53 / PDF 54, упр. 23.3.",
+          "type": "form",
+          "instructions": "Посмотри на фото на с. 53 и в разделе B на с. 52. Прослушай 23 B и выбери, где это верно. В конце назови одно различие и объясни свой выбор.",
+          "minutes": 12,
+          "time": "48–60",
+          "fields": [
+            {
+              "id": "2",
+              "label": "№ 2",
+              "options": [
+                "shopping centres",
+                "street markets",
+                "both"
+              ]
+            },
+            {
+              "id": "3",
+              "label": "№ 3",
+              "options": [
+                "shopping centres",
+                "street markets",
+                "both"
+              ]
+            },
+            {
+              "id": "4",
+              "label": "№ 4",
+              "options": [
+                "shopping centres",
+                "street markets",
+                "both"
+              ]
+            },
+            {
+              "id": "5",
+              "label": "№ 5",
+              "options": [
+                "shopping centres",
+                "street markets",
+                "both"
+              ]
+            },
+            {
+              "id": "6",
+              "label": "№ 6",
+              "options": [
+                "shopping centres",
+                "street markets",
+                "both"
+              ]
+            }
+          ],
+          "sourceView": {
+            "label": "23.3",
+            "sources": [
+              {
+                "image": "assets/source-pages/evu-p53-ex23-3.jpg",
+                "size": [
+                  1950,
+                  430
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 53,
+                "pdfPage": 54,
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "23.3",
+                "pdf": "downloads/source-pages/evu-p53-ex23-3.pdf",
+                "pdfFilePage": 1
+              },
+              {
+                "image": "assets/source-pages/evu-p52-ex23-B.jpg",
+                "size": [
+                  1950,
+                  885
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 52,
+                "pdfPage": 53,
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": true,
+                "isCrop": true,
+                "exerciseLabel": "23 B",
+                "pdf": "downloads/source-pages/evu-p52-ex23-B.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "checklist": [
+            "Я сказала, чем отличаются два места для покупок.",
+            "Я объяснила свой выбор."
+          ],
+          "audio": "assets/evu4-u23-b.mp3",
+          "audioLabel": "Vocabulary in Use · 23 B · Shopping centres and street markets · 0:51",
+          "responseInstruction": "Посмотри на фото на с. 53 и в разделе B на с. 52. Прослушай 23 B и выбери, где это верно. В конце назови одно различие и объясни свой выбор.",
+          "shortTitle": "Центр и рынок",
+          "paperNote": true
+        }
+      ],
+      "quickAccess": true
+    },
+    {
+      "id": "lesson5-source",
+      "kind": "lesson",
+      "displayNumber": "5",
+      "group": "lesson5-source",
+      "title": "Урок 5. Две фотографии и голосовое сообщение",
+      "day": "После Shopping",
+      "duration": 60,
+      "intro": "Сравни два способа учиться, затем два места для покупок. Запиши сообщение другу дважды и послушай, что изменилось.",
+      "sourceDriven": true,
+      "blocks": [
+        {
+          "id": "w2s-lesson5-source-1",
+          "minutes": 6,
+          "time": "0–6",
+          "title": "Два урока · вопросы 1–5",
+          "source": "Cambridge Vocabulary for First Certificate · Unit 16 · с. 75 / PDF 71 · Speaking Part 2, упр. 1",
+          "sourceExercise": "fce16-1",
+          "sourceView": {
+            "label": "1",
+            "sources": [
+              {
+                "image": "assets/source-pages/fce-16-p75-speaking.jpg",
+                "size": [
+                  1775,
+                  1418
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 75,
+                "pdfPage": 71,
+                "bookId": "fce",
+                "bookTitle": "Cambridge Vocabulary for First Certificate",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "Speaking Part 2, 1-2",
+                "pdf": "downloads/source-pages/fce-16-p75-speaking.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "type": "speak",
+          "instructions": "Посмотри на обе фотографии. Устно ответь на вопросы 1–5. Для каждого действия назови того, кто его выполняет. В конце объясни свой выбор.",
+          "responseInstruction": "Посмотри на обе фотографии. Устно ответь на вопросы 1–5. Для каждого действия назови того, кто его выполняет. В конце объясни свой выбор.",
+          "printInstruction": true,
+          "shortTitle": "Два класса"
+        },
+        {
+          "id": "w2s-lesson5-source-2",
+          "minutes": 9,
+          "time": "6–15",
+          "title": "Как сравнивает говорящий · 16b",
+          "source": "Cambridge Vocabulary for First Certificate · Unit 16 · с. 75 / PDF 71 · Speaking Part 2, упр. 2",
+          "sourceExercise": "fce16-2",
+          "sourceView": {
+            "label": "2",
+            "sources": [
+              {
+                "image": "assets/source-pages/fce-16-p75-speaking.jpg",
+                "size": [
+                  1775,
+                  1418
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 75,
+                "pdfPage": 71,
+                "bookId": "fce",
+                "bookTitle": "Cambridge Vocabulary for First Certificate",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "Speaking Part 2, 1-2",
+                "pdf": "downloads/source-pages/fce-16-p75-speaking.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "type": "speak",
+          "instructions": "Сначала послушай и определи, какой способ учиться выбирает говорящий. При повторе улови две фразы для сравнения. Вместе с Асей выдели их в скрипте. Закрой текст и запиши своё сравнение за минуту.",
+          "responseInstruction": "Сначала послушай и определи, какой способ учиться выбирает говорящий. При повторе улови две фразы для сравнения. Вместе с Асей выдели их в скрипте. Закрой текст и запиши своё сравнение за минуту.",
+          "printInstruction": true,
+          "audio": "assets/fce-u16-40.mp3",
+          "audioLabel": "Cambridge Vocabulary for First Certificate · 16b · Track 40",
+          "answerSeconds": 60,
+          "shortTitle": "Аудио 16b"
+        },
+        {
+          "id": "w2s-lesson5-source-3",
+          "minutes": 6,
+          "time": "15–21",
+          "title": "От кадра к теме проекта",
+          "source": "English Vocabulary in Use · 4th ed. · Unit 23 · фото со с. 52–53. Тренировка по формату ЕГЭ.",
+          "sourceExercise": "evu23-4а",
+          "sourceView": {
+            "label": "4а",
+            "sources": [
+              {
+                "image": "assets/source-pages/evu-u23-photos.jpg",
+                "size": [
+                  1460,
+                  404
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": "53 / 52",
+                "pdfPage": "54 / 53",
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "23.3 + 23 B",
+                "pdf": "downloads/source-pages/evu-u23-photos.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "type": "write",
+          "instructions": "Проект “Where to shop”. Скажи, что видно на каждом фото и почему оба подходят. Впиши по одной короткой опоре, затем произнеси полные фразы, не глядя на записи.",
+          "responseInstruction": "Проект “Where to shop”. Скажи, что видно на каждом фото и почему оба подходят. Впиши по одной короткой опоре, затем произнеси полные фразы, не глядя на записи.",
+          "printInstruction": true,
+          "fields": [
+            {
+              "id": "1",
+              "label": "Фото 1 · место и деталь"
+            },
+            {
+              "id": "2",
+              "label": "Фото 2 · место и деталь"
+            },
+            {
+              "id": "3",
+              "label": "Что показывают обе фотографии?"
+            }
+          ],
+          "shortTitle": "Тема проекта"
+        },
+        {
+          "id": "w2s-lesson5-source-4",
+          "minutes": 7,
+          "time": "21–28",
+          "title": "Два различия по одной теме",
+          "source": "English Vocabulary in Use · 4th ed. · Unit 23 · фото со с. 52–53. Тренировка по формату ЕГЭ.",
+          "sourceExercise": "evu23-4б",
+          "sourceView": {
+            "label": "4б",
+            "sources": [
+              {
+                "image": "assets/source-pages/evu-u23-photos.jpg",
+                "size": [
+                  1460,
+                  404
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": "53 / 52",
+                "pdfPage": "54 / 53",
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "23.3 + 23 B",
+                "pdf": "downloads/source-pages/evu-u23-photos.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "type": "speak",
+          "instructions": "Сравни место и способ покупки. Сначала скажи две короткие фразы, затем свяжи их с помощью but или while. Объясни, почему этот контраст важен для проекта.",
+          "responseInstruction": "Сравни место и способ покупки. Сначала скажи две короткие фразы, затем свяжи их с помощью but или while. Объясни, почему этот контраст важен для проекта.",
+          "printInstruction": true,
+          "supports": [
+            "In the first photo …, while in the second …",
+            "Both pictures show …, but …",
+            "They fit our project because …"
+          ],
+          "shortTitle": "Различия"
+        },
+        {
+          "id": "w2s-lesson5-source-5",
+          "minutes": 8,
+          "time": "28–36",
+          "title": "Плюс и минус каждого варианта",
+          "source": "English Vocabulary in Use · 4th ed. · Unit 23 · фото со с. 52–53. Тренировка по формату ЕГЭ.",
+          "sourceExercise": "evu23-4в",
+          "sourceView": {
+            "label": "4в",
+            "sources": [
+              {
+                "image": "assets/source-pages/evu-u23-photos.jpg",
+                "size": [
+                  1460,
+                  404
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": "53 / 52",
+                "pdfPage": "54 / 53",
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "23.3 + 23 B",
+                "pdf": "downloads/source-pages/evu-u23-photos.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "type": "write",
+          "instructions": "Для каждого места придумай по одному плюсу и минусу. Впиши по 1–3 слова. Скажи четыре полных предложения и объясни, как это влияет на покупателя.",
+          "responseInstruction": "Для каждого места придумай по одному плюсу и минусу. Впиши по 1–3 слова. Скажи четыре полных предложения и объясни, как это влияет на покупателя.",
+          "printInstruction": true,
+          "supports": [
+            "One advantage of … is that …",
+            "On the other hand, …",
+            "One problem with … is that …"
+          ],
+          "fields": [
+            {
+              "id": "1",
+              "label": "Shopping centre · плюс"
+            },
+            {
+              "id": "2",
+              "label": "Street market · плюс"
+            },
+            {
+              "id": "3",
+              "label": "Shopping centre · минус"
+            },
+            {
+              "id": "4",
+              "label": "Street market · минус"
+            }
+          ],
+          "shortTitle": "За и против"
+        },
+        {
+          "id": "w2s-lesson5-source-6",
+          "minutes": 5,
+          "time": "36–41",
+          "title": "Личный выбор с причиной",
+          "source": "English Vocabulary in Use · 4th ed. · Unit 23 · фото со с. 52–53. Тренировка по формату ЕГЭ.",
+          "sourceExercise": "evu23-4г",
+          "sourceView": {
+            "label": "4г",
+            "sources": [
+              {
+                "image": "assets/source-pages/evu-u23-photos.jpg",
+                "size": [
+                  1460,
+                  404
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": "53 / 52",
+                "pdfPage": "54 / 53",
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "23.3 + 23 B",
+                "pdf": "downloads/source-pages/evu-u23-photos.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "type": "speak",
+          "instructions": "Выбери одно место и объясни свой выбор. Приведи короткий личный пример. Добавь обращение к другу в начале и заверши сообщение.",
+          "responseInstruction": "Выбери одно место и объясни свой выбор. Приведи короткий личный пример. Добавь обращение к другу в начале и заверши сообщение.",
+          "printInstruction": true,
+          "shortTitle": "Мой выбор"
+        },
+        {
+          "id": "w2s-lesson5-source-7",
+          "minutes": 6,
+          "time": "41–47",
+          "title": "Первая запись · Where to shop",
+          "source": "English Vocabulary in Use · 4th ed. · Unit 23 · фото со с. 52–53. Тренировка по формату ЕГЭ.",
+          "sourceExercise": "evu23-4д",
+          "sourceView": {
+            "label": "4д",
+            "sources": [
+              {
+                "image": "assets/source-pages/evu-u23-photos.jpg",
+                "size": [
+                  1460,
+                  404
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": "53 / 52",
+                "pdfPage": "54 / 53",
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "23.3 + 23 B",
+                "pdf": "downloads/source-pages/evu-u23-photos.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "type": "speak",
+          "instructions": "Подготовься за 2:30. Оставь другу голосовое сообщение на английском. Говори связно, до 3 минут, 12–15 фраз. Сохрани запись перед переходом к разбору.",
+          "responseInstruction": "Подготовься за 2:30. Оставь другу голосовое сообщение на английском. Говори связно, до 3 минут, 12–15 фраз. Сохрани запись перед переходом к разбору.",
+          "printInstruction": true,
+          "voiceTask": "You and your friend are working on a school project “Where to shop”. You cannot send the photos now. Leave a voice message to your friend.\n• Explain your choice of photos by briefly describing both and pointing out the differences.\n• Give an advantage of shopping in a shopping centre and an advantage of shopping at a street market.\n• Give a disadvantage of each.\n• Say which place you would prefer to shop at and explain why.",
+          "prepSeconds": 150,
+          "answerSeconds": 180,
+          "shortTitle": "Запись 1"
+        },
+        {
+          "id": "w2s-lesson5-source-8",
+          "minutes": 6,
+          "time": "47–53",
+          "title": "Обратная связь по первой записи",
+          "source": "English Vocabulary in Use · 4th ed. · Unit 23 · фото со с. 52–53. Тренировка по формату ЕГЭ.",
+          "sourceExercise": "evu23-4е",
+          "sourceView": {
+            "label": "4е",
+            "sources": [
+              {
+                "image": "assets/source-pages/evu-u23-photos.jpg",
+                "size": [
+                  1460,
+                  404
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": "53 / 52",
+                "pdfPage": "54 / 53",
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "23.3 + 23 B",
+                "pdf": "downloads/source-pages/evu-u23-photos.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "type": "write",
+          "instructions": "Прослушай первую запись. Отметь, что прозвучало. Выбери пропущенную мысль и одну фразу, которую хочется улучшить. Исправь их вслух, затем запиши только изменения.",
+          "responseInstruction": "Прослушай первую запись. Отметь, что прозвучало. Выбери пропущенную мысль и одну фразу, которую хочется улучшить. Исправь их вслух, затем запиши только изменения.",
+          "printInstruction": true,
+          "listenBack": "w2s-lesson5-source-7",
+          "fields": [
+            {
+              "id": "1",
+              "label": "Какую мысль я добавлю?"
+            },
+            {
+              "id": "2",
+              "label": "Что я скажу точнее?"
+            }
+          ],
+          "checklist": [
+            "Я обратилась к другу, назвала проект и объяснила выбор фото через различия.",
+            "Я назвала плюс и минус каждого способа делать покупки.",
+            "Я выбрала место и объяснила почему.",
+            "Я связала мысли и закончила сообщение другу."
+          ],
+          "shortTitle": "Разбор"
+        },
+        {
+          "id": "w2s-lesson5-source-9",
+          "minutes": 7,
+          "time": "53–60",
+          "title": "Вторая запись · без речевых опор",
+          "source": "English Vocabulary in Use · 4th ed. · Unit 23 · фото со с. 52–53. Тренировка по формату ЕГЭ.",
+          "sourceExercise": "evu23-4ж",
+          "sourceView": {
+            "label": "4ж",
+            "sources": [
+              {
+                "image": "assets/source-pages/evu-u23-photos.jpg",
+                "size": [
+                  1460,
+                  404
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": "53 / 52",
+                "pdfPage": "54 / 53",
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "23.3 + 23 B",
+                "pdf": "downloads/source-pages/evu-u23-photos.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "type": "speak",
+          "instructions": "Сделай ещё одну попытку с теми же фото и планом. Оставь подсказки закрытыми. Сохрани вторую запись отдельно и отметь, что теперь получилось.",
+          "responseInstruction": "Сделай ещё одну попытку с теми же фото и планом. Оставь подсказки закрытыми. Сохрани вторую запись отдельно и отметь, что теперь получилось.",
+          "printInstruction": true,
+          "voiceTask": "You and your friend are working on a school project “Where to shop”. You cannot send the photos now. Leave a voice message to your friend.\n• Explain your choice of photos by briefly describing both and pointing out the differences.\n• Give an advantage of shopping in a shopping centre and an advantage of shopping at a street market.\n• Give a disadvantage of each.\n• Say which place you would prefer to shop at and explain why.",
+          "answerSeconds": 180,
+          "prepSeconds": 150,
+          "checklist": [
+            "Я обратилась к другу, назвала проект и объяснила выбор фото через различия.",
+            "Я назвала плюс и минус каждого способа делать покупки.",
+            "Я выбрала место и объяснила почему.",
+            "Я связала мысли и закончила сообщение другу."
+          ],
+          "practiceLink": {
+            "url": "bank.html?task=bank-s4-prep-2",
+            "text": "Ещё одна пара фото · праздники"
+          },
+          "shortTitle": "Запись 2"
+        }
+      ],
+      "quickAccess": true
+    },
+    {
+      "id": "hw3b-source",
+      "kind": "homework",
+      "displayNumber": "3Б",
+      "group": "hw3b",
+      "title": "Домашка 3Б. Что происходит на картинке",
+      "day": "После урока 3Б · день 1",
+      "duration": 26,
+      "intro": "Опиши действия на рисунках, найди сильные и слабые стороны дома, затем расскажи о своём жилье.",
+      "sourceDriven": true,
+      "blocks": [
+        {
+          "id": "w2s-hw3b-source-1",
+          "title": "Действие в кадре · 81.2",
+          "type": "write",
+          "source": "English Vocabulary in Use Pre-intermediate and Intermediate (Stuart Redman, 4th edition, 2017), печ. с. 169 / PDF 170, 81.2. Опора на с. 168.",
+          "instructions": "What are the people doing in the pictures?",
+          "responseInstruction": "№1 дан. Посмотри на рисунки №2–6 и запиши по одному предложению. Посмотри, где нужен is, а где are. Прочитай вслух без текста.",
+          "fields": [
+            {
+              "id": "2",
+              "label": "№2"
+            },
+            {
+              "id": "3",
+              "label": "№3"
+            },
+            {
+              "id": "4",
+              "label": "№4"
+            },
+            {
+              "id": "5",
+              "label": "№5"
+            },
+            {
+              "id": "6",
+              "label": "№6"
+            }
+          ],
+          "sourceView": {
+            "label": "81.2",
+            "sources": [
+              {
+                "image": "assets/source-pages/home-evu-p169-81-2.jpg",
+                "size": [
+                  1390,
+                  660
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 169,
+                "pdfPage": 170,
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "81.2",
+                "pdf": "downloads/source-pages/home-evu-p169-81-2.pdf",
+                "pdfFilePage": 1
+              },
+              {
+                "image": "assets/source-pages/home-evu-p168-81A-D.jpg",
+                "size": [
+                  1625,
+                  2185
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 168,
+                "pdfPage": 169,
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": true,
+                "isCrop": true,
+                "exerciseLabel": "81A–D",
+                "pdf": "downloads/source-pages/home-evu-p168-81A-D.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "sourceExercise": "evu81.2",
+          "time": "0–9",
+          "minutes": 9,
+          "shortTitle": "Действие в кадре · 81.2",
+          "paperNote": true
+        },
+        {
+          "id": "w2s-hw3b-source-2",
+          "title": "Плюс или минус · 17.2",
+          "type": "form",
+          "source": "English Vocabulary in Use Pre-intermediate and Intermediate (Stuart Redman, 4th edition, 2017), печ. с. 41 / PDF 42, 17.2. Опора на с. 40.",
+          "instructions": "Are these generally positive or negative features of a home?",
+          "responseInstruction": "Послушай 17C и выбери оценку для каждого признака. Затем назови один плюс и один минус коттеджа, используя but.",
+          "fields": [
+            {
+              "id": "2",
+              "label": "dark",
+              "options": [
+                "positive",
+                "negative"
+              ]
+            },
+            {
+              "id": "3",
+              "label": "air conditioning",
+              "options": [
+                "positive",
+                "negative"
+              ]
+            },
+            {
+              "id": "4",
+              "label": "charming",
+              "options": [
+                "positive",
+                "negative"
+              ]
+            },
+            {
+              "id": "5",
+              "label": "character",
+              "options": [
+                "positive",
+                "negative"
+              ]
+            },
+            {
+              "id": "6",
+              "label": "no central heating",
+              "options": [
+                "positive",
+                "negative"
+              ]
+            }
+          ],
+          "sourceView": {
+            "label": "17.2",
+            "sources": [
+              {
+                "image": "assets/source-pages/home-evu-p41-17-2.jpg",
+                "size": [
+                  1388,
+                  142
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 41,
+                "pdfPage": 42,
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "17.2",
+                "pdf": "downloads/source-pages/home-evu-p41-17-2.pdf",
+                "pdfFilePage": 1
+              },
+              {
+                "image": "assets/source-pages/home-evu-p40-17A-C.jpg",
+                "size": [
+                  1625,
+                  2185
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 40,
+                "pdfPage": 41,
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": true,
+                "isCrop": true,
+                "exerciseLabel": "17A–C",
+                "pdf": "downloads/source-pages/home-evu-p40-17A-C.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "sourceExercise": "evu17.2",
+          "time": "9–16",
+          "minutes": 7,
+          "audio": "assets/evu-pre-u017.C.mp3",
+          "audioLabel": "EVU Pre-intermediate · U_017.C · A house in the country",
+          "shortTitle": "Плюс или минус · 17.2",
+          "paperNote": true
+        },
+        {
+          "id": "w2s-hw3b-source-3",
+          "title": "Мой дом · 17.5",
+          "type": "speak",
+          "source": "English Vocabulary in Use Pre-intermediate and Intermediate (Stuart Redman, 4th edition, 2017), печ. с. 41 / PDF 42, 17.5. Опора на с. 40.",
+          "instructions": "Answer the questions about your home.",
+          "responseInstruction": "Прослушай пример 17A. Устно ответь на №1, 4 и 6. Если живёшь в квартире, добавь №2. Объясни, что тебе нравится и почему. Запиши 30–45 секунд без адреса и названий улиц. №3 и 5 по желанию.",
+          "fields": [],
+          "sourceView": {
+            "label": "17.5",
+            "sources": [
+              {
+                "image": "assets/source-pages/home-evu-p41-17-5.jpg",
+                "size": [
+                  1380,
+                  422
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 41,
+                "pdfPage": 42,
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "17.5",
+                "pdf": "downloads/source-pages/home-evu-p41-17-5.pdf",
+                "pdfFilePage": 1
+              },
+              {
+                "image": "assets/source-pages/home-evu-p40-17A-C.jpg",
+                "size": [
+                  1625,
+                  2185
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 40,
+                "pdfPage": 41,
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": true,
+                "isCrop": true,
+                "exerciseLabel": "17A–C",
+                "pdf": "downloads/source-pages/home-evu-p40-17A-C.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "sourceExercise": "evu17.5",
+          "time": "16–26",
+          "minutes": 10,
+          "checklist": [
+            "Я ответила своими словами.",
+            "Я назвала причину."
+          ],
+          "audio": "assets/evu-pre-u017.A.mp3",
+          "audioLabel": "EVU Pre-intermediate · U_017.A · Location",
+          "shortTitle": "Мой дом · 17.5",
+          "paperNote": true
+        }
+      ],
+      "quickAccess": true
+    },
+    {
+      "id": "hw3c-source",
+      "kind": "homework",
+      "displayNumber": "3В",
+      "group": "hw3c",
+      "title": "Домашка 3В. Сравнение и личный ответ",
+      "day": "После урока 3Б · день 2",
+      "duration": 26,
+      "intro": "Сравни своё жильё с домом из письма. По заметкам напиши короткий абзац, затем ответь на вопросы без чтения.",
+      "sourceDriven": true,
+      "blocks": [
+        {
+          "id": "w2s-hw3c-source-1",
+          "title": "Что совпадает и что отличается · 1.4",
+          "type": "write",
+          "source": "Cambridge Vocabulary for First Certificate (Thomas / Matthews, 2007), печ. с. 81 / PDF 77, Unit 18, 1.4. Опора на с. 80.",
+          "instructions": "Read the email again. In your notebook, list the ways in which the house described is similar to yours, and the ways in which it is different.",
+          "responseInstruction": "Перечитай письмо на с. 80. Запиши коротко одно сходство и одно различие. Можно взять вымышленный пример.",
+          "fields": [
+            {
+              "id": "same",
+              "label": "Similar"
+            },
+            {
+              "id": "different",
+              "label": "Different"
+            }
+          ],
+          "sourceView": {
+            "label": "1.4",
+            "sources": [
+              {
+                "image": "assets/source-pages/home-fce-p81-1-4.jpg",
+                "size": [
+                  1608,
+                  140
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 81,
+                "pdfPage": 77,
+                "bookId": "fce",
+                "bookTitle": "Cambridge Vocabulary for First Certificate",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "1.4",
+                "pdf": "downloads/source-pages/home-fce-p81-1-4.pdf",
+                "pdfFilePage": 1
+              },
+              {
+                "image": "assets/source-pages/home-fce-p80-1-1-1-3.jpg",
+                "size": [
+                  1625,
+                  1749
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 80,
+                "pdfPage": 76,
+                "bookId": "fce",
+                "bookTitle": "Cambridge Vocabulary for First Certificate",
+                "context": true,
+                "isCrop": true,
+                "exerciseLabel": "1.1–1.3",
+                "pdf": "downloads/source-pages/home-fce-p80-1-1-1-3.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "sourceExercise": "fce18.1.4",
+          "time": "0–6",
+          "minutes": 6,
+          "shortTitle": "Что совпадает и что отличается · 1.4",
+          "paperNote": true
+        },
+        {
+          "id": "w2s-hw3c-source-2",
+          "title": "Абзац о доме · 1.5",
+          "type": "write",
+          "source": "Cambridge Vocabulary for First Certificate (Thomas / Matthews, 2007), печ. с. 81 / PDF 77, Unit 18, 1.5. Опора на с. 80.",
+          "instructions": "Use your notes to write a paragraph about your house/flat. Use the email above as a guide.",
+          "responseInstruction": "Напиши один абзац по своим заметкам. Ориентир — 4–5 предложений. Проверь there is / there are. Не указывай адрес.",
+          "fields": [
+            {
+              "id": "text",
+              "label": "My home"
+            }
+          ],
+          "sourceView": {
+            "label": "1.5",
+            "sources": [
+              {
+                "image": "assets/source-pages/home-fce-p81-1-5.jpg",
+                "size": [
+                  1608,
+                  67
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 81,
+                "pdfPage": 77,
+                "bookId": "fce",
+                "bookTitle": "Cambridge Vocabulary for First Certificate",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "1.5",
+                "pdf": "downloads/source-pages/home-fce-p81-1-5.pdf",
+                "pdfFilePage": 1
+              },
+              {
+                "image": "assets/source-pages/home-fce-p80-1-1-1-3.jpg",
+                "size": [
+                  1625,
+                  1749
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 80,
+                "pdfPage": 76,
+                "bookId": "fce",
+                "bookTitle": "Cambridge Vocabulary for First Certificate",
+                "context": true,
+                "isCrop": true,
+                "exerciseLabel": "1.1–1.3",
+                "pdf": "downloads/source-pages/home-fce-p80-1-1-1-3.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "sourceExercise": "fce18.1.5",
+          "time": "6–16",
+          "minutes": 10,
+          "shortTitle": "Абзац о доме · 1.5",
+          "paperNote": true
+        },
+        {
+          "id": "w2s-hw3c-source-3",
+          "title": "Говорю без текста · Speaking Part 4",
+          "type": "speak",
+          "source": "Cambridge Vocabulary for First Certificate (Thomas / Matthews, 2007), печ. с. 83 / PDF 79, Unit 18, Speaking Part 4.",
+          "instructions": "Read the questions, think about your answers, then record them.",
+          "responseInstruction": "Выбери два первых вопроса слева и первый справа. Закрой свой абзац. Ответь на каждый с причиной или примером. Запиши до минуты. Прослушай и улучши самый короткий ответ. Остальные вопросы по желанию.",
+          "fields": [],
+          "sourceView": {
+            "label": "Speaking Part 4",
+            "sources": [
+              {
+                "image": "assets/source-pages/home-fce-p83-Speaking-Part-4.jpg",
+                "size": [
+                  1622,
+                  282
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 83,
+                "pdfPage": 79,
+                "bookId": "fce",
+                "bookTitle": "Cambridge Vocabulary for First Certificate",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "Speaking Part 4",
+                "pdf": "downloads/source-pages/home-fce-p83-Speaking-Part-4.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "sourceExercise": "fce18.S4",
+          "time": "16–26",
+          "minutes": 10,
+          "checklist": [
+            "Я ответила на три вопроса без чтения.",
+            "Я объяснила причины."
+          ],
+          "shortTitle": "Говорю без текста · Speaking Part 4",
+          "paperNote": true
+        }
+      ],
+      "quickAccess": true
+    },
+    {
+      "id": "hw4a-source",
+      "displayNumber": "4А",
+      "group": "hw4a-source",
+      "kind": "homework",
+      "title": "Домашка 4А. Supermarket · покупка и возврат",
+      "day": "После урока 4 · день 1",
+      "duration": 27,
+      "intro": "Сначала восстанови историю покупки. Затем проверь семь утверждений о супермаркетах по тексту и аудио. Исправь неверные предложения вслух.",
+      "sourceDriven": true,
+      "blocks": [
+        {
+          "id": "w2s-hw4a-source-1",
+          "sourceExercise": "gwp122.5",
+          "title": "Gateway B1+ SB · с. 122, упр. 5",
+          "source": "Gateway B1+ Second Edition · Student’s Book (David Spencer, 2nd ed., 2016), печ. с. 122 / PDF 124, упр. 5.",
+          "type": "form",
+          "instructions": "Заполни текст словами из рамки № 3. Сначала найди, что случилось до оплаты и после неё. На сложном пропуске оставь место и двигайся дальше.",
+          "minutes": 13,
+          "time": "0–13",
+          "fields": [
+            {
+              "id": "a",
+              "label": "(a)"
+            },
+            {
+              "id": "b",
+              "label": "(b)"
+            },
+            {
+              "id": "c",
+              "label": "(c)"
+            },
+            {
+              "id": "d",
+              "label": "(d)"
+            },
+            {
+              "id": "e",
+              "label": "(e)"
+            },
+            {
+              "id": "f",
+              "label": "(f)"
+            },
+            {
+              "id": "g",
+              "label": "(g)"
+            },
+            {
+              "id": "h",
+              "label": "(h)"
+            },
+            {
+              "id": "i",
+              "label": "(i)"
+            },
+            {
+              "id": "j",
+              "label": "(j)"
+            }
+          ],
+          "sourceView": {
+            "label": "5",
+            "sources": [
+              {
+                "image": "assets/source-pages/gatewayplus-p122-ex5.jpg",
+                "size": [
+                  1500,
+                  1596
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 122,
+                "pdfPage": 124,
+                "bookId": "gatewayplus",
+                "bookTitle": "Gateway B1+ Second Edition · Student’s Book",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "5",
+                "pdf": "downloads/source-pages/gatewayplus-p122-ex5.pdf",
+                "pdfFilePage": 1
+              },
+              {
+                "image": "assets/source-pages/gatewayplus-p122-ex3.jpg",
+                "size": [
+                  1335,
+                  1302
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 122,
+                "pdfPage": 124,
+                "bookId": "gatewayplus",
+                "bookTitle": "Gateway B1+ Second Edition · Student’s Book",
+                "context": true,
+                "isCrop": true,
+                "exerciseLabel": "3",
+                "pdf": "downloads/source-pages/gatewayplus-p122-ex3.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "responseInstruction": "Заполни текст словами из рамки № 3. Сначала найди, что случилось до оплаты и после неё. На сложном пропуске оставь место и двигайся дальше.",
+          "shortTitle": "с. 122, упр. 5",
+          "paperNote": true
+        },
+        {
+          "id": "w2s-hw4a-source-2",
+          "sourceExercise": "evu23.1",
+          "title": "English Vocabulary in Use · с. 53, упр. 23.1",
+          "source": "English Vocabulary in Use Pre-intermediate and Intermediate (Stuart Redman, 4th ed., 2017), печ. с. 53 / PDF 54, упр. 23.1.",
+          "type": "form",
+          "instructions": "Прослушай 23 A, затем проверь себя по тексту на с. 52. Выбери True или False. В каждом неверном утверждении замени ошибочную часть и произнеси исправленную фразу.",
+          "minutes": 14,
+          "time": "13–27",
+          "fields": [
+            {
+              "id": "2",
+              "label": "№ 2",
+              "options": [
+                "True",
+                "False"
+              ]
+            },
+            {
+              "id": "3",
+              "label": "№ 3",
+              "options": [
+                "True",
+                "False"
+              ]
+            },
+            {
+              "id": "4",
+              "label": "№ 4",
+              "options": [
+                "True",
+                "False"
+              ]
+            },
+            {
+              "id": "5",
+              "label": "№ 5",
+              "options": [
+                "True",
+                "False"
+              ]
+            },
+            {
+              "id": "6",
+              "label": "№ 6",
+              "options": [
+                "True",
+                "False"
+              ]
+            },
+            {
+              "id": "7",
+              "label": "№ 7",
+              "options": [
+                "True",
+                "False"
+              ]
+            },
+            {
+              "id": "8",
+              "label": "№ 8",
+              "options": [
+                "True",
+                "False"
+              ]
+            }
+          ],
+          "sourceView": {
+            "label": "23.1",
+            "sources": [
+              {
+                "image": "assets/source-pages/evu-p53-ex23-1.jpg",
+                "size": [
+                  1950,
+                  886
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 53,
+                "pdfPage": 54,
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "23.1",
+                "pdf": "downloads/source-pages/evu-p53-ex23-1.pdf",
+                "pdfFilePage": 1
+              },
+              {
+                "image": "assets/source-pages/evu-p52-ex23-A.jpg",
+                "size": [
+                  1950,
+                  1596
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 52,
+                "pdfPage": 53,
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": true,
+                "isCrop": true,
+                "exerciseLabel": "23 A",
+                "pdf": "downloads/source-pages/evu-p52-ex23-A.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "checklist": [
+            "Я исправила неверные утверждения вслух."
+          ],
+          "audio": "assets/evu4-u23-a.mp3",
+          "audioLabel": "Vocabulary in Use · 23 A · In a supermarket · 1:08",
+          "responseInstruction": "Прослушай 23 A, затем проверь себя по тексту на с. 52. Выбери True или False. В каждом неверном утверждении замени ошибочную часть и произнеси исправленную фразу.",
+          "shortTitle": "с. 53, упр. 23.1",
+          "paperNote": true
+        }
+      ],
+      "quickAccess": true
+    },
+    {
+      "id": "hw4b-source",
+      "displayNumber": "4Б",
+      "group": "hw4b-source",
+      "kind": "homework",
+      "title": "Домашка 4Б. Shopping · моё мнение",
+      "day": "После урока 4 · день 2",
+      "duration": 26,
+      "intro": "Вспомни сочетания из двух текстов на с. 52. Ответь на вопросы о местах для покупок своим голосом.",
+      "sourceDriven": true,
+      "blocks": [
+        {
+          "id": "w2s-hw4b-source-1",
+          "sourceExercise": "evu23.4",
+          "title": "English Vocabulary in Use · с. 53, упр. 23.4",
+          "source": "English Vocabulary in Use Pre-intermediate and Intermediate (Stuart Redman, 4th ed., 2017), печ. с. 53 / PDF 54, упр. 23.4.",
+          "type": "form",
+          "instructions": "Вставь недостающие слова. В № 2 заполни оба пропуска. Попробуй без текста, затем открой разделы A и B на с. 52 и проверь сочетания.",
+          "minutes": 13,
+          "time": "0–13",
+          "fields": [
+            {
+              "id": "2a",
+              "label": "№ 2 · первый пропуск"
+            },
+            {
+              "id": "2b",
+              "label": "№ 2 · второй пропуск"
+            },
+            {
+              "id": "3",
+              "label": "№ 3"
+            },
+            {
+              "id": "4",
+              "label": "№ 4"
+            },
+            {
+              "id": "5",
+              "label": "№ 5"
+            },
+            {
+              "id": "6",
+              "label": "№ 6"
+            },
+            {
+              "id": "7",
+              "label": "№ 7"
+            },
+            {
+              "id": "8",
+              "label": "№ 8"
+            },
+            {
+              "id": "9",
+              "label": "№ 9"
+            }
+          ],
+          "sourceView": {
+            "label": "23.4",
+            "sources": [
+              {
+                "image": "assets/source-pages/evu-p53-ex23-4.jpg",
+                "size": [
+                  1950,
+                  595
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 53,
+                "pdfPage": 54,
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "23.4",
+                "pdf": "downloads/source-pages/evu-p53-ex23-4.pdf",
+                "pdfFilePage": 1
+              },
+              {
+                "image": "assets/source-pages/evu-p52-ex23-A.jpg",
+                "size": [
+                  1950,
+                  1596
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 52,
+                "pdfPage": 53,
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": true,
+                "isCrop": true,
+                "exerciseLabel": "23 A",
+                "pdf": "downloads/source-pages/evu-p52-ex23-A.pdf",
+                "pdfFilePage": 1
+              },
+              {
+                "image": "assets/source-pages/evu-p52-ex23-B.jpg",
+                "size": [
+                  1950,
+                  885
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 52,
+                "pdfPage": 53,
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": true,
+                "isCrop": true,
+                "exerciseLabel": "23 B",
+                "pdf": "downloads/source-pages/evu-p52-ex23-B.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "responseInstruction": "Вставь недостающие слова. В № 2 заполни оба пропуска. Попробуй без текста, затем открой разделы A и B на с. 52 и проверь сочетания.",
+          "shortTitle": "с. 53, упр. 23.4",
+          "paperNote": true
+        },
+        {
+          "id": "w2s-hw4b-source-2",
+          "sourceExercise": "evu23.5",
+          "title": "English Vocabulary in Use · с. 53, упр. 23.5",
+          "source": "English Vocabulary in Use Pre-intermediate and Intermediate (Stuart Redman, 4th ed., 2017), печ. с. 53 / PDF 54, упр. 23.5.",
+          "type": "speak",
+          "instructions": "Снова послушай 23 B. Оставь по два ключевых слова к вопросам 1–3. Запиши свои ответы за 45–60 секунд. Добавь причину и пример. Вопросы 4–5 по желанию.",
+          "minutes": 13,
+          "time": "13–26",
+          "fields": [
+            {
+              "id": "1",
+              "label": "№ 1 · мои опоры"
+            },
+            {
+              "id": "2",
+              "label": "№ 2 · мои опоры"
+            },
+            {
+              "id": "3",
+              "label": "№ 3 · мои опоры"
+            }
+          ],
+          "sourceView": {
+            "label": "23.5",
+            "sources": [
+              {
+                "image": "assets/source-pages/evu-p53-ex23-5.jpg",
+                "size": [
+                  1950,
+                  602
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 53,
+                "pdfPage": 54,
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "23.5",
+                "pdf": "downloads/source-pages/evu-p53-ex23-5.pdf",
+                "pdfFilePage": 1
+              },
+              {
+                "image": "assets/source-pages/evu-p52-ex23-B.jpg",
+                "size": [
+                  1950,
+                  885
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 52,
+                "pdfPage": 53,
+                "bookId": "evu",
+                "bookTitle": "English Vocabulary in Use Pre-intermediate and Intermediate",
+                "context": true,
+                "isCrop": true,
+                "exerciseLabel": "23 B",
+                "pdf": "downloads/source-pages/evu-p52-ex23-B.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "checklist": [
+            "Я указала частоту и отношение.",
+            "Я пояснила своё мнение хотя бы одним примером."
+          ],
+          "audio": "assets/evu4-u23-b.mp3",
+          "audioLabel": "Vocabulary in Use · 23 B · Shopping centres and street markets · 0:51",
+          "responseInstruction": "Снова послушай 23 B. Оставь по два ключевых слова к вопросам 1–3. Запиши свои ответы за 45–60 секунд. Добавь причину и пример. Вопросы 4–5 по желанию.",
+          "shortTitle": "с. 53, упр. 23.5",
+          "paperNote": true
+        }
+      ],
+      "quickAccess": true
+    },
+    {
+      "id": "hw5-source",
+      "kind": "homework",
+      "displayNumber": "5",
+      "group": "hw5-source",
+      "title": "Домашка 5. Новая пара фотографий",
+      "day": "После урока 5",
+      "duration": 27,
+      "intro": "Solo or in company · оригинальная демоверсия ЕГЭ 2027. Те же четыре пункта, новая тема.",
+      "sourceDriven": true,
+      "blocks": [
+        {
+          "id": "w2s-hw5-source-1",
+          "minutes": 8,
+          "time": "0–8",
+          "title": "Фото и смысл проекта",
+          "source": "ФИПИ · ЕГЭ 2027 · устная демоверсия, с. 7 / PDF 4 · задание 4",
+          "sourceExercise": "s4demo-4а",
+          "sourceView": {
+            "label": "4а",
+            "sources": [
+              {
+                "image": "assets/source-pages/fipi-2027-s4.jpg",
+                "size": [
+                  1458,
+                  1249
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 7,
+                "pdfPage": 4,
+                "bookId": "fipi",
+                "bookTitle": "FIPI 2027 · Solo or in company",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "Task 4",
+                "pdf": "downloads/source-pages/fipi-2027-s4.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "type": "write",
+          "instructions": "Прочитай задание на странице. Набросай до трёх ключевых слов в каждом поле. Пока не пиши весь ответ. Проверь, про какие два способа путешествовать тебя спрашивают.",
+          "responseInstruction": "Прочитай задание на странице. Набросай до трёх ключевых слов в каждом поле. Пока не пиши весь ответ. Проверь, про какие два способа путешествовать тебя спрашивают.",
+          "printInstruction": true,
+          "fields": [
+            {
+              "id": "1",
+              "label": "Фото 1 и фото 2 · главное различие"
+            },
+            {
+              "id": "2",
+              "label": "Путешествие в компании · плюс и минус"
+            },
+            {
+              "id": "3",
+              "label": "Путешествие в одиночку · плюс и минус"
+            },
+            {
+              "id": "4",
+              "label": "Мой выбор и причина"
+            }
+          ],
+          "shortTitle": "Фото и смысл проекта"
+        },
+        {
+          "id": "w2s-hw5-source-2",
+          "minutes": 7,
+          "time": "8–15",
+          "title": "Попробуй без текста",
+          "source": "ФИПИ · ЕГЭ 2027 · устная демоверсия, с. 7 / PDF 4 · задание 4",
+          "sourceExercise": "s4demo-4б",
+          "sourceView": {
+            "label": "4б",
+            "sources": [
+              {
+                "image": "assets/source-pages/fipi-2027-s4.jpg",
+                "size": [
+                  1458,
+                  1249
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 7,
+                "pdfPage": 4,
+                "bookId": "fipi",
+                "bookTitle": "FIPI 2027 · Solo or in company",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "Task 4",
+                "pdf": "downloads/source-pages/fipi-2027-s4.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "type": "speak",
+          "instructions": "Закрой заметки. Объясни выбор фото и скажи по плюсу и минусу каждого способа путешествовать. Если трудно, сначала назови вслух только различия, затем добавь причины.",
+          "responseInstruction": "Закрой заметки. Объясни выбор фото и скажи по плюсу и минусу каждого способа путешествовать. Если трудно, сначала назови вслух только различия, затем добавь причины.",
+          "printInstruction": true,
+          "shortTitle": "Попробуй без текста"
+        },
+        {
+          "id": "w2s-hw5-source-3",
+          "minutes": 12,
+          "time": "15–27",
+          "title": "Запиши и проверь сообщение",
+          "source": "ФИПИ · ЕГЭ 2027 · устная демоверсия, с. 7 / PDF 4 · задание 4",
+          "sourceExercise": "s4demo-4",
+          "sourceView": {
+            "label": "4",
+            "sources": [
+              {
+                "image": "assets/source-pages/fipi-2027-s4.jpg",
+                "size": [
+                  1458,
+                  1249
+                ],
+                "box": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "page": 7,
+                "pdfPage": 4,
+                "bookId": "fipi",
+                "bookTitle": "FIPI 2027 · Solo or in company",
+                "context": false,
+                "isCrop": true,
+                "exerciseLabel": "Task 4",
+                "pdf": "downloads/source-pages/fipi-2027-s4.pdf",
+                "pdfFilePage": 1
+              }
+            ]
+          },
+          "type": "speak",
+          "instructions": "Сделай полную запись по оригинальному плану на фото. На подготовку 2:30, на ответ до 3 минут. Прослушай, отметь пункты, сохрани запись и впиши одну улучшенную фразу в заметки.",
+          "responseInstruction": "Сделай полную запись по оригинальному плану на фото. На подготовку 2:30, на ответ до 3 минут. Прослушай, отметь пункты, сохрани запись и впиши одну улучшенную фразу в заметки.",
+          "printInstruction": true,
+          "prepSeconds": 150,
+          "answerSeconds": 180,
+          "checklist": [
+            "Я обратилась к другу, назвала проект и объяснила выбор фото через различия.",
+            "Я назвала плюс и минус каждого способа делать покупки.",
+            "Я выбрала место и объяснила почему.",
+            "Я связала мысли и закончила сообщение другу."
+          ],
+          "shortTitle": "Запиши и проверь сообщение"
+        }
+      ],
+      "quickAccess": true
+    }
+  ]
+}

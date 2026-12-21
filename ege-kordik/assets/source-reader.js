@@ -22,6 +22,17 @@
     heading.append(button('← Уроки и домашка', () => document.getElementById('sessionLibrary')?.scrollIntoView({ block: 'start' }), 'source-back-to-lessons'));
     heading.append(node('p', session.day + ' · ' + session.duration + ' минут', 'eyebrow'), node('h2', session.title), node('p', session.intro));
     reader.append(heading);
+    if (session.quickAccess) {
+      const links=node('div',null,'lesson-steps');
+      links.setAttribute('role','group'); links.setAttribute('aria-label','Порядок работы');
+      session.blocks.forEach((b,i)=>{
+        const go=button('',()=>selectExercise(b),'step-go');
+        go.dataset.sourceExercise=b.id;
+        go.append(node('small',b.time+' мин'),node('span',b.shortTitle||b.title));
+        links.append(go);
+      });
+      heading.append(links);
+    }
     const toolbar = node('div', null, 'source-reader-toolbar'); toolbar.setAttribute('aria-label', 'Страницы и презентация');
     const pickerLabel = node('label', 'Страница или упражнение', 'source-page-label'), picker = node('select'); picker.setAttribute('aria-label', 'Страница или упражнение');
     pages.forEach((page, index) => { const option = node('option', (page.bookTitle || 'Пособие') + ' · с. ' + page.page + (page.contextOnly ? ' · материал к упр. ' + page.relatedLabels : page.isCrop ? ' · упр. ' + page.exerciseLabel : '')); option.value = String(index); picker.append(option); });
@@ -72,7 +83,7 @@
       const boxes = [];
       for (const { block, source } of page.exercises) {
         const label = block.sourceView.label || block.title;
-        if (!source.context) {
+        if (!source.context && !boxes.some(box=>String(box)===String(source.box))) {
           const target = button(label, () => selectExercise(block), 'source-exercise-hotspot');
           target.dataset.sourceExercise = block.id; target.setAttribute('aria-label', 'Открыть упражнение ' + label); hotspots.append(target); boxes.push(source.box);
         }
@@ -117,7 +128,7 @@
     show(0);
     return {
       sessionId: session.id, update,
-      selectForBlock(id) { const index = pages.findIndex(page => page.exercises.some(item => item.block.id === id)); if (index >= 0 && index !== pageIndex) show(index); },
+      selectForBlock(id) { const index = pages.findIndex(page => page.exercises.some(item => item.block.id === id)); if (index >= 0 && index !== pageIndex) show(index);reader.querySelectorAll('.step-go').forEach(go=>go.setAttribute('aria-current',String(go.dataset.sourceExercise===id))); },
       pause() { audio.querySelectorAll('audio').forEach(player => player.pause()); },
       destroy() { destroyed = true; observer.disconnect(); audio.querySelectorAll('audio').forEach(player => player.pause()); document.removeEventListener('fullscreenchange', fullscreenChanged); document.removeEventListener('keydown', escape); document.body.classList.remove('ege-source-presenting'); reader.remove(); }
     };

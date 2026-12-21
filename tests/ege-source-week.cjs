@@ -7,7 +7,8 @@ const http = require('node:http');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = path.resolve(__dirname, '..');
 const course = path.join(root, 'ege-kordik');
-const data = JSON.parse(fs.readFileSync(path.join(course, 'assets/week1-source.json'), 'utf8'));
+const week=process.env.EGE_WEEK==='2'?'week2':'week1';
+const data = JSON.parse(fs.readFileSync(path.join(course, 'assets/'+week+'-source.json'), 'utf8'));
 const sessions = data.sessions.filter(s => !s.hidden);
 const blocks = sessions.flatMap(s => s.blocks.map(b => ({ ...b, session: s.id })));
 const sourced = blocks.filter(b => b.sourceView?.sources?.length);
@@ -82,7 +83,7 @@ async function run() {
     return ctx;
   }
   async function open(page,b) {
-    await page.goto(base+'ege-kordik/week1.html?'+new URLSearchParams({session:b.session,task:b.id}));
+    await page.goto(base+'ege-kordik/'+week+'.html?'+new URLSearchParams({session:b.session,task:b.id}));
     await page.locator('#exercise[open]').waitFor();
     await page.locator('#sourcePanel .focus-document').waitFor();
     assert.equal(await page.locator('#sourcePanel .focus-document image').count(),b.sourceView.sources.length,b.id+': all source regions');
@@ -98,7 +99,7 @@ async function run() {
   try {
     const student=await context('student'), page=await student.newPage();
     const selected=sessions.map(s=>sourced.find(b=>b.session===s.id && b.fields?.some(f=>!f.options))||sourced.find(b=>b.session===s.id));
-    for (const b of selected) {
+    for (const b of (week==="week2"?sourced:selected)) {
       await open(page,b);
       assert.equal(await page.evaluate(()=>window.__privateCalls),0);
       const f=b.fields?.find(f=>!f.options);
@@ -120,7 +121,7 @@ async function run() {
       await page.waitForFunction(()=>document.querySelector('#exerciseAudio audio').currentTime>0);
       await page.locator('#exerciseAudio audio').evaluate(a=>a.pause());
     }
-    const sample=selected.find(b=>b.session.includes('lesson2'))||selected[1];
+    const sample=selected.find(b=>b.session.includes(week==='week2'?'lesson4':'lesson2'))||selected[1];
     await open(page,sample);
     await page.screenshot({path:path.join(output,'exercise-desktop.png')});
     // Chromium stalls about:blank popup assets when Playwright routes are installed (#43496).
