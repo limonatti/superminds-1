@@ -5,6 +5,55 @@ const params=new URLSearchParams(location.search), NS='focus-3:responses:v1';
 let book=['wb','ws'].includes(params.get('book'))?params.get('book'):'sb',unit=params.get('unit')||'1',page=null,active=null,user=null,responses={},storageKey='',ready=false,syncTimer,queue=Promise.resolve(),workStore=null;
 const M=window.Focus3Marking;
 const audioPath=t=>'media/'+(String(t).startsWith('4.')?'ws':'sb')+'-'+t+'.mp3';
+// Keep one position per recording when the source list or an exercise is reopened.
+const audioPositions=new Map();
+const audioKey=a=>a.getAttribute('src')?new URL(a.getAttribute('src'),location.href).href:'';
+function rememberAudio(){
+ document.querySelectorAll('audio').forEach(a=>{
+  const key=audioKey(a);if(key&&Number.isFinite(a.currentTime)&&a.currentTime>0&&!a.ended)audioPositions.set(key,a.currentTime);
+  a.pause();
+ });
+}
+document.addEventListener('timeupdate',e=>{
+ const a=e.target;if(a instanceof HTMLMediaElement&&audioKey(a)&&!a.ended)audioPositions.set(audioKey(a),a.currentTime);
+},true);
+document.addEventListener('ended',e=>{if(e.target instanceof HTMLMediaElement)audioPositions.delete(audioKey(e.target));},true);
+document.addEventListener('loadedmetadata',e=>{
+ const a=e.target;if(!(a instanceof HTMLMediaElement))return;
+ const pos=audioPositions.get(audioKey(a));if(pos>0&&pos<a.duration)a.currentTime=pos;
+},true);
+let audioLibrary;
+function openAudioLibrary(){
+ if(!audioLibrary){
+  audioLibrary=document.createElement('dialog');audioLibrary.className='focus-audio-library';
+  audioLibrary.setAttribute('aria-label','Аудиотека Focus 3');
+  audioLibrary.innerHTML='<header><h2>Аудиотека</h2><button type="button" data-close-library aria-label="Закрыть аудиотеку">×</button></header><label>Запись <select aria-label="Выбрать запись"></select></label><audio controls preload="metadata"></audio><button type="button" data-repeat-library>Повторить</button>';
+  document.body.append(audioLibrary);
+  const select=audioLibrary.querySelector('select'),audio=audioLibrary.querySelector('audio');
+  const load=()=>{if(!select.value)return;rememberAudio();audio.src=audioPath(select.value);audio.load();};
+  select.onchange=load;
+  audioLibrary.querySelector('[data-close-library]').onclick=()=>audioLibrary.close();
+  audioLibrary.querySelector('[data-repeat-library]').onclick=()=>{audio.currentTime=0;audio.play().catch(()=>{});};
+  audioLibrary.addEventListener('close',()=>{
+   rememberAudio();
+   document.querySelectorAll('#exerciseAudio audio').forEach(a=>{
+    const pos=audioPositions.get(audioKey(a));if(pos>0&&a.readyState>=1&&pos<a.duration)a.currentTime=pos;
+   });
+  });
+ }
+ rememberAudio();
+ const select=audioLibrary.querySelector('select'),audio=audioLibrary.querySelector('audio');
+ const tracks=book==='wb'?D.tracks.wb:[...D.tracks.sb,...D.tracks.ws];
+ select.replaceChildren(...tracks.map(t=>new Option('Трек '+t,t)));
+ const wanted=active?.audioTracks?.[0]||page?.tracks?.[0]||tracks[0];
+ if(wanted)select.value=wanted;
+ audio.src=audioPath(select.value||tracks[0]);audio.load();audioLibrary.showModal();
+}
+document.addEventListener('play',e=>{
+ const a=e.target;if(!(a instanceof HTMLMediaElement))return;
+ document.querySelectorAll('audio').forEach(other=>{if(other!==a&&!other.paused)other.pause();});
+ const pos=audioPositions.get(audioKey(a));if(pos>0&&a.currentTime===0&&pos<a.duration)a.currentTime=pos;
+},true);
 let shownRecord='',previousAnswers=[],homework=null,submitting=false,assigner=null;
 const H=window.Focus3HW;H.setData(D);
 const list=()=>D.pages.filter(p=>p.book===book&&String(p.unit)===String(unit));
@@ -15,6 +64,7 @@ function sync(){persist();return workStore.flush();}
 function renderProgress(){renderHomework();const all=D.pages.filter(p=>p.unit===page?.unit).flatMap(p=>p.exercises);const done=all.filter(e=>(responses[e.id]?.values?.some(v=>v.trim())||responses[e.id]?.reflection?.trim()||responses[e.id]?.completed)).length;$('#progress').textContent=`Прогресс: ${done} из ${all.length} упражнений в этом разделе.`;}
 function url(){const q=new URLSearchParams(location.search);q.set("book",book);q.set("unit",unit);q.set("page",page.page);q.delete("ex");return location.pathname+"?"+q;}
 function render(){
+ rememberAudio();
  if(!page||page.book!==book||String(page.unit)!==String(unit))page=list()[0];
  if(!page){unit='1';page=list()[0];}
  const nextUrl=new URL(url(),location.href);for(const key of ['embedded','lessonRole','hw'])if(params.has(key))nextUrl.searchParams.set(key,params.get(key));history.replaceState(null,'',nextUrl);
@@ -53,7 +103,9 @@ function openExercise(id){
  window.CourseFocus?.reset($('#exercise'));
  active=page.exercises.find(e=>e.id===id);if(!active||!ready)return;shownRecord=JSON.stringify(responses[active.id]||{});const q=new URL(location.href);q.searchParams.set('ex',id);history.replaceState(null,'',q);
  $('#exerciseTitle').textContent=`Упражнение ${active.label}`;$('#exerciseLocation').textContent=`${book==='sb'?'Student’s Book':book==='ws'?'Word Store':'Workbook'} · стр. ${page.page}`;
- $('#exerciseAudio').innerHTML=(active.audioTracks||page.tracks).map(t=>`<label>Трек ${esc(t)}<audio controls preload="none" src="${audioPath(t)}"></audio></label>`).join('');$('#fullPage').setAttribute('aria-pressed','false');$('#exerciseImage').src=page.image;$('#exerciseImage').onload=resizeCrop;
+ rememberAudio();
+ $('#exerciseAudio').innerHTML=(active.audioTracks||page.tracks).map(t=>`<label>Трек ${esc(t)}<audio controls preload="none" src="${audioPath(t)}"></audio></label>`).join('')+'<button type="button" class="focus-library-open">Аудиотека</button>';
+ $('#exerciseAudio .focus-library-open').onclick=openAudioLibrary;$('#fullPage').setAttribute('aria-pressed','false');$('#exerciseImage').src=page.image;$('#exerciseImage').onload=resizeCrop;
  const restored=M.saved(active,responses[id]);previousAnswers=restored.previous;
  // The older number task omitted 313. Keep the existing last response with “3 or 4”.
  const order=active.legacySlotOrder;
@@ -129,13 +181,13 @@ $('#saveAnswer').onclick=()=>{if(active?.responseMode==='oral'){
  const done=!responses[active.id]?.completed;
  responses[active.id]={values:done?['Устно выполнено']:[],completed:done,answerVersion:active.answerVersion,fieldLabels:['Устное задание'],previousAnswers,updatedAt:Date.now(),page:page.page,book,unit:page.unit,exercise:active.label};persist();sync();openExercise(active.id);
  }else{save(true);sync()}};
-$('#resetAnswer').onclick=()=>{if(!active)return;responses[active.id]={values:[],personalChecks:[],reflection:'',previousAnswers,checks:responses[active.id]?.checks||[],answerVersion:active.answerVersion,updatedAt:Date.now(),page:page.page,book,unit:page.unit,exercise:active.label};persist();sync();openExercise(active.id);};$('#close').onclick=()=>$('#exercise').close();$('#exercise').addEventListener('close',()=>{document.body.classList.remove('focus-exercise-open');active=null;render();});
+$('#resetAnswer').onclick=()=>{if(!active)return;responses[active.id]={values:[],personalChecks:[],reflection:'',previousAnswers,checks:responses[active.id]?.checks||[],answerVersion:active.answerVersion,updatedAt:Date.now(),page:page.page,book,unit:page.unit,exercise:active.label};persist();sync();openExercise(active.id);};$('#close').onclick=()=>$('#exercise').close();$('#exercise').addEventListener('close',()=>{rememberAudio();document.body.classList.remove('focus-exercise-open');active=null;render();});
 $('#pages').onchange=ev=>{page=list().find(p=>p.id===ev.target.value);render();};
 for(const [id,dir] of [['prev',-1],['next',1]])$('#'+id).onclick=()=>{page=list()[list().indexOf(page)+dir]||page;render();};
 $$('[data-book]').forEach(b=>b.onclick=()=>{book=b.dataset.book;page=null;render();});
 $('#zoom').onchange=ev=>$('#paper').style.width=Number(ev.target.value)*100+'%';
 $('#cover').onclick=()=>{const hide=!$('#curtain').hidden;$('#curtain').hidden=hide;$('#cover').setAttribute('aria-pressed',String(!hide));};$('#uncover').onclick=()=>{$('#curtain').hidden=true;$('#cover').setAttribute('aria-pressed','false');};
-$('#allTracks').onchange=ev=>{if(ev.target.value){$('#libraryAudio').src=audioPath(ev.target.value);$('#libraryAudio').play().catch(()=>{});}};
+$('#allTracks').onchange=ev=>{if(ev.target.value){rememberAudio();$('#libraryAudio').src=audioPath(ev.target.value);$('#libraryAudio').play().catch(()=>{});}};
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);status('Ссылка на страницу скопирована');}catch{status('Скопируй адрес страницы из строки браузера');}};
 $('#present').onclick=async()=>{const on=document.body.classList.toggle('present');$('#present').setAttribute('aria-pressed',on);try{if(on)await document.documentElement.requestFullscreen();else if(document.fullscreenElement)await document.exitFullscreen();}catch{}};
 $('#sync').onclick=sync;
@@ -206,7 +258,9 @@ window.LiveCourse?.connect({
 
 function focusTasks(){return D.pages.filter(p=>p.book===book&&String(p.unit)===String(unit)).flatMap(p=>p.exercises.map(e=>{const r=responses[e.id];return {id:e.id,label:e.label,title:CourseFocus.title(e),page:p.page,done:!!(r?.completed||r?.score&&r.score.correct===r.score.total),hasAnswer:!!r?.values?.some(v=>String(v).trim())}}));}
 function focusOpen(id){const p=D.pages.find(p=>p.exercises.some(e=>e.id===id));if(!p)return;book=p.book;unit=String(p.unit);page=p;render();openExercise(id);}
-function focusHome(){if(!window.CourseFocus)return;CourseFocus.home({host:$('main'),course:'Focus 3',location:(book==='sb'?'Student’s Book':book==='ws'?'Word Store':'Workbook')+' · '+(unit==='extra'?'Reference':'Unit '+unit),title:$('#heading').textContent,page:page.page,items:focusTasks(),open:focusOpen,surfaces:[$('.toolbar'),$('.workspace'),$('.intro')]});focusVocabularyLinks();window.CourseQuests?.mount({course:'focus-3',book,page:page.page,host:$('main')});}
+function focusHome(){if(!window.CourseFocus)return;CourseFocus.home({host:$('main'),course:'Focus 3',location:(book==='sb'?'Student’s Book':book==='ws'?'Word Store':'Workbook')+' · '+(unit==='extra'?'Reference':'Unit '+unit),title:$('#heading').textContent,page:page.page,items:focusTasks(),open:focusOpen,surfaces:[$('.toolbar'),$('.workspace'),$('.intro')]});const home=$('.cf-home');if(home&&!home.querySelector('.focus-library-open')){
+ const b=document.createElement('button');b.type='button';b.className='focus-library-open';b.textContent='Аудиотека';b.onclick=openAudioLibrary;home.append(b);
+ }focusVocabularyLinks();window.CourseQuests?.mount({course:'focus-3',book,page:page.page,host:$('main')});}
 function focusVocabularyLinks(){
  const lessons={6:['1.2','Grammar'],7:['1.3','Listening'],8:['1.4','Reading'],9:['1.4','Reading'],10:['1.5','Grammar'],11:['1.6','Use of English']};
  const lessonFor=p=>book==='sb'?lessons[p]:null;

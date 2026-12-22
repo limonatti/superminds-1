@@ -84,3 +84,5 @@ dialog#exercise.focus-dialog.focus-task-panels[open]{width:min(1280px,calc(100vw
  #exercise.focus-task-panels .coursework-savebar{gap:6px;margin-top:6px;padding-top:6px}
  #exercise.focus-task-panels .coursework-savebar .coursework-status{flex-basis:auto;font-size:12px}
 }
+
+.focus-audio-library{box-sizing:border-box;width:min(92vw,480px);max-height:85vh;overflow:auto;border:1px solid #d6bfa8;border-radius:16px;background:#fff8ef;color:#612239;padding:20px}.focus-audio-library::backdrop{background:#35192480}.focus-audio-library header{display:flex;align-items:center;justify-content:space-between}.focus-audio-library label,.focus-audio-library audio{display:block;width:100%;margin:12px 0}.focus-audio-library select{max-width:100%}.focus-library-open,.focus-audio-library button{border:1px solid #b88e81;border-radius:9px;background:#fff8ef;color:#612239;padding:8px 12px;cursor:pointer}

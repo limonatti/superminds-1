@@ -265,6 +265,8 @@ from page6 import apply_page6
 apply_page6(pages, sources)
 from page7 import apply_page7
 apply_page7(pages, sources)
+from page8 import apply_page8
+apply_page8(pages, sources)
 videos=json.loads((R/'data/videos.json').read_text()) if (R/'data/videos.json').exists() else []
 D={'id':'focus-3','units':NAMES,'pages':pages,'tracks':{'sb':[p.stem[3:] for p in sorted((R/'media').glob('sb-*.mp3'))],'wb':list(WB_AUDIO.values()),'ws':[p.stem[3:] for p in sorted((R/'media').glob('ws-*.mp3'))]},'resources':json.loads((R/'data/resources.json').read_text()),'videos':videos}
 (R/'assets/course.js').write_text('window.FOCUS3 = '+json.dumps(D,ensure_ascii=False,separators=(',',':'))+';\n')
