@@ -24,3 +24,5 @@ body:has(#lessonAudioDock:not([hidden])) footer{display:none}
 .cf-dialog .cf-source .focus-document{width:100%!important;max-width:100%!important;overflow:auto;overscroll-behavior:contain;max-height:min(65dvh,720px)}
 .cf-dialog .cf-source .focus-sheet{max-width:none!important}
 @media(max-width:760px){.cf-dialog .cf-source .focus-document{max-height:60dvh}}
+
+.taskRestart{margin:14px 0;color:#6b3545}.taskRestart summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:650}.taskRestart button{margin:4px 8px 4px 0}

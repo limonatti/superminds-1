@@ -59,6 +59,25 @@
   OutcomesAudio.bind($('#modal'));for(const m of tracks){const host=$$('[data-lesson-audio]').find(el=>el.dataset.lessonAudio===m.path);if(host)OutcomesPractice.addTranscript(m.path,D,host);}
   const playing=window.OutcomesAudio?.current();if(playing&&!OutcomesAudio.player.paused&&!tracks.some(m=>m.path===playing.path)){const controls=document.createElement('div');controls.className='continuingAudio';controls.innerHTML=OutcomesAudio.html(playing,'Продолжается: '+playing.title,playing.src);$('.responsePanel').prepend(controls);OutcomesAudio.bind(controls)}
   bindResponses();$('#workDone').onchange=()=>saveDraft();
+  // Reset only after an explicit confirmation. Keep the prior attempt available.
+  const restart=document.createElement('details');restart.className='taskRestart';
+  restart.innerHTML='<summary>Начать заново</summary><p>Очистить текущую попытку? Предыдущие ответы останутся доступны.</p><button type="button" data-restart>Да, начать заново</button><button type="button" data-cancel>Отмена</button>';
+  $('.checkActions').after(restart);
+  restart.querySelector('[data-cancel]').onclick=()=>{restart.open=false};
+  restart.querySelector('[data-restart]').onclick=()=>{
+   saveDraft();const id=active.id,old=answers[id]||{},task=active;
+   const previousAttempt={values:old.values||[],practice:old.practice,photoPractice:old.photoPractice,grade:old.grade,done:old.done,assisted:old.assisted};
+   const next={...old,values:[],practice:{},grade:null,done:false,assisted:false,previousAttempt,answerHistory:[...(old.answerHistory||[]),{values:old.values||[]}],updatedAt:Date.now()};
+   delete next.photoPractice;answers[id]=next;dirty[id]=next;localSave();clearTimeout(timer);timer=setTimeout(flush,900);openTask(task);
+  };
+  if(answers[e.id]?.previousAttempt){
+   const restore=document.createElement('button');restore.type='button';restore.textContent='Вернуть предыдущую попытку';
+   restart.append(restore);restore.onclick=()=>{
+    saveDraft();const id=active.id,current=answers[id],prior=current.previousAttempt,task=active;
+    const next={...current,...prior,answerHistory:[...(current.answerHistory||[]),{values:current.values||[]}],updatedAt:Date.now()};
+    delete next.previousAttempt;answers[id]=next;dirty[id]=next;localSave();clearTimeout(timer);timer=setTimeout(flush,900);openTask(task);
+   };
+  }
   if($('#addResponse'))$('#addResponse').onclick=()=>{saveDraft();const r=answers[e.id];r.values.push('');$('#responseFields').innerHTML=responseFields(e,r);bindResponses();OutcomesPractice.refresh()};
   $('#checkTask').onclick=checkTask;
   if($('#revealAnswers'))$('#revealAnswers').onclick=()=>{revealed=!revealed;checkTask()};
