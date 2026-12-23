@@ -85,7 +85,9 @@ function enhance({exercise:e,record,save:onSave,course,priorValues}){
  const book=course.books[e.book],page=book.pages.find(p=>p.page===e.page),at=book.pages.indexOf(page);
  const related=[...new Set([...book.pages.slice(Math.max(0,at-1),at+2).map(p=>p.page),...[...(root.OUTCOMES_INTERACTIONS?.[e.id]?.text||'').matchAll(/\bpages?\s+(\d{1,3})/gi)].map(m=>+m[1])])];
  for(const p of book.pages.filter(p=>related.includes(p.page))){const d=document.createElement('details');d.innerHTML=`<summary>Страница ${p.page}</summary><a href="${safe(p.image)}" target="_blank" rel="noopener">Открыть изображение крупно</a><img loading="lazy" src="${safe(p.image)}" alt="${e.book==='wb'?'Workbook':'Student’s Book'}, страница ${p.page}">`;context.append(d)}q('.exerciseSource').append(context);
- q('.exerciseSource').dataset.sourceFit='width';root.ExerciseSource.fit?.(q('.exerciseSource'));
+ const source=q('.exerciseSource');source.dataset.sourceFit='width';
+ const doc=q('.focus-document',source),constrain=()=>doc?.style.setProperty('width','100%','important');
+ doc?.addEventListener('exercise-source-render',constrain);constrain();root.ExerciseSource.fit?.(source);
  setMode();showStep();
 }
 function splitField(i,parts,bank){

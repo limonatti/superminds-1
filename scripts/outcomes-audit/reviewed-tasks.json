@@ -6968,7 +6968,7 @@
       "n": 1,
       "x": 0.066,
       "y": 0.59,
-      "instruction": "What do you need on holiday? Tick (V) the",
+      "instruction": "What do you need on holiday? Tick the things you take with you.",
       "count": 1,
       "id": "sb-33-66-590",
       "height": 0.1,
@@ -6981,13 +6981,39 @@
         "reason": "personal",
         "revision": "af877e929493"
       },
-      "unit": 3
+      "unit": 3,
+      "audioTracks": [],
+      "practice": {
+        "knownWordsLabel": "Отметь вещи, которые берёшь в отпуск",
+        "knownWords": [
+          "my mobile",
+          "a map",
+          "a pen",
+          "a towel",
+          "a dictionary",
+          "a brush",
+          "a charger",
+          "a small bag",
+          "a big coat",
+          "lots of clothes",
+          "soap",
+          "some cash",
+          "something to read",
+          "food from home",
+          "some other shoes",
+          "a toothbrush and toothpaste"
+        ],
+        "stages": [
+          "Посмотрел(а) на картинки",
+          "Отметил(а) свои вещи"
+        ]
+      }
     },
     {
       "n": 2,
       "x": 0.0657,
       "y": 0.6265,
-      "instruction": "Listen and repeat the words from",
+      "instruction": "Listen and repeat the words from Exercise 1.",
       "count": 1,
       "id": "sb-33-66-626",
       "height": 0.04,
@@ -7000,13 +7026,24 @@
         "reason": "oral",
         "revision": "946caa9b63a6"
       },
-      "unit": 3
+      "unit": 3,
+      "audioTracks": [
+        62
+      ],
+      "responseMode": "oral",
+      "practice": {
+        "stages": [
+          "Послушал(а) 62",
+          "Повторил(а) слова с картинки",
+          "Повторил(а) трудные слова ещё раз"
+        ]
+      }
     },
     {
       "n": 3,
       "x": 0.0637,
       "y": 0.6627,
-      "instruction": "Work in pairs. Say what you take on holiday.",
+      "instruction": "Work in pairs. Say what you take on holiday. Think about these times and places.",
       "count": 1,
       "id": "sb-33-64-663",
       "height": 0.2773,
@@ -7023,13 +7060,22 @@
         },
         "revision": "d11b4528cb4e"
       },
-      "unit": 3
+      "unit": 3,
+      "audioTracks": [],
+      "responseMode": "oral",
+      "practice": {
+        "stages": [
+          "Обсудил(а) выходные в городе",
+          "Обсудил(а) неделю у друзей или семьи",
+          "Обсудил(а) две недели в жаркой стране"
+        ]
+      }
     },
     {
       "n": 4,
       "x": 0.511,
       "y": 0.59,
-      "instruction": "Listen. Answer the questions.",
+      "instruction": "Listen to Part 1 of 63. Who are the people in the picture? Write the names. Where is Wilton from?",
       "count": 2,
       "id": "sb-33-511-590",
       "height": 0.1,
@@ -7048,7 +7094,11 @@
           {
             "label": "2",
             "key": "Peru",
-            "soft": true
+            "soft": true,
+            "reviewOptions": [
+              "Peru",
+              "the UK"
+            ]
           }
         ],
         "source": {
@@ -7063,25 +7113,49 @@
         "parts": {
           "0": [
             {
-              "label": "Ответ 1"
+              "label": "Слева",
+              "options": [
+                "Aled",
+                "Ben",
+                "Janet",
+                "Wilton"
+              ]
             },
             {
-              "label": "Ответ 2"
+              "label": "В центре",
+              "options": [
+                "Aled",
+                "Ben",
+                "Janet",
+                "Wilton"
+              ]
             },
             {
-              "label": "Ответ 3"
+              "label": "Справа",
+              "options": [
+                "Aled",
+                "Ben",
+                "Janet",
+                "Wilton"
+              ]
             }
           ]
         },
         "separator": ";",
-        "note": "Ответьте по номерам задания. Можно изменить ответ и попробовать ещё раз."
-      }
+        "prompts": [
+          "Кто на картинке? Выбери имя для каждого человека.",
+          "Откуда Уилтон?"
+        ]
+      },
+      "audioTracks": [
+        63
+      ]
     },
     {
       "n": 5,
       "x": 0.5092,
       "y": 0.6483,
-      "instruction": "Listen to Part 2. Answer the questions.",
+      "instruction": "Listen to Part 2 of 64. Answer the questions.",
       "count": 4,
       "id": "sb-33-509-648",
       "height": 0.2543,
@@ -7098,12 +7172,21 @@
               "sixteen hours",
               "16 hours"
             ],
-            "soft": true
+            "soft": true,
+            "reviewOptions": [
+              "12 hours",
+              "16 hours",
+              "20 hours"
+            ]
           },
           {
             "label": "2",
             "key": "no",
-            "soft": true
+            "soft": true,
+            "reviewOptions": [
+              "yes",
+              "no"
+            ]
           },
           {
             "label": "3",
@@ -7111,7 +7194,12 @@
               "black tea",
               "tea"
             ],
-            "soft": true
+            "soft": true,
+            "reviewOptions": [
+              "black tea",
+              "coffee",
+              "food"
+            ]
           },
           {
             "label": "4",
@@ -7119,7 +7207,12 @@
               "a phone charger",
               "phone charger"
             ],
-            "soft": true
+            "soft": true,
+            "reviewOptions": [
+              "a phone charger",
+              "a map",
+              "a towel"
+            ]
           }
         ],
         "source": {
@@ -7131,14 +7224,22 @@
       },
       "unit": 3,
       "practice": {
-        "note": "Ответьте по номерам задания. Можно изменить ответ и попробовать ещё раз."
-      }
+        "prompts": [
+          "How long does it take from Peru to the UK?",
+          "Is Wilton tired?",
+          "What food or drink does Wilton want?",
+          "What else does he need?"
+        ]
+      },
+      "audioTracks": [
+        64
+      ]
     },
     {
       "n": 6,
       "x": 0.5133,
       "y": 0.9026,
-      "instruction": "Listen to a conversation.",
+      "instruction": "Listen to 65. What is the woman’s question? What is the man’s answer?",
       "count": 2,
       "id": "sb-33-513-903",
       "height": 0.04,
@@ -7151,11 +7252,23 @@
         "items": [
           {
             "label": "1",
-            "key": "How are you?"
+            "key": "How are you?",
+            "soft": true,
+            "reviewOptions": [
+              "How are you?",
+              "Where are you from?",
+              "What do you need?"
+            ]
           },
           {
             "label": "2",
-            "key": "I’m hungry."
+            "key": "I’m hungry.",
+            "soft": true,
+            "reviewOptions": [
+              "I’m hungry.",
+              "I’m OK.",
+              "I’m from Peru."
+            ]
           }
         ],
         "source": {
@@ -7167,8 +7280,14 @@
       },
       "unit": 3,
       "practice": {
-        "note": "Ответьте по номерам задания. Можно изменить ответ и попробовать ещё раз."
-      }
+        "prompts": [
+          "What is the woman’s question?",
+          "What is the man’s answer?"
+        ]
+      },
+      "audioTracks": [
+        65
+      ]
     }
   ],
   "sb:34": [
