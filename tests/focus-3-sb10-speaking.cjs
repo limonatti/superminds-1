@@ -1,0 +1,18 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const context = {window:{}};
+vm.runInNewContext(fs.readFileSync('focus-3-active-teach/assets/course.js','utf8'),context);
+const find=(obj)=>{if(!obj||typeof obj!=='object')return null;if(obj.id==='sb-10-1')return obj;for(const value of Object.values(obj)){const found=find(value);if(found)return found;}return null};
+const exercise=find(context.window.FOCUS3);
+assert(exercise);
+assert.equal(exercise.interaction.type,'opinion');
+assert.equal(JSON.stringify(exercise.interaction.rows[0].options.map(x=>x.value)),JSON.stringify(['A','B','C']));
+assert.equal(exercise.answerSpec.length,0);
+assert.match(exercise.instruction,/What do you know about the original painting/);
+const marking=require('../focus-3-active-teach/assets/marking.js');
+const old=marking.saved(exercise,{answerVersion:'fb3619b96ace',values:['Устно выполнено'],completed:true});
+assert.equal(old.previous.length,1);
+assert.equal(old.previous[0].values[0],'Устно выполнено');
+assert.equal(old.values.length,0);
+console.log('Focus 3 SB10 exercise 1 choice and previous answer verified');

@@ -88,3 +88,6 @@ dialog#exercise.focus-dialog.focus-task-panels[open]{width:min(1280px,calc(100vw
 .focus-audio-library{box-sizing:border-box;width:min(92vw,480px);max-height:85vh;overflow:auto;border:1px solid #d6bfa8;border-radius:16px;background:#fff8ef;color:#612239;padding:20px}.focus-audio-library::backdrop{background:#35192480}.focus-audio-library header{display:flex;align-items:center;justify-content:space-between}.focus-audio-library label,.focus-audio-library audio{display:block;width:100%;margin:12px 0}.focus-audio-library select{max-width:100%}.focus-library-open,.focus-audio-library button{border:1px solid #b88e81;border-radius:9px;background:#fff8ef;color:#612239;padding:8px 12px;cursor:pointer}
 
 @media(max-width:760px){#exercise.focus-dialog .focus-columns{overflow-x:hidden!important;overflow-y:auto!important}#exercise.focus-dialog .focus-original{box-sizing:border-box;width:100%;max-width:100%;max-height:65dvh!important;overflow:auto!important;overscroll-behavior:contain}}
+
+/* Keep zoom controls reachable while the original is scrolled. */
+#exercise .focus-source-controls{position:sticky;top:0;left:0;z-index:5;box-sizing:border-box;width:max-content;max-width:100%;padding:4px 0;background:#fff8ef}
