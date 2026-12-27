@@ -22,7 +22,7 @@ function capture(previous={}){
  const knownWords=wordList?qa('[data-known][aria-pressed="true"]',wordList).map(b=>b.dataset.known):previous.knownWords;
  return {...previous,knownWords,mode:q('#answerMode')?.value||'tap',oneAtATime:!!q('#taskOne')?.checked,step:current.step||0,stages:qa('[data-stage][aria-pressed="true"]').map(b=>b.dataset.stage),helpUsed:!!current.helpUsed,optionalNotes:q('#personalNotes')?.value??previous?.optionalNotes??''};
 }
-function enhance({exercise:e,record,save:onSave,course,priorValues}){
+function enhance({exercise:e,record,save:onSave,course,priorValues,navigate}){
  current={e,step:record.practice?.step||0,helpUsed:record.practice?.helpUsed||false};save=onSave;
  const panel=q('.responsePanel'),fields=q('#responseFields'),ui=root.OutcomesInteractions.responseSpec(e,root.OUTCOMES_INTERACTIONS?.[e.id]);
  const partsClickable=!!e.practice?.compose||Object.entries(e.practice?.parts||{}).some(([i,parts])=>parts.some(p=>p.options)||e.practice.bank||e.practice.banks?.[i]);
@@ -41,16 +41,27 @@ function enhance({exercise:e,record,save:onSave,course,priorValues}){
   const listening=/listen|repeat/i.test(e.instruction),speaking=/say|speak|talk|discuss|pairs|groups|partner|conversation|ask/i.test(e.instruction);
   const labels=e.practice?.stages??(listening?['Послушал(а) запись','Повторил(а) или ответил(а) вслух','Сравнил(а) с записью / примером']:speaking?['Выбрал(а) пример на странице','Составил(а) свой ответ вслух','Ответил(а) на все части задания']:['Рассмотрел(а) материал на странице','Подготовил(а) свой ответ','Сравнил(а) с примером / обсудил(а)']);
   activity.innerHTML='<h4>Мой маршрут</h4><p>Выполните задание на странице. Отмечайте пройденные шаги; это самопроверка без оценки.</p><div class="personalStages">'+labels.map((label,i)=>`<button type="button" data-stage="${i}" aria-pressed="${(record.practice?.stages||[]).includes(String(i))}">${safe(label)}</button>`).join('')+'</div>'+(e.responseMode==='oral'?`<details><summary>Заметка по желанию</summary><textarea id="personalNotes" aria-label="Личная заметка" rows="3">${safe(record.practice?.optionalNotes||'')}</textarea></details>`:'');fields.prepend(activity);
-  if(e.practice?.recall&&priorValues?.some(v=>v?.trim())){
-   const details=document.createElement('details'),title=document.createElement('summary'),list=document.createElement('ol');
-   title.textContent=e.practice.recallLabel;
-   priorValues.forEach((v,i)=>{
-    const item=document.createElement('li'),prompt=e.practice.recallPrompts?.[i];
-    item.textContent=prompt?prompt.replace('___',()=>v||'___'):v||'…';
-    list.append(item);
-   });
-   details.append(title,list);
-   activity.prepend(details);
+  if(e.practice?.recall){
+   const related=document.createElement('div');related.className='practiceRecall';
+   const label=e.practice.recallLabel||'Связанное упражнение';
+   if(priorValues?.some(v=>v?.trim())){
+    const details=document.createElement('details'),title=document.createElement('summary'),list=document.createElement('ol');
+    title.textContent=label;
+    priorValues.forEach((v,i)=>{
+     const item=document.createElement('li'),prompt=e.practice.recallPrompts?.[i];
+     item.textContent=prompt?prompt.replace('___',()=>v||'___'):v||'…';
+     list.append(item);
+    });
+    details.append(title,list);related.append(details);
+   }else{
+    const hint=document.createElement('p');hint.textContent=label+' · можно вспомнить устно или открыть предыдущее упражнение.';related.append(hint);
+   }
+   if(navigate){
+    const open=document.createElement('button');open.type='button';open.dataset.recallOpen=e.practice.recall;
+    const number=label.match(/№\s*(\d+)/)?.[1];open.textContent=number?'Открыть №'+number:'Открыть связанное упражнение';
+    open.onclick=()=>navigate(e.practice.recall);related.append(open);
+   }
+   activity.prepend(related);
   }
   if(e.practice?.knownWords){
    const group=document.createElement('fieldset');
