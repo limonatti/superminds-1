@@ -28,7 +28,25 @@ function enhance({exercise:e,record,save:onSave,course,priorValues,navigate}){
  const partsClickable=!!e.practice?.compose||Object.entries(e.practice?.parts||{}).some(([i,parts])=>parts.some(p=>p.options)||e.practice.bank||e.practice.banks?.[i]);
  const toolbar=document.createElement('div');toolbar.className='practiceSettings';
  toolbar.innerHTML=`<label><input type="checkbox" id="taskOne" ${record.practice?.oneAtATime!==false?'checked':''}> По одному пункту</label>${(partsClickable||ui.some(f=>f.options||f.kind==='order'))?'<label>Способ ответа <select id="answerMode"><option value="tap">Нажатия</option><option value="type">Ввод текста</option></select></label>':''}<label ${(partsClickable||ui.some(f=>f.kind==='order'||f.kind==='bank'||f.kind==='match'))?'':'hidden'}><input type="checkbox" id="taskDrag"> Перетаскивание</label><p>Нажатия работают пальцем, мышью и клавишами Tab + Enter. Переключение сохраняет ответы.</p>`;
- fields.before(toolbar);const helpStatus=document.createElement('p');helpStatus.id='practiceHelpStatus';helpStatus.setAttribute('role','status');helpStatus.textContent=current.helpUsed?'Попытка с подсказкой':'';toolbar.after(helpStatus);
+ fields.before(toolbar);
+ if(e.id==='sb-32-501-599'){
+  const guide=document.createElement('p');guide.className='classNameGuide';
+  guide.textContent='Обозначьте шестерых одноклассников буквами A–F. Выберите для каждого вопроса другого человека. Запомните обозначения для №11. Свои имена можно вписать в режиме «Ввод текста».';
+  toolbar.after(guide);
+  const updateNames=()=>{
+   const typed=q('#answerMode')?.value==='type';
+   const inputs=qa('#responseFields [data-response]');
+   inputs.forEach(input=>{const known=!input.value||/^[A-F]$/i.test(input.value.trim());input.hidden=!typed&&known;input.style.display=input.hidden?'none':'';});
+   qa('#responseFields [data-choice]').forEach(b=>{
+    const i=+b.dataset.for,used=inputs.some((input,j)=>j!==i&&input.value.trim().toUpperCase()===b.dataset.choice);
+    b.disabled=!typed&&used&&inputs[i]?.value.trim().toUpperCase()!==b.dataset.choice;
+   });
+  };
+  fields.addEventListener('input',updateNames);fields.addEventListener('click',()=>queueMicrotask(updateNames));
+  q('#answerMode')?.addEventListener('change',updateNames);
+  updateNames();
+ }
+ const helpStatus=document.createElement('p');helpStatus.id='practiceHelpStatus';helpStatus.setAttribute('role','status');helpStatus.textContent=current.helpUsed?'Попытка с подсказкой':'';toolbar.after(helpStatus);
  if(q('#answerMode')){q('#answerMode').value=record.practice?.mode||'tap';q('#answerMode').onchange=()=>{setMode();save()}}
  q('#taskDrag').onchange=()=>{qa('[data-token],[data-choice],[data-part-for]').forEach(b=>b.style.touchAction=q('#taskDrag').checked?'none':'pan-y')};
  const stepper=document.createElement('nav');stepper.className='responseStepper';stepper.setAttribute('aria-label','Пункты упражнения');stepper.innerHTML='<button type="button" data-step="-1" aria-label="Предыдущий пункт">←</button><span role="status" aria-live="polite"></span><button type="button" data-step="1" aria-label="Следующий пункт">→</button>';fields.before(stepper);
@@ -127,6 +145,9 @@ function composeField(i,config){
 function setMode(){const typed=q('#answerMode')?.value==='type';q('.responsePanel')?.classList.toggle('typedAnswers',typed);qa('.responseField:not(.printedExample)').forEach(box=>{const input=q('[data-response]',box);if(!input)return;const composer=q('.menuComposer',box);if(composer){composer.hidden=typed;input.hidden=!typed;if(!typed)composer.refresh();return;}if(q('[data-part]',box)){qa('[data-part]',box).forEach(p=>p.readOnly=!typed&&!!q(`[data-part-for="${p.dataset.part}"]`,box));return;}const ui=root.OutcomesInteractions.responseSpec(current.e,root.OUTCOMES_INTERACTIONS?.[current.e.id])[+input.dataset.response];if(current.e.practice?.choiceFirst&&input.tagName==='TEXTAREA'&&ui?.kind==='bank'&&ui.options?.length){
   const refresh=()=>{const mode=q('#answerMode')?.value||'tap',known=!input.value||ui.options.some(o=>root.OutcomesInteractions.norm(o.value)===root.OutcomesInteractions.norm(input.value));input.hidden=mode!=='type'&&known;input.style.display=input.hidden?'none':'';input.placeholder='Своя формулировка · выберите «Ввод текста» в способе ответа';};
   if(!input.dataset.choiceFirstBound){input.dataset.choiceFirstBound='true';input.addEventListener('input',refresh)}refresh();
+ }if(current.e.id==='sb-32-501-599'&&input.tagName==='INPUT'){
+ const known=!input.value||/^[A-F]$/i.test(input.value.trim());
+ input.hidden=!typed&&known;input.style.display=input.hidden?'none':'';input.readOnly=!typed;return;
  }if(input.tagName==='INPUT'&&['choice','multi','order','bank','match'].includes(ui?.kind)){input.type=typed||['bank','match'].includes(ui.kind)?'text':'hidden';input.readOnly=!typed&&['bank','match'].includes(ui.kind)}})}
 function showStep(){const rows=qa('#responseFields > .responseField:not(.printedExample)'),enabled=q('#taskOne')?.checked&&rows.length>1;current.step=Math.max(0,Math.min(current.step,rows.length-1));rows.forEach((el,i)=>el.hidden=enabled&&i!==current.step);const nav=q('.responseStepper');nav.hidden=!enabled;q('span',nav).textContent=`Пункт ${current.step+1} из ${rows.length}`;q('[data-step="-1"]',nav).disabled=current.step===0;q('[data-step="1"]',nav).disabled=current.step>=rows.length-1;root.OutcomesFocus?.sync()}
 function addTranscript(audio,course,host){const m=course.media.find(m=>(typeof audio==='string'?audio:audio.getAttribute('src'))===m.path);if(!m)return;const entry=root.OUTCOMES_TRANSCRIPTS?.[m.book+':'+m.track];const d=document.createElement('details');d.className='audioTranscript';d.innerHTML=`<summary>Текст записи ${safe(m.track)}</summary><p>${entry?.kind==='printed'?'Текст / слова записи напечатаны в самом задании.':'Оригинальная расшифровка из книги. Номер трека указан на странице; продолжение может быть на следующей.'}</p>`;
